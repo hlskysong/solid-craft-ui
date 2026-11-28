@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-24",
+  "generatedAt": "2026-11-28",
   "note": "由 pnpm check:goals --update-baseline 生成；受保护文件的任何改动都会让 pnpm verify 失败，改动须人工确认并重跑该命令。",
   "files": {
     "AGENTS.md": "d5659e9afceb3dba57a1f0e35501b74b18c70fccdb6d75d2ef456d19add84185",
@@ -14,9 +14,9 @@
     "scripts/check-goals.mjs": "d34a86bcd4cce6713e6a5b6b6cbaaa88abc18f831ac3c8447527fa5cf57dc9e8",
     "scripts/check-naming.mjs": "ee600a6c6c033bb377e0ce197fb125e7e384c2afa9980a5a8e56090230990c16",
     "scripts/check-public-repo.mjs": "a3829db15ad75615a936196a555a1e9cf934a220070449f7cd1088d7894a614a",
-    "scripts/check-todo.mjs": "0d6293790a14c6228d798e01f9b93a047b4d6195f9dc53c2f4e8eb30e7d9cdb4",
+    "scripts/check-todo.mjs": "c6e3f81ba24903b415244ee0d5fe226f3399892a25e4091e7406742e23cafe9c",
     "scripts/naming-legacy.mjs": "f51a922a1e69577768dc5297b3c8d2e84468a1b74539a5e58cee1dd491a542d9",
     "scripts/scope.mjs": "49cb4a450039f3106632affc532890ddb715567a83ae661484104e691441bafc",
-    "scripts/todo-governance.json": "5df105d60cfb7610c50a888d96e2fac630b780e5441a4f01612ff077f266af38"
+    "scripts/todo-governance.json": "5700535688b961b856b7a7da735482ab1e50ddb4365a5a9f3159aa91ad2f5930"
   }
 }

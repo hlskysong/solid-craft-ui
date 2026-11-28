@@ -2493,13 +2493,21 @@ for (const match of tableChainRefs.matchAll(/(?:from|@use)\s+["']\.\.\/([a-z-]+)
 }
 
 // 未实现预算不得伪造配置，且必须在落地记录里显式声明。
-// Table + Virtual 仍属 Phase 5（未实现，禁入配置）；单个图标已于 T4-17 落地（精选集生成），
-// 从 pending 转正：必须进 .size-limit.json 且机器实算每个图标 gzip ≤ 1 KB（docs/02 §4.6）。
+// Table + Virtual 按 T5-01 状态分两阶段：T5-01 未闭合前属 Phase 5 未交付，禁入配置；
+// T5-01 闭合（虚拟滚动落地）后必须转正进 .size-limit.json 并纳入 35 KB 实算。
+// 单个图标已于 T4-17 落地（精选集生成），从 pending 转正：必须进 .size-limit.json 且机器实算每个图标 gzip ≤ 1 KB（docs/02 §4.6）。
 const t314SizeConfig = read(sizeConfigPath);
-if (t314SizeConfig.includes('Table + Virtual')) {
+const t5TodoText = read(join(repoRoot, 'docs', '08-实施Todo.md'));
+const t51Row = t5TodoText.split('\n').find((line) => line.startsWith('| T5-01 |'));
+const t51Closed = (t51Row ?? '').trimEnd().endsWith('| [x] |');
+const sizeHasVirtual = t314SizeConfig.includes('Table + Virtual');
+if (!t51Closed && sizeHasVirtual) {
   fail(
-    'T3-14 不得把尚未实现的 Table + Virtual 预算塞进 .size-limit.json（判据 2：只报告、不伪造配置）',
+    'T5-01 未闭合不得把 Table + Virtual 预算塞进 .size-limit.json（判据 2：只报告、不伪造配置）',
   );
+}
+if (t51Closed && !sizeHasVirtual) {
+  fail('T5-01 已闭合（虚拟滚动落地）：Table + Virtual 35 KB 预算必须转正进 .size-limit.json');
 }
 if (!t314SizeConfig.includes('单个图标')) {
   fail('单个图标已落地（packages/icons 有独立产物），必须进 .size-limit.json 兑现 ≤ 1 KB 预算');
@@ -2534,8 +2542,8 @@ let maxIconName = '';
 const virtualArtifacts = globSync('packages/core/dist/esm/components/virtual/**', {
   cwd: repoRoot,
 }).filter((rel) => rel.endsWith('.js'));
-if (virtualArtifacts.length > 0) {
-  fail('T3-14 检测到 virtual 产物：Virtual 属 Phase 5，接入后必须重校 35 KB 预算');
+if (!t51Closed && virtualArtifacts.length > 0) {
+  fail('T5-01 未闭合即检测到 virtual 产物：Virtual 属 Phase 5，接入后必须重校 35 KB 预算');
 }
 const t314Todo = read(join(repoRoot, 'docs', '08-实施Todo.md'));
 const t314Section = t314Todo.split('### 30.48 ')[1]?.split('\n### 30.49')[0] ?? '';
@@ -2730,11 +2738,11 @@ const t401Governance = JSON.parse(read(join(repoRoot, 'scripts', 'todo-governanc
 if (t401Governance.evidence?.['T4-01'] !== '30.50') {
   fail('T4-01 勾了 [x] 但 todo-governance.json 没有 evidence 30.50');
 }
-// 锚点必须以 **T4-<数字> 开头：既要防止回退到 T3（M4 已开工），又不能在每次推进
-// 后续任务时都改判据。要求紧贴单元格开头（`| 当前任务 ID | **T4-N`），行内其他位置
-// 出现任务号不算——否则「T4-04（已闭合）→ 待 T4-02」这类正文里的引用会冒充锚点。
-if (!/当前任务 ID \|\s*\*\*T4-\d+/.test(t401Todo)) {
-  fail('T4-01 闭合后锚点的当前任务 ID 未以 T4-<任务号> 开头（M4 不得回退）');
+// 锚点必须以 **T4-<数字> 或 **T5-<数字> 开头：既要防止回退到更早阶段（M4/M5 均已开工），
+// 又不能在阶段内每次推进任务时都改判据。要求紧贴单元格开头（`| 当前任务 ID | **T5-N`），
+// 行内其他位置出现任务号不算——否则正文里的引用会冒充锚点。
+if (!/当前任务 ID \|\s*\*\*T[45]-\d+/.test(t401Todo)) {
+  fail('M4/M5 开始后锚点的当前任务 ID 未以 T4/T5-<任务号> 开头（阶段不得回退）');
 }
 
 // ---------------------------------------------------------------------------
