@@ -55,6 +55,26 @@
   font: inherit;
 }
 
+/* T5-01：固定行高虚拟滚动。占位行只撑高度（读屏靠 aria-hidden 跳过），
+   可见行去掉单元格块内距，保证实际行高等于传给虚拟器的 rowHeight。 */
+:where(.scui-table-scroll[data-scui-virtual]) {
+  overflow-y: auto;
+}
+
+:where(.scui-table__virtual-spacer) > td {
+  padding: 0;
+  border: 0;
+  line-height: 0;
+}
+
+:where(.scui-table__virtual-row) > td {
+  padding-block: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 /* 加载态只落 data-scui-loading / aria-busy 两个属性，不改文字颜色。
    曾在基座里用 opacity: 0.6 做「视觉降级」，被 axe color-contrast 判 serious
    ×12（table-basic 两张表叠在一起时对比度不足）。真正的空 / 加载骨架属于

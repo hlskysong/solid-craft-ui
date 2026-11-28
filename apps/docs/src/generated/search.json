@@ -2611,6 +2611,27 @@
     "href": "/components/table/sorting"
   },
   {
+    "type": "demo",
+    "title": "Table 表格 · 虚拟滚动与分页",
+    "description": "每页数据单独计算可见区，页码切换回到首行。",
+    "keywords": "table virtual-pagination",
+    "href": "/components/table/virtual-pagination"
+  },
+  {
+    "type": "demo",
+    "title": "Table 表格 · 虚拟滚动与选择",
+    "description": "滚动后选中状态仍跟随数据行。",
+    "keywords": "table virtual-selection",
+    "href": "/components/table/virtual-selection"
+  },
+  {
+    "type": "demo",
+    "title": "Table 表格 · 虚拟滚动",
+    "description": "固定行高一万行，挂载后只渲染可见行。",
+    "keywords": "table virtual",
+    "href": "/components/table/virtual"
+  },
+  {
     "type": "api",
     "title": "TableSortState.columnKey",
     "description": "排序列标识。",
@@ -2994,6 +3015,13 @@
     "description": "允许多列同时排序；默认单列（点新列替换旧列）。",
     "keywords": "table boolean",
     "href": "/components/table#api-multipleSorters"
+  },
+  {
+    "type": "api",
+    "title": "TableProps.virtual",
+    "description": "固定行高虚拟滚动配置。给了才启用；未给时保持既有全量渲染与 DOM。 服务端仍输出全量行，客户端 `onMount` 后切换为可见区（R4 合规口径）。 与分页同时启用时，可见区只在当前页数据上计算。",
+    "keywords": "table VirtualScrollConfig",
+    "href": "/components/table#api-virtual"
   },
   {
     "type": "api",

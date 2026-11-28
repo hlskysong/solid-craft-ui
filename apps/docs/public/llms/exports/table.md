@@ -140,6 +140,7 @@ import { /* 导出符号 */ } from 'solid-craft/table';
 | `onChange` | `(change: TableChange) => void` | `undefined` | 统一变更出口；排序 / 筛选 / 分页任一变化都带出完整三参快照。 服务端模式下业务侧可直接拿 `pagination` 拼请求参数，不必自己维护页码。 | 否 |
 | `server` | `boolean` | `false` | 服务端模式：只把参数交给 `onChange`，**不本地改数据**（行数与原序都不变）。 | 否 |
 | `multipleSorters` | `boolean` | `false` | 允许多列同时排序；默认单列（点新列替换旧列）。 | 否 |
+| `virtual` | `VirtualScrollConfig` | `undefined` | 固定行高虚拟滚动配置。给了才启用；未给时保持既有全量渲染与 DOM。 服务端仍输出全量行，客户端 `onMount` 后切换为可见区（R4 合规口径）。 与分页同时启用时，可见区只在当前页数据上计算。 | 否 |
 | `style` | `string` | `undefined` | 内联样式（字符串形态），落在滚动容器上。 | 否 |
 
 
@@ -167,6 +168,8 @@ import { /* 导出符号 */ } from 'solid-craft/table';
  * 所有档位都是字符串键名或字符串字面量，不暴露 option 对象、不暴露函数型取值器。
  */
 import type { JSX } from 'solid-js';
+
+import type { VirtualScrollConfig } from '../../primitives/virtual/types';
 
 /** 表格尺寸档：影响行高，不改变字号档（表头与正文恒同档）。 */
 export type TableSize = 'small' | 'medium' | 'large';
@@ -486,6 +489,14 @@ export interface TableProps<T extends object> extends Omit<
    */
   'aria-label'?: string;
   /**
+   * 固定行高虚拟滚动配置。给了才启用；未给时保持既有全量渲染与 DOM。
+   *
+   * 服务端仍输出全量行，客户端 `onMount` 后切换为可见区（R4 合规口径）。
+   * 与分页同时启用时，可见区只在当前页数据上计算。
+   * @default undefined
+   */
+  virtual?: VirtualScrollConfig;
+  /**
    * 内联样式（字符串形态），落在滚动容器上。
    * @default undefined
    */
@@ -506,6 +517,9 @@ export interface TableProps<T extends object> extends Omit<
 - [单选](../demos/table-selection-radio.md)：单选模式不渲染全选，选中集合恒为一行，表头保留可访问文案。（源文件 `packages/core/src/components/table/demos/selection-radio.tsx`）
 - [选择](../demos/table-selection.md)：多选行、全选与半选三态；禁用行不进全选集合，受控值由外部回写。（源文件 `packages/core/src/components/table/demos/selection.tsx`）
 - [排序](../demos/table-sorting.md)：单列三态循环、多列累加与受控回写；每次变更都从同一个 onChange 出口带出完整状态。（源文件 `packages/core/src/components/table/demos/sorting.tsx`）
+- [虚拟滚动与分页](../demos/table-virtual-pagination.md)：每页数据单独计算可见区，页码切换回到首行。（源文件 `packages/core/src/components/table/demos/virtual-pagination.tsx`）
+- [虚拟滚动与选择](../demos/table-virtual-selection.md)：滚动后选中状态仍跟随数据行。（源文件 `packages/core/src/components/table/demos/virtual-selection.tsx`）
+- [虚拟滚动](../demos/table-virtual.md)：固定行高一万行，挂载后只渲染可见行。（源文件 `packages/core/src/components/table/demos/virtual.tsx`）
 
 ## 相关规范
 

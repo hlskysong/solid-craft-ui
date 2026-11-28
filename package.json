@@ -28,6 +28,7 @@
     "test:e2e": "pnpm test:browser && pnpm test:visual && pnpm test:docs && pnpm test:llms",
     "test:e2e:affected": "node scripts/e2e-affected.mjs",
     "test:visual:update": "playwright test tests/e2e/specs/visual.spec.ts --update-snapshots",
+    "measure:virtual": "node scripts/measure-virtual-fps.mjs",
     "lint": "pnpm lint:oxlint && pnpm lint:biome && pnpm lint:style && pnpm lint:format",
     "lint:oxlint": "oxlint --type-aware -c .oxlintrc.json .",
     "lint:biome": "biome lint .",

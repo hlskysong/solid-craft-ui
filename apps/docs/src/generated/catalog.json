@@ -625,6 +625,24 @@
           "path": "packages/core/src/components/table/demos/sorting.tsx",
           "title": "排序",
           "description": "单列三态循环、多列累加与受控回写；每次变更都从同一个 onChange 出口带出完整状态。"
+        },
+        {
+          "name": "virtual-pagination",
+          "path": "packages/core/src/components/table/demos/virtual-pagination.tsx",
+          "title": "虚拟滚动与分页",
+          "description": "每页数据单独计算可见区，页码切换回到首行。"
+        },
+        {
+          "name": "virtual-selection",
+          "path": "packages/core/src/components/table/demos/virtual-selection.tsx",
+          "title": "虚拟滚动与选择",
+          "description": "滚动后选中状态仍跟随数据行。"
+        },
+        {
+          "name": "virtual",
+          "path": "packages/core/src/components/table/demos/virtual.tsx",
+          "title": "虚拟滚动",
+          "description": "固定行高一万行，挂载后只渲染可见行。"
         }
       ]
     },

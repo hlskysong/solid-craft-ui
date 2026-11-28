@@ -2459,9 +2459,13 @@ if (catalogComponents.length === 0) {
 // 塞进 .size-limit.json，而是在这里按 @size-limit/file 同口径实算 Table 基础链路：
 // 逐文件 gzipSync({ level: 9 }) 求和（已用 Button 1.85 kB 与 pnpm size 输出对拍）。
 const TABLE_CHAIN_BUDGET_KB = 35;
-const TABLE_CHAIN_DIRS = new Set(['table', 'pagination', 'empty', 'spin']);
+// T5-01 闭合后虚拟滚动原语（virtual/）并入 Table 链路，35 KB 预算必须把它算进来。
+const TABLE_CHAIN_DIRS = new Set(['table', 'pagination', 'empty', 'spin', 'virtual']);
 const tableChainGlobs = [
   ...[...TABLE_CHAIN_DIRS].map((dir) => `packages/core/dist/esm/components/${dir}/*.js`),
+  // virtual 是内部原语（src/primitives/virtual），产物不在 components/ 下，
+  // 但 Table + Virtual 的 35 KB 预算必须把它算进去。
+  'packages/core/dist/esm/primitives/virtual/*.js',
   'packages/core/dist/styles/components/table.css',
 ];
 const tableChainFiles = tableChainGlobs.flatMap((pattern) => globSync(pattern, { cwd: repoRoot }));
@@ -2486,7 +2490,9 @@ const tableImplFiles = globSync('packages/core/dist/esm/components/table/*.js', 
 const tableChainRefs =
   tableImplFiles.map((rel) => read(join(repoRoot, rel))).join('\n') +
   read(join(repoRoot, 'packages', 'core', 'src', 'components', 'table', 'table.scss'));
-for (const match of tableChainRefs.matchAll(/(?:from|@use)\s+["']\.\.\/([a-z-]+)\//g)) {
+for (const match of tableChainRefs.matchAll(
+  /(?:from|@use)\s+["']\.\.\/(?:primitives\/)?([a-z-]+)\//g,
+)) {
   if (!TABLE_CHAIN_DIRS.has(match[1])) {
     fail(`T3-14 的 Table 链路引用了未计入体积清单的 ${match[1]} 组件目录`);
   }
@@ -2508,6 +2514,27 @@ if (!t51Closed && sizeHasVirtual) {
 }
 if (t51Closed && !sizeHasVirtual) {
   fail('T5-01 已闭合（虚拟滚动落地）：Table + Virtual 35 KB 预算必须转正进 .size-limit.json');
+}
+if (t51Closed) {
+  // 帧率不能手写：只认真实浏览器测量脚本写出的 JSON，且 §30.72 锚点必须与它逐字一致。
+  const fpsPath = join(repoRoot, 'tests', 'e2e', 'results', 'virtual-fps.json');
+  if (!existsSync(fpsPath)) {
+    fail('T5-01 已闭合但缺少 tests/e2e/results/virtual-fps.json（先跑 pnpm measure:virtual）');
+  }
+  const fpsEvidence = JSON.parse(read(fpsPath));
+  if (
+    fpsEvidence.passed !== true ||
+    fpsEvidence.rows !== 10000 ||
+    !(fpsEvidence.avgFps >= 60) ||
+    !(fpsEvidence.p95FrameMs <= 20)
+  ) {
+    fail('T5-01 帧率证据不达标：要求 passed=true / 10000 行 / 平均 ≥60 fps / p95 ≤20 ms');
+  }
+  const t572Section = t5TodoText.split('### 30.72 ')[1]?.split('\n### 30.73')[0] ?? '';
+  const fpsAnchor = `${fpsEvidence.avgFps.toFixed(2)} fps`;
+  if (!t572Section.includes(`**${fpsAnchor}**`)) {
+    fail(`docs/08 §30.72 帧率锚点必须与实测一致（**${fpsAnchor}**）`);
+  }
 }
 if (!t314SizeConfig.includes('单个图标')) {
   fail('单个图标已落地（packages/icons 有独立产物），必须进 .size-limit.json 兑现 ≤ 1 KB 预算');
@@ -2539,7 +2566,7 @@ let maxIconName = '';
   }
 }
 // 只认真实 .js 产物：空目录不是产物，负向实证创建 / 删除 probe 后不应残留误报。
-const virtualArtifacts = globSync('packages/core/dist/esm/components/virtual/**', {
+const virtualArtifacts = globSync('packages/core/dist/esm/primitives/virtual/**', {
   cwd: repoRoot,
 }).filter((rel) => rel.endsWith('.js'));
 if (!t51Closed && virtualArtifacts.length > 0) {
@@ -2924,5 +2951,5 @@ if (errors.length > 0) {
 }
 const pending = [...budgets.keys()].filter((name) => !covered.has(name));
 console.log(
-  `[check:ci] verify ${requiredStages.length} 个阶段齐全且 build 优先 · 体积预算 ${checks.length}/${budgets.size} 条与 02 §4.6 一致（未实现：${pending.join(' / ') || '无'}）· path 全部命中 dist · ci.yml 契约齐全且无发布凭据 · 用量红线（push 时运行 ${ciUsage.pushJobs}/${ciUsage.totalJobs} 个 job、跨架构矩阵按需派发、cancel-in-progress 在位、每 job 有 timeout）· 门禁分流（dev 增量 verify:main / main·tag·手动·夜间全量 verify，两门互补、作用域判定默认全量）· 全 ${workflowFiles.length} 个 workflow 扫描 · release.yml stage-only 通道在位 · 视觉基线 bundled chromium 契约在位（全局 maxDiffPixelRatio 0.002 未放宽，浮层 open-state ${t401OpenStateSlugs.length} 条走有界容差 4000 px）· 固定字体契约在位（SHA256 锁定 / ${renderedChars.size} 字集 / 无系统回退 / OFL-1.1）· Phase 0 Spike 契约在位（${spikeCases.length} 个 Spike / ${spikeCases.reduce((sum, item) => sum + item.tests.length, 0)} 组客户端实证 / SSR 冒烟真实跑绿 / 7 份评审材料 / 不进 npm 包）· 产物零源码注释（${distArtifacts.length} 个文件）· Demo 覆盖（${demoCoverage.components} 组件 / ${demoCoverage.demos} Demo / 每组件 ≥${MIN_DEMOS}）· 视觉基线全覆盖（${demoCoverage.baselines} 张 = 组件×Demo×${SCREENSHOT_WIDTHS.length} 视口，用例按 DEMO_CASES 循环）· Table 引擎契约（单一状态真源 / 表头正文同字号 / SSR 入口在册）· Table 排序筛选契约（onChange 三参 / 状态收在引擎 / server 只出参数 / 列引用稳定 / SSR 入口在册）· Table 行选择契约（aria-checked mixed 三态 / 禁用行不进全选 / 选择控件不复用 Checkbox·Radio / SSR 入口在册）· Pagination 契约（页码收敛在引擎 / 当前页 aria-current + data-scui-current 双通道 / option selected 而非 select value / 窄屏换行 / SSR 入口在册）· 空 / 加载三件套契约（Empty 的 image=null 语义 / 骨架行块高引用正文行高 token 且间隙靠 flex 居中画出 / 形状分派必须是响应式表达式 / Spin 定时器清理与同步初值 / 转圈恒带可读文案 / 三个 SSR 入口在册）· Table 分页接入契约（组合 Pagination·Empty·Spin 且样式随 Table 样式表聚合 / footer 在滚动容器外 / 分页状态归引擎且 server 不切数据 / onChange 三参不再恒 undefined / 筛选页码归一 / 空与加载态互斥 / SSR 入口在册）· Modal 契约（复用共享浮层原语 / 焦点归还自己接管 / 异步 pending 拦截全部关闭入口 / 受控优先级 / footer 样式随 modal.css 聚合 / SSR 入口在册）· Drawer 契约（组件层零浮层实现且全部走共享原语 / 四方向在类型·运行时·贴边样式三层齐全 / width·height 按方向归一 / 受控优先级 / 逻辑属性贴边与窄屏收窄 / footer 样式随 drawer.css 聚合 / SSR 入口在册）· T3-09 反馈与锚定浮层契约（组件层零浮层实现且全部走 primitives/anchored / 锚定原语不重复实现焦点归还 / 十二向 data-scui-anchor 三层齐全 / 延迟两层透传 / Popconfirm 异步 pending 与 Modal 同形 / Alert 四种 kind 与可关闭·操作区 / 三个 SSR 入口在册且真实调用静态 message·useApp）· Card / Tag 展示契约（Card 四块按内容缺席且加载复用 Skeleton / Tag 五档 data-scui-color 与四形态 data-scui-variant 三层齐全 / bordered 存在即真且边框恒 1px / 可关闭非受控且恒带 aria-label / 属性与 role 登记补齐 / 两个 SSR 入口在册）· Tabs / Descriptions 契约（组件层零键盘·焦点·ARIA 实现且全走 Kobalte Tabs 原语 / 受控优先级 / 线型·卡片三层 / content 惰性工厂让懒加载真的推迟节点创建 / 激活态复用 data-scui-current / Descriptions 用 dl·dt·dd 且 column·span·bordered 三层齐全 / 新增 column 与补登记 span / 两个 SSR 入口在册）· CRUD 列表页组合契约（挂 table/demos 复用页面级 Demo 先例 / Form 查询·Modal 新增编辑·Popconfirm 删除·全局 message 四链接线 / onChange 三参真被消费 / SSR 独立静态骨架且弹层 counts 锁 0 / 四条手写 E2E 与 axe 组合用例在册 / 页面级 Demo 不新造 data-scui-*）· Upload 上传契约（customRequest 单点注入传输且组件内零 fetch·XHR / 进度·成功·失败·取消·删除·重试六链 / 受控值桥 Form 字段 > fileList > 内部副本 / 新增 status·dragging 两属性并登记 / Form.Item 用 ids.control 与字段 aria / SSR 静态三态骨架且 counts 钉死 / 3 Demo + 5 手写 E2E + axe / 零新增依赖 / 行渲染走 Index 且节点不随进度重建）· size-limit@${sizeLimit} + file 插件 · M3 Exit 检查（Table 链路实跑 ${tableChainKb} kB / 35 KB，Virtual pending（Phase 5）/ 单图标实算 ${maxIconKb.toFixed(2)} kB（${maxIconName}）≤ 1 KB 已兑现；${demoCoverage.components} 组件 / ${demoCoverage.demos} Demo / ${demoCoverage.baselines} 基线；里程碑散文记录）· docs 路由拆批契约在位（单页 10000 ms / 组件 12 页 / Demo 12 页）· Token 变量有源（tokens.css ${tokenDefinedVars.size} 个定义 / 组件 ${varRefSites.size} 个引用 / 无源 0 个，T4-02 六变量在册）`,
+  `[check:ci] verify ${requiredStages.length} 个阶段齐全且 build 优先 · 体积预算 ${checks.length}/${budgets.size} 条与 02 §4.6 一致（未实现：${pending.join(' / ') || '无'}）· path 全部命中 dist · ci.yml 契约齐全且无发布凭据 · 用量红线（push 时运行 ${ciUsage.pushJobs}/${ciUsage.totalJobs} 个 job、跨架构矩阵按需派发、cancel-in-progress 在位、每 job 有 timeout）· 门禁分流（dev 增量 verify:main / main·tag·手动·夜间全量 verify，两门互补、作用域判定默认全量）· 全 ${workflowFiles.length} 个 workflow 扫描 · release.yml stage-only 通道在位 · 视觉基线 bundled chromium 契约在位（全局 maxDiffPixelRatio 0.002 未放宽，浮层 open-state ${t401OpenStateSlugs.length} 条走有界容差 4000 px）· 固定字体契约在位（SHA256 锁定 / ${renderedChars.size} 字集 / 无系统回退 / OFL-1.1）· Phase 0 Spike 契约在位（${spikeCases.length} 个 Spike / ${spikeCases.reduce((sum, item) => sum + item.tests.length, 0)} 组客户端实证 / SSR 冒烟真实跑绿 / 7 份评审材料 / 不进 npm 包）· 产物零源码注释（${distArtifacts.length} 个文件）· Demo 覆盖（${demoCoverage.components} 组件 / ${demoCoverage.demos} Demo / 每组件 ≥${MIN_DEMOS}）· 视觉基线全覆盖（${demoCoverage.baselines} 张 = 组件×Demo×${SCREENSHOT_WIDTHS.length} 视口，用例按 DEMO_CASES 循环）· Table 引擎契约（单一状态真源 / 表头正文同字号 / SSR 入口在册）· Table 排序筛选契约（onChange 三参 / 状态收在引擎 / server 只出参数 / 列引用稳定 / SSR 入口在册）· Table 行选择契约（aria-checked mixed 三态 / 禁用行不进全选 / 选择控件不复用 Checkbox·Radio / SSR 入口在册）· Pagination 契约（页码收敛在引擎 / 当前页 aria-current + data-scui-current 双通道 / option selected 而非 select value / 窄屏换行 / SSR 入口在册）· 空 / 加载三件套契约（Empty 的 image=null 语义 / 骨架行块高引用正文行高 token 且间隙靠 flex 居中画出 / 形状分派必须是响应式表达式 / Spin 定时器清理与同步初值 / 转圈恒带可读文案 / 三个 SSR 入口在册）· Table 分页接入契约（组合 Pagination·Empty·Spin 且样式随 Table 样式表聚合 / footer 在滚动容器外 / 分页状态归引擎且 server 不切数据 / onChange 三参不再恒 undefined / 筛选页码归一 / 空与加载态互斥 / SSR 入口在册）· Modal 契约（复用共享浮层原语 / 焦点归还自己接管 / 异步 pending 拦截全部关闭入口 / 受控优先级 / footer 样式随 modal.css 聚合 / SSR 入口在册）· Drawer 契约（组件层零浮层实现且全部走共享原语 / 四方向在类型·运行时·贴边样式三层齐全 / width·height 按方向归一 / 受控优先级 / 逻辑属性贴边与窄屏收窄 / footer 样式随 drawer.css 聚合 / SSR 入口在册）· T3-09 反馈与锚定浮层契约（组件层零浮层实现且全部走 primitives/anchored / 锚定原语不重复实现焦点归还 / 十二向 data-scui-anchor 三层齐全 / 延迟两层透传 / Popconfirm 异步 pending 与 Modal 同形 / Alert 四种 kind 与可关闭·操作区 / 三个 SSR 入口在册且真实调用静态 message·useApp）· Card / Tag 展示契约（Card 四块按内容缺席且加载复用 Skeleton / Tag 五档 data-scui-color 与四形态 data-scui-variant 三层齐全 / bordered 存在即真且边框恒 1px / 可关闭非受控且恒带 aria-label / 属性与 role 登记补齐 / 两个 SSR 入口在册）· Tabs / Descriptions 契约（组件层零键盘·焦点·ARIA 实现且全走 Kobalte Tabs 原语 / 受控优先级 / 线型·卡片三层 / content 惰性工厂让懒加载真的推迟节点创建 / 激活态复用 data-scui-current / Descriptions 用 dl·dt·dd 且 column·span·bordered 三层齐全 / 新增 column 与补登记 span / 两个 SSR 入口在册）· CRUD 列表页组合契约（挂 table/demos 复用页面级 Demo 先例 / Form 查询·Modal 新增编辑·Popconfirm 删除·全局 message 四链接线 / onChange 三参真被消费 / SSR 独立静态骨架且弹层 counts 锁 0 / 四条手写 E2E 与 axe 组合用例在册 / 页面级 Demo 不新造 data-scui-*）· Upload 上传契约（customRequest 单点注入传输且组件内零 fetch·XHR / 进度·成功·失败·取消·删除·重试六链 / 受控值桥 Form 字段 > fileList > 内部副本 / 新增 status·dragging 两属性并登记 / Form.Item 用 ids.control 与字段 aria / SSR 静态三态骨架且 counts 钉死 / 3 Demo + 5 手写 E2E + axe / 零新增依赖 / 行渲染走 Index 且节点不随进度重建）· size-limit@${sizeLimit} + file 插件 · M3 Exit 检查（Table 链路实跑 ${tableChainKb} kB / 35 KB，${t51Closed ? 'Virtual 已交付（T5-01）' : 'Virtual pending（Phase 5）'}/ 单图标实算 ${maxIconKb.toFixed(2)} kB（${maxIconName}）≤ 1 KB 已兑现；${demoCoverage.components} 组件 / ${demoCoverage.demos} Demo / ${demoCoverage.baselines} 基线；里程碑散文记录）· docs 路由拆批契约在位（单页 10000 ms / 组件 12 页 / Demo 12 页）· Token 变量有源（tokens.css ${tokenDefinedVars.size} 个定义 / 组件 ${varRefSites.size} 个引用 / 无源 0 个，T4-02 六变量在册）`,
 );

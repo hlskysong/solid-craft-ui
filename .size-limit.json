@@ -33,6 +33,19 @@
     "gzip": true
   },
   {
+    "name": "Table + Virtual",
+    "path": [
+      "packages/core/dist/esm/components/table/*.js",
+      "packages/core/dist/esm/primitives/virtual/*.js",
+      "packages/core/dist/esm/components/pagination/*.js",
+      "packages/core/dist/esm/components/empty/*.js",
+      "packages/core/dist/esm/components/spin/*.js",
+      "packages/core/dist/styles/components/table.css"
+    ],
+    "limit": "35 KB",
+    "gzip": true
+  },
+  {
     "name": "Core 全量（不含图标）",
     "path": ["packages/core/dist/esm/**/*.js", "packages/core/dist/styles/**/*.css"],
     "limit": "180 KB",

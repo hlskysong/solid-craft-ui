@@ -3,7 +3,7 @@
   "package": "solid-craft",
   "index": "llms.txt",
   "full": "llms-full.txt",
-  "pageCount": 160,
+  "pageCount": 163,
   "packageDocs": [
     "llms.txt",
     "llms-full.txt",
@@ -591,6 +591,21 @@
       "kind": "demos"
     },
     {
+      "path": "llms/demos/table-virtual-pagination.md",
+      "title": "# Table 表格 · 虚拟滚动与分页（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/table-virtual-selection.md",
+      "title": "# Table 表格 · 虚拟滚动与选择（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/table-virtual.md",
+      "title": "# Table 表格 · 虚拟滚动（源码）",
+      "kind": "demos"
+    },
+    {
       "path": "llms/demos/pagination-basic.md",
       "title": "# Pagination 分页 · 基础用法（源码）",
       "kind": "demos"
@@ -968,6 +983,9 @@
     "llms/demos/table-selection-radio.md",
     "llms/demos/table-selection.md",
     "llms/demos/table-sorting.md",
+    "llms/demos/table-virtual-pagination.md",
+    "llms/demos/table-virtual-selection.md",
+    "llms/demos/table-virtual.md",
     "llms/demos/pagination-basic.md",
     "llms/demos/pagination-quick-jumper.md",
     "llms/demos/pagination-size-changer.md",

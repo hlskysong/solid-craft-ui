@@ -32,6 +32,7 @@ import { classNames } from '../../utils/class-names';
 import { Empty } from '../empty';
 import { Pagination } from '../pagination';
 import { Spin } from '../spin';
+import { createVirtualRows } from '../../primitives/virtual';
 import { useTableEngine } from './table-engine';
 import type { TableProps, TableSelectionType, TableSortState } from './types';
 
@@ -53,6 +54,7 @@ const TABLE_PROPS = [
   'server',
   'multipleSorters',
   'aria-label',
+  'virtual',
   'style',
   'class',
 ] as const;
@@ -128,6 +130,28 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
   // radio 必须同组同 name：每张表一个稳定 id，避免同页多表互相排斥。
   const selectionName = `scui-table-select-${createUniqueId()}`;
 
+  // 固定行高虚拟滚动：SSR 与客户端首帧 ready() 为 false，渲染全量行；
+  // onMount 后才切到可见窗口。视图不建 signal，测量与窗口计算都在 virtual 原语里。
+  let scrollElement: HTMLDivElement | undefined;
+  const virtual = () => local.virtual;
+  const virtualRows = createVirtualRows({
+    count: () => state().rows.length,
+    rowHeight: () => virtual()?.rowHeight ?? 1,
+    overscan: () => virtual()?.overscan ?? 5,
+    getScrollElement: () => scrollElement ?? null,
+  });
+  const windowed = () => virtual() !== undefined && virtualRows.ready();
+  const sourceIndex = (position: number): number =>
+    windowed() ? (virtualRows.items()[position]?.index ?? position) : position;
+  const visibleRows = () =>
+    windowed()
+      ? virtualRows.items().flatMap((item) => {
+          const row = state().rows[item.index];
+          return row === undefined ? [] : [row];
+        })
+      : state().rows;
+  const columnCount = () => state().columns.length + (state().selectionType === undefined ? 0 : 1);
+
   const sorterOf = (columnKey: string): TableSortState | undefined =>
     state().sorters.find((item) => item.columnKey === columnKey);
 
@@ -135,9 +159,18 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
     <div class={`${CSS_PREFIX}table-root`} data-scui-role="table-root">
       <div
         {...rest}
+        ref={(element) => {
+          scrollElement = element;
+        }}
         class={classNames(`${CSS_PREFIX}table-scroll`, local.class)}
-        style={local.style}
+        style={
+          virtual()
+            ? `${local.style ?? ''};height:${virtual()?.height ?? 0}px;overflow-y:auto`
+            : local.style
+        }
         data-scui-role="table-scroll"
+        data-scui-virtual={virtual() ? '' : undefined}
+        tabIndex={virtual() ? 0 : undefined}
         data-scui-row-count={state().totalRowCount}
         data-scui-filtered-row-count={state().viewRowCount}
         data-scui-loading={state().loading ? '' : undefined}
@@ -151,6 +184,7 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
           data-scui-bordered={state().bordered ? '' : undefined}
           data-scui-server={state().server ? '' : undefined}
           aria-label={local['aria-label']}
+          aria-rowcount={windowed() ? state().rows.length + 1 : undefined}
         >
           <colgroup>
             <Show when={state().selectionType !== undefined}>
@@ -300,13 +334,22 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
                 </td>
               </tr>
             </Show>
-            <For each={state().rows}>
+            <Show when={windowed() && virtualRows.paddingTop() > 0}>
+              <tr class={`${CSS_PREFIX}table__virtual-spacer`} data-scui-role="virtual-spacer">
+                <td colspan={columnCount()} style={`height:${virtualRows.paddingTop()}px`} />
+              </tr>
+            </Show>
+            <For each={visibleRows()}>
               {(row, index) => {
-                const selected = () => engine.isRowSelected(row, index());
-                const disabled = () => engine.isRowDisabled(row, index());
+                const rowIndex = () => sourceIndex(index());
+                const selected = () => engine.isRowSelected(row, rowIndex());
+                const disabled = () => engine.isRowDisabled(row, rowIndex());
                 return (
                   <tr
-                    data-scui-row-key={engine.rowKeyOf(row, index())}
+                    class={windowed() ? `${CSS_PREFIX}table__virtual-row` : undefined}
+                    style={windowed() ? `height:${virtual()?.rowHeight ?? 0}px` : undefined}
+                    data-scui-virtual-index={windowed() ? rowIndex() : undefined}
+                    data-scui-row-key={engine.rowKeyOf(row, rowIndex())}
                     data-scui-selected={selected() ? '' : undefined}
                     data-scui-row-disabled={disabled() ? '' : undefined}
                   >
@@ -319,10 +362,10 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
                           type={state().selectionType === 'radio' ? 'radio' : 'checkbox'}
                           name={state().selectionType === 'radio' ? selectionName : undefined}
                           scuiRole="select-row"
-                          label={`选择第 ${index() + 1} 行`}
+                          label={`选择第 ${rowIndex() + 1} 行`}
                           checked={selected()}
                           disabled={disabled()}
-                          onToggle={() => engine.toggleRow(row, index())}
+                          onToggle={() => engine.toggleRow(row, rowIndex())}
                         />
                       </td>
                     </Show>
@@ -330,7 +373,7 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
                       {(column) => (
                         <td class={`${CSS_PREFIX}table__cell`} data-scui-align={column.align}>
                           {column.render
-                            ? column.render(engine.cellValue(row, column), row, index())
+                            ? column.render(engine.cellValue(row, column), row, rowIndex())
                             : engine.cellText(row, column)}
                         </td>
                       )}
@@ -339,6 +382,11 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
                 );
               }}
             </For>
+            <Show when={windowed() && virtualRows.paddingBottom() > 0}>
+              <tr class={`${CSS_PREFIX}table__virtual-spacer`} data-scui-role="virtual-spacer">
+                <td colspan={columnCount()} style={`height:${virtualRows.paddingBottom()}px`} />
+              </tr>
+            </Show>
           </tbody>
         </table>
       </div>

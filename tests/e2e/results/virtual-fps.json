@@ -1,0 +1,16 @@
+{
+  "task": "T5-01",
+  "scenario": "/components/table/virtual?standalone=1",
+  "browser": "bundled chromium (headless, channel=chromium)",
+  "measuredAt": "2026-11-28T05:13:20.131Z",
+  "passed": true,
+  "rows": 10000,
+  "frames": 179,
+  "avgFrameMs": 16.633,
+  "avgFps": 60.12,
+  "p95FrameMs": 18.2,
+  "maxFrameMs": 19.7,
+  "visibleRows": 19,
+  "sparse": 2,
+  "ariaRowCount": "10001"
+}

@@ -148,6 +148,9 @@ export type {
   TableSortState,
   TableSorter,
   TableSorterFn,
+  VirtualRowItem,
+  VirtualRows,
+  VirtualScrollConfig,
 } from './components/table';
 export {
   Pagination,

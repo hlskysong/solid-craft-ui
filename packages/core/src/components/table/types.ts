@@ -18,6 +18,8 @@
  */
 import type { JSX } from 'solid-js';
 
+import type { VirtualScrollConfig } from '../../primitives/virtual/types';
+
 /** 表格尺寸档：影响行高，不改变字号档（表头与正文恒同档）。 */
 export type TableSize = 'small' | 'medium' | 'large';
 
@@ -335,6 +337,14 @@ export interface TableProps<T extends object> extends Omit<
    * @default undefined
    */
   'aria-label'?: string;
+  /**
+   * 固定行高虚拟滚动配置。给了才启用；未给时保持既有全量渲染与 DOM。
+   *
+   * 服务端仍输出全量行，客户端 `onMount` 后切换为可见区（R4 合规口径）。
+   * 与分页同时启用时，可见区只在当前页数据上计算。
+   * @default undefined
+   */
+  virtual?: VirtualScrollConfig;
   /**
    * 内联样式（字符串形态），落在滚动容器上。
    * @default undefined

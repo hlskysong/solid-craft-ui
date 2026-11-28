@@ -407,6 +407,29 @@ const cases = [
     ],
   },
   {
+    // T5-01：虚拟滚动是 client-only 增强层。服务端必须输出与首帧一致的全量行，
+    // 不得出现窗口化占位行或 aria-rowcount（那会与客户端首帧产生 hydration 属性差）。
+    id: 'T5-01',
+    file: '/src/primitives/virtual/__tests__/ssr-entry.tsx',
+    markers: [
+      'data-scui-virtual=""',
+      'data-scui-row-count="4"',
+      'data-scui-row-key="A01"',
+      'data-scui-role="table"',
+      '<tbody',
+      'scope="col"',
+      'lang="zh-CN"',
+    ],
+    counts: [
+      ['data-scui-virtual=""', 1],
+      ['data-scui-role="table"', 2],
+      ['data-scui-row-count="4"', 2],
+      ['data-scui-row-key="A01"', 2],
+      ['data-scui-role="virtual-spacer"', 0],
+      ['aria-rowcount', 0],
+    ],
+  },
+  {
     // T3-02：排序 / 筛选。触发器与状态属性在服务端必须完整输出，筛选面板初态关闭
     //（counts=0 钉住）、服务端模式不改数据（`filtered-row-count` 仍为 4），
     // 否则 hydration 首帧会与客户端差一个面板或差一组行。

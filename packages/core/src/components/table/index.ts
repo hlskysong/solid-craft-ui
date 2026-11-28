@@ -37,3 +37,8 @@ export type {
   TableEngineOptions,
   TableState,
 } from './table-engine';
+export type {
+  VirtualRowItem,
+  VirtualRows,
+  VirtualScrollConfig,
+} from '../../primitives/virtual/types';

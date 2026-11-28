@@ -244,12 +244,13 @@
     "solid-js": "^1.9.0"
   },
   "dependencies": {
-    "solid-craft-icons": "workspace:^",
-    "solid-craft-tokens": "workspace:^",
     "@floating-ui/dom": "^1.8.0",
     "@internationalized/date": "^3.12.4",
     "@kobalte/core": "^0.13.14",
-    "@tanstack/solid-table": "^9.3.1"
+    "@tanstack/solid-table": "^9.3.1",
+    "@tanstack/solid-virtual": "^3.13.55",
+    "solid-craft-icons": "workspace:^",
+    "solid-craft-tokens": "workspace:^"
   },
   "devDependencies": {
     "solid-js": "1.9.18"

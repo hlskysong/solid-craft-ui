@@ -440,6 +440,13 @@
           "default": "false"
         },
         {
+          "name": "virtual",
+          "type": "VirtualScrollConfig",
+          "optional": true,
+          "description": "固定行高虚拟滚动配置。给了才启用；未给时保持既有全量渲染与 DOM。 服务端仍输出全量行，客户端 `onMount` 后切换为可见区（R4 合规口径）。 与分页同时启用时，可见区只在当前页数据上计算。",
+          "default": "undefined"
+        },
+        {
           "name": "style",
           "type": "string",
           "optional": true,

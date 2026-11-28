@@ -31,7 +31,7 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 | `type` | `module` |
 | `license` | `MIT` |
 | `sideEffects` | `["**/*.css"]` |
-| `dependencies` | `{"solid-craft-icons":"workspace:^","solid-craft-tokens":"workspace:^","@floating-ui/dom":"^1.8.0","@internationalized/date":"^3.12.4","@kobalte/core":"^0.13.14","@tanstack/solid-table":"^9.3.1"}` |
+| `dependencies` | `{"@floating-ui/dom":"^1.8.0","@internationalized/date":"^3.12.4","@kobalte/core":"^0.13.14","@tanstack/solid-table":"^9.3.1","@tanstack/solid-virtual":"^3.13.55","solid-craft-icons":"workspace:^","solid-craft-tokens":"workspace:^"}` |
 | `peerDependencies` | `{"solid-js":"^1.9.0"}` |
 
 ## 全部 exports 子路径

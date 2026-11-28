@@ -1841,4 +1841,43 @@ test.describe('T3-13 Upload：上传 / 删除 / 取消 / 重试 / 表单接入',
     const toGallery = page.getByTestId('icon-xref-gallery').locator('a');
     await expect(toGallery).toHaveAttribute('href', '/icons');
   });
+
+  test('Table 虚拟滚动：窗口化 / 滚动换位 / 选中保持（T5-01）', async ({ page }) => {
+    await page.goto('/components/table/virtual?standalone=1');
+    const scroll = page.locator('[data-scui-virtual]');
+    await expect(scroll).toBeVisible();
+    await expect(scroll).toHaveAttribute('data-scui-row-count', '10000');
+    await expect(scroll.locator('table')).toHaveAttribute('aria-rowcount', '10001');
+
+    const rows = scroll.locator('tr[data-scui-virtual-index]');
+    await expect(rows.first()).toBeVisible();
+    expect(await rows.count()).toBeLessThan(60);
+    const firstKey = await rows.first().getAttribute('data-scui-row-key');
+    // 首帧窗口从 0 起，只有下占位；滚动后上下占位都会出现。
+    expect(
+      await scroll.locator('[data-scui-role="virtual-spacer"]').count(),
+    ).toBeGreaterThanOrEqual(1);
+
+    await scroll.evaluate((element) => {
+      if (element instanceof HTMLElement) element.scrollTop = 4000;
+    });
+    await expect
+      .poll(async () => rows.first().getAttribute('data-scui-row-key'))
+      .not.toBe(firstKey);
+    await expect(scroll.locator('[data-scui-role="virtual-spacer"]')).toHaveCount(2);
+
+    // 选择态按数据行保存：滚出窗口时 DOM 里没有选中行，滚回后仍选中。
+    await page.goto('/components/table/virtual-selection?standalone=1');
+    const selectionScroll = page.locator('[data-scui-virtual]');
+    const selected = selectionScroll.locator('tr[data-scui-selected]');
+    await expect(selected).toHaveCount(2);
+    await selectionScroll.evaluate((element) => {
+      if (element instanceof HTMLElement) element.scrollTop = 100000;
+    });
+    await expect(selected).toHaveCount(0);
+    await selectionScroll.evaluate((element) => {
+      if (element instanceof HTMLElement) element.scrollTop = 0;
+    });
+    await expect(selected).toHaveCount(2);
+  });
 });

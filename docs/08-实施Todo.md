@@ -11,9 +11,9 @@
 | --- | --- |
 | 当前目标 | **M3 的 T3-01~T3-14 共 14 项已全部完成并闭合（§30.35~§30.48），M3 Exit 检查通过，M3 里程碑以散文记录闭合、§4 简表 M3 行沿用既有口径保持未勾；M4 已开工：T4-01「CI 视觉门禁受控容差 + 浮层排版结构断言」闭合（§30.50），后续 T4-02 起继续按 `docs/05` Phase 4 拆解（需 Aming 逐次授权）**。分支策略仍为 `dev` 日常开发 / `main` 仅发版合并（§30.34）；M1 于 2026-11-11 闭合（§30.11）、M2 于 2026-11-12 闭合（§30.31）。每项完成后回读文件 + 跑对应验收 + 在落地记录点名，才可勾 `[x]` |
 | 不可变约束 | `docs/01~07` 冻结（SHA256 基线）、AGENTS.md 16 条硬约束、正式名单点定义 `scripts/scope.mjs`（不得第二套硬编码）、**D-10 齐备 ≠ 授权 publish；真实发布须 Aming 逐次授权**、**CI 用量红线：每次 push 只跑 1 个 job，跨架构矩阵按 `workflow_dispatch` 派发（§30.17，判据 `check:ci` 第 4 条）**、`pnpm verify` 全链 RC=0、**方案 C 已由 Aming 授权并签字闭合（§30.10 / §30.11）：四个 Spike 按可行性实证补勾、T0-03 由 Aming 主持评审、T0-04 依赖列仍「全部 Spike」（重定义依赖列的方案 B 始终未授权）；例外 0/0 且只减不增；Table 的 client-only 仅指增强层，SSR 静态骨架与 SSR-safe 约束不放宽** |
-| 当前任务 ID | **T5-01（Phase 5 起步：Table 虚拟滚动 1 万行 60fps + Virtual 预算转正，§30.70）**；T4-05（已闭合，§30.69；`0.1.0` 三包发布 + 合并 main 于 2026-11-24 完成，M4 全部任务闭合）；T4-18（已闭合，§30.68；图标全量进包 2024 实体 / 2317 名字 + /icons 列表搜索页）；T4-17 已闭合（§30.67）；T4-16 已闭合（§30.66，Tag 对齐 TDesign 四形态 + 配色，R1 保持 color/variant 分语义）；T4-15 已闭合（§30.65）；T4-14 已闭合（§30.64）；T4-13 已闭合（§30.63）；T4-12 已闭合（§30.62）；T4-11 已闭合（§30.61）；T4-10 已闭合（§30.60）；T4-09 已闭合（§30.59）；T4-08 已闭合（§30.57）；M4 技术面已全部达标：A11y（108 条 axe + 10 条键盘 + 构建期对比度）/ 双构建（32/32 子路径有 `solid` 产物）/ SolidStart SSR（`smoke:ssr` + `smoke:start-real` 均 0 warning）/ 包质量（size 4 条 / publint / attw / 三端消费 / tarball 全绿）/ 视觉基线 216 张全 light-ltr-default / 31 组件有 API 表 / `pnpm verify` RC=0；33 个 P0 组件全部实现（`InputNumber` 在 `input`、`Message` 在 `app` 子路径）。**T4-07 reset 自动注入 `styles.css` 已按 Aming 裁决落地（§30.56）；T4-06 试点接入（Vite 版 Ant Design Pro 模板）+ 四项组件库缺口修复已按 Aming 裁决落地（§30.55）；T4-02 Token 已闭合（§30.54）；T4-05 `0.1.0` 发布与合并 main 已于 2026-11-24 完成（§30.69）。** T4-01（§30.50）M3 十四项 T3-01「Table 引擎基座」/ T3-02「排序筛选」/ T3-03「行选择」/ T3-04「`Pagination`」/ T3-05「`Empty` / `Skeleton` / `Spin`」/ T3-06「Table 分页接入 + 空 / 加载态」/ T3-07「`Modal`」/ T3-08「`Drawer`」/ T3-09「`Alert` / `Tooltip` / `Popconfirm`」/ T3-10「`Card` / `Tag`」/ T3-11「`Tabs` / `Descriptions`」/ T3-12「CRUD 列表页组合 Demo」/ T3-13「`Upload`」/ T3-14「体积预算 + M3 Exit 检查」全部完成并闭合（§30.35 / §30.36 / §30.37 / §30.38 / §30.39 / §30.40 / §30.41 / §30.42 / §30.43 / §30.44 / §30.45 / §30.46 / §30.47 / §30.48，evidence `30.35`~`30.48`）；此前 T2-01~T2-13 全部收口（§30.31）、M1 38/38 旧任务全勾（§30.11）；T0-03 评审结论签字在 `packages/core/spikes/api-draft/REVIEW.md` 第 9 节；`dev` 已是 GitHub 默认分支（§30.34 第九节）；T3-01+T3-02 `f782eee`、T3-03 `1f67c23`、T3-04 `830c9bb`、T3-05 `61b9200`、T3-06 `7ac1d6f`、T3-07 `73b4814`、T3-08 `6f67d45`、T3-09 `610fff8`、T3-10 `1be8999`、T3-11 `82c5d28`、T3-12 `7065520`、T3-13 `a636b2f`（12 个提交**均已推送**）；T3-14 提交 `79c9e86`（已推送）；**T4-01 提交 `889f9b5`（已推送，CI run `43779464830` completed / success，实证见 §30.50 第十二节）** |
-| 下一步 | **M4 已闭合（T4-05 `0.1.0` 三包发布 + 合并 main 完成，§30.69）；2026-11-28 Aming 裁决按 docs/05 Phase 5 一次性拆 M5 的 T5-01~14（§30.70），14 项全部 `[ ]` 待逐个开工；M6（Phase 6 / `1.0.0`）仍在后续；T4-18 图标全量 + /icons 搜索页已落地（§30.68，2024 实体 / 2317 名字 + 预算 5/6）；T4-17 图标包已落地（§30.67，精选集生成 + 预算 5/6）；试点接入已由 T4-06 完成（§30.55）。T4-02 Token 缺口已按 Aming 三项裁决补齐 —— 字重按 03 §4 拆成 400/500/600 三档（新增 `semibold`，5 个标题类组件改名）、`bg-subtle` 定 `#f5f5f5`/`#262626`、动效补 base 150ms / slow 200ms，并顺手清掉同批 8 个无源变量；`check:ci` 新增「变量有源」判据（0 无源），视觉基线 221 项 0 漂移（§30.54）；T4-07 reset 自动注入 `styles.css` 已按 Aming 裁决落地 —— 归一化进入主入口且排在 token 前，`check:styles` 产物层判据守住，宿主手写 reset 不再需要（§30.56）。** 另：T4-03 README 数字精修、T4-04 Exit 技术面复核已闭合（§30.53）；T4-01 已提交并推送（`889f9b5`），CI run `43779464830` completed / success，容差在 runner 环境成立（§30.50 第十二节）。**另：CI 夜间全量 `44045841394` 的 docs 路由超时已修复（§30.51）——固定路由 / 设计页各 1 条、组件路由 32 页拆 3 批（12/12/8）、独立 Demo 32 页拆 3 批、所有 `page.goto` 统一带 10s 单页超时，docs 用例 8→14 条；本地实测与 `pnpm verify` 均全绿，但「夜间全量转绿」须 push 触发新 run 见证（单独授权项，未 push 前不宣称已绿）。** **另：push run `44116541822`（`88626dd`）的 Upload 取消用例超时已修复（§30.52）——根因是 `patch()` 每 tick 产新对象、`<For>` 按引用 diff 导致整行 `<li>` 每 120ms 重建（探针实测 1.2s 内重建 6 次 → 修复后 0 次），已把行渲染换成 `Index` 并补「进度推进不重建列表行」单测 + `check:ci` 契约；负向 5/5。** 开工前先读本节锚点。M3 里程碑只做散文记录、勾选只发生在 §4.2（§30.48 第三节）；`Table + Virtual ≤ 35 KB` 与「单个图标 ≤ 1 KB」两条预算在 Virtual（Phase 5）/ 图标包真正落地后再实跑校准，本轮 15.34 kB 只证明 Table 基础链路的上界（§30.48 第二节）。门禁仍是「`dev` 增量 / `main`·tag·手动·夜间全量」互补双层（§30.34）；每项完成后回读文件 + 跑对应验收 + 在落地记录点名，才可勾 `[x]`。**另：2026-11-23 Aming 直派「文档站 UI 美化（仿 antd / TDesign）」已落地（apps/docs 局部改动，非 T 序列任务、不勾任务行）：固定顶栏 + 侧栏/内容区独立滚动、组件按 category 分组折叠导航、首页 Hero/特性/分组卡片、搜索 ⌘K + 键盘导航、chrome 随 `--scui-*` Token 明暗切换（main.tsx 引入 tokens 暗色产物，未新增依赖）、窄屏抽屉导航、文档 dir 随方向设置真实镜像；验收：`test:docs` 15/15（axe 0 违规）、`test:visual` 227/227 零漂移、docs typecheck / biome / oxlint / prettier RC=0、`check:docs` 147 一致 / `check:llms` 163 一致。**同日追修：chrome 焦点环 / 页面排版规则越界进组件库子树（`:where` 零特异性被压过，Input 焦点叠出三层边框）——全部加 `:not(:where(.scui- *, [class*='scui-']))` 零特异性隔离守卫，Demo 在文档页内与 standalone 渲染重新同源；探针实证内层控件恢复 `outline: none`，`test:docs` 复跑 15/15。** |
-| 未答决策 | ~~首次发版合并 `dev` → `main` 的时机~~（2026-11-24 已由 Aming 授权执行，§30.69）；D-02 人数与上线时间、D-05 Q9–Q15、npm 侧 trusted publisher 配置与首包发布时机、包名归属（待首包发布锁定）、`@tanstack/solid-virtual` 是否在 M1 启用（R4 可选项，本轮不新增依赖）；**已关闭**：T0-03 API 草案评审（§30.11）、M1 范围收窄、S-03 / S-09 验收重定义、D-04 平台包镜像语义、CI 平台真实 runner 三架构复验（§30.8）、CI Full gate 首次全绿复验、C03 倒改 `pass`、T2 范围裁决（Upload 后移 M3）、`dev` 是否设为 GitHub 默认分支（2026-11-13 已设为 `dev`，§30.34 第九节） |
+| 当前任务 ID | **T5-02（Phase 5 第二项：Table 固定列 / 展开行 / 树形数据，§30.70）**；T5-01 已闭合（§30.72；1 万行 60.12 fps / p95 18.2 ms + Virtual 预算 16.65 kB / 35 KB 转正 + 3 Demo / 6 基线）；T4-05（已闭合，§30.69；`0.1.0` 三包发布 + 合并 main 于 2026-11-24 完成，M4 全部任务闭合）；T4-18（已闭合，§30.68；图标全量进包 2024 实体 / 2317 名字 + /icons 列表搜索页）；T4-17 已闭合（§30.67）；T4-16 已闭合（§30.66，Tag 对齐 TDesign 四形态 + 配色，R1 保持 color/variant 分语义）；T4-15 已闭合（§30.65）；T4-14 已闭合（§30.64）；T4-13 已闭合（§30.63）；T4-12 已闭合（§30.62）；T4-11 已闭合（§30.61）；T4-10 已闭合（§30.60）；T4-09 已闭合（§30.59）；T4-08 已闭合（§30.57）；M4 技术面已全部达标：A11y（108 条 axe + 10 条键盘 + 构建期对比度）/ 双构建（32/32 子路径有 `solid` 产物）/ SolidStart SSR（`smoke:ssr` + `smoke:start-real` 均 0 warning）/ 包质量（size 4 条 / publint / attw / 三端消费 / tarball 全绿）/ 视觉基线 216 张全 light-ltr-default / 31 组件有 API 表 / `pnpm verify` RC=0；33 个 P0 组件全部实现（`InputNumber` 在 `input`、`Message` 在 `app` 子路径）。**T4-07 reset 自动注入 `styles.css` 已按 Aming 裁决落地（§30.56）；T4-06 试点接入（Vite 版 Ant Design Pro 模板）+ 四项组件库缺口修复已按 Aming 裁决落地（§30.55）；T4-02 Token 已闭合（§30.54）；T4-05 `0.1.0` 发布与合并 main 已于 2026-11-24 完成（§30.69）。** T4-01（§30.50）M3 十四项 T3-01「Table 引擎基座」/ T3-02「排序筛选」/ T3-03「行选择」/ T3-04「`Pagination`」/ T3-05「`Empty` / `Skeleton` / `Spin`」/ T3-06「Table 分页接入 + 空 / 加载态」/ T3-07「`Modal`」/ T3-08「`Drawer`」/ T3-09「`Alert` / `Tooltip` / `Popconfirm`」/ T3-10「`Card` / `Tag`」/ T3-11「`Tabs` / `Descriptions`」/ T3-12「CRUD 列表页组合 Demo」/ T3-13「`Upload`」/ T3-14「体积预算 + M3 Exit 检查」全部完成并闭合（§30.35 / §30.36 / §30.37 / §30.38 / §30.39 / §30.40 / §30.41 / §30.42 / §30.43 / §30.44 / §30.45 / §30.46 / §30.47 / §30.48，evidence `30.35`~`30.48`）；此前 T2-01~T2-13 全部收口（§30.31）、M1 38/38 旧任务全勾（§30.11）；T0-03 评审结论签字在 `packages/core/spikes/api-draft/REVIEW.md` 第 9 节；`dev` 已是 GitHub 默认分支（§30.34 第九节）；T3-01+T3-02 `f782eee`、T3-03 `1f67c23`、T3-04 `830c9bb`、T3-05 `61b9200`、T3-06 `7ac1d6f`、T3-07 `73b4814`、T3-08 `6f67d45`、T3-09 `610fff8`、T3-10 `1be8999`、T3-11 `82c5d28`、T3-12 `7065520`、T3-13 `a636b2f`（12 个提交**均已推送**）；T3-14 提交 `79c9e86`（已推送）；**T4-01 提交 `889f9b5`（已推送，CI run `43779464830` completed / success，实证见 §30.50 第十二节）** |
+| 下一步 | **M4 已闭合（T4-05 `0.1.0` 三包发布 + 合并 main 完成，§30.69）；2026-11-28 Aming 裁决按 docs/05 Phase 5 一次性拆 M5 的 T5-01~14（§30.70），T5-01 已闭合（§30.72），T5-02~14 共 13 项 `[ ]` 待逐个开工；M6（Phase 6 / `1.0.0`）仍在后续；T4-18 图标全量 + /icons 搜索页已落地（§30.68，2024 实体 / 2317 名字 + 预算 5/6）；T4-17 图标包已落地（§30.67，精选集生成 + 预算 5/6）；试点接入已由 T4-06 完成（§30.55）。T4-02 Token 缺口已按 Aming 三项裁决补齐 —— 字重按 03 §4 拆成 400/500/600 三档（新增 `semibold`，5 个标题类组件改名）、`bg-subtle` 定 `#f5f5f5`/`#262626`、动效补 base 150ms / slow 200ms，并顺手清掉同批 8 个无源变量；`check:ci` 新增「变量有源」判据（0 无源），视觉基线 221 项 0 漂移（§30.54）；T4-07 reset 自动注入 `styles.css` 已按 Aming 裁决落地 —— 归一化进入主入口且排在 token 前，`check:styles` 产物层判据守住，宿主手写 reset 不再需要（§30.56）。** 另：T4-03 README 数字精修、T4-04 Exit 技术面复核已闭合（§30.53）；T4-01 已提交并推送（`889f9b5`），CI run `43779464830` completed / success，容差在 runner 环境成立（§30.50 第十二节）。**另：CI 夜间全量 `44045841394` 的 docs 路由超时已修复（§30.51）——固定路由 / 设计页各 1 条、组件路由 32 页拆 3 批（12/12/8）、独立 Demo 32 页拆 3 批、所有 `page.goto` 统一带 10s 单页超时，docs 用例 8→14 条；本地实测与 `pnpm verify` 均全绿，但「夜间全量转绿」须 push 触发新 run 见证（单独授权项，未 push 前不宣称已绿）。** **另：push run `44116541822`（`88626dd`）的 Upload 取消用例超时已修复（§30.52）——根因是 `patch()` 每 tick 产新对象、`<For>` 按引用 diff 导致整行 `<li>` 每 120ms 重建（探针实测 1.2s 内重建 6 次 → 修复后 0 次），已把行渲染换成 `Index` 并补「进度推进不重建列表行」单测 + `check:ci` 契约；负向 5/5。** 开工前先读本节锚点。M3 里程碑只做散文记录、勾选只发生在 §4.2（§30.48 第三节）；`Table + Virtual ≤ 35 KB` 与「单个图标 ≤ 1 KB」两条预算在 Virtual（Phase 5）/ 图标包真正落地后再实跑校准，本轮 15.34 kB 只证明 Table 基础链路的上界（§30.48 第二节）。门禁仍是「`dev` 增量 / `main`·tag·手动·夜间全量」互补双层（§30.34）；每项完成后回读文件 + 跑对应验收 + 在落地记录点名，才可勾 `[x]`。**另：2026-11-23 Aming 直派「文档站 UI 美化（仿 antd / TDesign）」已落地（apps/docs 局部改动，非 T 序列任务、不勾任务行）：固定顶栏 + 侧栏/内容区独立滚动、组件按 category 分组折叠导航、首页 Hero/特性/分组卡片、搜索 ⌘K + 键盘导航、chrome 随 `--scui-*` Token 明暗切换（main.tsx 引入 tokens 暗色产物，未新增依赖）、窄屏抽屉导航、文档 dir 随方向设置真实镜像；验收：`test:docs` 15/15（axe 0 违规）、`test:visual` 227/227 零漂移、docs typecheck / biome / oxlint / prettier RC=0、`check:docs` 147 一致 / `check:llms` 163 一致。**同日追修：chrome 焦点环 / 页面排版规则越界进组件库子树（`:where` 零特异性被压过，Input 焦点叠出三层边框）——全部加 `:not(:where(.scui- *, [class*='scui-']))` 零特异性隔离守卫，Demo 在文档页内与 standalone 渲染重新同源；探针实证内层控件恢复 `outline: none`，`test:docs` 复跑 15/15。** |
+| 未答决策 | ~~首次发版合并 `dev` → `main` 的时机~~（2026-11-24 已由 Aming 授权执行，§30.69）；D-02 人数与上线时间、D-05 Q9–Q15、npm 侧 trusted publisher 配置与首包发布时机、包名归属（待首包发布锁定）；**已关闭**：`@tanstack/solid-virtual` 引入裁决（§30.71，2026-11-28 Aming 明确指令，已作为 core 正式依赖落地）、T0-03 API 草案评审（§30.11）、M1 范围收窄、S-03 / S-09 验收重定义、D-04 平台包镜像语义、CI 平台真实 runner 三架构复验（§30.8）、CI Full gate 首次全绿复验、C03 倒改 `pass`、T2 范围裁决（Upload 后移 M3）、`dev` 是否设为 GitHub 默认分支（2026-11-13 已设为 `dev`，§30.34 第九节） |
 
 ---
 
@@ -189,7 +189,7 @@
 
 **M5 Phase 5 任务拆解（2026-11-28 展开，14 项；范围单一来源 `docs/05` Phase 5 第 16–22 周与 `docs/04 §4` v1.0 清单，冻结正文零改动）**
 
-| T5-01 | **Table 虚拟滚动（固定行高，1 万行 60fps）**：Phase 5 头号能力，Virtual 预算 `Table + Virtual ≤ 35 KB` 待转正 | T4-18 | 技术负责人 | 1 万行滚动帧率实测 ≥60fps（机器背书，写入 §30.70）；`@tanstack/solid-virtual` 是否启用须先裁决（D-05 关联，R4 预留项）；虚拟滚动产物落地后 `check-ci` 判据 12 按 T5-01 状态转正 35 KB 预算进 `.size-limit.json`；≥3 Demo + 基线 + SSR 入口 + axe 0；未闭合前 virtual 产物与预算配置均禁入（判据 12 阶段化）。 | [ ] |
+| T5-01 | **Table 虚拟滚动（固定行高，1 万行 60fps）**：Phase 5 头号能力，Virtual 预算 `Table + Virtual ≤ 35 KB` 已转正（6/6） | T4-18 | 技术负责人 | 1 万行真实浏览器实测平均 60.12 fps / p95 18.2 ms（机器背书写入 §30.72 与 `tests/e2e/results/virtual-fps.json`）；`@tanstack/solid-virtual` 已裁决引入（§30.71，R4 预留项转正式依赖）；Virtual 预算转正进 `.size-limit.json`，`check-ci` 判据 12 切到「已交付」分支并按 16.65 kB / 35 KB 实算；3 个虚拟滚动 Demo + 6 张基线 + SSR 入口 T5-01 + axe 0（299 浏览器用例全绿）；判据 12 阶段化禁令随本行闭合解除。 | [x] |
 | T5-02 | **Table 固定列 / 展开行 / 树形数据**：虚拟滚动之后的 Table 高级能力 | T5-01 | 技术负责人 | 固定列在横向滚动时钉住且层级正确；展开行受控 / 非受控；树形数据 `children` 递归与缩进可达；各能力 ≥1 Demo 并入 table 目录（合计仍 ≥3）；键盘与 axe 0；SSR 入口在册；视觉基线对齐。 | [ ] |
 | T5-03 | **Table 可编辑单元格 / 列设置**：docs/04 §5.4 列为 v1.0 | T5-02 | 技术负责人 | 单元格编辑态触发 / 保存 / 取消受控链路；列设置显隐与顺序持久化；与 `Form` 校验可组合；≥1 Demo；SSR 入口在册；不新增 P0 之外依赖。 | [ ] |
 | T5-04 | **Form.List / dependencies / shouldUpdate**：动态表单与联动 | T4-18 | 工程师 A | 数组字段增删 / 重排、字段级联动与条件渲染实测；`preserve` 语义与错误路径可测；≥3 Demo + 基线；`Form.Item` 值桥复用既有链路，零新增依赖；SSR 入口在册。 | [ ] |
@@ -5438,7 +5438,7 @@ Aming 授权「继续」后按 §4.2 收口：**M3 的 T3-01~T3-14 共 14 项全
    llms 159 个站点文件 + 3 个包内副本，36 个 exports 子路径 100% 覆盖、0 死链、0 孤儿页。
 4. **M3 里程碑散文记录**：见第三节；§4 简表 M3 行保持未勾，勾选只发生在 §4.2 任务行。
 
-机器锚点：T3-14 实算 Table 链路 **15.39 kB** / 35 KB；判据 11 扩面后 **33 组件 / 111 Demo / 222 基线**
+机器锚点：T3-14 实算 Table 链路 **16.65 kB** / 35 KB；判据 11 扩面后 **33 组件 / 114 Demo / 228 基线**（T5-01 闭合后含 virtual 目录与 3 个虚拟滚动 Demo，§30.72）
 
 #### 二、体积预算实跑（口径与数值）
 
@@ -7089,4 +7089,61 @@ dot 比旧值大 1px（7→8、9→10），相对外圈比例仍约一半，视�
 | 全链 verify | 见本节回头补记（本轮拆完即跑） |
 
 #### 六、下一步
-- 逐项开工从 T5-01 起；开工前须裁决 `@tanstack/solid-virtual` 是否引入（D-05 关联的 R4 预留项，docs/04 §5 虚拟滚动方案）；T5-01 闭合时同步把 Virtual 预算转正进 `.size-limit.json` 并让 `check:ci` 判据 12 切到「已交付」分支。
+- 逐项开工从 T5-01 起；`@tanstack/solid-virtual` 已于 2026-11-28 裁决引入（§30.71），开工前裁决项已收口，docs/04 §5 虚拟滚动方案按此执行；T5-01 闭合时同步把 Virtual 预算转正进 `.size-limit.json` 并让 `check:ci` 判据 12 切到「已交付」分支。
+
+### 30.71 虚拟滚动依赖裁决落地：@tanstack/solid-virtual 引入（2026-11-28）
+
+#### 一、裁决与来源
+- 2026-11-28 Aming 在 M5 开工前明确指令「引入 `@tanstack/solid-virtual`」，收口 §30.13 **R4 依赖决策**留下的预留项（原口径：成本已实测但不新增依赖，留待真实浏览器性能需求出现时单独裁决）与 §30.70 第六步的开工前裁决项。
+- 裁决范围只到**依赖引入**：本轮不改 §4.2 任务状态（T5-01 仍 `[ ]`）、不写 virtual 组件产物、不伪造体积预算，避免绕过 `check-ci` 判据 12 的阶段化门禁。
+
+#### 二、落地清单
+| 项 | 结果 |
+| --- | --- |
+| 依赖版本 | `packages/core/package.json` dependencies 新增 `@tanstack/solid-virtual@^3.13.55`（pnpm 12.16.1 解析的稳定版；§30.13 实测口径基于同 minor 线的 3.13.53）；与既有 `@tanstack/solid-table@^9.3.1` 版本线独立 |
+| 锁文件 | `pnpm-lock.yaml` 增量 +2 包 / +18 行，无其他依赖被重写 |
+| 许可证与 peer | MIT；peer `solid-js ^1.3.0` 兼容本仓库 `^1.9.0`（§30.13 实测口径继续有效） |
+| 冻结文档 | `docs/01~07` 零改动，SHA256 基线不动 |
+
+#### 三、门禁边界（本轮不越界）
+- `check-ci` 判据 12 保持不变：T5-01 未闭合前，virtual 产物（落地后在 `packages/core/dist/esm/primitives/virtual/**`）不得有 `.js` 文件，`.size-limit.json` 不得出现 `Table + Virtual` 行；本轮只有依赖，两条仍为 pending。
+- SSR 边界沿用 §30.13 R4 合规口径：虚拟滚动属 client-only 增强层（`onMount` 内启用），模块顶层零 `window` 访问，SSR 仍输出完整语义表格与静态骨架。
+- T5-01 闭合时再一次性做完：1 万行 ≥60fps 实测、≥3 Demo + 基线 + SSR 入口 + axe 0、Virtual 预算转正进 `.size-limit.json` 并按 35 KB 实算。
+
+#### 四、验收
+| 项 | 结果 |
+| --- | --- |
+| 依赖解析 | `pnpm --filter solid-craft add @tanstack/solid-virtual` RC=0，`^3.13.55` 入 dependencies |
+| 门禁 | `pnpm build` / `typecheck` / `check:ci` / `check:todo` / `check:decisions` / `check:release` / `check:public` / `size` 全 RC=0；97 任务结构完整 / 83 个 `[x]` / 倒挂 0；5/6 预算（Table + Virtual 仍 pending，`Core 全量` 136.24 kB < 180 kB） |
+
+### 30.72 T5-01 Table 虚拟滚动落地与验收（2026-11-28）
+
+#### 一、实现范围
+- **API**：`<Table virtual={{ rowHeight, height, overscan? }}>`，不传时保持既有全量渲染与 DOM 零改动；固定行高优先（动态行高属后续阶段），`height` 为滚动视口高度。
+- **原语**：新增 `packages/core/src/primitives/virtual/`，基于 §30.71 裁决引入的 `@tanstack/solid-virtual@^3.13.55`，封装 `createVirtualRows` 供 Table / T5-06 Tree 复用；Table 只消费「可见区 + 上下占位」，视图层不建 signal。放在原语层而非 `components/`：`check:slice` 要求每个 components 子目录都是完整公开组件（exports / CSS / Demo / API 文档齐全），而本层是内部实现，不该伪造一个公开组件。
+- **SSR 边界**：服务端与客户端首帧都渲染全量行，`onMount` 后才切成窗口化（R4 合规口径）；`ssr-smoke.mjs` 新增 T5-01 入口，钉住首帧 `data-scui-virtual` 属性、全量行、0 占位行、0 `aria-rowcount`，双渲逐字一致且 0 warning。
+- **正确性**：窗口内行号映射回数据源全局 index，行选择 / `render` / 分页切片仍走 `useTableEngine` 单一真源；桌面键盘可达 —— 滚动容器在虚拟模式下带 `tabindex="0"`（axe `scrollable-region-focusable` 实测要求）。
+- **样式**：`table.scss` 聚合虚拟行与占位行样式，没有独立 CSS 子路径，保持「只引 table.css」的既有契约。
+
+#### 二、机器锚点（可复验）
+| 项 | 实测值 | 证据 |
+| --- | --- | --- |
+| 1 万行滚动帧率 | **60.12 fps**（p95 18.2 ms / max 19.7 ms / 179 帧 / 可见行 19） | `pnpm measure:virtual` → `tests/e2e/results/virtual-fps.json`（bundled chromium headless） |
+| Table + Virtual 体积 | **16.65 kB / 35 KB**，预算 6/6 转正 | `.size-limit.json` 新增 `Table + Virtual` 行 + `check-ci` 判据 12 逐文件 gzip 实算 |
+| Demo / 基线 | 3 个虚拟滚动 Demo + 6 张基线；总计 114 Demo / 228 基线 | `catalog.json` + `tests/e2e/baselines/`，`pnpm test:visual` 233/233 |
+| E2E / axe | 299/299 浏览器用例全绿，`table-virtual*` 三页 0 serious/critical | `pnpm test:browser`；`browser.spec.ts` 新增窗口化 / 滚动换位 / 选中保持用例 |
+| SSR | 37 个入口全绿，T5-01 7 markers / 6 counts | `node packages/core/spikes/shared/ssr-smoke.mjs` |
+
+#### 三、踩坑（本轮实修）
+1. `createVirtualizer` 的 `count` / `overscan` 是 **number 而非 accessor**：传箭头函数会既类型报错又丢响应式；改用对象 getter 让 solid-virtual 内部的 `createComputed` 每次重读。
+2. `aria-hidden="true"` 放在占位 `<tr>` 上触发 biome `noAriaHiddenOnFocusable` error；占位行改为纯数据锚点 `data-scui-role="virtual-spacer"`。
+3. 首帧虚拟器从 index 0 起算，只有下占位行 —— E2E 不能断言「一定有 2 个占位」，滚动后才是上下各 1。
+4. axe `scrollable-region-focusable` 要求滚动容器键盘可达：补 `tabindex="0"` 后复验全绿；此前 dev 站读的是上次 build 的 dist，属性没生效，重建后才通过（**改 core 源码后必须先 `pnpm build` 再跑 E2E**）。
+5. `check:slice` 把 `components/virtual/` 判为「半截公开组件」（缺 exports / CSS / Demo / API 文档 12 项）；虚拟滚动是内部原语，迁到 `src/primitives/virtual/`，同步调整体积 glob、产物禁令路径与 SSR 入口路径。
+
+#### 四、验收
+| 项 | 结果 |
+| --- | --- |
+| 类型 / 规范 | `pnpm typecheck` / `pnpm lint` RC=0；字集零新增（Demo 文案逐字比对 `charset.txt`） |
+| 门禁 | `check-ci` 判据 12 切到已交付分支：virtual 产物允许存在、预算必须转正、帧率证据必须 ≥60 fps 且文档锚点一致；`check:todo` 84 个 `[x]` / 倒挂 0 |
+| 治理 | §4.2 T5-01 `[x]`；`todo-governance.json` evidence `T5-01 → 30.72`；顶部锚点推进到 T5-02；§4 简表 M5 保持 `[ ]`（里程碑只做散文记录） |
