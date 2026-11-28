@@ -430,6 +430,31 @@ const cases = [
     ],
   },
   {
+    // T5-02：固定列 / 展开行 / 树形数据。服务端输出 sticky 锚点、展开触发器与
+    // 扁平化后的树行；滚动态与展开内容面板不输出，保证 hydration 首帧一致。
+    id: 'T5-02',
+    file: '/src/components/table/__tests__/ssr-advanced.tsx',
+    markers: [
+      'data-scui-fixed="left"',
+      'data-scui-fixed="right"',
+      'data-scui-role="expand-trigger"',
+      'aria-expanded="true"',
+      'data-scui-tree-level="0"',
+      'data-scui-tree-level="1"',
+      'data-scui-row-key="B02"',
+      'data-scui-role="expanded-row"',
+      'lang="zh-CN"',
+    ],
+    counts: [
+      ['data-scui-role="table"', 2],
+      ['data-scui-role="expand-trigger"', 3],
+      ['data-scui-tree-level="1"', 1],
+      ['data-scui-role="expanded-row"', 1],
+      ['data-scui-scrolled', 0],
+      ['data-scui-virtual', 0],
+    ],
+  },
+  {
     // T3-02：排序 / 筛选。触发器与状态属性在服务端必须完整输出，筛选面板初态关闭
     //（counts=0 钉住）、服务端模式不改数据（`filtered-row-count` 仍为 4），
     // 否则 hydration 首帧会与客户端差一个面板或差一组行。

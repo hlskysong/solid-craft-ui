@@ -25,7 +25,16 @@
  * 表头与正文共用 `--scui-table-font-size`，层级只靠 `font-weight` / 背景表达，
  * **不靠缩字号**（`docs/04 §5.1` 密度与内距目标）。
  */
-import { createEffect, createUniqueId, For, Show, splitProps, type JSX } from 'solid-js';
+import {
+  createEffect,
+  createUniqueId,
+  For,
+  onCleanup,
+  onMount,
+  Show,
+  splitProps,
+  type JSX,
+} from 'solid-js';
 
 import { CSS_PREFIX } from '../../scope';
 import { classNames } from '../../utils/class-names';
@@ -34,7 +43,7 @@ import { Pagination } from '../pagination';
 import { Spin } from '../spin';
 import { createVirtualRows } from '../../primitives/virtual';
 import { useTableEngine } from './table-engine';
-import type { TableProps, TableSelectionType, TableSortState } from './types';
+import type { TableRowMeta, TableProps, TableSelectionType, TableSortState } from './types';
 
 const TABLE_PROPS = [
   'columns',
@@ -49,6 +58,9 @@ const TABLE_PROPS = [
   'filters',
   'defaultFilters',
   'rowSelection',
+  'expandable',
+  'childrenColumnName',
+  'treeIndentSize',
   'pagination',
   'onChange',
   'server',
@@ -150,7 +162,44 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
           return row === undefined ? [] : [row];
         })
       : state().rows;
-  const columnCount = () => state().columns.length + (state().selectionType === undefined ? 0 : 1);
+  const columnCount = () =>
+    state().columns.length +
+    (state().selectionType === undefined ? 0 : 1) +
+    (state().expandable === undefined ? 0 : 1);
+
+  // 展开列只在配置 expandable 时渲染；树形行的层级元信息与可见行一一对应，
+  // 窗口化时按数据行序号反查（占位行不读）。
+  const expandedEnabled = () => state().expandable !== undefined;
+  const metaAt = (position: number): TableRowMeta | undefined =>
+    state().rowMetas[sourceIndex(position)];
+  const expandLabel = (key: string, expanded: boolean): string =>
+    `${expanded ? '收起' : '展开'}第 ${key} 行`;
+
+  // 固定列阴影只在横向滚动离开原点后开启；scroll 监听是 client-only 增强，
+  // 首帧不输出 data-scui-scrolled，SSR/Hydration 属性一致。
+  onMount(() => {
+    const element = scrollElement;
+    if (element === undefined) return;
+    const update = () => engine.setScrolled(element.scrollLeft > 0);
+    element.addEventListener('scroll', update, { passive: true });
+    update();
+    onCleanup(() => element.removeEventListener('scroll', update));
+  });
+
+  // 固定列必须让列宽真正生效才能产生横向滚动，否则浏览器会把声明宽度压缩到
+  // 容器以内、sticky 没有可滚的轴。只在存在固定列时按数字宽度累加 min-width；
+  // 百分比宽度没有确定像素值，跳过（与 fixedOffset 同一口径）。
+  const fixedMinWidth = (): string | undefined => {
+    if (!state().columns.some((column) => column.fixed !== undefined)) return undefined;
+    let total = 0;
+    for (const column of state().columns) {
+      total +=
+        typeof column.width === 'string' && column.width.endsWith('px')
+          ? Number.parseFloat(column.width) || 0
+          : 0;
+    }
+    return total > 0 ? `${total}px` : undefined;
+  };
 
   const sorterOf = (columnKey: string): TableSortState | undefined =>
     state().sorters.find((item) => item.columnKey === columnKey);
@@ -170,7 +219,10 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
         }
         data-scui-role="table-scroll"
         data-scui-virtual={virtual() ? '' : undefined}
-        tabIndex={virtual() ? 0 : undefined}
+        data-scui-scrolled={engine.scrolled() ? '' : undefined}
+        tabIndex={
+          virtual() || state().columns.some((column) => column.fixed !== undefined) ? 0 : undefined
+        }
         data-scui-row-count={state().totalRowCount}
         data-scui-filtered-row-count={state().viewRowCount}
         data-scui-loading={state().loading ? '' : undefined}
@@ -183,10 +235,14 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
           data-scui-density={state().density}
           data-scui-bordered={state().bordered ? '' : undefined}
           data-scui-server={state().server ? '' : undefined}
+          style={fixedMinWidth() === undefined ? undefined : `min-width:${fixedMinWidth()}`}
           aria-label={local['aria-label']}
           aria-rowcount={windowed() ? state().rows.length + 1 : undefined}
         >
           <colgroup>
+            <Show when={expandedEnabled()}>
+              <col class={`${CSS_PREFIX}table__expand-col`} />
+            </Show>
             <Show when={state().selectionType !== undefined}>
               <col class={`${CSS_PREFIX}table__select-col`} />
             </Show>
@@ -196,6 +252,15 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
           </colgroup>
           <thead>
             <tr>
+              <Show when={expandedEnabled()}>
+                <th
+                  class={`${CSS_PREFIX}table__head-cell ${CSS_PREFIX}table__expand-cell`}
+                  scope="col"
+                  data-scui-align="center"
+                >
+                  <span class={`${CSS_PREFIX}table__select-label`}>展开</span>
+                </th>
+              </Show>
               <Show when={state().selectionType !== undefined}>
                 <th
                   class={`${CSS_PREFIX}table__head-cell ${CSS_PREFIX}table__select-cell`}
@@ -228,6 +293,12 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
                       class={`${CSS_PREFIX}table__head-cell`}
                       scope="col"
                       data-scui-align={column.align}
+                      data-scui-fixed={column.fixed}
+                      style={
+                        column.fixed === undefined
+                          ? undefined
+                          : `${column.fixed === 'left' ? 'left' : 'right'}:${column.fixedOffset ?? '0px'}`
+                      }
                       data-scui-sort={direction()}
                       data-scui-sort-key={direction() === undefined ? undefined : column.key}
                       data-scui-filtered={selected().length > 0 ? '' : undefined}
@@ -326,7 +397,9 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
                   class={`${CSS_PREFIX}table__empty-cell`}
                   colspan={Math.max(
                     1,
-                    state().columns.length + (state().selectionType === undefined ? 0 : 1),
+                    state().columns.length +
+                      (state().selectionType === undefined ? 0 : 1) +
+                      (expandedEnabled() ? 1 : 0),
                   )}
                   data-scui-align="center"
                 >
@@ -342,43 +415,98 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
             <For each={visibleRows()}>
               {(row, index) => {
                 const rowIndex = () => sourceIndex(index());
+                const meta = () => metaAt(index());
+                const metaKey = () => meta()?.rowKey ?? engine.rowKeyOf(row, rowIndex());
+                const expanded = () => engine.isRowExpanded(metaKey());
                 const selected = () => engine.isRowSelected(row, rowIndex());
                 const disabled = () => engine.isRowDisabled(row, rowIndex());
                 return (
-                  <tr
-                    class={windowed() ? `${CSS_PREFIX}table__virtual-row` : undefined}
-                    style={windowed() ? `height:${virtual()?.rowHeight ?? 0}px` : undefined}
-                    data-scui-virtual-index={windowed() ? rowIndex() : undefined}
-                    data-scui-row-key={engine.rowKeyOf(row, rowIndex())}
-                    data-scui-selected={selected() ? '' : undefined}
-                    data-scui-row-disabled={disabled() ? '' : undefined}
-                  >
-                    <Show when={state().selectionType !== undefined}>
-                      <td
-                        class={`${CSS_PREFIX}table__cell ${CSS_PREFIX}table__select-cell`}
-                        data-scui-align="center"
-                      >
-                        <SelectControl
-                          type={state().selectionType === 'radio' ? 'radio' : 'checkbox'}
-                          name={state().selectionType === 'radio' ? selectionName : undefined}
-                          scuiRole="select-row"
-                          label={`选择第 ${rowIndex() + 1} 行`}
-                          checked={selected()}
-                          disabled={disabled()}
-                          onToggle={() => engine.toggleRow(row, rowIndex())}
-                        />
-                      </td>
-                    </Show>
-                    <For each={state().columns}>
-                      {(column) => (
-                        <td class={`${CSS_PREFIX}table__cell`} data-scui-align={column.align}>
-                          {column.render
-                            ? column.render(engine.cellValue(row, column), row, rowIndex())
-                            : engine.cellText(row, column)}
+                  <>
+                    <tr
+                      class={windowed() ? `${CSS_PREFIX}table__virtual-row` : undefined}
+                      style={windowed() ? `height:${virtual()?.rowHeight ?? 0}px` : undefined}
+                      data-scui-virtual-index={windowed() ? rowIndex() : undefined}
+                      data-scui-row-key={metaKey()}
+                      data-scui-tree-level={meta()?.level ?? undefined}
+                      data-scui-selected={selected() ? '' : undefined}
+                      data-scui-row-disabled={disabled() ? '' : undefined}
+                      data-scui-expanded={expandedEnabled() && expanded() ? '' : undefined}
+                    >
+                      <Show when={expandedEnabled()}>
+                        <td
+                          class={`${CSS_PREFIX}table__cell ${CSS_PREFIX}table__expand-cell`}
+                          data-scui-align="center"
+                        >
+                          <Show when={meta()?.canExpand === true}>
+                            <button
+                              type="button"
+                              class={`${CSS_PREFIX}table__expand-trigger`}
+                              data-scui-role="expand-trigger"
+                              aria-label={expandLabel(metaKey(), expanded())}
+                              aria-expanded={expanded() ? 'true' : 'false'}
+                              onClick={() => engine.toggleExpanded(metaKey())}
+                            >
+                              <span aria-hidden="true">{expanded() ? '−' : '+'}</span>
+                            </button>
+                          </Show>
                         </td>
-                      )}
-                    </For>
-                  </tr>
+                      </Show>
+                      <Show when={state().selectionType !== undefined}>
+                        <td
+                          class={`${CSS_PREFIX}table__cell ${CSS_PREFIX}table__select-cell`}
+                          data-scui-align="center"
+                        >
+                          <SelectControl
+                            type={state().selectionType === 'radio' ? 'radio' : 'checkbox'}
+                            name={state().selectionType === 'radio' ? selectionName : undefined}
+                            scuiRole="select-row"
+                            label={`选择第 ${rowIndex() + 1} 行`}
+                            checked={selected()}
+                            disabled={disabled()}
+                            onToggle={() => engine.toggleRow(row, rowIndex())}
+                          />
+                        </td>
+                      </Show>
+                      <For each={state().columns}>
+                        {(column, columnIndex) => (
+                          <td
+                            class={`${CSS_PREFIX}table__cell`}
+                            data-scui-align={column.align}
+                            data-scui-fixed={column.fixed}
+                            style={
+                              column.fixed === undefined && columnIndex() !== 0
+                                ? undefined
+                                : [
+                                    column.fixed === undefined
+                                      ? undefined
+                                      : `${column.fixed === 'left' ? 'left' : 'right'}:${column.fixedOffset ?? '0px'}`,
+                                    columnIndex() === 0 && (meta()?.level ?? 0) > 0
+                                      ? `padding-inline-start:calc(var(--scui-table-cell-padding-inline, 12px) + ${(meta()?.level ?? 0) * state().treeIndentSize}px)`
+                                      : undefined,
+                                  ]
+                                    .filter((item) => item !== undefined)
+                                    .join(';') || undefined
+                            }
+                          >
+                            {column.render
+                              ? column.render(engine.cellValue(row, column), row, rowIndex())
+                              : engine.cellText(row, column)}
+                          </td>
+                        )}
+                      </For>
+                    </tr>
+                    <Show when={!windowed() && expanded() && !meta()?.hasChildren}>
+                      <tr
+                        class={`${CSS_PREFIX}table__expanded-row`}
+                        data-scui-role="expanded-row"
+                        data-scui-parent-row={metaKey()}
+                      >
+                        <td colspan={columnCount()} class={`${CSS_PREFIX}table__expanded-cell`}>
+                          {state().expandable?.expandedRowRender?.(row, rowIndex())}
+                        </td>
+                      </tr>
+                    </Show>
+                  </>
                 );
               }}
             </For>

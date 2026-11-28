@@ -2570,10 +2570,24 @@
   },
   {
     "type": "demo",
+    "title": "Table 表格 · 展开行",
+    "description": "点展开按钮显示附加内容，受控与非受控两种模式。",
+    "keywords": "table expandable",
+    "href": "/components/table/expandable"
+  },
+  {
+    "type": "demo",
     "title": "Table 表格 · 筛选",
     "description": "内置下拉、自定义 filterDropdown 与服务端模式；服务端只带出参数，不改动本地数据。",
     "keywords": "table filtering",
     "href": "/components/table/filtering"
+  },
+  {
+    "type": "demo",
+    "title": "Table 表格 · 固定列",
+    "description": "横向滚动时首列与末列保持可见，中间列随滚动移动。",
+    "keywords": "table fixed-columns",
+    "href": "/components/table/fixed-columns"
   },
   {
     "type": "demo",
@@ -2609,6 +2623,13 @@
     "description": "单列三态循环、多列累加与受控回写；每次变更都从同一个 onChange 出口带出完整状态。",
     "keywords": "table sorting",
     "href": "/components/table/sorting"
+  },
+  {
+    "type": "demo",
+    "title": "Table 表格 · 树形数据",
+    "description": "子行按层级缩进，展开按钮可达。",
+    "keywords": "table tree",
+    "href": "/components/table/tree"
   },
   {
     "type": "demo",
@@ -2836,10 +2857,80 @@
   },
   {
     "type": "api",
+    "title": "TableExpandable.expandedRowKeys",
+    "description": "受控展开行键；给了就不在组件内部保存展开态，切换只发 `onExpandedRowsChange`。",
+    "keywords": "table readonly string[]",
+    "href": "/components/table#api-expandedRowKeys"
+  },
+  {
+    "type": "api",
+    "title": "TableExpandable.defaultExpandedRowKeys",
+    "description": "非受控展开初值；只在 setup 期读一次。",
+    "keywords": "table readonly string[]",
+    "href": "/components/table#api-defaultExpandedRowKeys"
+  },
+  {
+    "type": "api",
+    "title": "TableExpandable.onExpandedRowsChange",
+    "description": "展开态变化出口；`keys` 是归一后的完整展开集合。",
+    "keywords": "table (keys: readonly string[]) => void",
+    "href": "/components/table#api-onExpandedRowsChange"
+  },
+  {
+    "type": "api",
+    "title": "TableExpandable.expandedRowRender",
+    "description": "自定义展开内容；给了才渲染展开行。树形节点自身的子行不依赖此函数。",
+    "keywords": "table (row: T, index: number) => JSX.Element",
+    "href": "/components/table#api-expandedRowRender"
+  },
+  {
+    "type": "api",
+    "title": "TableExpandable.rowExpandable",
+    "description": "是否允许展开：返回 `false` 的行不渲染展开触发器。",
+    "keywords": "table (row: T) => boolean",
+    "href": "/components/table#api-rowExpandable"
+  },
+  {
+    "type": "api",
+    "title": "TableRowMeta.rowKey",
+    "description": "归一化行键；缺省 `rowKey` 时按可见行序号兜底。",
+    "keywords": "table string",
+    "href": "/components/table#api-rowKey"
+  },
+  {
+    "type": "api",
+    "title": "TableRowMeta.level",
+    "description": "树层级：顶层 0，每下一层 +1。",
+    "keywords": "table number",
+    "href": "/components/table#api-level"
+  },
+  {
+    "type": "api",
+    "title": "TableRowMeta.hasChildren",
+    "description": "是否含可展开子行。",
+    "keywords": "table boolean",
+    "href": "/components/table#api-hasChildren"
+  },
+  {
+    "type": "api",
+    "title": "TableRowMeta.canExpand",
+    "description": "本行是否渲染展开触发器。",
+    "keywords": "table boolean",
+    "href": "/components/table#api-canExpand"
+  },
+  {
+    "type": "api",
     "title": "TableColumn.key",
     "description": "列标识；未传时取 `dataIndex`，再未传时由引擎按列序号生成。",
     "keywords": "table string",
     "href": "/components/table#api-key"
+  },
+  {
+    "type": "api",
+    "title": "TableColumn.fixed",
+    "description": "固定列方向：横向滚动时保持可见。左侧列的偏移按列顺序累加、右侧列按反向累加。 固定列请用数字 `width`（px）以保证偏移可累加；百分比宽度按 0 处理。",
+    "keywords": "table 'left' | 'right'",
+    "href": "/components/table#api-fixed"
   },
   {
     "type": "api",
@@ -2987,6 +3078,27 @@
     "description": "行选择配置；不传则不渲染选择列。",
     "keywords": "table TableRowSelection<T>",
     "href": "/components/table#api-rowSelection"
+  },
+  {
+    "type": "api",
+    "title": "TableProps.expandable",
+    "description": "展开行 / 树形数据配置；不传时不渲染展开列与展开触发器。 树形数据按行对象的 `childrenColumnName` 字段逐层展开，子行缩进由 `level` 驱动。",
+    "keywords": "table TableExpandable<T>",
+    "href": "/components/table#api-expandable"
+  },
+  {
+    "type": "api",
+    "title": "TableProps.childrenColumnName",
+    "description": "树形子节点字段名；仅 `expandable` 存在时生效。",
+    "keywords": "table string",
+    "href": "/components/table#api-childrenColumnName"
+  },
+  {
+    "type": "api",
+    "title": "TableProps.treeIndentSize",
+    "description": "树形每层缩进像素；仅树形行生效，写进单元格 `padding-inline-start`。",
+    "keywords": "table number",
+    "href": "/components/table#api-treeIndentSize"
   },
   {
     "type": "api",

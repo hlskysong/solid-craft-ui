@@ -194,6 +194,52 @@ export interface TableRowSelection<T extends object> {
   isRowDisabled?: (row: T, index: number) => boolean;
 }
 
+/**
+ * 展开行 / 树形数据配置（T5-02）。两者共用一份归一化展开状态：
+ * 树形节点的 `children` 与非树形的 `expandedRowRender` 都由这里的键集合驱动。
+ *
+ * 受控优先级与其他状态一致：`expandedRowKeys > defaultExpandedRowKeys > 内部信号`。
+ */
+export interface TableExpandable<T extends object> {
+  /**
+   * 受控展开行键；给了就不在组件内部保存展开态，切换只发 `onExpandedRowsChange`。
+   * @default undefined
+   */
+  expandedRowKeys?: readonly string[];
+  /**
+   * 非受控展开初值；只在 setup 期读一次。
+   * @default []
+   */
+  defaultExpandedRowKeys?: readonly string[];
+  /**
+   * 展开态变化出口；`keys` 是归一后的完整展开集合。
+   * @default undefined
+   */
+  onExpandedRowsChange?: (keys: readonly string[]) => void;
+  /**
+   * 自定义展开内容；给了才渲染展开行。树形节点自身的子行不依赖此函数。
+   * @default undefined
+   */
+  expandedRowRender?: (row: T, index: number) => JSX.Element;
+  /**
+   * 是否允许展开：返回 `false` 的行不渲染展开触发器。
+   * @default undefined
+   */
+  rowExpandable?: (row: T) => boolean;
+}
+
+/** 树形行的层级元信息；与展开后的可见行一一对应。 */
+export interface TableRowMeta {
+  /** 归一化行键；缺省 `rowKey` 时按可见行序号兜底。 */
+  rowKey: string;
+  /** 树层级：顶层 0，每下一层 +1。 */
+  level: number;
+  /** 是否含可展开子行。 */
+  hasChildren: boolean;
+  /** 本行是否渲染展开触发器。 */
+  canExpand: boolean;
+}
+
 /** 单列配置。`title` 必填，保证 `<th>` 恒有可访问名称（axe `empty-table-header`）。 */
 export interface TableColumn<T extends object> {
   /**
@@ -201,6 +247,12 @@ export interface TableColumn<T extends object> {
    * @default undefined
    */
   key?: string;
+  /**
+   * 固定列方向：横向滚动时保持可见。左侧列的偏移按列顺序累加、右侧列按反向累加。
+   * 固定列请用数字 `width`（px）以保证偏移可累加；百分比宽度按 0 处理。
+   * @default undefined
+   */
+  fixed?: 'left' | 'right';
   /** 表头文案；同时是 `<th scope="col">` 的可访问名称。 */
   title: string;
   /**
@@ -308,6 +360,22 @@ export interface TableProps<T extends object> extends Omit<
    * @default undefined
    */
   rowSelection?: TableRowSelection<T>;
+  /**
+   * 展开行 / 树形数据配置；不传时不渲染展开列与展开触发器。
+   * 树形数据按行对象的 `childrenColumnName` 字段逐层展开，子行缩进由 `level` 驱动。
+   * @default undefined
+   */
+  expandable?: TableExpandable<T>;
+  /**
+   * 树形子节点字段名；仅 `expandable` 存在时生效。
+   * @default 'children'
+   */
+  childrenColumnName?: string;
+  /**
+   * 树形每层缩进像素；仅树形行生效，写进单元格 `padding-inline-start`。
+   * @default 16
+   */
+  treeIndentSize?: number;
   /**
    * 分页配置；不传或传 `false` 时完全不渲染分页（保持 T3-01~T3-03 的既有 DOM）。
    *

@@ -101,6 +101,29 @@ import { /* 导出符号 */ } from 'solid-craft/table';
 | `onChange` | `(keys: readonly string[], rows: readonly T[]) => void` | `undefined` | 选中变化出口。`keys` 是归一后的完整选中集合；`rows` 是按当前 `data` 能解析到的行对象（受控值含视图外 key 时会短于 `keys`）。 | 否 |
 | `isRowDisabled` | `(row: T, index: number) => boolean` | `undefined` | 行选择禁用判定：返回 `true` 的行不渲染可交互控件、不进全选集合。 只影响选择列，不改行内容与文字颜色（禁用不靠降对比度表达，避免 axe `color-contrast`）。 | 否 |
 
+### TableExpandable
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `expandedRowKeys` | `readonly string[]` | `undefined` | 受控展开行键；给了就不在组件内部保存展开态，切换只发 `onExpandedRowsChange`。 | 否 |
+| `defaultExpandedRowKeys` | `readonly string[]` | `[]` | 非受控展开初值；只在 setup 期读一次。 | 否 |
+| `onExpandedRowsChange` | `(keys: readonly string[]) => void` | `undefined` | 展开态变化出口；`keys` 是归一后的完整展开集合。 | 否 |
+| `expandedRowRender` | `(row: T, index: number) => JSX.Element` | `undefined` | 自定义展开内容；给了才渲染展开行。树形节点自身的子行不依赖此函数。 | 否 |
+| `rowExpandable` | `(row: T) => boolean` | `undefined` | 是否允许展开：返回 `false` 的行不渲染展开触发器。 | 否 |
+
+### TableRowMeta
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `rowKey` | `string` | — | 归一化行键；缺省 `rowKey` 时按可见行序号兜底。 | 是 |
+| `level` | `number` | — | 树层级：顶层 0，每下一层 +1。 | 是 |
+| `hasChildren` | `boolean` | — | 是否含可展开子行。 | 是 |
+| `canExpand` | `boolean` | — | 本行是否渲染展开触发器。 | 是 |
+
 ### TableColumn
 
 继承：无
@@ -108,6 +131,7 @@ import { /* 导出符号 */ } from 'solid-craft/table';
 | 属性 | 类型 | 默认值 | 说明 | 必填 |
 | --- | --- | --- | --- | --- |
 | `key` | `string` | `undefined` | 列标识；未传时取 `dataIndex`，再未传时由引擎按列序号生成。 | 否 |
+| `fixed` | `'left' \| 'right'` | `undefined` | 固定列方向：横向滚动时保持可见。左侧列的偏移按列顺序累加、右侧列按反向累加。 固定列请用数字 `width`（px）以保证偏移可累加；百分比宽度按 0 处理。 | 否 |
 | `title` | `string` | — | 表头文案；同时是 `<th scope="col">` 的可访问名称。 | 是 |
 | `dataIndex` | `TableRowKey<T>` | `undefined` | 取值字段名。不传时 `render` 收到 `undefined`，由调用方自行从 `row` 取值。 | 否 |
 | `width` | `number \| string` | `undefined` | 列宽，写进 `<col>` 的 `style`。数字按 px，字符串原样落地（可用 `20%`）。 | 否 |
@@ -136,6 +160,9 @@ import { /* 导出符号 */ } from 'solid-craft/table';
 | `filters` | `TableFilters` | `undefined` | 受控筛选状态；给了就不在组件内部保存筛选，变更只发 `onChange`。 | 否 |
 | `defaultFilters` | `TableFilters` | `{}` | 非受控筛选初值；只在 setup 期读一次。 | 否 |
 | `rowSelection` | `TableRowSelection<T>` | `undefined` | 行选择配置；不传则不渲染选择列。 | 否 |
+| `expandable` | `TableExpandable<T>` | `undefined` | 展开行 / 树形数据配置；不传时不渲染展开列与展开触发器。 树形数据按行对象的 `childrenColumnName` 字段逐层展开，子行缩进由 `level` 驱动。 | 否 |
+| `childrenColumnName` | `string` | `'children'` | 树形子节点字段名；仅 `expandable` 存在时生效。 | 否 |
+| `treeIndentSize` | `number` | `16` | 树形每层缩进像素；仅树形行生效，写进单元格 `padding-inline-start`。 | 否 |
 | `pagination` | `TablePaginationConfig \| false` | `false` | 分页配置；不传或传 `false` 时完全不渲染分页（保持 T3-01~T3-03 的既有 DOM）。 默认关闭是刻意的：Table 的根节点在 T3-06 多了一层 wrapper，但只在启用分页 / 空态 / 加载态时才出现 footer 与占位节点，既有 Demo 与视觉基线因此零改动。 | 否 |
 | `onChange` | `(change: TableChange) => void` | `undefined` | 统一变更出口；排序 / 筛选 / 分页任一变化都带出完整三参快照。 服务端模式下业务侧可直接拿 `pagination` 拼请求参数，不必自己维护页码。 | 否 |
 | `server` | `boolean` | `false` | 服务端模式：只把参数交给 `onChange`，**不本地改数据**（行数与原序都不变）。 | 否 |
@@ -345,6 +372,52 @@ export interface TableRowSelection<T extends object> {
   isRowDisabled?: (row: T, index: number) => boolean;
 }
 
+/**
+ * 展开行 / 树形数据配置（T5-02）。两者共用一份归一化展开状态：
+ * 树形节点的 `children` 与非树形的 `expandedRowRender` 都由这里的键集合驱动。
+ *
+ * 受控优先级与其他状态一致：`expandedRowKeys > defaultExpandedRowKeys > 内部信号`。
+ */
+export interface TableExpandable<T extends object> {
+  /**
+   * 受控展开行键；给了就不在组件内部保存展开态，切换只发 `onExpandedRowsChange`。
+   * @default undefined
+   */
+  expandedRowKeys?: readonly string[];
+  /**
+   * 非受控展开初值；只在 setup 期读一次。
+   * @default []
+   */
+  defaultExpandedRowKeys?: readonly string[];
+  /**
+   * 展开态变化出口；`keys` 是归一后的完整展开集合。
+   * @default undefined
+   */
+  onExpandedRowsChange?: (keys: readonly string[]) => void;
+  /**
+   * 自定义展开内容；给了才渲染展开行。树形节点自身的子行不依赖此函数。
+   * @default undefined
+   */
+  expandedRowRender?: (row: T, index: number) => JSX.Element;
+  /**
+   * 是否允许展开：返回 `false` 的行不渲染展开触发器。
+   * @default undefined
+   */
+  rowExpandable?: (row: T) => boolean;
+}
+
+/** 树形行的层级元信息；与展开后的可见行一一对应。 */
+export interface TableRowMeta {
+  /** 归一化行键；缺省 `rowKey` 时按可见行序号兜底。 */
+  rowKey: string;
+  /** 树层级：顶层 0，每下一层 +1。 */
+  level: number;
+  /** 是否含可展开子行。 */
+  hasChildren: boolean;
+  /** 本行是否渲染展开触发器。 */
+  canExpand: boolean;
+}
+
 /** 单列配置。`title` 必填，保证 `<th>` 恒有可访问名称（axe `empty-table-header`）。 */
 export interface TableColumn<T extends object> {
   /**
@@ -352,6 +425,12 @@ export interface TableColumn<T extends object> {
    * @default undefined
    */
   key?: string;
+  /**
+   * 固定列方向：横向滚动时保持可见。左侧列的偏移按列顺序累加、右侧列按反向累加。
+   * 固定列请用数字 `width`（px）以保证偏移可累加；百分比宽度按 0 处理。
+   * @default undefined
+   */
+  fixed?: 'left' | 'right';
   /** 表头文案；同时是 `<th scope="col">` 的可访问名称。 */
   title: string;
   /**
@@ -460,6 +539,22 @@ export interface TableProps<T extends object> extends Omit<
    */
   rowSelection?: TableRowSelection<T>;
   /**
+   * 展开行 / 树形数据配置；不传时不渲染展开列与展开触发器。
+   * 树形数据按行对象的 `childrenColumnName` 字段逐层展开，子行缩进由 `level` 驱动。
+   * @default undefined
+   */
+  expandable?: TableExpandable<T>;
+  /**
+   * 树形子节点字段名；仅 `expandable` 存在时生效。
+   * @default 'children'
+   */
+  childrenColumnName?: string;
+  /**
+   * 树形每层缩进像素；仅树形行生效，写进单元格 `padding-inline-start`。
+   * @default 16
+   */
+  treeIndentSize?: number;
+  /**
    * 分页配置；不传或传 `false` 时完全不渲染分页（保持 T3-01~T3-03 的既有 DOM）。
    *
    * 默认关闭是刻意的：Table 的根节点在 T3-06 多了一层 wrapper，但只在启用分页 /
@@ -511,12 +606,15 @@ export interface TableProps<T extends object> extends Omit<
 - [CRUD 列表页（查询 / 新增 / 编辑 / 删除）](../demos/table-crud-list.md)：一页真实列表页：Form 查询 + Table 三参 onChange + Modal 新增编辑 + Popconfirm 删除确认 + 静态 message 反馈，四条链路端到端可跑；只组合既有组件，不新增组件或属性。（源文件 `packages/core/src/components/table/demos/crud-list.tsx`）
 - [密度档位](../demos/table-density.md)：舒适、默认、紧凑三档单元格内距；密度只改内距，不改变行高与字号。（源文件 `packages/core/src/components/table/demos/density.tsx`）
 - [空态与加载态](../demos/table-empty-loading.md)：空数据复用 Empty 占位，加载中复用 Spin 遮罩且分页禁用；两者互斥，切换时表头与列宽不变，不产生布局抖动。（源文件 `packages/core/src/components/table/demos/empty-loading.tsx`）
+- [展开行](../demos/table-expandable.md)：点展开按钮显示附加内容，受控与非受控两种模式。（源文件 `packages/core/src/components/table/demos/expandable.tsx`）
 - [筛选](../demos/table-filtering.md)：内置下拉、自定义 filterDropdown 与服务端模式；服务端只带出参数，不改动本地数据。（源文件 `packages/core/src/components/table/demos/filtering.tsx`）
+- [固定列](../demos/table-fixed-columns.md)：横向滚动时首列与末列保持可见，中间列随滚动移动。（源文件 `packages/core/src/components/table/demos/fixed-columns.tsx`）
 - [客户端分页](../demos/table-pagination-client.md)：数据全在前端时，Table 自己按筛选与排序后的结果切页，total 恒等于结果行数；翻页、排序、筛选共用 onChange 一个三参出口。（源文件 `packages/core/src/components/table/demos/pagination-client.tsx`）
 - [服务端分页](../demos/table-pagination-server.md)：server 模式表内一行都不切，业务侧拿 onChange.pagination 直接拼请求、回写当前页数据；total 由调用方给出。（源文件 `packages/core/src/components/table/demos/pagination-server.tsx`）
 - [单选](../demos/table-selection-radio.md)：单选模式不渲染全选，选中集合恒为一行，表头保留可访问文案。（源文件 `packages/core/src/components/table/demos/selection-radio.tsx`）
 - [选择](../demos/table-selection.md)：多选行、全选与半选三态；禁用行不进全选集合，受控值由外部回写。（源文件 `packages/core/src/components/table/demos/selection.tsx`）
 - [排序](../demos/table-sorting.md)：单列三态循环、多列累加与受控回写；每次变更都从同一个 onChange 出口带出完整状态。（源文件 `packages/core/src/components/table/demos/sorting.tsx`）
+- [树形数据](../demos/table-tree.md)：子行按层级缩进，展开按钮可达。（源文件 `packages/core/src/components/table/demos/tree.tsx`）
 - [虚拟滚动与分页](../demos/table-virtual-pagination.md)：每页数据单独计算可见区，页码切换回到首行。（源文件 `packages/core/src/components/table/demos/virtual-pagination.tsx`）
 - [虚拟滚动与选择](../demos/table-virtual-selection.md)：滚动后选中状态仍跟随数据行。（源文件 `packages/core/src/components/table/demos/virtual-selection.tsx`）
 - [虚拟滚动](../demos/table-virtual.md)：固定行高一万行，挂载后只渲染可见行。（源文件 `packages/core/src/components/table/demos/virtual.tsx`）

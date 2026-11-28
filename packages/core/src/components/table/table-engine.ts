@@ -40,12 +40,14 @@ import type {
   TableChange,
   TableColumn,
   TableDensity,
+  TableExpandable,
   TableFilterDropdownContext,
   TableFilterMode,
   TableFilters,
   TablePaginationConfig,
   TablePaginationState,
   TableProps,
+  TableRowMeta,
   TableSelectionType,
   TableSize,
   TableSortDirection,
@@ -67,6 +69,9 @@ export type TableEngineOptions<T extends object> = Pick<
   | 'filters'
   | 'defaultFilters'
   | 'rowSelection'
+  | 'expandable'
+  | 'childrenColumnName'
+  | 'treeIndentSize'
   | 'onChange'
   | 'server'
   | 'multipleSorters'
@@ -83,6 +88,10 @@ export interface ResolvedTableColumn<T extends object> extends TableColumn<T> {
   /** 声明了内置 `filters` 或自定义 `filterDropdown`。 */
   filterable: boolean;
   filterMode: TableFilterMode;
+  /** 固定列方向；未声明为 `undefined`（与 CSS `data-scui-fixed` 同源）。 */
+  fixed: 'left' | 'right' | undefined;
+  /** 固定列 sticky 偏移（px 字符串）；左列按序累加、右列反向累加，非固定列为 `undefined`。 */
+  fixedOffset: string | undefined;
 }
 
 /** 分页的展示配置（非状态），归一后随快照一起给视图，避免视图散读 props。 */
@@ -118,6 +127,16 @@ export interface TableState<T extends object> {
   paginationView: TablePaginationView | undefined;
   /** 视图是否为空（无行且非加载态），供空态占位判断。 */
   empty: boolean;
+  /** 展开配置；`undefined` 时不渲染展开列与触发器。 */
+  expandable: TableExpandable<T> | undefined;
+  /** 树形子节点字段名。 */
+  childrenColumnName: string;
+  /** 树形每层缩进像素。 */
+  treeIndentSize: number;
+  /** 当前展开行键集合的只读视图，供行级判定。 */
+  expandedKeySet: ReadonlySet<string>;
+  /** 行元信息；与 `rows` 一一对应（树形扁平化后仍逐行对齐）。 */
+  rowMetas: readonly TableRowMeta[];
   /** 行选择模式；`undefined` 表示未启用（不渲染选择列）。 */
   selectionType: TableSelectionType | undefined;
   /** 当前选中行键（归一后）；radio 模式恒 ≤ 1 项。 */
@@ -146,6 +165,13 @@ export interface TableEngine<T extends object> {
   isRowDisabled: (row: T, index: number) => boolean;
   toggleRow: (row: T, index: number) => void;
   toggleAll: () => void;
+  /** 展开态判定：按归一化行键，供视图渲染 `aria-expanded` 与展开内容。 */
+  isRowExpanded: (rowKey: string) => boolean;
+  /** 切换展开键；受控时只发回调，非受控时写内部信号。 */
+  toggleExpanded: (rowKey: string) => void;
+  /** 横向滚动态；只表达「是否离开原点」，由视图的 scroll 事件写入。 */
+  scrolled: Accessor<boolean>;
+  setScrolled: (value: boolean) => void;
   /** `Pagination` 的唯一回流口：把同形的 `PaginationChange` 合流成三参快照。 */
   changePagination: (change: PaginationChange) => void;
 }
@@ -155,11 +181,14 @@ const widthText = (width: number | string | undefined): string | undefined => {
   return typeof width === 'number' ? `${width}px` : width;
 };
 
+/** 未启用展开时复用同一个空集合，避免每次 state 重算都新建 Set。 */
+const EMPTY_KEY_SET: ReadonlySet<string> = new Set<string>();
+
 /** 把列配置补全成视图可直接消费的形态；不修改调用方传入的数组。 */
 export function resolveColumns<T extends object>(
   columns: readonly TableColumn<T>[],
 ): readonly ResolvedTableColumn<T>[] {
-  return columns.map((column, index) => ({
+  const resolved = columns.map((column, index) => ({
     ...column,
     key: column.key ?? column.dataIndex ?? `col-${index}`,
     align: column.align ?? 'left',
@@ -167,7 +196,65 @@ export function resolveColumns<T extends object>(
     sortable: column.sorter === true || typeof column.sorter === 'function',
     filterable: (column.filters?.length ?? 0) > 0 || column.filterDropdown !== undefined,
     filterMode: column.filterMode ?? 'multiple',
+    fixed: column.fixed,
+    fixedOffset: undefined as string | undefined,
   }));
+
+  // 固定列 sticky 偏移：只能累加数字 px（百分比宽度没有确定的像素值，按 0 处理）。
+  let left = 0;
+  for (const column of resolved) {
+    if (column.fixed !== 'left') continue;
+    column.fixedOffset = `${left}px`;
+    left +=
+      typeof column.width === 'string' && column.width.endsWith('px')
+        ? Number.parseFloat(column.width) || 0
+        : 0;
+  }
+  let right = 0;
+  for (let index = resolved.length - 1; index >= 0; index -= 1) {
+    const column = resolved[index];
+    if (column === undefined || column.fixed !== 'right') continue;
+    column.fixedOffset = `${right}px`;
+    right +=
+      typeof column.width === 'string' && column.width.endsWith('px')
+        ? Number.parseFloat(column.width) || 0
+        : 0;
+  }
+  return resolved;
+}
+
+/**
+ * 树形行扁平化（T5-02）：按 `children` 逐层产出可见行与平行元信息。
+ * 只展开展开集中的父节点；子节点自身展开不依赖 `expandedRowRender`。
+ * 缺省行键统一取**扁平可见序号**（`outRows.length`），与视图层的 `index()`、
+ * `rowKeyOf` / 选择态同口径；树形数据应显式传 `rowKey` 以获得稳定键。
+ */
+export function flattenTreeRows<T extends object>(
+  rows: readonly T[],
+  expandedKeySet: ReadonlySet<string>,
+  childrenColumnName: string,
+  rowKey: string | undefined,
+  rowExpandable: ((row: T) => boolean) | undefined,
+  hasExpandedRender: boolean,
+): { rows: readonly T[]; metas: readonly TableRowMeta[] } {
+  const outRows: T[] = [];
+  const outMetas: TableRowMeta[] = [];
+  const visit = (list: readonly T[], level: number): void => {
+    for (let index = 0; index < list.length; index += 1) {
+      const row = list[index];
+      if (row === undefined) continue;
+      const key = keyAt(row, outRows.length, rowKey);
+      const rawChildren = Reflect.get(row, childrenColumnName);
+      const children: readonly T[] = Array.isArray(rawChildren) ? rawChildren : [];
+      const hasChildren = children.length > 0;
+      const canExpand = rowExpandable?.(row) === false ? false : hasChildren || hasExpandedRender;
+      outRows.push(row);
+      outMetas.push({ rowKey: key, level, hasChildren, canExpand });
+      if (hasChildren && expandedKeySet.has(key)) visit(children, level + 1);
+    }
+  };
+  visit(rows, 0);
+  return { rows: outRows, metas: outMetas };
 }
 
 /** 从行对象按 `dataIndex` 取值；用 Reflect.get 免掉一次泛型→Record 的类型断言。 */
@@ -298,6 +385,12 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
   const [internalSelectedKeys, setInternalSelectedKeys] = createSignal<readonly string[]>(
     normalizeSelectedKeys(options.rowSelection?.defaultSelectedRowKeys),
   );
+  // 非受控展开：只在 setup 期读一次 defaultExpandedRowKeys；受控时不参与 state()。
+  const [internalExpandedKeys, setInternalExpandedKeys] = createSignal<readonly string[]>(
+    normalizeSelectedKeys(options.expandable?.defaultExpandedRowKeys),
+  );
+  // 横向滚动态：固定列阴影开关，视图 scroll 事件写入，不进 state() 快照。
+  const [scrolled, setScrolled] = createSignal(false);
   // 分页的两个非受控信号；与 Pagination 同口径，初值只在这里读一次。
   const initialPage = pag();
   const [internalPage, setInternalPage] = createSignal(
@@ -324,10 +417,26 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
       options.sorter === undefined ? internalSorters() : normalizeSorters(options.sorter);
     const filters = options.filters === undefined ? internalFilters() : { ...options.filters };
     const server = options.server === true;
-    // 判据 4e 钉住这个三元：server 模式只出参数、不本地改数据（行数与顺序都不动）。
-    const rows = server
+    // 判据 4e 锁定这个三元：server 模式只出参数、不本地改数据（行数与顺序都不动）。
+    const baseRows = server
       ? rawRows
       : applySorters(applyFilters(rawRows, filters, resolvedColumns), sorters, resolvedColumns);
+    const expandable = options.expandable;
+    const expandedKeys =
+      expandable?.expandedRowKeys === undefined
+        ? internalExpandedKeys()
+        : normalizeSelectedKeys(expandable.expandedRowKeys);
+    const expandedKeySet = new Set(expandedKeys);
+    // 树形扁平化：父节点展开后子行进入可见序列；非树形时元信息仍是 1:1 的平铺。
+    const flat = flattenTreeRows(
+      baseRows,
+      expandable === undefined ? EMPTY_KEY_SET : expandedKeySet,
+      options.childrenColumnName ?? 'children',
+      options.rowKey,
+      expandable?.rowExpandable,
+      expandable?.expandedRowRender !== undefined,
+    );
+    const rows = flat.rows;
 
     // 分页状态复用 Pagination 引擎的四个纯函数收敛，不另写一套页码算法。
     const config = pag();
@@ -353,6 +462,9 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
     // 服务端模式**不切数据**：调用方按 onChange 的参数请求后回写 data。
     const viewRows =
       pagination === undefined || server ? rows : rows.slice(start, start + pageSize);
+    // 元信息跟随同一分页切片，保持与 `viewRows` 一一对应。
+    const viewMetas =
+      pagination === undefined || server ? flat.metas : flat.metas.slice(start, start + pageSize);
     const paginationView: TablePaginationView | undefined =
       config === undefined
         ? undefined
@@ -406,6 +518,11 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
       pagination,
       paginationView,
       empty: viewRows.length === 0 && !loading,
+      expandable,
+      childrenColumnName: options.childrenColumnName ?? 'children',
+      treeIndentSize: options.treeIndentSize ?? 16,
+      expandedKeySet,
+      rowMetas: viewMetas,
       selectionType,
       selectedKeys,
       selectedKeySet,
@@ -564,6 +681,23 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
     commitSelection(current.allSelected ? outside : [...outside, ...selectable]);
   };
 
+  const isRowExpanded = (key: string): boolean => state().expandedKeySet.has(key);
+
+  /** 展开变更统一出口：受控时只发回调，非受控时写回内部信号。 */
+  const commitExpanded = (next: readonly string[]): void => {
+    const config = options.expandable;
+    if (config === undefined) return;
+    if (config.expandedRowKeys === undefined) setInternalExpandedKeys(next);
+    config.onExpandedRowsChange?.(next);
+  };
+
+  const toggleExpanded = (key: string): void => {
+    const current = state().expandedKeySet;
+    commitExpanded(
+      current.has(key) ? [...current].filter((item) => item !== key) : [...current, key],
+    );
+  };
+
   const rowKeyOf = (row: T, index: number): string => keyAt(row, index, state().rowKey);
 
   const cellValue = (row: T, column: ResolvedTableColumn<T>): unknown =>
@@ -588,6 +722,10 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
     isRowDisabled: rowDisabled,
     toggleRow,
     toggleAll,
+    isRowExpanded,
+    toggleExpanded,
+    scrolled,
+    setScrolled,
     changePagination,
   };
 }

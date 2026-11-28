@@ -269,3 +269,97 @@
 :where(.scui-table) tr[data-scui-selected] > .scui-table__cell {
   background: var(--scui-color-palette-blue-1);
 }
+
+/* T5-02 固定列：表头 z-index 2、固定表头 4、固定单元格 1、普通单元格 0，
+   保证横向滚动时固定列盖住普通列、表头又盖住固定列；筛选浮层在固定表头之上。
+   sticky 只写在 [data-scui-fixed] 上，不生成 modifier class；偏移由内联 style
+   的 left / right 提供（引擎按列顺序累加数字宽度）。 */
+:where(.scui-table__head-cell) {
+  z-index: 2;
+
+  &[data-scui-fixed] {
+    position: sticky;
+    z-index: 4;
+    background: color-mix(
+      in srgb,
+      var(--scui-color-bg-surface) 94%,
+      var(--scui-color-text-primary)
+    );
+  }
+}
+
+:where(.scui-table__cell) {
+  position: relative;
+  z-index: 0;
+
+  &[data-scui-fixed] {
+    position: sticky;
+    z-index: 1;
+    background: var(--scui-color-bg-surface);
+  }
+}
+
+:where(.scui-table__filter-dropdown) {
+  z-index: 5;
+}
+
+/* 阴影只在横向滚动离开原点后出现；data-scui-scrolled 是唯一真源，
+   SSR 首帧不输出 → 两态属性一致。 */
+:where(.scui-table-scroll[data-scui-scrolled]) {
+  :where(.scui-table__head-cell[data-scui-fixed='left']),
+  :where(.scui-table__cell[data-scui-fixed='left']) {
+    box-shadow: 4px 0 6px -4px color-mix(in srgb, var(--scui-color-text-primary) 30%, transparent);
+  }
+
+  :where(.scui-table__head-cell[data-scui-fixed='right']),
+  :where(.scui-table__cell[data-scui-fixed='right']) {
+    box-shadow: -4px 0 6px -4px color-mix(in srgb, var(--scui-color-text-primary) 30%, transparent);
+  }
+}
+
+/* T5-02 展开列：固定窄宽 + 居中；触发器是原生按钮，键盘可达。 */
+:where(.scui-table__expand-col) {
+  width: 48px;
+}
+
+:where(.scui-table__expand-cell) {
+  inline-size: 48px;
+  padding-inline: var(--scui-space-2, 8px);
+  text-align: center;
+  white-space: nowrap;
+}
+
+:where(.scui-table__expand-trigger) {
+  appearance: none;
+  inline-size: 20px;
+  block-size: 20px;
+  padding: 0;
+  border: 1px solid var(--scui-color-border-default);
+  border-radius: var(--scui-radius-1);
+  background: var(--scui-color-bg-surface);
+  color: var(--scui-color-text-primary);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+
+  &:hover {
+    background: var(--scui-color-palette-blue-1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--scui-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+:where(.scui-table__expanded-cell) {
+  padding: var(--scui-space-3, 12px);
+  background: color-mix(in srgb, var(--scui-color-bg-surface) 94%, var(--scui-color-text-primary));
+  color: var(--scui-color-text-primary);
+}
+
+/* 树形层级只靠单元格内联 padding-inline-start 表达（level × token），
+   data-scui-tree-level 供测试与样式定位，不改字号、不另起 modifier class。 */
+:where(.scui-table__cell[data-scui-tree-level]) {
+  box-sizing: border-box;
+}

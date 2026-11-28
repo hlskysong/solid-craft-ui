@@ -1880,4 +1880,66 @@ test.describe('T3-13 Upload：上传 / 删除 / 取消 / 重试 / 表单接入',
     });
     await expect(selected).toHaveCount(2);
   });
+
+  test('Table 固定列：横向滚动后首列与末列位置不变（T5-02）', async ({ page }) => {
+    await page.goto('/components/table/fixed-columns?standalone=1');
+    const scroll = page.locator('[data-scui-role="table-scroll"]');
+    await expect(scroll).toBeVisible();
+    const row = scroll.locator('tbody tr[data-scui-row-key]').first();
+    const leftCell = row.locator('td[data-scui-fixed="left"]');
+    const rightCell = row.locator('td[data-scui-fixed="right"]');
+    await expect(leftCell).toHaveCount(1);
+    await expect(rightCell).toHaveCount(1);
+    const leftBefore = await leftCell.boundingBox();
+    const rightBefore = await rightCell.boundingBox();
+    expect(leftBefore).not.toBeNull();
+    expect(rightBefore).not.toBeNull();
+    await scroll.evaluate((element) => {
+      if (element instanceof HTMLElement) element.scrollLeft = 200;
+    });
+    await expect.poll(async () => scroll.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+    const leftAfter = await leftCell.boundingBox();
+    const rightAfter = await rightCell.boundingBox();
+    expect(Math.abs((leftAfter?.x ?? 0) - (leftBefore?.x ?? 0))).toBeLessThan(2);
+    expect(Math.abs((rightAfter?.x ?? 0) - (rightBefore?.x ?? 0))).toBeLessThan(2);
+  });
+
+  test('Table 展开行：键盘触发、受控回写与内容行（T5-02）', async ({ page }) => {
+    await page.goto('/components/table/expandable?standalone=1');
+    const triggers = page.locator('[data-scui-role="expand-trigger"]');
+    await expect(triggers).toHaveCount(3);
+    await expect(page.locator('[data-scui-role="expanded-row"]')).toHaveCount(1);
+    const second = triggers.nth(1);
+    await expect(second).toHaveAttribute('aria-expanded', 'false');
+    await second.focus();
+    await page.keyboard.press('Enter');
+    await expect(second).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('[data-scui-role="expanded-row"]')).toHaveCount(2);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-scui-role="expanded-row"]')).toHaveCount(1);
+  });
+
+  test('Table 树形数据：子行缩进、层级标记与键盘展开（T5-02）', async ({ page }) => {
+    await page.goto('/components/table/tree?standalone=1');
+    const rows = page.locator('tr[data-scui-tree-level]');
+    await expect(rows).toHaveCount(4);
+    await expect(page.locator('tr[data-scui-tree-level="1"]')).toHaveCount(2);
+    await expect(page.locator('tr[data-scui-tree-level="2"]')).toHaveCount(1);
+    const child = page
+      .locator('tr[data-scui-tree-level="2"] td:not(.scui-table__expand-cell)')
+      .first();
+    const padding = await child.evaluate((element) =>
+      Number.parseFloat(getComputedStyle(element).paddingInlineStart),
+    );
+    expect(padding).toBeGreaterThan(12);
+    const rootTrigger = page.locator(
+      'tr[data-scui-row-key="B01"] [data-scui-role="expand-trigger"]',
+    );
+    await expect(rootTrigger).toHaveAttribute('aria-expanded', 'true');
+    await rootTrigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(rows).toHaveCount(1);
+    await page.keyboard.press('Enter');
+    await expect(rows).toHaveCount(4);
+  });
 });

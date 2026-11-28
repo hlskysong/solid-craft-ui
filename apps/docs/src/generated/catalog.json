@@ -591,10 +591,22 @@
           "description": "空数据复用 Empty 占位，加载中复用 Spin 遮罩且分页禁用；两者互斥，切换时表头与列宽不变，不产生布局抖动。"
         },
         {
+          "name": "expandable",
+          "path": "packages/core/src/components/table/demos/expandable.tsx",
+          "title": "展开行",
+          "description": "点展开按钮显示附加内容，受控与非受控两种模式。"
+        },
+        {
           "name": "filtering",
           "path": "packages/core/src/components/table/demos/filtering.tsx",
           "title": "筛选",
           "description": "内置下拉、自定义 filterDropdown 与服务端模式；服务端只带出参数，不改动本地数据。"
+        },
+        {
+          "name": "fixed-columns",
+          "path": "packages/core/src/components/table/demos/fixed-columns.tsx",
+          "title": "固定列",
+          "description": "横向滚动时首列与末列保持可见，中间列随滚动移动。"
         },
         {
           "name": "pagination-client",
@@ -625,6 +637,12 @@
           "path": "packages/core/src/components/table/demos/sorting.tsx",
           "title": "排序",
           "description": "单列三态循环、多列累加与受控回写；每次变更都从同一个 onChange 出口带出完整状态。"
+        },
+        {
+          "name": "tree",
+          "path": "packages/core/src/components/table/demos/tree.tsx",
+          "title": "树形数据",
+          "description": "子行按层级缩进，展开按钮可达。"
         },
         {
           "name": "virtual-pagination",
