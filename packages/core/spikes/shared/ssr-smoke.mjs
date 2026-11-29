@@ -498,6 +498,26 @@ const cases = [
     ],
   },
   {
+    // T5-05：schema resolver。服务端不校验，只输出字段壳；pending 恒 false、
+    // 错误节点 counts 锁 0，避免 hydration 首帧多出错误提示。
+    id: 'T5-05',
+    file: '/src/components/form/__tests__/ssr-resolver.tsx',
+    markers: [
+      'data-scui-role="form"',
+      'data-scui-pending="false"',
+      'data-scui-field="name"',
+      'data-scui-field="code"',
+      'data-scui-role="resolver-skeleton"',
+      'lang="zh-CN"',
+    ],
+    counts: [
+      ['data-scui-role="form"', 2],
+      ['data-scui-role="resolver-skeleton"', 2],
+      ['data-scui-role="field-error"', 0],
+      ['data-scui-pending="true"', 0],
+    ],
+  },
+  {
     // T3-02：排序 / 筛选。触发器与状态属性在服务端必须完整输出，筛选面板初态关闭
     //（counts=0 钉住）、服务端模式不改数据（`filtered-row-count` 仍为 4），
     // 否则 hydration 首帧会与客户端差一个面板或差一组行。

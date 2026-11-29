@@ -11,7 +11,7 @@
  */
 import { createSignal, type Accessor } from 'solid-js';
 
-import type { FormInstance, FormRule, FormValidateResult, FormValues } from './types';
+import type { FormInstance, FormResolver, FormRule, FormValidateResult, FormValues } from './types';
 import { runRules } from './validate';
 
 /** 一个已注册字段的内部句柄。值 / 错误 / 规则全部是 getter。 */
@@ -40,6 +40,8 @@ export interface FormEngine extends FormInstance<FormValues> {
   clearFieldInitials(names: readonly string[]): void;
   /** 读取表单初值（含补丁）；Form.List 据此决定初始行数。 */
   getInitial(name: string): unknown;
+  /** 设置 schema 校验器（T5-05）；`<Form resolver>` 在每个渲染期同步一次。 */
+  setResolver(resolver: FormResolver | undefined): void;
 }
 
 /**
@@ -82,6 +84,11 @@ export function createFormEngine(getInitialValues: () => FormValues): FormEngine
   const initialOf = (name: string): unknown =>
     initialPatches.has(name) ? initialPatches.get(name) : getInitialValues()[name];
   const [version, bumpVersion] = createSignal(0);
+  // T5-05：schema 校验器与异步校验状态。resolver 用可变引用而非 signal，
+  // 避免 Form 每次渲染写 signal 触发字段 effect；validateFields 读取时取最新值。
+  let resolver: FormResolver | undefined;
+  const [pending, writePending] = createSignal(false);
+  let validationSeq = 0;
 
   const register = (name: string, rules: () => readonly FormRule[]): FieldEntry => {
     const existing = fields.get(name);
@@ -150,26 +157,52 @@ export function createFormEngine(getInitialValues: () => FormValues): FormEngine
   const validateFields = async (
     names?: readonly string[],
   ): Promise<FormValidateResult<FormValues>> => {
+    // T5-05 新旧校验交错：每次校验领一个序号，只有最新一次有权写回字段错误。
+    // 旧校验 resolve 时发现自己已过期，就把结果标 stale 返回，不碰字段状态。
+    const seq = ++validationSeq;
+    writePending(true);
     const targets = selected(names);
     const values = snapshot();
-    const outcomes = await Promise.all(
-      targets.map(async (entry) => ({
-        entry,
-        message: await runRules(entry.rules(), entry.value(), values),
-      })),
-    );
 
-    const errors: Record<string, string> = {};
-    for (const { entry, message } of outcomes) {
-      entry.setError(message);
-      if (message !== undefined) errors[entry.name] = message;
+    try {
+      const [outcomes, resolverErrors] = await Promise.all([
+        Promise.all(
+          targets.map(async (entry) => ({
+            name: entry.name,
+            message: await runRules(entry.rules(), entry.value(), values),
+          })),
+        ),
+        resolver
+          ? Promise.resolve(resolver(values))
+          : Promise.resolve({} as Record<string, string>),
+      ]);
+
+      const errors: Record<string, string> = {};
+      for (const { name, message } of outcomes) {
+        if (message !== undefined) errors[name] = message;
+      }
+      // 同名字段 resolver 优先；未指定 names 时接受 resolver 对所有已注册字段的错误。
+      const allowed = new Set(targets.map((entry) => entry.name));
+      for (const [name, message] of Object.entries(resolverErrors ?? {})) {
+        if (allowed.has(name)) errors[name] = message;
+      }
+
+      const stale = seq !== validationSeq;
+      if (!stale) {
+        for (const entry of targets) entry.setError(errors[entry.name]);
+      }
+      return {
+        valid: Object.keys(errors).length === 0,
+        values,
+        errors,
+        firstErrorName: targets.find((entry) => errors[entry.name] !== undefined)?.name,
+        stale,
+      };
+    } finally {
+      // 只有最新一次有权清 pending：若旧校验在先、新校验后发，旧校验的 finally
+      // 不能把新校验仍在进行中的状态抹成 false。
+      if (seq === validationSeq) writePending(false);
     }
-    return {
-      valid: Object.keys(errors).length === 0,
-      values,
-      errors,
-      firstErrorName: targets.find((entry) => entry.error() !== undefined)?.name,
-    };
   };
 
   return {
@@ -192,6 +225,10 @@ export function createFormEngine(getInitialValues: () => FormValues): FormEngine
       for (const name of names) initialPatches.delete(name);
     },
     getInitial: initialOf,
+    setResolver: (next) => {
+      resolver = next;
+    },
+    pending,
     getFieldsValue: snapshot,
     getFieldValue: (name) => fields.get(name)?.value(),
     getFieldError: (name) => fields.get(name)?.error(),

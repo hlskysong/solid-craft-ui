@@ -47,6 +47,7 @@ import { /* 导出符号 */ } from 'solid-craft/form';
 | `values` | `V` | — | 校验开始时的全量值快照。 | 是 |
 | `errors` | `Record<string, string>` | — | 失败字段 → 文案。 | 是 |
 | `firstErrorName` | `string` | — | 第一个失败字段名，供错误滚动定位。 | 否 |
+| `stale` | `boolean` | — | 本次校验是否被后续校验取代（T5-05）。新旧交错时旧结果不再写回字段， 调用方应忽略旧 Promise 的 onFinish / onFinishFailed 回调。 | 否 |
 
 ### FormInstance
 
@@ -61,6 +62,7 @@ import { /* 导出符号 */ } from 'solid-craft/form';
 | `setFieldValue` | `(name: string, value: unknown) => void` | — | 单字段写值，不触发校验。 | 是 |
 | `validateFields` | `(names?: readonly string[]) => Promise<FormValidateResult<V>>` | — | 校验全部或指定字段；异步规则会等待完成。 | 是 |
 | `resetFields` | `(names?: readonly string[]) => void` | — | 恢复初值并清空错误；不传 names 时重置全部。 | 是 |
+| `pending` | `() => boolean` | — | 校验是否进行中（T5-05）；resolver / validator 返回 Promise 期间为 true。 | 是 |
 
 ### FormProps
 
@@ -78,6 +80,7 @@ import { /* 导出符号 */ } from 'solid-craft/form';
 | `onFinish` | `(values: FormValues) => void` | — | 校验通过回调。 @default undefined | 否 |
 | `onFinishFailed` | `(errors: Record<string, string>) => void` | — | 校验失败回调，参数是字段名 → 文案。 @default undefined | 否 |
 | `style` | `string` | — | 内联样式（字符串形态），会与 labelWidth 的 CSS 变量合并。 @default undefined | 否 |
+| `resolver` | `FormResolver` | — | schema 校验器；与 `rules` 同时存在时两者错误合并（同名字段 resolver 优先）。 @default undefined | 否 |
 | `children` | `JSX.Element` | — | 字段与提交按钮。 | 否 |
 
 ### FormItemProps
@@ -193,7 +196,21 @@ export interface FormValidateResult<V extends FormValues = FormValues> {
   errors: Record<string, string>;
   /** 第一个失败字段名，供错误滚动定位。 */
   firstErrorName?: string;
+  /**
+   * 本次校验是否被后续校验取代（T5-05）。新旧交错时旧结果不再写回字段，
+   * 调用方应忽略旧 Promise 的 onFinish / onFinishFailed 回调。
+   */
+  stale?: boolean;
 }
+
+/**
+ * schema 校验器（T5-05）。核心只认「传入值快照、返回字段名 → 文案」的函数，
+ * 不认识 Zod / Valibot 的具体类型；两条适配都由此协议收敛，走可选 peer。
+ * 返回 Promise 时按异步校验处理，支持 pending 与新旧校验交错。
+ */
+export type FormResolver<V extends FormValues = FormValues> = (
+  values: V,
+) => Record<string, string> | Promise<Record<string, string>>;
 
 /** 表单实例。由 `useForm()` 创建，可传给 `<Form form>` 在组件树外读写。 */
 export interface FormInstance<V extends FormValues = FormValues> {
@@ -211,6 +228,8 @@ export interface FormInstance<V extends FormValues = FormValues> {
   validateFields: (names?: readonly string[]) => Promise<FormValidateResult<V>>;
   /** 恢复初值并清空错误；不传 names 时重置全部。 */
   resetFields: (names?: readonly string[]) => void;
+  /** 校验是否进行中（T5-05）；resolver / validator 返回 Promise 期间为 true。 */
+  pending: () => boolean;
 }
 
 /**
@@ -249,6 +268,8 @@ export interface FormProps extends Omit<
   onFinishFailed?: (errors: Record<string, string>) => void;
   /** 内联样式（字符串形态），会与 labelWidth 的 CSS 变量合并。 @default undefined */
   style?: string;
+  /** schema 校验器；与 `rules` 同时存在时两者错误合并（同名字段 resolver 优先）。 @default undefined */
+  resolver?: FormResolver;
   /** 字段与提交按钮。 */
   children?: JSX.Element;
 }
@@ -329,6 +350,7 @@ export interface FormListProps {
 - [动态数组字段](../demos/form-list.md)：Form.List 用稳定 key 管理行，增删与重排不串行；提交快照自动组装成数组。（源文件 `packages/core/src/components/form/demos/list.tsx`）
 - [字段保留与错误路径](../demos/form-preserve.md)：preserve=false 的字段卸载即清值；错误经 aria-invalid 与 role=alert 可测。（源文件 `packages/core/src/components/form/demos/preserve.tsx`）
 - [真实表单页（新增 / 编辑）](../demos/form-real-form.md)：八字段覆盖 Input / Textarea / InputNumber / Checkbox / Radio / Switch / Select 七类控件，共用一条 useForm 实例；可载入既有记录编辑、切回新增、提交校验并回显全量快照。（源文件 `packages/core/src/components/form/demos/real-form.tsx`）
+- [schema 校验](../demos/form-resolver.md)：Zod 与 Valibot 两条适配走可选依赖；异步校验期间表单标记挂起，后发结果覆盖先发。（源文件 `packages/core/src/components/form/demos/resolver.tsx`）
 - [校验规则](../demos/form-validation.md)：必填、长度、正则、类型与自定义规则按数组顺序执行，失败时展示错误并回显结果。（源文件 `packages/core/src/components/form/demos/validation.tsx`）
 
 ## 相关规范

@@ -1758,6 +1758,13 @@
   },
   {
     "type": "demo",
+    "title": "Form 表单 · schema 校验",
+    "description": "Zod 与 Valibot 两条适配走可选依赖；异步校验期间表单标记挂起，后发结果覆盖先发。",
+    "keywords": "form resolver",
+    "href": "/components/form/resolver"
+  },
+  {
+    "type": "demo",
     "title": "Form 表单 · 校验规则",
     "description": "必填、长度、正则、类型与自定义规则按数组顺序执行，失败时展示错误并回显结果。",
     "keywords": "form validation",
@@ -1842,6 +1849,13 @@
   },
   {
     "type": "api",
+    "title": "FormValidateResult.stale",
+    "description": "本次校验是否被后续校验取代（T5-05）。新旧交错时旧结果不再写回字段， 调用方应忽略旧 Promise 的 onFinish / onFinishFailed 回调。",
+    "keywords": "form boolean",
+    "href": "/components/form#api-stale"
+  },
+  {
+    "type": "api",
     "title": "FormInstance.getFieldsValue",
     "description": "全量值快照。",
     "keywords": "form () => V",
@@ -1888,6 +1902,13 @@
     "description": "恢复初值并清空错误；不传 names 时重置全部。",
     "keywords": "form (names?: readonly string[]) => void",
     "href": "/components/form#api-resetFields"
+  },
+  {
+    "type": "api",
+    "title": "FormInstance.pending",
+    "description": "校验是否进行中（T5-05）；resolver / validator 返回 Promise 期间为 true。",
+    "keywords": "form () => boolean",
+    "href": "/components/form#api-pending"
   },
   {
     "type": "api",
@@ -1958,6 +1979,13 @@
     "description": "内联样式（字符串形态），会与 labelWidth 的 CSS 变量合并。 @default undefined",
     "keywords": "form string",
     "href": "/components/form#api-style"
+  },
+  {
+    "type": "api",
+    "title": "FormProps.resolver",
+    "description": "schema 校验器；与 `rules` 同时存在时两者错误合并（同名字段 resolver 优先）。 @default undefined",
+    "keywords": "form FormResolver",
+    "href": "/components/form#api-resolver"
   },
   {
     "type": "api",

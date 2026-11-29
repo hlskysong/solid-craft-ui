@@ -41,6 +41,7 @@ const FORM_PROPS = [
   'aria-label',
   'onFinish',
   'onFinishFailed',
+  'resolver',
   'style',
   'class',
   'children',
@@ -85,11 +86,18 @@ function FormRoot(props: FormProps): JSX.Element {
     return parts.length > 0 ? parts.join(';') : undefined;
   };
 
+  // T5-05：resolver 走可变引用同步，不在渲染期写 signal（避免触发字段 effect 重跑）。
+  // 提交前同步一次，保证 `<Form resolver={fn}>` 与 useForm 外部实例都能拿到最新函数。
+  engine().setResolver(local.resolver);
+
   const onSubmit = async (event: SubmitEvent): Promise<void> => {
     event.preventDefault();
     // 原生 Event.currentTarget 在 await 之后会被清空，先接住再进异步校验。
     const formElement = event.currentTarget as HTMLFormElement | null;
+    engine().setResolver(local.resolver);
     const result = await engine().validateFields();
+    // 被后续校验取代时旧 Promise 不再触发回调，避免慢 resolver 覆盖快的结果。
+    if (result.stale) return;
     if (result.valid) {
       local.onFinish?.(result.values);
       return;
@@ -106,6 +114,8 @@ function FormRoot(props: FormProps): JSX.Element {
       data-scui-role="form"
       data-scui-layout={layout()}
       data-scui-disabled={disabled() ? '' : undefined}
+      // T5-05：异步校验期间为 true（同步校验同 tick 内 true→false，SSR 首帧恒 false）。
+      data-scui-pending={engine().pending() ? 'true' : 'false'}
       // 不给默认名称：`<form>` 只有在**有可访问名称**时才暴露成 landmark，而
       // 「每个表单都叫『表单』」在同一页出现两个以上表单时会直接踩 axe 的
       // `landmark-unique`（同名 landmark 无法区分）。T2-13 扩面把 form/layout 的
@@ -121,6 +131,7 @@ function FormRoot(props: FormProps): JSX.Element {
           labelWidth: () => local.labelWidth,
           colon,
           requiredMark,
+          pending: engine().pending,
         }}
       >
         {local.children}

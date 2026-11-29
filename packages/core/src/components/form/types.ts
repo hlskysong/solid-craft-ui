@@ -59,7 +59,21 @@ export interface FormValidateResult<V extends FormValues = FormValues> {
   errors: Record<string, string>;
   /** 第一个失败字段名，供错误滚动定位。 */
   firstErrorName?: string;
+  /**
+   * 本次校验是否被后续校验取代（T5-05）。新旧交错时旧结果不再写回字段，
+   * 调用方应忽略旧 Promise 的 onFinish / onFinishFailed 回调。
+   */
+  stale?: boolean;
 }
+
+/**
+ * schema 校验器（T5-05）。核心只认「传入值快照、返回字段名 → 文案」的函数，
+ * 不认识 Zod / Valibot 的具体类型；两条适配都由此协议收敛，走可选 peer。
+ * 返回 Promise 时按异步校验处理，支持 pending 与新旧校验交错。
+ */
+export type FormResolver<V extends FormValues = FormValues> = (
+  values: V,
+) => Record<string, string> | Promise<Record<string, string>>;
 
 /** 表单实例。由 `useForm()` 创建，可传给 `<Form form>` 在组件树外读写。 */
 export interface FormInstance<V extends FormValues = FormValues> {
@@ -77,6 +91,8 @@ export interface FormInstance<V extends FormValues = FormValues> {
   validateFields: (names?: readonly string[]) => Promise<FormValidateResult<V>>;
   /** 恢复初值并清空错误；不传 names 时重置全部。 */
   resetFields: (names?: readonly string[]) => void;
+  /** 校验是否进行中（T5-05）；resolver / validator 返回 Promise 期间为 true。 */
+  pending: () => boolean;
 }
 
 /**
@@ -115,6 +131,8 @@ export interface FormProps extends Omit<
   onFinishFailed?: (errors: Record<string, string>) => void;
   /** 内联样式（字符串形态），会与 labelWidth 的 CSS 变量合并。 @default undefined */
   style?: string;
+  /** schema 校验器；与 `rules` 同时存在时两者错误合并（同名字段 resolver 优先）。 @default undefined */
+  resolver?: FormResolver;
   /** 字段与提交按钮。 */
   children?: JSX.Element;
 }

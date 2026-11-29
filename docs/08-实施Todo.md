@@ -11,8 +11,8 @@
 | --- | --- |
 | 当前目标 | **M3 的 T3-01~T3-14 共 14 项已全部完成并闭合（§30.35~§30.48），M3 Exit 检查通过，M3 里程碑以散文记录闭合、§4 简表 M3 行沿用既有口径保持未勾；M4 已开工：T4-01「CI 视觉门禁受控容差 + 浮层排版结构断言」闭合（§30.50），后续 T4-02 起继续按 `docs/05` Phase 4 拆解（需 Aming 逐次授权）**。分支策略仍为 `dev` 日常开发 / `main` 仅发版合并（§30.34）；M1 于 2026-11-11 闭合（§30.11）、M2 于 2026-11-12 闭合（§30.31）。每项完成后回读文件 + 跑对应验收 + 在落地记录点名，才可勾 `[x]` |
 | 不可变约束 | `docs/01~07` 冻结（SHA256 基线）、AGENTS.md 16 条硬约束、正式名单点定义 `scripts/scope.mjs`（不得第二套硬编码）、**D-10 齐备 ≠ 授权 publish；真实发布须 Aming 逐次授权**、**CI 用量红线：每次 push 只跑 1 个 job，跨架构矩阵按 `workflow_dispatch` 派发（§30.17，判据 `check:ci` 第 4 条）**、`pnpm verify` 全链 RC=0、**方案 C 已由 Aming 授权并签字闭合（§30.10 / §30.11）：四个 Spike 按可行性实证补勾、T0-03 由 Aming 主持评审、T0-04 依赖列仍「全部 Spike」（重定义依赖列的方案 B 始终未授权）；例外 0/0 且只减不增；Table 的 client-only 仅指增强层，SSR 静态骨架与 SSR-safe 约束不放宽** |
-| 当前任务 ID | **T5-05（Phase 5 第五项，§30.70）**；T5-04 已闭合（§30.75；Form.List 增删重排 / dependencies 联动 / shouldUpdate 条件渲染 / preserve 语义 + 3 Demo / 6 基线 + SSR 入口 T5-04 + 6 单测 / 3 浏览器用例全绿，零新增依赖）；T5-03 已闭合（§30.74；可编辑单元格 / 列设置 + 2 Demo / 4 基线 + SSR 入口 T5-03 + 315 用例全绿，21.65 kB / 35 KB）；T5-02 已闭合（§30.73；固定列 / 展开行 / 树形数据 + 3 Demo / 6 基线 + SSR 入口 T5-02 + 308 用例全绿，18.82 kB / 35 KB）；T5-01 已闭合（§30.72；1 万行 60.12 fps / p95 18.2 ms + Virtual 预算 16.65 kB / 35 KB 转正 + 3 Demo / 6 基线）；T4-05（已闭合，§30.69；`0.1.0` 三包发布 + 合并 main 于 2026-11-24 完成，M4 全部任务闭合）；T4-18（已闭合，§30.68；图标全量进包 2024 实体 / 2317 名字 + /icons 列表搜索页）；T4-17 已闭合（§30.67）；T4-16 已闭合（§30.66，Tag 对齐 TDesign 四形态 + 配色，R1 保持 color/variant 分语义）；T4-15 已闭合（§30.65）；T4-14 已闭合（§30.64）；T4-13 已闭合（§30.63）；T4-12 已闭合（§30.62）；T4-11 已闭合（§30.61）；T4-10 已闭合（§30.60）；T4-09 已闭合（§30.59）；T4-08 已闭合（§30.57）；M4 技术面已全部达标：A11y（108 条 axe + 10 条键盘 + 构建期对比度）/ 双构建（32/32 子路径有 `solid` 产物）/ SolidStart SSR（`smoke:ssr` + `smoke:start-real` 均 0 warning）/ 包质量（size 4 条 / publint / attw / 三端消费 / tarball 全绿）/ 视觉基线 216 张全 light-ltr-default / 31 组件有 API 表 / `pnpm verify` RC=0；33 个 P0 组件全部实现（`InputNumber` 在 `input`、`Message` 在 `app` 子路径）。**T4-07 reset 自动注入 `styles.css` 已按 Aming 裁决落地（§30.56）；T4-06 试点接入（Vite 版 Ant Design Pro 模板）+ 四项组件库缺口修复已按 Aming 裁决落地（§30.55）；T4-02 Token 已闭合（§30.54）；T4-05 `0.1.0` 发布与合并 main 已于 2026-11-24 完成（§30.69）。** T4-01（§30.50）M3 十四项 T3-01「Table 引擎基座」/ T3-02「排序筛选」/ T3-03「行选择」/ T3-04「`Pagination`」/ T3-05「`Empty` / `Skeleton` / `Spin`」/ T3-06「Table 分页接入 + 空 / 加载态」/ T3-07「`Modal`」/ T3-08「`Drawer`」/ T3-09「`Alert` / `Tooltip` / `Popconfirm`」/ T3-10「`Card` / `Tag`」/ T3-11「`Tabs` / `Descriptions`」/ T3-12「CRUD 列表页组合 Demo」/ T3-13「`Upload`」/ T3-14「体积预算 + M3 Exit 检查」全部完成并闭合（§30.35 / §30.36 / §30.37 / §30.38 / §30.39 / §30.40 / §30.41 / §30.42 / §30.43 / §30.44 / §30.45 / §30.46 / §30.47 / §30.48，evidence `30.35`~`30.48`）；此前 T2-01~T2-13 全部收口（§30.31）、M1 38/38 旧任务全勾（§30.11）；T0-03 评审结论签字在 `packages/core/spikes/api-draft/REVIEW.md` 第 9 节；`dev` 已是 GitHub 默认分支（§30.34 第九节）；T3-01+T3-02 `f782eee`、T3-03 `1f67c23`、T3-04 `830c9bb`、T3-05 `61b9200`、T3-06 `7ac1d6f`、T3-07 `73b4814`、T3-08 `6f67d45`、T3-09 `610fff8`、T3-10 `1be8999`、T3-11 `82c5d28`、T3-12 `7065520`、T3-13 `a636b2f`（12 个提交**均已推送**）；T3-14 提交 `79c9e86`（已推送）；**T4-01 提交 `889f9b5`（已推送，CI run `43779464830` completed / success，实证见 §30.50 第十二节）** |
-| 下一步 | **M4 已闭合（T4-05 `0.1.0` 三包发布 + 合并 main 完成，§30.69）；2026-11-28 Aming 裁决按 docs/05 Phase 5 一次性拆 M5 的 T5-01~14（§30.70），T5-01 已闭合（§30.72）、T5-02 已闭合（§30.73）、T5-03 已闭合（§30.74）、T5-04 已闭合（§30.75），T5-05~14 共 10 项 `[ ]` 待逐个开工；M6（Phase 6 / `1.0.0`）仍在后续；T4-18 图标全量 + /icons 搜索页已落地（§30.68，2024 实体 / 2317 名字 + 预算 5/6）；T4-17 图标包已落地（§30.67，精选集生成 + 预算 5/6）；试点接入已由 T4-06 完成（§30.55）。T4-02 Token 缺口已按 Aming 三项裁决补齐 —— 字重按 03 §4 拆成 400/500/600 三档（新增 `semibold`，5 个标题类组件改名）、`bg-subtle` 定 `#f5f5f5`/`#262626`、动效补 base 150ms / slow 200ms，并顺手清掉同批 8 个无源变量；`check:ci` 新增「变量有源」判据（0 无源），视觉基线 221 项 0 漂移（§30.54）；T4-07 reset 自动注入 `styles.css` 已按 Aming 裁决落地 —— 归一化进入主入口且排在 token 前，`check:styles` 产物层判据守住，宿主手写 reset 不再需要（§30.56）。** 另：T4-03 README 数字精修、T4-04 Exit 技术面复核已闭合（§30.53）；T4-01 已提交并推送（`889f9b5`），CI run `43779464830` completed / success，容差在 runner 环境成立（§30.50 第十二节）。**另：CI 夜间全量 `44045841394` 的 docs 路由超时已修复（§30.51）——固定路由 / 设计页各 1 条、组件路由 32 页拆 3 批（12/12/8）、独立 Demo 32 页拆 3 批、所有 `page.goto` 统一带 10s 单页超时，docs 用例 8→14 条；本地实测与 `pnpm verify` 均全绿，但「夜间全量转绿」须 push 触发新 run 见证（单独授权项，未 push 前不宣称已绿）。** **另：push run `44116541822`（`88626dd`）的 Upload 取消用例超时已修复（§30.52）——根因是 `patch()` 每 tick 产新对象、`<For>` 按引用 diff 导致整行 `<li>` 每 120ms 重建（探针实测 1.2s 内重建 6 次 → 修复后 0 次），已把行渲染换成 `Index` 并补「进度推进不重建列表行」单测 + `check:ci` 契约；负向 5/5。** 开工前先读本节锚点。M3 里程碑只做散文记录、勾选只发生在 §4.2（§30.48 第三节）；`Table + Virtual ≤ 35 KB` 与「单个图标 ≤ 1 KB」两条预算在 Virtual（Phase 5）/ 图标包真正落地后再实跑校准，本轮 15.34 kB 只证明 Table 基础链路的上界（§30.48 第二节）。门禁仍是「`dev` 增量 / `main`·tag·手动·夜间全量」互补双层（§30.34）；每项完成后回读文件 + 跑对应验收 + 在落地记录点名，才可勾 `[x]`。**另：2026-11-23 Aming 直派「文档站 UI 美化（仿 antd / TDesign）」已落地（apps/docs 局部改动，非 T 序列任务、不勾任务行）：固定顶栏 + 侧栏/内容区独立滚动、组件按 category 分组折叠导航、首页 Hero/特性/分组卡片、搜索 ⌘K + 键盘导航、chrome 随 `--scui-*` Token 明暗切换（main.tsx 引入 tokens 暗色产物，未新增依赖）、窄屏抽屉导航、文档 dir 随方向设置真实镜像；验收：`test:docs` 15/15（axe 0 违规）、`test:visual` 227/227 零漂移、docs typecheck / biome / oxlint / prettier RC=0、`check:docs` 147 一致 / `check:llms` 163 一致。**同日追修：chrome 焦点环 / 页面排版规则越界进组件库子树（`:where` 零特异性被压过，Input 焦点叠出三层边框）——全部加 `:not(:where(.scui- *, [class*='scui-']))` 零特异性隔离守卫，Demo 在文档页内与 standalone 渲染重新同源；探针实证内层控件恢复 `outline: none`，`test:docs` 复跑 15/15。** |
+| 当前任务 ID | **T5-06（Phase 5 第六项，§30.70）**；T5-05 已闭合（§30.76；Zod / Valibot 两条适配 + 异步挂起 / 新旧校验交错取消 + 错误回填 `aria-invalid` + 1 Demo / 2 基线 + SSR 入口 T5-05 + 8 单测 / 1 浏览器用例全绿，可选 peer 不进体积预算）；T5-04 已闭合（§30.75；Form.List 增删重排 / dependencies 联动 / shouldUpdate 条件渲染 / preserve 语义 + 3 Demo / 6 基线 + SSR 入口 T5-04 + 6 单测 / 3 浏览器用例全绿，零新增依赖）；T5-03 已闭合（§30.74；可编辑单元格 / 列设置 + 2 Demo / 4 基线 + SSR 入口 T5-03 + 315 用例全绿，21.65 kB / 35 KB）；T5-02 已闭合（§30.73；固定列 / 展开行 / 树形数据 + 3 Demo / 6 基线 + SSR 入口 T5-02 + 308 用例全绿，18.82 kB / 35 KB）；T5-01 已闭合（§30.72；1 万行 60.12 fps / p95 18.2 ms + Virtual 预算 16.65 kB / 35 KB 转正 + 3 Demo / 6 基线）；T4-05（已闭合，§30.69；`0.1.0` 三包发布 + 合并 main 于 2026-11-24 完成，M4 全部任务闭合）；T4-18（已闭合，§30.68；图标全量进包 2024 实体 / 2317 名字 + /icons 列表搜索页）；T4-17 已闭合（§30.67）；T4-16 已闭合（§30.66，Tag 对齐 TDesign 四形态 + 配色，R1 保持 color/variant 分语义）；T4-15 已闭合（§30.65）；T4-14 已闭合（§30.64）；T4-13 已闭合（§30.63）；T4-12 已闭合（§30.62）；T4-11 已闭合（§30.61）；T4-10 已闭合（§30.60）；T4-09 已闭合（§30.59）；T4-08 已闭合（§30.57）；M4 技术面已全部达标：A11y（108 条 axe + 10 条键盘 + 构建期对比度）/ 双构建（32/32 子路径有 `solid` 产物）/ SolidStart SSR（`smoke:ssr` + `smoke:start-real` 均 0 warning）/ 包质量（size 4 条 / publint / attw / 三端消费 / tarball 全绿）/ 视觉基线 216 张全 light-ltr-default / 31 组件有 API 表 / `pnpm verify` RC=0；33 个 P0 组件全部实现（`InputNumber` 在 `input`、`Message` 在 `app` 子路径）。**T4-07 reset 自动注入 `styles.css` 已按 Aming 裁决落地（§30.56）；T4-06 试点接入（Vite 版 Ant Design Pro 模板）+ 四项组件库缺口修复已按 Aming 裁决落地（§30.55）；T4-02 Token 已闭合（§30.54）；T4-05 `0.1.0` 发布与合并 main 已于 2026-11-24 完成（§30.69）。** T4-01（§30.50）M3 十四项 T3-01「Table 引擎基座」/ T3-02「排序筛选」/ T3-03「行选择」/ T3-04「`Pagination`」/ T3-05「`Empty` / `Skeleton` / `Spin`」/ T3-06「Table 分页接入 + 空 / 加载态」/ T3-07「`Modal`」/ T3-08「`Drawer`」/ T3-09「`Alert` / `Tooltip` / `Popconfirm`」/ T3-10「`Card` / `Tag`」/ T3-11「`Tabs` / `Descriptions`」/ T3-12「CRUD 列表页组合 Demo」/ T3-13「`Upload`」/ T3-14「体积预算 + M3 Exit 检查」全部完成并闭合（§30.35 / §30.36 / §30.37 / §30.38 / §30.39 / §30.40 / §30.41 / §30.42 / §30.43 / §30.44 / §30.45 / §30.46 / §30.47 / §30.48，evidence `30.35`~`30.48`）；此前 T2-01~T2-13 全部收口（§30.31）、M1 38/38 旧任务全勾（§30.11）；T0-03 评审结论签字在 `packages/core/spikes/api-draft/REVIEW.md` 第 9 节；`dev` 已是 GitHub 默认分支（§30.34 第九节）；T3-01+T3-02 `f782eee`、T3-03 `1f67c23`、T3-04 `830c9bb`、T3-05 `61b9200`、T3-06 `7ac1d6f`、T3-07 `73b4814`、T3-08 `6f67d45`、T3-09 `610fff8`、T3-10 `1be8999`、T3-11 `82c5d28`、T3-12 `7065520`、T3-13 `a636b2f`（12 个提交**均已推送**）；T3-14 提交 `79c9e86`（已推送）；**T4-01 提交 `889f9b5`（已推送，CI run `43779464830` completed / success，实证见 §30.50 第十二节）** |
+| 下一步 | **M4 已闭合（T4-05 `0.1.0` 三包发布 + 合并 main 完成，§30.69）；2026-11-28 Aming 裁决按 docs/05 Phase 5 一次性拆 M5 的 T5-01~14（§30.70），T5-01 已闭合（§30.72）、T5-02 已闭合（§30.73）、T5-03 已闭合（§30.74）、T5-04 已闭合（§30.75）、T5-05 已闭合（§30.76），T5-06~14 共 9 项 `[ ]` 待逐个开工；M6（Phase 6 / `1.0.0`）仍在后续；T4-18 图标全量 + /icons 搜索页已落地（§30.68，2024 实体 / 2317 名字 + 预算 5/6）；T4-17 图标包已落地（§30.67，精选集生成 + 预算 5/6）；试点接入已由 T4-06 完成（§30.55）。T4-02 Token 缺口已按 Aming 三项裁决补齐 —— 字重按 03 §4 拆成 400/500/600 三档（新增 `semibold`，5 个标题类组件改名）、`bg-subtle` 定 `#f5f5f5`/`#262626`、动效补 base 150ms / slow 200ms，并顺手清掉同批 8 个无源变量；`check:ci` 新增「变量有源」判据（0 无源），视觉基线 221 项 0 漂移（§30.54）；T4-07 reset 自动注入 `styles.css` 已按 Aming 裁决落地 —— 归一化进入主入口且排在 token 前，`check:styles` 产物层判据守住，宿主手写 reset 不再需要（§30.56）。** 另：T4-03 README 数字精修、T4-04 Exit 技术面复核已闭合（§30.53）；T4-01 已提交并推送（`889f9b5`），CI run `43779464830` completed / success，容差在 runner 环境成立（§30.50 第十二节）。**另：CI 夜间全量 `44045841394` 的 docs 路由超时已修复（§30.51）——固定路由 / 设计页各 1 条、组件路由 32 页拆 3 批（12/12/8）、独立 Demo 32 页拆 3 批、所有 `page.goto` 统一带 10s 单页超时，docs 用例 8→14 条；本地实测与 `pnpm verify` 均全绿，但「夜间全量转绿」须 push 触发新 run 见证（单独授权项，未 push 前不宣称已绿）。** **另：push run `44116541822`（`88626dd`）的 Upload 取消用例超时已修复（§30.52）——根因是 `patch()` 每 tick 产新对象、`<For>` 按引用 diff 导致整行 `<li>` 每 120ms 重建（探针实测 1.2s 内重建 6 次 → 修复后 0 次），已把行渲染换成 `Index` 并补「进度推进不重建列表行」单测 + `check:ci` 契约；负向 5/5。** 开工前先读本节锚点。M3 里程碑只做散文记录、勾选只发生在 §4.2（§30.48 第三节）；`Table + Virtual ≤ 35 KB` 与「单个图标 ≤ 1 KB」两条预算在 Virtual（Phase 5）/ 图标包真正落地后再实跑校准，本轮 15.34 kB 只证明 Table 基础链路的上界（§30.48 第二节）。门禁仍是「`dev` 增量 / `main`·tag·手动·夜间全量」互补双层（§30.34）；每项完成后回读文件 + 跑对应验收 + 在落地记录点名，才可勾 `[x]`。**另：2026-11-23 Aming 直派「文档站 UI 美化（仿 antd / TDesign）」已落地（apps/docs 局部改动，非 T 序列任务、不勾任务行）：固定顶栏 + 侧栏/内容区独立滚动、组件按 category 分组折叠导航、首页 Hero/特性/分组卡片、搜索 ⌘K + 键盘导航、chrome 随 `--scui-*` Token 明暗切换（main.tsx 引入 tokens 暗色产物，未新增依赖）、窄屏抽屉导航、文档 dir 随方向设置真实镜像；验收：`test:docs` 15/15（axe 0 违规）、`test:visual` 227/227 零漂移、docs typecheck / biome / oxlint / prettier RC=0、`check:docs` 147 一致 / `check:llms` 163 一致。**同日追修：chrome 焦点环 / 页面排版规则越界进组件库子树（`:where` 零特异性被压过，Input 焦点叠出三层边框）——全部加 `:not(:where(.scui- *, [class*='scui-']))` 零特异性隔离守卫，Demo 在文档页内与 standalone 渲染重新同源；探针实证内层控件恢复 `outline: none`，`test:docs` 复跑 15/15。** |
 | 未答决策 | ~~首次发版合并 `dev` → `main` 的时机~~（2026-11-24 已由 Aming 授权执行，§30.69）；D-02 人数与上线时间、D-05 Q9–Q15、npm 侧 trusted publisher 配置与首包发布时机、包名归属（待首包发布锁定）；**已关闭**：`@tanstack/solid-virtual` 引入裁决（§30.71，2026-11-28 Aming 明确指令，已作为 core 正式依赖落地）、T0-03 API 草案评审（§30.11）、M1 范围收窄、S-03 / S-09 验收重定义、D-04 平台包镜像语义、CI 平台真实 runner 三架构复验（§30.8）、CI Full gate 首次全绿复验、C03 倒改 `pass`、T2 范围裁决（Upload 后移 M3）、`dev` 是否设为 GitHub 默认分支（2026-11-13 已设为 `dev`，§30.34 第九节） |
 
 ---
@@ -193,7 +193,7 @@
 | T5-02 | **Table 固定列 / 展开行 / 树形数据**：虚拟滚动之后的 Table 高级能力 | T5-01 | 技术负责人 | 固定列横向滚动保持可见且层级正确（z 分层 + 阴影，真实 `scrollLeft` E2E 实测）；展开行受控 / 非受控（与行选择同构优先级，键盘 Enter 可达）；树形数据 `children` 逐层展开、`data-scui-tree-level` + 缩进可达；3 个 Demo 并入 table 目录（117 Demo / 234 基线）；SSR 入口 T5-02 9 markers / 6 counts；308 浏览器用例 + axe 0。 | [x] |
 | T5-03 | **Table 可编辑单元格 / 列设置**：docs/04 §5.4 列为 v1.0 | T5-02 | 技术负责人 | 编辑态触发 / 保存 / 取消受控链路（草稿与开关收在引擎，`onSave` 返回 false 保留编辑态）；列设置显隐与顺序受控 + 回调保存；`renderEdit` 组合 `Form.Item` 校验（空值拦截，E2E 实证）；2 个 Demo / 4 基线；SSR 入口 T5-03 4 markers / 5 counts；315 浏览器用例 + axe 0；零新增依赖。 | [x] |
 | T5-04 | **Form.List / dependencies / shouldUpdate**：动态表单与联动 | T4-18 | 工程师 A | 数组字段增删 / 重排、字段级联动与条件渲染实测；`preserve` 语义与错误路径可测；3 Demo（list / dependencies / preserve）+ 6 基线；`Form.Item` 值桥复用既有链路，零新增依赖；SSR 入口 T5-04（8 markers / 5 counts）在册；6 条新增单测 + 3 条浏览器用例全绿；见 §30.75。 | [x] |
-| T5-05 | **Zod / Valibot resolver + 异步校验**：表单 schema 校验接入 | T5-04 | 工程师 A | Zod 与 Valibot 两条 resolver 各自实测通过；异步校验 pending / 竞态取消；错误回填到字段 `aria-invalid`；≥1 Demo；resolver 走可选 peer，不进核心包体积预算。 | [ ] |
+| T5-05 | **Zod / Valibot resolver + 异步校验**：表单 schema 校验接入 | T5-04 | 工程师 A | Zod 与 Valibot 两条 resolver 各自实测通过；异步校验 pending / 竞态取消；错误回填到字段 `aria-invalid`；1 Demo / 2 基线；resolver 走可选 peer，不进核心包体积预算。 | [x] |
 | T5-06 | **Tree（XL）：展开 / 勾选 / 异步 / 虚拟滚动 / 拖拽**：Phase 5 最大单组件，docs/05 第 18 周启动、20 周收尾 | T5-01 | 工程师 B | 五能力逐项实测；键盘导航与 ARIA 树语义 axe 0；虚拟滚动复用 T5-01 原语；≥3 Demo + 基线 + SSR 入口；拖拽不引入重型依赖（先裁方案）。 | [ ] |
 | T5-07 | **Cascader + TreeSelect**：级联与树选择，docs/04 P1 | T5-06 | 工程师 B | 级联搜索 / 异步加载、TreeSelect 多选与回显实测；复用 Tree 与 Select 原语，组件层零重复实现；各 ≥3 Demo + 基线 + SSR 入口；axe 0。 | [ ] |
 | T5-08 | **Slider + Rate**：docs/04 P1（单值 / 范围 / 刻度 / 输入、半星 / 只读 / 清除） | T4-18 | 工程师 C | 单值 / 范围 / 刻度 / 键盘步进实测；Rate 半星与清除；各 ≥3 Demo + 基线 + SSR 入口；axe 0；复用既有 token，无新变量。 | [ ] |
@@ -5438,7 +5438,7 @@ Aming 授权「继续」后按 §4.2 收口：**M3 的 T3-01~T3-14 共 14 项全
    llms 159 个站点文件 + 3 个包内副本，36 个 exports 子路径 100% 覆盖、0 死链、0 孤儿页。
 4. **M3 里程碑散文记录**：见第三节；§4 简表 M3 行保持未勾，勾选只发生在 §4.2 任务行。
 
-机器锚点：T3-14 实算 Table 链路 **21.65 kB** / 35 KB；判据 11 扩面后 **33 组件 / 122 Demo / 244 基线**（T5-01~04 闭合后含 virtual 目录、3 个虚拟滚动 Demo、3 个高级能力 Demo、2 个编辑 / 列设置 Demo 与 3 个表单高级 Demo，§30.72 / §30.73 / §30.74 / §30.75）
+机器锚点：T3-14 实算 Table 链路 **21.65 kB** / 35 KB；判据 11 扩面后 **33 组件 / 123 Demo / 246 基线**（T5-01~05 闭合后含 virtual 目录、3 个虚拟滚动 Demo、3 个高级能力 Demo、2 个编辑 / 列设置 Demo、3 个表单高级 Demo 与 1 个 schema 适配 Demo，§30.72 / §30.73 / §30.74 / §30.75 / §30.76）
 
 #### 二、体积预算实跑（口径与数值）
 
@@ -7260,4 +7260,53 @@ dot 比旧值大 1px（7→8、9→10），相对外圈比例仍约一半，视�
 #### 五、治理回写
 - §4.2 T5-04 行 `[x]`；§30.48 机器锚点 Demo / 基线同步到 122 / 244；顶部锚点推进到 T5-05。
 - `todo-governance.json` evidence `T5-04 → 30.75`；goals 基线因受保护的 `todo-governance.json` 改动重校。
+- §4 简表 M5 保持 `[ ]`（里程碑勾选只发生在 §4.2）。
+
+### 30.76 T5-05 Zod / Valibot resolver 与异步校验落地与验收（2026-11-29）
+
+**裁决**：核心只认「值快照 → 字段名 → 文案」的 `FormResolver` 协议，两条适配走可选 peer，
+不静态 import Zod / Valibot，也不在公共 `.d.ts` 引用它们的类型 —— 换库不改核心，
+体积与类型边界都不被第三方绑定。Zod 用 schema 自带的 `safeParseAsync` / `safeParse`；
+Valibot 的 `safeParse(schema, value)` 是独立函数，由调用方注入。两家的问题路径形态不同
+（裸段 vs `{ key }` 对象段），统一收窄成 `path.join('.')`，与 `Form.Item name` /
+`Form.List` 的 `members.row-0.name` 命名对齐。
+
+#### 一、实现
+
+| 文件 | 变化 |
+| --- | --- |
+| `form/types.ts` | 新增 `FormResolver`；`FormValidateResult.stale`；`FormInstance.pending`；`FormProps.resolver` |
+| `form/form-instance.ts` | 引擎接 resolver（可变引用，渲染期不写 signal）；校验序号实现新旧交错取消；`pending()` 信号只在最新校验结束时清 |
+| `form/Form.tsx` | `resolver` prop 同步到引擎；提交忽略 stale 结果；`<form>` 输出 `data-scui-pending` 两态 |
+| `form/resolvers.ts` | 新增 `zodResolver` / `valibotResolver`；鸭子类型收窄结果，零第三方 import |
+| `form/Form.tsx` / `form-context.ts` | 上下文下发 `pending` accessor |
+| `form/index.ts` / `src/index.ts` | barrel 导出两条 resolver 与 `FormResolver` 类型 |
+| `packages/core/package.json` | zod / valibot 进可选 peer（`peerDependenciesMeta.optional`），不进 `dependencies` |
+| `form/demos/resolver.tsx` | 新增 1 个 Demo，两条适配各一张表单 |
+| `form/FormResolver.test.tsx` | 新增 8 条单测 |
+| `form/__tests__/ssr-resolver.tsx` | 新增 SSR 入口，骨架零错误 / pending=false |
+
+#### 二、验收
+
+| 项 | 结果 | 证据 |
+| --- | --- | --- |
+| 两条适配 | Zod / Valibot 各自错误按字段路径回填，`aria-invalid=true` | `FormResolver.test.tsx` + 浏览器用例 |
+| 异步挂起 | 异步 resolver 期间 `data-scui-pending=true`，完成后回 false | 单测 `waitFor` |
+| 交错取消 | 旧校验返回标 `stale=true`，不写回字段、不触发回调 | 单测 2 条 |
+| 错误合并 | 字段规则与 resolver 合并，同名字段 resolver 优先 | 单测 |
+| 类型 / lint | `tsc --noEmit` RC=0；oxlint 0 error；Prettier 全绿 | `pnpm typecheck` / `pnpm lint` |
+| SSR | 41 入口双渲一致，T5-05 6 markers / 4 counts | `node spikes/shared/ssr-smoke.mjs` |
+| 字集 | 零新增（「竞 / 映射 / 冲突」均改为在册词） | `check-ci` 字集门禁 |
+| 体积 | Form 链路 20.23 kB / 25 KB，可选 peer 不进预算 | `pnpm size` |
+| 依赖 | zod / valibot 仅根 devDependency + core 可选 peer，不进 core `dependencies` | `git diff` |
+
+#### 三、踩坑（本轮实修）
+1. Zod / Valibot 泛型签名与手写接口不兼容：改为 `unknown` 结果 + 内部收窄，Valibot 用泛型 `S` 透传 schema 类型。
+2. Valibot 的问题路径是 `{ key }` 对象段而非裸段：`issuesOf` 同时认两种形态。
+3. 注释里的「竞 / 映射 / 冲突」被 API 生成物带进字集：全部改成在册词（「交错 / 转成」），避免重生成 246 张基线。
+4. 新旧校验交错时旧校验的 `finally` 会把新校验的 pending 抹成 false：用 `seq === validationSeq` 双闸门，只有最新校验有权清 pending。
+
+#### 四、治理回写
+- §4.2 T5-05 行 `[x]`；§30.48 机器锚点 Demo / 基线同步到 123 / 246；顶部锚点推进到 T5-06。
+- `todo-governance.json` evidence `T5-05 → 30.76`；goals 基线因受保护的 `todo-governance.json` 改动重校。
 - §4 简表 M5 保持 `[ ]`（里程碑勾选只发生在 §4.2）。

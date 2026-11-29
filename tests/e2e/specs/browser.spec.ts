@@ -2065,4 +2065,38 @@ test.describe('T3-13 Upload：上传 / 删除 / 取消 / 重试 / 表单接入',
     await page.getByTestId('preserve-submit').click();
     await expect(page.getByTestId('preserve-result')).toContainText('通过');
   });
+
+  test('schema resolver：Zod 与 Valibot 两条适配回填错误（T5-05）', async ({ page }) => {
+    await page.goto('/components/form/resolver?standalone=1');
+
+    // Zod：空值提交，错误按字段路径回填到 aria-invalid / role=alert。
+    await page.getByTestId('resolver-zod-submit').click();
+    await expect(page.getByTestId('resolver-result')).toContainText('失败');
+    await expect(page.locator('[data-scui-field="name"] input')).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
+    await expect(page.locator('[data-scui-field="name"] [role="alert"]')).toContainText(
+      '名称至少两位',
+    );
+
+    // Zod：填合法值后提交通过。
+    await page.getByTestId('resolver-zod-name').fill('甲乙');
+    await page.getByTestId('resolver-zod-email').fill('a@b.com');
+    await page.getByTestId('resolver-zod-submit').click();
+    await expect(page.getByTestId('resolver-result')).toContainText('通过');
+
+    // Valibot：空编码提交，错误回填。
+    await page.getByTestId('resolver-valibot-submit').click();
+    await expect(page.locator('[data-scui-field="code"] input')).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
+    await expect(page.locator('[data-scui-field="code"] [role="alert"]')).toContainText(
+      '编码至少三位',
+    );
+    await page.getByTestId('resolver-valibot-code').fill('ABC');
+    await page.getByTestId('resolver-valibot-submit').click();
+    await expect(page.getByTestId('resolver-result')).toContainText('通过');
+  });
 });

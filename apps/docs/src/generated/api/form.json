@@ -88,6 +88,13 @@
           "optional": true,
           "description": "第一个失败字段名，供错误滚动定位。",
           "default": null
+        },
+        {
+          "name": "stale",
+          "type": "boolean",
+          "optional": true,
+          "description": "本次校验是否被后续校验取代（T5-05）。新旧交错时旧结果不再写回字段， 调用方应忽略旧 Promise 的 onFinish / onFinishFailed 回调。",
+          "default": null
         }
       ]
     },
@@ -142,6 +149,13 @@
           "type": "(names?: readonly string[]) => void",
           "optional": false,
           "description": "恢复初值并清空错误；不传 names 时重置全部。",
+          "default": null
+        },
+        {
+          "name": "pending",
+          "type": "() => boolean",
+          "optional": false,
+          "description": "校验是否进行中（T5-05）；resolver / validator 返回 Promise 期间为 true。",
           "default": null
         }
       ]
@@ -218,6 +232,13 @@
           "type": "string",
           "optional": true,
           "description": "内联样式（字符串形态），会与 labelWidth 的 CSS 变量合并。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "resolver",
+          "type": "FormResolver",
+          "optional": true,
+          "description": "schema 校验器；与 `rules` 同时存在时两者错误合并（同名字段 resolver 优先）。 @default undefined",
           "default": null
         },
         {

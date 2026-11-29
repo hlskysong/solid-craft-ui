@@ -17,6 +17,6 @@
     "scripts/check-todo.mjs": "c6e3f81ba24903b415244ee0d5fe226f3399892a25e4091e7406742e23cafe9c",
     "scripts/naming-legacy.mjs": "f51a922a1e69577768dc5297b3c8d2e84468a1b74539a5e58cee1dd491a542d9",
     "scripts/scope.mjs": "49cb4a450039f3106632affc532890ddb715567a83ae661484104e691441bafc",
-    "scripts/todo-governance.json": "7abe0c8d490b322da4d768780b192dbf1fb8faafe64f60069cb6d50cd47d6b55"
+    "scripts/todo-governance.json": "4d3fb4b0bc2e8571652e2e4447eb77ed49ea2f93401f8aebda51cbad7110e157"
   }
 }

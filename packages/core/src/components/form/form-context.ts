@@ -18,6 +18,8 @@ export interface FormContextValue {
   labelWidth: Accessor<string | undefined>;
   colon: Accessor<boolean>;
   requiredMark: Accessor<boolean>;
+  /** 异步校验进行中（T5-05）。 */
+  pending: Accessor<boolean>;
 }
 
 /** 默认值 `undefined`，让「用错位置」与「合法缺省」可区分。 */

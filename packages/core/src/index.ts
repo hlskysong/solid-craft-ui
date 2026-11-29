@@ -86,7 +86,7 @@ export type {
   SelectSize,
   SelectStatus,
 } from './components/select';
-export { Form, FormItem, FormList, useForm } from './components/form';
+export { Form, FormItem, FormList, useForm, valibotResolver, zodResolver } from './components/form';
 export type {
   FieldValidator,
   FieldValueType,
@@ -97,6 +97,7 @@ export type {
   FormListOps,
   FormListProps,
   FormProps,
+  FormResolver,
   FormRule,
   FormValidateResult,
   FormValues,
