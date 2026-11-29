@@ -37,9 +37,14 @@ import {
 } from '../pagination/pagination-engine';
 import type {
   TableAlign,
+  TableCellAddress,
+  TableCellEditContext,
+  TableCellSave,
   TableChange,
   TableColumn,
+  TableColumnSetting,
   TableDensity,
+  TableEditable,
   TableExpandable,
   TableFilterDropdownContext,
   TableFilterMode,
@@ -76,6 +81,8 @@ export type TableEngineOptions<T extends object> = Pick<
   | 'server'
   | 'multipleSorters'
   | 'pagination'
+  | 'editable'
+  | 'columnSetting'
 >;
 
 /** 归一化后的列：`key` / `align` / 能力标记必有值，`width` 统一成 CSS 长度文本。 */
@@ -92,6 +99,8 @@ export interface ResolvedTableColumn<T extends object> extends TableColumn<T> {
   fixed: 'left' | 'right' | undefined;
   /** 固定列 sticky 偏移（px 字符串）；左列按序累加、右列反向累加，非固定列为 `undefined`。 */
   fixedOffset: string | undefined;
+  /** 该列是否可编辑（表格级 `editable` 与列级 `editable: true` 同时成立才算）。 */
+  editable: boolean;
 }
 
 /** 分页的展示配置（非状态），归一后随快照一起给视图，避免视图散读 props。 */
@@ -149,6 +158,22 @@ export interface TableState<T extends object> {
   allSelected: boolean;
   /** 半选：有可选行已选中但未全选（对应 `aria-checked="mixed"`）。 */
   someSelected: boolean;
+  /** 当前编辑单元格地址；`undefined` 表示无编辑态。 */
+  editingCell: TableCellAddress | undefined;
+  /** 当前编辑草稿值（`unknown`，收窄由视图 / 自定义控件负责）。 */
+  editValue: unknown;
+  /** 可编辑单元格配置；`undefined` 时不渲染编辑入口。 */
+  editable: TableEditable<T> | undefined;
+  /** 列设置配置；`undefined` 时不渲染列设置入口。 */
+  columnSetting: TableColumnSetting | undefined;
+  /** 列设置面板开合（UI 交互态，不进保存）。 */
+  columnSettingOpen: boolean;
+  /** 当前可见列键（归一后）；未列其中的列被列设置隐藏。 */
+  visibleColumnKeys: readonly string[];
+  /** 当前列顺序（归一后）；未列出的列按声明顺序排在末尾。 */
+  columnOrder: readonly string[];
+  /** 全部声明列的 key → 标题；列设置面板要给隐藏列也显示标题。 */
+  columnTitles: Record<string, string>;
 }
 
 /** 引擎句柄：状态快照 + 行键 / 单元格取值 / 排序筛选 / 行选择的唯一实现。 */
@@ -174,6 +199,22 @@ export interface TableEngine<T extends object> {
   setScrolled: (value: boolean) => void;
   /** `Pagination` 的唯一回流口：把同形的 `PaginationChange` 合流成三参快照。 */
   changePagination: (change: PaginationChange) => void;
+  /** 进入编辑态：写草稿值并按受控优先级发 `onEditingCellChange`。 */
+  startEdit: (cell: TableCellAddress, value: unknown) => void;
+  /** 写草稿值（不提交）。 */
+  setEditValue: (value: unknown) => void;
+  /** 取消编辑：发 `onCancel` 与 editing=undefined。 */
+  cancelEdit: () => void;
+  /** 提交编辑：发 `onSave`（含前值 / 行对象）与 editing=undefined；不直接改 data。 */
+  saveEdit: () => void;
+  /** 编辑控件上下文（值 / 写值 / 保存 / 取消全走引擎）。 */
+  editContext: (row: T, index: number, column: ResolvedTableColumn<T>) => TableCellEditContext<T>;
+  /** 切换列显隐；受控时只发回调，非受控写内部信号。 */
+  toggleColumnVisible: (columnKey: string) => void;
+  /** 列移动一位（delta = -1 上移 / +1 下移）；受控时只发回调。 */
+  moveColumn: (columnKey: string, delta: -1 | 1) => void;
+  /** 列设置面板开合。 */
+  setColumnSettingOpen: (open: boolean) => void;
 }
 
 const widthText = (width: number | string | undefined): string | undefined => {
@@ -184,13 +225,22 @@ const widthText = (width: number | string | undefined): string | undefined => {
 /** 未启用展开时复用同一个空集合，避免每次 state 重算都新建 Set。 */
 const EMPTY_KEY_SET: ReadonlySet<string> = new Set<string>();
 
-/** 把列配置补全成视图可直接消费的形态；不修改调用方传入的数组。 */
+/**
+ * 列键归一：`key > dataIndex > col-<序号>`。列设置与编辑态都按这个口径定位列。
+ */
+export const columnKeyOf = <T extends object>(column: TableColumn<T>, index: number): string =>
+  column.key ?? column.dataIndex ?? `col-${index}`;
+
+/**
+ * 把列配置补全成视图可直接消费的形态；不修改调用方传入的数组。
+ * `editable` 默认按列自身声明，表格级开关在 `applyColumnSetting` 里再合流。
+ */
 export function resolveColumns<T extends object>(
   columns: readonly TableColumn<T>[],
 ): readonly ResolvedTableColumn<T>[] {
   const resolved = columns.map((column, index) => ({
     ...column,
-    key: column.key ?? column.dataIndex ?? `col-${index}`,
+    key: columnKeyOf(column, index),
     align: column.align ?? 'left',
     width: widthText(column.width),
     sortable: column.sorter === true || typeof column.sorter === 'function',
@@ -198,6 +248,7 @@ export function resolveColumns<T extends object>(
     filterMode: column.filterMode ?? 'multiple',
     fixed: column.fixed,
     fixedOffset: undefined as string | undefined,
+    editable: column.editable === true,
   }));
 
   // 固定列 sticky 偏移：只能累加数字 px（百分比宽度没有确定的像素值，按 0 处理）。
@@ -221,6 +272,85 @@ export function resolveColumns<T extends object>(
         : 0;
   }
   return resolved;
+}
+
+/**
+ * 列设置的显隐归一（T5-03）：只保留在 `columns` 中实际存在且声明顺序更早的键，
+ * 顺序按列声明序，避免受控值里塞未知 key 造成「设置了却看不见」。
+ * 未传时返回全部列键（默认全可见）。
+ */
+export function normalizeVisibleKeys<T extends object>(
+  keys: readonly string[] | undefined,
+  columns: readonly ResolvedTableColumn<T>[],
+): readonly string[] {
+  const declared = columns.map((column) => column.key);
+  if (keys === undefined) return declared;
+  return declared.filter((key) => keys.includes(key));
+}
+
+/**
+ * 列顺序归一（T5-03）：受控序列里认识的键排前面（按给定顺序），
+ * 未列出的列按声明序追加在末尾；丢弃重复与未知键。
+ */
+export function normalizeColumnOrder<T extends object>(
+  order: readonly string[] | undefined,
+  columns: readonly ResolvedTableColumn<T>[],
+): readonly string[] {
+  const declared = columns.map((column) => column.key);
+  if (order === undefined) return declared;
+  const seen = new Set<string>();
+  const head: string[] = [];
+  for (const key of order) {
+    if (declared.includes(key) && !seen.has(key)) {
+      head.push(key);
+      seen.add(key);
+    }
+  }
+  return [...head, ...declared.filter((key) => !seen.has(key))];
+}
+
+/**
+ * 把列设置应用到归一化列上：先按 `order` 重排、再按 `visible` 过滤，最后**基于
+ * 可见列重算固定列偏移**（隐藏左侧固定列后，右邻列要补上它的宽度，否则 sticky
+ * 会留一道空隙）。表格级 `editable` 在此时合流：只有开关存在且列自身声明可编辑
+ * 才真正可编辑，避免只配其中一项就渲染出半套控件。
+ */
+export function applyColumnSetting<T extends object>(
+  columns: readonly ResolvedTableColumn<T>[],
+  visibleKeys: readonly string[],
+  order: readonly string[],
+  editableEnabled: boolean,
+): readonly ResolvedTableColumn<T>[] {
+  const visibleSet = new Set(visibleKeys);
+  const rank = new Map(order.map((key, index) => [key, index]));
+  // 必须复制：resolveColumns 单独缓存，原地改 editable / fixedOffset 会让开关
+  // 关掉后无法恢复列自身声明的 editable=true，也会污染下一次 state() 重算。
+  const ordered = columns
+    .filter((column) => visibleSet.has(column.key))
+    .map((column) => ({ ...column }))
+    .sort((left, right) => (rank.get(left.key) ?? 0) - (rank.get(right.key) ?? 0));
+
+  let left = 0;
+  for (const column of ordered) {
+    if (column.fixed !== 'left') continue;
+    column.fixedOffset = `${left}px`;
+    left +=
+      typeof column.width === 'string' && column.width.endsWith('px')
+        ? Number.parseFloat(column.width) || 0
+        : 0;
+  }
+  let right = 0;
+  for (let index = ordered.length - 1; index >= 0; index -= 1) {
+    const column = ordered[index];
+    if (column === undefined || column.fixed !== 'right') continue;
+    column.fixedOffset = `${right}px`;
+    right +=
+      typeof column.width === 'string' && column.width.endsWith('px')
+        ? Number.parseFloat(column.width) || 0
+        : 0;
+  }
+  for (const column of ordered) column.editable = editableEnabled && column.editable;
+  return ordered;
 }
 
 /**
@@ -267,7 +397,7 @@ export function readCell<T extends object>(row: T, dataIndex: string | undefined
  * 默认文本化只认原始值；对象 / 数组交给列配置的 `render`，不猜它们的显示格式。
  * 直接对 `unknown` 调 `String()` 会踩 oxlint `no-base-to-string`（产出 `[object Object]`）。
  */
-const toText = (value: unknown): string => {
+export const toText = (value: unknown): string => {
   if (value === undefined || value === null) return '';
   if (typeof value === 'string') return value;
   if (typeof value === 'number' || typeof value === 'boolean' || typeof value === 'bigint') {
@@ -391,6 +521,24 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
   );
   // 横向滚动态：固定列阴影开关，视图 scroll 事件写入，不进 state() 快照。
   const [scrolled, setScrolled] = createSignal(false);
+  // 非受控编辑态：只在 setup 期读一次 defaultEditingCell；草稿值进入编辑时写入。
+  const [internalEditingCell, setInternalEditingCell] = createSignal<TableCellAddress | undefined>(
+    options.editable?.defaultEditingCell,
+  );
+  const [editValue, setEditValue] = createSignal<unknown>(undefined);
+  // 列设置：两个非受控信号只在 setup 期读一次；受控值参与 state()，内部信号不参与。
+  const [internalVisibleKeys, setInternalVisibleKeys] = createSignal<readonly string[] | undefined>(
+    options.columnSetting?.defaultVisibleColumnKeys === undefined
+      ? undefined
+      : [...options.columnSetting.defaultVisibleColumnKeys],
+  );
+  const [internalColumnOrder, setInternalColumnOrder] = createSignal<readonly string[] | undefined>(
+    options.columnSetting?.defaultColumnOrder === undefined
+      ? undefined
+      : [...options.columnSetting.defaultColumnOrder],
+  );
+  // 列设置面板开合是 UI 交互态，与筛选面板同口径，收在引擎避免视图自建 signal。
+  const [columnSettingOpen, setColumnSettingOpen] = createSignal(false);
   // 分页的两个非受控信号；与 Pagination 同口径，初值只在这里读一次。
   const initialPage = pag();
   const [internalPage, setInternalPage] = createSignal(
@@ -410,8 +558,29 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
   // input 一起脱管、焦点丢失）。只有调用方真的换了 columns 才允许重算。
   const columns = createMemo(() => resolveColumns(options.columns ?? []));
 
+  // 列设置单独一层 memo：显隐 / 顺序 / 编辑开关只在配置变化时重算，不随筛选
+  // 点击重建整张表头（与 columns() 同一理由：筛选面板里的 input 不能脱管）。
+  const displayColumns = createMemo(() => {
+    const base = columns();
+    const setting = options.columnSetting;
+    const visible =
+      setting?.visibleColumnKeys === undefined
+        ? (internalVisibleKeys() ?? undefined)
+        : setting.visibleColumnKeys;
+    const order =
+      setting?.columnOrder === undefined
+        ? (internalColumnOrder() ?? undefined)
+        : setting.columnOrder;
+    return applyColumnSetting(
+      base,
+      normalizeVisibleKeys(visible, base),
+      normalizeColumnOrder(order, base),
+      options.editable !== undefined,
+    );
+  });
+
   const state = createMemo<TableState<T>>(() => {
-    const resolvedColumns = columns();
+    const resolvedColumns = displayColumns();
     const rawRows = options.data ?? [];
     const sorters =
       options.sorter === undefined ? internalSorters() : normalizeSorters(options.sorter);
@@ -500,6 +669,22 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
       selectableKeys.length > 0 && selectedSelectableCount === selectableKeys.length;
     const someSelected = selectedSelectableCount > 0 && !allSelected;
     const loading = options.loading === true;
+    const editable = options.editable;
+    const columnSetting = options.columnSetting;
+    // 受控值只在非 undefined 时覆盖；undefined 既可能是「受控的无编辑态」也可能是
+    // 尚未传入，无法区分 —— 因此内部信号**每次**都写（见 commitEditing），回落时
+    // 读到的是最新值而不是进入编辑时残留的旧地址。
+    const editingCell =
+      editable?.editingCell === undefined ? internalEditingCell() : editable.editingCell;
+    // 列设置的可见 / 顺序出参按**声明全集**归一，不按已过滤的 displayColumns ——
+    // 否则隐藏一列后再次重算会把被隐藏的键永久丢掉，无法再显示回来。
+    const declaredColumns = columns();
+    const visibleSetting =
+      columnSetting?.visibleColumnKeys === undefined
+        ? internalVisibleKeys()
+        : columnSetting.visibleColumnKeys;
+    const orderSetting =
+      columnSetting?.columnOrder === undefined ? internalColumnOrder() : columnSetting.columnOrder;
     return {
       columns: resolvedColumns,
       rows: viewRows,
@@ -529,6 +714,14 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
       selectableKeys,
       allSelected,
       someSelected,
+      editingCell,
+      editValue: editValue(),
+      editable,
+      columnSetting,
+      columnSettingOpen: columnSettingOpen(),
+      visibleColumnKeys: normalizeVisibleKeys(visibleSetting, declaredColumns),
+      columnOrder: normalizeColumnOrder(orderSetting, declaredColumns),
+      columnTitles: Object.fromEntries(declaredColumns.map((column) => [column.key, column.title])),
     };
   });
 
@@ -698,6 +891,116 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
     );
   };
 
+  /** 编辑态统一出口：受控时只发回调，非受控时写回内部信号。 */
+  const commitEditing = (cell: TableCellAddress | undefined, value?: unknown): void => {
+    const config = options.editable;
+    if (config === undefined) return;
+    // 内部信号无条件跟随：受控值为 undefined 时 state 会回落到它，若这里按受控
+    // 跳过写入，保存 / 取消后 internal 仍是进入编辑时的旧地址，编辑态退不掉。
+    setInternalEditingCell(cell);
+    if (value !== undefined) setEditValue(value);
+    config.onEditingCellChange?.(cell);
+  };
+
+  const startEdit = (cell: TableCellAddress, value: unknown): void => {
+    commitEditing(cell, value);
+  };
+
+  const cancelEdit = (): void => {
+    const current = state().editingCell;
+    if (current === undefined) return;
+    options.editable?.onCancel?.(current);
+    commitEditing(undefined);
+  };
+
+  const saveEdit = (): void => {
+    const current = state();
+    const cell = current.editingCell;
+    if (cell === undefined) return;
+    const config = options.editable;
+    if (config === undefined) return;
+    const viewIndex = current.rows.findIndex(
+      (item, index) => keyAt(item, index, current.rowKey) === cell.rowKey,
+    );
+    // 行可能已被分页 / 筛选移出视图；此时仍发回调（值与地址完整），行对象兜底为
+    // data 中按 key 找到的原始行，避免调用方拿到 undefined 无法回写。
+    const source = options.data ?? [];
+    const sourceIndex = source.findIndex(
+      (item, index) => keyAt(item, index, options.rowKey) === cell.rowKey,
+    );
+    const sourceRow = source[viewIndex >= 0 ? viewIndex : sourceIndex];
+    const column = current.columns.find((item) => item.key === cell.columnKey);
+    const change: TableCellSave<T> = {
+      ...cell,
+      value: editValue(),
+      previousValue:
+        sourceRow === undefined || column === undefined ? undefined : cellValue(sourceRow, column),
+      row: sourceRow as T,
+      index: viewIndex >= 0 ? viewIndex : Math.max(0, sourceIndex),
+    };
+    // onSave 可以是异步校验；返回 false 表示校验未通过，保留编辑态让用户改值。
+    // 引擎等结果再决定关闭，避免「校验还没完就退出、错误无处显示」。
+    void Promise.resolve(config.onSave?.(change)).then((result) => {
+      if (result !== false) commitEditing(undefined);
+    });
+  };
+
+  const editContext = (
+    row: T,
+    index: number,
+    column: ResolvedTableColumn<T>,
+  ): TableCellEditContext<T> => ({
+    value: () => state().editValue,
+    setValue: (value) => setEditValue(value),
+    save: () => saveEdit(),
+    cancel: () => cancelEdit(),
+    row,
+    index,
+    column,
+  });
+
+  /** 列显隐统一出口：受控时只发回调，非受控写回内部信号。 */
+  const commitVisibleKeys = (keys: readonly string[]): void => {
+    const config = options.columnSetting;
+    if (config === undefined) return;
+    const normalized = normalizeVisibleKeys(keys, columns());
+    if (config.visibleColumnKeys === undefined) setInternalVisibleKeys(normalized);
+    config.onVisibleColumnKeysChange?.(normalized);
+  };
+
+  const toggleColumnVisible = (columnKey: string): void => {
+    const current = state().visibleColumnKeys;
+    const minimalHidden = current.length <= 1 && current.includes(columnKey);
+    // 至少保留一列可见：全隐藏会渲染出只有选择 / 展开列的空表，读屏拿不到数据列。
+    if (minimalHidden) return;
+    commitVisibleKeys(
+      current.includes(columnKey)
+        ? current.filter((key) => key !== columnKey)
+        : normalizeVisibleKeys([...current, columnKey], columns()),
+    );
+  };
+
+  const commitColumnOrder = (order: readonly string[]): void => {
+    const config = options.columnSetting;
+    if (config === undefined) return;
+    const normalized = normalizeColumnOrder(order, columns());
+    if (config.columnOrder === undefined) setInternalColumnOrder(normalized);
+    config.onColumnOrderChange?.(normalized);
+  };
+
+  const moveColumn = (columnKey: string, delta: -1 | 1): void => {
+    const current = [...state().columnOrder];
+    const index = current.indexOf(columnKey);
+    const target = index + delta;
+    if (index < 0 || target < 0 || target >= current.length) return;
+    const moved = [...current];
+    const item = moved[index];
+    if (item === undefined) return;
+    moved[index] = moved[target] as string;
+    moved[target] = item;
+    commitColumnOrder(moved);
+  };
+
   const rowKeyOf = (row: T, index: number): string => keyAt(row, index, state().rowKey);
 
   const cellValue = (row: T, column: ResolvedTableColumn<T>): unknown =>
@@ -727,5 +1030,13 @@ export function useTableEngine<T extends object>(options: TableEngineOptions<T>)
     scrolled,
     setScrolled,
     changePagination,
+    startEdit,
+    setEditValue,
+    cancelEdit,
+    saveEdit,
+    editContext,
+    toggleColumnVisible,
+    moveColumn,
+    setColumnSettingOpen,
   };
 }

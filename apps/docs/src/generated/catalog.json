@@ -573,6 +573,12 @@
           "description": "bordered 开关与三档行高；表头和正文始终共用同一档字号。"
         },
         {
+          "name": "column-setting",
+          "path": "packages/core/src/components/table/demos/column-setting.tsx",
+          "title": "列设置",
+          "description": "显隐与顺序由回调出参，调用方可保存并在下次挂载时回显。"
+        },
+        {
           "name": "crud-list",
           "path": "packages/core/src/components/table/demos/crud-list.tsx",
           "title": "CRUD 列表页（查询 / 新增 / 编辑 / 删除）",
@@ -583,6 +589,12 @@
           "path": "packages/core/src/components/table/demos/density.tsx",
           "title": "密度档位",
           "description": "舒适、默认、紧凑三档单元格内距；密度只改内距，不改变行高与字号。"
+        },
+        {
+          "name": "editable",
+          "path": "packages/core/src/components/table/demos/editable.tsx",
+          "title": "可编辑单元格",
+          "description": "点击编辑触发受控链路，保存前走 Form 校验，取消保留原值。"
         },
         {
           "name": "empty-loading",

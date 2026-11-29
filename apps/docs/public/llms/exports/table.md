@@ -124,6 +124,66 @@ import { /* 导出符号 */ } from 'solid-craft/table';
 | `hasChildren` | `boolean` | — | 是否含可展开子行。 | 是 |
 | `canExpand` | `boolean` | — | 本行是否渲染展开触发器。 | 是 |
 
+### TableCellAddress
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `rowKey` | `string` | — | 行键（与 `rowKeyOf` / 选择态同一口径）。 | 是 |
+| `columnKey` | `string` | — | 列键（`key` 归一化后的字符串）。 | 是 |
+
+### TableCellSave
+
+继承：`TableCellAddress`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `value` | `unknown` | — | 编辑后的新值（内置编辑控件统一给字符串，自定义控件可给任意值）。 | 是 |
+| `previousValue` | `unknown` | — | 编辑前的原始值。 | 是 |
+| `row` | `T` | — | 所在行对象。 | 是 |
+| `index` | `number` | — | 所在行序号（分页 / 树形 / 可见区计算后的视图序号）。 | 是 |
+
+### TableCellEditContext
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `value` | `() => unknown` | — | 当前编辑值 getter。 | 是 |
+| `setValue` | `(value: unknown) => void` | — | 写编辑值（不提交）。 | 是 |
+| `save` | `() => void` | — | 提交保存。 | 是 |
+| `cancel` | `() => void` | — | 取消编辑。 | 是 |
+| `row` | `T` | — | 当前行对象。 | 是 |
+| `index` | `number` | — | 当前行序号。 | 是 |
+| `column` | `import('./table-engine').ResolvedTableColumn<T>` | — | 当前列。 | 是 |
+
+### TableEditable
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `editingCell` | `TableCellAddress \| undefined` | `undefined` | 受控编辑单元格地址；给了就不在组件内部保存编辑态，进入 / 退出只回调。 | 否 |
+| `defaultEditingCell` | `TableCellAddress` | `undefined` | 非受控编辑初值；只在 setup 期读一次。 | 否 |
+| `onEditingCellChange` | `(cell: TableCellAddress \| undefined) => void` | — | 编辑态变化出口（进入与退出都发；退出时值为 `undefined`）。 | 否 |
+| `onSave` | `(change: TableCellSave<T>) => boolean \| void \| Promise<boolean \| void>` | — | 保存出口；调用方在这里做 Form 校验与 `data` 回写。 返回 `false`（含 Promise）表示校验未通过，保留编辑态让用户改值；其余一律关闭。 | 否 |
+| `onCancel` | `(cell: TableCellAddress) => void` | — | 取消出口，参数是取消前的编辑地址。 | 否 |
+| `renderEdit` | `(context: TableCellEditContext<T>) => JSX.Element` | `undefined` | 自定义编辑控件；不传时用内置原生 input + 保存 / 取消按钮。 返回值落在 `<td>` 内，可组合 `<Form.Item>` 做校验。 | 否 |
+
+### TableColumnSetting
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `visibleColumnKeys` | `readonly string[]` | `undefined` | 受控可见列键；未列出的列隐藏。给了就不在内部保存显隐态。 | 否 |
+| `defaultVisibleColumnKeys` | `readonly string[]` | `undefined` | 非受控可见初值；未给时全部可见。只在 setup 期读一次。 | 否 |
+| `onVisibleColumnKeysChange` | `(keys: readonly string[]) => void` | — | 显隐变化出口，值是归一后的完整可见列键集合。 | 否 |
+| `columnOrder` | `readonly string[]` | `undefined` | 受控列顺序；未列出的列按原顺序排在末尾。 | 否 |
+| `defaultColumnOrder` | `readonly string[]` | — | 非受控顺序初值；只在 setup 期读一次。 @default undefined | 否 |
+| `onColumnOrderChange` | `(order: readonly string[]) => void` | — | 顺序变化出口，值是归一后的完整列键序列。 | 否 |
+
 ### TableColumn
 
 继承：无
@@ -137,6 +197,7 @@ import { /* 导出符号 */ } from 'solid-craft/table';
 | `width` | `number \| string` | `undefined` | 列宽，写进 `<col>` 的 `style`。数字按 px，字符串原样落地（可用 `20%`）。 | 否 |
 | `align` | `TableAlign` | `'left'` | 水平对齐，同时落到 `<th>` / `<td>` 的 `data-scui-align`。 | 否 |
 | `render` | `TableCellRender<T>` | `undefined` | 自定义单元格渲染；给了就不走 `dataIndex` 的默认文本化。 | 否 |
+| `editable` | `boolean` | `false` | 该列单元格可编辑；只在表格级 `editable` 存在时生效。 | 否 |
 | `sorter` | `boolean \| TableSorterFn<T>` | `undefined` | 可排序：`true` 用内置确定性比较器，函数则用自定义比较器。 表头点击循环「无 → 升序 → 降序 → 无」。 | 否 |
 | `filters` | `readonly TableFilterOption[]` | `undefined` | 内置筛选下拉的选项；与 `filterDropdown` 二选一（同时给时自定义优先）。 | 否 |
 | `filterMode` | `TableFilterMode` | `'multiple'` | 筛选模式：单选（radio）或复选（checkbox）。 | 否 |
@@ -168,6 +229,8 @@ import { /* 导出符号 */ } from 'solid-craft/table';
 | `server` | `boolean` | `false` | 服务端模式：只把参数交给 `onChange`，**不本地改数据**（行数与原序都不变）。 | 否 |
 | `multipleSorters` | `boolean` | `false` | 允许多列同时排序；默认单列（点新列替换旧列）。 | 否 |
 | `virtual` | `VirtualScrollConfig` | `undefined` | 固定行高虚拟滚动配置。给了才启用；未给时保持既有全量渲染与 DOM。 服务端仍输出全量行，客户端 `onMount` 后切换为可见区（R4 合规口径）。 与分页同时启用时，可见区只在当前页数据上计算。 | 否 |
+| `editable` | `TableEditable<T>` | `undefined` | 可编辑单元格配置；配合列的 `editable: true` 生效。不传时不渲染任何编辑控件。 | 否 |
+| `columnSetting` | `TableColumnSetting` | `undefined` | 列设置配置；给了才渲染列设置入口。保存由调用方在回调里完成（SSR-safe）。 | 否 |
 | `style` | `string` | `undefined` | 内联样式（字符串形态），落在滚动容器上。 | 否 |
 
 
@@ -418,6 +481,112 @@ export interface TableRowMeta {
   canExpand: boolean;
 }
 
+/**
+ * 单元格编辑的配置（T5-03）。编辑态与草稿都收在 `useTableEngine`，视图不建 signal。
+ *
+ * 受控优先级与行选择一致：`editingCell > defaultEditingCell > 内部信号`。
+ * `editingCell` 是「行键 + 列键」的复合地址；传 `undefined` 表示无编辑单元格。
+ * 保存 / 取消都经回调出参，Table 不直接改 `data`（数据是调用方的唯一真源）；
+ * 与 Form 校验组合时，调用方在 `onSave` 内先 `form.validateFields()` 再决定是否回写。
+ */
+export interface TableCellAddress {
+  /** 行键（与 `rowKeyOf` / 选择态同一口径）。 */
+  rowKey: string;
+  /** 列键（`key` 归一化后的字符串）。 */
+  columnKey: string;
+}
+
+/** 单元格保存出参。 */
+export interface TableCellSave<T extends object> extends TableCellAddress {
+  /** 编辑后的新值（内置编辑控件统一给字符串，自定义控件可给任意值）。 */
+  value: unknown;
+  /** 编辑前的原始值。 */
+  previousValue: unknown;
+  /** 所在行对象。 */
+  row: T;
+  /** 所在行序号（分页 / 树形 / 可见区计算后的视图序号）。 */
+  index: number;
+}
+
+/**
+ * 自定义编辑控件上下文。控件的值 / 写值 / 提交全部走这里，不另建状态。
+ * 内置编辑控件是原生 `<input>`（保持「只引 table.css」契约）；需要 Form 校验时
+ * 由调用方在 `renderEdit` 内返回 `<Form.Item><Input /></Form.Item>` 并接 `value` / `setValue`。
+ */
+export interface TableCellEditContext<T extends object> {
+  /** 当前编辑值 getter。 */
+  value: () => unknown;
+  /** 写编辑值（不提交）。 */
+  setValue: (value: unknown) => void;
+  /** 提交保存。 */
+  save: () => void;
+  /** 取消编辑。 */
+  cancel: () => void;
+  /** 当前行对象。 */
+  row: T;
+  /** 当前行序号。 */
+  index: number;
+  /** 当前列。 */
+  column: import('./table-engine').ResolvedTableColumn<T>;
+}
+
+/** 可编辑单元格配置。 */
+export interface TableEditable<T extends object> {
+  /**
+   * 受控编辑单元格地址；给了就不在组件内部保存编辑态，进入 / 退出只回调。
+   * @default undefined
+   */
+  editingCell?: TableCellAddress | undefined;
+  /**
+   * 非受控编辑初值；只在 setup 期读一次。
+   * @default undefined
+   */
+  defaultEditingCell?: TableCellAddress;
+  /** 编辑态变化出口（进入与退出都发；退出时值为 `undefined`）。 */
+  onEditingCellChange?: (cell: TableCellAddress | undefined) => void;
+  /**
+   * 保存出口；调用方在这里做 Form 校验与 `data` 回写。
+   * 返回 `false`（含 Promise）表示校验未通过，保留编辑态让用户改值；其余一律关闭。
+   */
+  onSave?: (change: TableCellSave<T>) => boolean | void | Promise<boolean | void>;
+  /** 取消出口，参数是取消前的编辑地址。 */
+  onCancel?: (cell: TableCellAddress) => void;
+  /**
+   * 自定义编辑控件；不传时用内置原生 input + 保存 / 取消按钮。
+   * 返回值落在 `<td>` 内，可组合 `<Form.Item>` 做校验。
+   * @default undefined
+   */
+  renderEdit?: (context: TableCellEditContext<T>) => JSX.Element;
+}
+
+/**
+ * 列设置配置（T5-03）。显隐与顺序都支持受控 / 非受控，变更只发回调，
+ * Table 不写 localStorage（SSR-safe）；保存由调用方在回调里完成。
+ */
+export interface TableColumnSetting {
+  /**
+   * 受控可见列键；未列出的列隐藏。给了就不在内部保存显隐态。
+   * @default undefined
+   */
+  visibleColumnKeys?: readonly string[];
+  /**
+   * 非受控可见初值；未给时全部可见。只在 setup 期读一次。
+   * @default undefined
+   */
+  defaultVisibleColumnKeys?: readonly string[];
+  /** 显隐变化出口，值是归一后的完整可见列键集合。 */
+  onVisibleColumnKeysChange?: (keys: readonly string[]) => void;
+  /**
+   * 受控列顺序；未列出的列按原顺序排在末尾。
+   * @default undefined
+   */
+  columnOrder?: readonly string[];
+  /** 非受控顺序初值；只在 setup 期读一次。 @default undefined */
+  defaultColumnOrder?: readonly string[];
+  /** 顺序变化出口，值是归一后的完整列键序列。 */
+  onColumnOrderChange?: (order: readonly string[]) => void;
+}
+
 /** 单列配置。`title` 必填，保证 `<th>` 恒有可访问名称（axe `empty-table-header`）。 */
 export interface TableColumn<T extends object> {
   /**
@@ -453,6 +622,11 @@ export interface TableColumn<T extends object> {
    * @default undefined
    */
   render?: TableCellRender<T>;
+  /**
+   * 该列单元格可编辑；只在表格级 `editable` 存在时生效。
+   * @default false
+   */
+  editable?: boolean;
   /**
    * 可排序：`true` 用内置确定性比较器，函数则用自定义比较器。
    * 表头点击循环「无 → 升序 → 降序 → 无」。
@@ -592,6 +766,16 @@ export interface TableProps<T extends object> extends Omit<
    */
   virtual?: VirtualScrollConfig;
   /**
+   * 可编辑单元格配置；配合列的 `editable: true` 生效。不传时不渲染任何编辑控件。
+   * @default undefined
+   */
+  editable?: TableEditable<T>;
+  /**
+   * 列设置配置；给了才渲染列设置入口。保存由调用方在回调里完成（SSR-safe）。
+   * @default undefined
+   */
+  columnSetting?: TableColumnSetting;
+  /**
    * 内联样式（字符串形态），落在滚动容器上。
    * @default undefined
    */
@@ -603,8 +787,10 @@ export interface TableProps<T extends object> extends Omit<
 
 - [基础用法](../demos/table-basic.md)：列配置、数据、行键与自定义渲染；第二张表开启加载态，只落状态属性。（源文件 `packages/core/src/components/table/demos/basic.tsx`）
 - [边框与尺寸](../demos/table-borders.md)：bordered 开关与三档行高；表头和正文始终共用同一档字号。（源文件 `packages/core/src/components/table/demos/borders.tsx`）
+- [列设置](../demos/table-column-setting.md)：显隐与顺序由回调出参，调用方可保存并在下次挂载时回显。（源文件 `packages/core/src/components/table/demos/column-setting.tsx`）
 - [CRUD 列表页（查询 / 新增 / 编辑 / 删除）](../demos/table-crud-list.md)：一页真实列表页：Form 查询 + Table 三参 onChange + Modal 新增编辑 + Popconfirm 删除确认 + 静态 message 反馈，四条链路端到端可跑；只组合既有组件，不新增组件或属性。（源文件 `packages/core/src/components/table/demos/crud-list.tsx`）
 - [密度档位](../demos/table-density.md)：舒适、默认、紧凑三档单元格内距；密度只改内距，不改变行高与字号。（源文件 `packages/core/src/components/table/demos/density.tsx`）
+- [可编辑单元格](../demos/table-editable.md)：点击编辑触发受控链路，保存前走 Form 校验，取消保留原值。（源文件 `packages/core/src/components/table/demos/editable.tsx`）
 - [空态与加载态](../demos/table-empty-loading.md)：空数据复用 Empty 占位，加载中复用 Spin 遮罩且分页禁用；两者互斥，切换时表头与列宽不变，不产生布局抖动。（源文件 `packages/core/src/components/table/demos/empty-loading.tsx`）
 - [展开行](../demos/table-expandable.md)：点展开按钮显示附加内容，受控与非受控两种模式。（源文件 `packages/core/src/components/table/demos/expandable.tsx`）
 - [筛选](../demos/table-filtering.md)：内置下拉、自定义 filterDropdown 与服务端模式；服务端只带出参数，不改动本地数据。（源文件 `packages/core/src/components/table/demos/filtering.tsx`）

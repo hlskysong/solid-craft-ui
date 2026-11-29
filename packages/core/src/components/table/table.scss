@@ -363,3 +363,104 @@
 :where(.scui-table__cell[data-scui-tree-level]) {
   box-sizing: border-box;
 }
+
+/* T5-03 列设置：工具栏挂在 table-root 内、滚动容器外，不随表格横向移动。
+   浮层初态关闭（SSR 零输出），触发器与面板用 aria-expanded / aria-controls 关联。
+   状态全由 data-scui-* 与 checked / disabled 表达，不另起 modifier class。 */
+
+:where(.scui-table__toolbar) {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  padding-block-end: var(--scui-space-2, 8px);
+}
+
+:where(.scui-table__setting-trigger),
+:where(.scui-table__setting-move),
+:where(.scui-table__edit-trigger),
+:where(.scui-table__edit-save),
+:where(.scui-table__edit-cancel) {
+  appearance: none;
+  padding-inline: var(--scui-space-1, 4px);
+  border: 1px solid var(--scui-color-border-default);
+  border-radius: var(--scui-radius-1);
+  background: var(--scui-color-bg-surface);
+  color: var(--scui-color-text-primary);
+  cursor: pointer;
+  font: inherit;
+  line-height: inherit;
+
+  &:focus-visible {
+    outline: 2px solid var(--scui-color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+:where(.scui-table__setting-panel) {
+  position: absolute;
+  z-index: 6;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  min-inline-size: 180px;
+  padding: var(--scui-space-2, 8px);
+  border: 1px solid var(--scui-color-border-default);
+  border-radius: var(--scui-radius-1);
+  background: var(--scui-color-bg-surface);
+  color: var(--scui-color-text-primary);
+}
+
+:where(.scui-table__setting-row) {
+  display: flex;
+  align-items: center;
+  gap: var(--scui-space-1, 4px);
+  padding-block: var(--scui-space-1, 4px);
+}
+
+:where(.scui-table__setting-option) {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--scui-space-1, 4px);
+  cursor: pointer;
+}
+
+:where(.scui-table__setting-move) {
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+}
+
+/* T5-03 编辑态：触发器跟在文本后；进入编辑后整格换成输入行。
+   不复用 Input 组件 —— CSS 逐目录产出，只引 table.css 的使用方拿不到 input 的样式。
+   自定义 renderEdit 由调用方自行带样式（可组合 Form.Item + Input）。 */
+
+:where(.scui-table__edit-trigger) {
+  margin-inline-start: var(--scui-space-1, 4px);
+}
+
+:where(.scui-table__edit-cell) {
+  display: flex;
+  align-items: center;
+  gap: var(--scui-space-1, 4px);
+}
+
+:where(.scui-table__edit-input) {
+  flex: 1;
+  min-inline-size: 0;
+  padding-inline: var(--scui-space-1, 4px);
+  border: 1px solid var(--scui-color-border-default);
+  border-radius: var(--scui-radius-1);
+  background: var(--scui-color-bg-surface);
+  color: var(--scui-color-text-primary);
+  font: inherit;
+
+  &:focus-visible {
+    outline: 2px solid var(--scui-color-primary);
+    outline-offset: 1px;
+  }
+}

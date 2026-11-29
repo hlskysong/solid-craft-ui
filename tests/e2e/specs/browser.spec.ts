@@ -1942,4 +1942,63 @@ test.describe('T3-13 Upload：上传 / 删除 / 取消 / 重试 / 表单接入',
     await page.keyboard.press('Enter');
     await expect(rows).toHaveCount(4);
   });
+
+  test('Table 可编辑单元格：触发、保存与取消受控链路（T5-03）', async ({ page }) => {
+    await page.goto('/components/table/editable?standalone=1');
+    const firstRow = page.locator('tr[data-scui-row-key="A01"]');
+    const nameCell = firstRow.locator('td').nth(1);
+    await expect(nameCell).toContainText('张伟');
+    const trigger = nameCell.locator('[data-scui-role="edit-trigger"]');
+    await expect(trigger).toHaveCount(1);
+    await trigger.click();
+    // 自定义 renderEdit 内联 Form.Item：草稿输入框落在编辑单元格内。
+    const input = nameCell.locator('input');
+    await expect(input).toBeVisible();
+    await expect(nameCell.locator('[data-scui-editing]')).toHaveCount(1);
+    await input.fill('李四');
+    await nameCell.locator('[data-scui-role="edit-save"]').click();
+    await expect(nameCell).toContainText('李四');
+    await expect(nameCell.locator('[data-scui-editing]')).toHaveCount(0);
+
+    // 取消保留原值。
+    await trigger.click();
+    await input.fill('王五');
+    await nameCell.locator('[data-scui-role="edit-cancel"]').click();
+    await expect(nameCell).toContainText('李四');
+  });
+
+  test('Table 可编辑单元格：空值被 Form 校验拦截（T5-03）', async ({ page }) => {
+    await page.goto('/components/table/editable?standalone=1');
+    const nameCell = page.locator('tr[data-scui-row-key="A02"] td').nth(1);
+    await nameCell.locator('[data-scui-role="edit-trigger"]').click();
+    const input = nameCell.locator('input');
+    await input.fill('');
+    await nameCell.locator('[data-scui-role="edit-save"]').click();
+    // 校验失败不回写 data，也不关闭编辑态。
+    await expect(nameCell.locator('[data-scui-editing]')).toHaveCount(1);
+    await expect(page.getByText('校验未通过')).toHaveCount(1);
+  });
+
+  test('Table 列设置：显隐与顺序受控回写（T5-03）', async ({ page }) => {
+    await page.goto('/components/table/column-setting?standalone=1');
+    const trigger = page.locator('[data-scui-role="column-setting-trigger"]');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const panel = page.locator('[data-scui-role="column-setting-panel"]');
+    await expect(panel).toBeVisible();
+    await expect(page.locator('thead th')).toHaveCount(4);
+
+    // 隐藏「部门」列：表头与数据行同步减一列。
+    const deptOption = panel.locator('[data-scui-role="setting-row"]').filter({ hasText: '部门' });
+    await deptOption.locator('input[type="checkbox"]').uncheck();
+    await expect(page.locator('thead th')).toHaveCount(3);
+    await deptOption.locator('input[type="checkbox"]').check();
+    await expect(page.locator('thead th')).toHaveCount(4);
+
+    // 上移「姓名」：表头顺序变化，回调同步到调用方状态。
+    const nameOption = panel.locator('[data-scui-role="setting-row"]').filter({ hasText: '姓名' });
+    await nameOption.locator('[data-scui-role="column-move-up"]').click();
+    await expect(page.locator('thead th').nth(0)).toContainText('姓名');
+  });
 });

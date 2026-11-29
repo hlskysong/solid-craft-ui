@@ -129,10 +129,15 @@ export type {
 export { Table, useTableEngine } from './components/table';
 export type {
   TableAlign,
+  TableCellAddress,
+  TableCellEditContext,
   TableCellRender,
+  TableCellSave,
   TableChange,
   TableColumn,
+  TableColumnSetting,
   TableDensity,
+  TableEditable,
   TableExpandable,
   TableFilterDropdown,
   TableFilterDropdownContext,

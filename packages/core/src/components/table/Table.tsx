@@ -42,7 +42,7 @@ import { Empty } from '../empty';
 import { Pagination } from '../pagination';
 import { Spin } from '../spin';
 import { createVirtualRows } from '../../primitives/virtual';
-import { useTableEngine } from './table-engine';
+import { toText, useTableEngine } from './table-engine';
 import type { TableRowMeta, TableProps, TableSelectionType, TableSortState } from './types';
 
 const TABLE_PROPS = [
@@ -67,6 +67,8 @@ const TABLE_PROPS = [
   'multipleSorters',
   'aria-label',
   'virtual',
+  'editable',
+  'columnSetting',
   'style',
   'class',
 ] as const;
@@ -204,8 +206,80 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
   const sorterOf = (columnKey: string): TableSortState | undefined =>
     state().sorters.find((item) => item.columnKey === columnKey);
 
+  // 列设置入口：全部配置收在引擎，视图只读 state() 与调用引擎方法。
+  // 面板初态关闭，SSR 首帧零输出，避免 hydration 属性差。
+  const settingOpen = () => state().columnSettingOpen === true;
+  const columnSettingId = `scui-table-setting-${createUniqueId()}`;
+  const isColumnVisible = (key: string): boolean => state().visibleColumnKeys.includes(key);
+
+  // 编辑单元格判定：地址同时匹配行键与列键，草稿值由引擎持有，视图零 signal。
+  const editingAt = (rowKey: string, columnKey: string): boolean => {
+    const cell = state().editingCell;
+    return cell !== undefined && cell.rowKey === rowKey && cell.columnKey === columnKey;
+  };
+
   return (
     <div class={`${CSS_PREFIX}table-root`} data-scui-role="table-root">
+      <Show when={state().columnSetting !== undefined}>
+        <div class={`${CSS_PREFIX}table__toolbar`} data-scui-role="table-toolbar">
+          <button
+            type="button"
+            class={`${CSS_PREFIX}table__setting-trigger`}
+            data-scui-role="column-setting-trigger"
+            aria-label="列设置"
+            aria-expanded={settingOpen() ? 'true' : 'false'}
+            aria-controls={columnSettingId}
+            onClick={() => engine.setColumnSettingOpen(!settingOpen())}
+          >
+            <span aria-hidden="true">列设置</span>
+          </button>
+          <Show when={settingOpen()}>
+            <div
+              id={columnSettingId}
+              class={`${CSS_PREFIX}table__setting-panel`}
+              data-scui-role="column-setting-panel"
+            >
+              <For each={state().columnOrder}>
+                {(key, index) => {
+                  const title = () => state().columnTitles[key] ?? key;
+                  return (
+                    <div class={`${CSS_PREFIX}table__setting-row`} data-scui-role="setting-row">
+                      <label class={`${CSS_PREFIX}table__setting-option`}>
+                        <input
+                          type="checkbox"
+                          checked={isColumnVisible(key)}
+                          onChange={() => engine.toggleColumnVisible(key)}
+                        />
+                        <span>{title()}</span>
+                      </label>
+                      <button
+                        type="button"
+                        class={`${CSS_PREFIX}table__setting-move`}
+                        data-scui-role="column-move-up"
+                        aria-label={`上移${title()}`}
+                        disabled={index() === 0}
+                        onClick={() => engine.moveColumn(key, -1)}
+                      >
+                        <span aria-hidden="true">↑</span>
+                      </button>
+                      <button
+                        type="button"
+                        class={`${CSS_PREFIX}table__setting-move`}
+                        data-scui-role="column-move-down"
+                        aria-label={`下移${title()}`}
+                        disabled={index() === state().columnOrder.length - 1}
+                        onClick={() => engine.moveColumn(key, 1)}
+                      >
+                        <span aria-hidden="true">↓</span>
+                      </button>
+                    </div>
+                  );
+                }}
+              </For>
+            </div>
+          </Show>
+        </div>
+      </Show>
       <div
         {...rest}
         ref={(element) => {
@@ -488,9 +562,92 @@ export function Table<T extends object>(props: TableProps<T>): JSX.Element {
                                     .join(';') || undefined
                             }
                           >
-                            {column.render
-                              ? column.render(engine.cellValue(row, column), row, rowIndex())
-                              : engine.cellText(row, column)}
+                            <Show
+                              when={
+                                column.editable &&
+                                editingAt(metaKey(), column.key) &&
+                                state().editable !== undefined
+                              }
+                              fallback={
+                                <>
+                                  {column.render
+                                    ? column.render(engine.cellValue(row, column), row, rowIndex())
+                                    : engine.cellText(row, column)}
+                                  <Show when={column.editable && state().editable !== undefined}>
+                                    <button
+                                      type="button"
+                                      class={`${CSS_PREFIX}table__edit-trigger`}
+                                      data-scui-role="edit-trigger"
+                                      aria-label={`编辑${column.title}`}
+                                      onClick={() =>
+                                        engine.startEdit(
+                                          { rowKey: metaKey(), columnKey: column.key },
+                                          engine.cellValue(row, column),
+                                        )
+                                      }
+                                    >
+                                      <span aria-hidden="true">编辑</span>
+                                    </button>
+                                  </Show>
+                                </>
+                              }
+                            >
+                              <Show when={state().editable}>
+                                {(editable) => (
+                                  <div
+                                    class={`${CSS_PREFIX}table__edit-cell`}
+                                    data-scui-role="edit-cell"
+                                    data-scui-editing=""
+                                  >
+                                    <Show
+                                      when={editable().renderEdit !== undefined}
+                                      fallback={
+                                        <input
+                                          class={`${CSS_PREFIX}table__edit-input`}
+                                          data-scui-role="edit-input"
+                                          aria-label={`编辑${column.title}`}
+                                          value={toText(state().editValue)}
+                                          onInput={(event) =>
+                                            engine.setEditValue(event.currentTarget.value)
+                                          }
+                                          onKeyDown={(event) => {
+                                            if (event.key === 'Enter') {
+                                              event.preventDefault();
+                                              engine.saveEdit();
+                                            } else if (event.key === 'Escape') {
+                                              event.preventDefault();
+                                              engine.cancelEdit();
+                                            }
+                                          }}
+                                        />
+                                      }
+                                    >
+                                      {editable().renderEdit?.(
+                                        engine.editContext(row, rowIndex(), column),
+                                      )}
+                                    </Show>
+                                    <button
+                                      type="button"
+                                      class={`${CSS_PREFIX}table__edit-save`}
+                                      data-scui-role="edit-save"
+                                      aria-label={`保存${column.title}`}
+                                      onClick={() => engine.saveEdit()}
+                                    >
+                                      <span aria-hidden="true">保存</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      class={`${CSS_PREFIX}table__edit-cancel`}
+                                      data-scui-role="edit-cancel"
+                                      aria-label={`取消${column.title}`}
+                                      onClick={() => engine.cancelEdit()}
+                                    >
+                                      <span aria-hidden="true">取消</span>
+                                    </button>
+                                  </div>
+                                )}
+                              </Show>
+                            </Show>
                           </td>
                         )}
                       </For>

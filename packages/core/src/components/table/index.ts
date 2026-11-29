@@ -11,10 +11,15 @@ export {
 } from './table-engine';
 export type {
   TableAlign,
+  TableCellAddress,
+  TableCellEditContext,
   TableCellRender,
+  TableCellSave,
   TableChange,
   TableColumn,
+  TableColumnSetting,
   TableDensity,
+  TableEditable,
   TableExpandable,
   TableFilterDropdown,
   TableFilterDropdownContext,

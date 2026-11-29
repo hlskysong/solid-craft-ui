@@ -455,6 +455,25 @@ const cases = [
     ],
   },
   {
+    // T5-03：可编辑单元格 / 列设置。编辑触发器首帧输出，草稿输入框与列设置浮层
+    // 初态关闭（counts 锁 0），显隐列在首帧即生效（隐藏「部门」列）。
+    id: 'T5-03',
+    file: '/src/components/table/__tests__/ssr-editable.tsx',
+    markers: [
+      'data-scui-role="edit-trigger"',
+      'aria-label="编辑姓名"',
+      'data-scui-role="column-setting-trigger"',
+      'lang="zh-CN"',
+    ],
+    counts: [
+      ['data-scui-role="table"', 2],
+      ['data-scui-role="edit-trigger"', 2],
+      ['data-scui-role="edit-input"', 0],
+      ['data-scui-role="column-setting-panel"', 0],
+      ['data-scui-editing', 0],
+    ],
+  },
+  {
     // T3-02：排序 / 筛选。触发器与状态属性在服务端必须完整输出，筛选面板初态关闭
     //（counts=0 钉住）、服务端模式不改数据（`filtered-row-count` 仍为 4），
     // 否则 hydration 首帧会与客户端差一个面板或差一组行。

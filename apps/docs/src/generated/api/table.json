@@ -323,6 +323,211 @@
       ]
     },
     {
+      "name": "TableCellAddress",
+      "inherits": null,
+      "props": [
+        {
+          "name": "rowKey",
+          "type": "string",
+          "optional": false,
+          "description": "行键（与 `rowKeyOf` / 选择态同一口径）。",
+          "default": null
+        },
+        {
+          "name": "columnKey",
+          "type": "string",
+          "optional": false,
+          "description": "列键（`key` 归一化后的字符串）。",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "TableCellSave",
+      "inherits": "TableCellAddress",
+      "props": [
+        {
+          "name": "value",
+          "type": "unknown",
+          "optional": false,
+          "description": "编辑后的新值（内置编辑控件统一给字符串，自定义控件可给任意值）。",
+          "default": null
+        },
+        {
+          "name": "previousValue",
+          "type": "unknown",
+          "optional": false,
+          "description": "编辑前的原始值。",
+          "default": null
+        },
+        {
+          "name": "row",
+          "type": "T",
+          "optional": false,
+          "description": "所在行对象。",
+          "default": null
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false,
+          "description": "所在行序号（分页 / 树形 / 可见区计算后的视图序号）。",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "TableCellEditContext",
+      "inherits": null,
+      "props": [
+        {
+          "name": "value",
+          "type": "() => unknown",
+          "optional": false,
+          "description": "当前编辑值 getter。",
+          "default": null
+        },
+        {
+          "name": "setValue",
+          "type": "(value: unknown) => void",
+          "optional": false,
+          "description": "写编辑值（不提交）。",
+          "default": null
+        },
+        {
+          "name": "save",
+          "type": "() => void",
+          "optional": false,
+          "description": "提交保存。",
+          "default": null
+        },
+        {
+          "name": "cancel",
+          "type": "() => void",
+          "optional": false,
+          "description": "取消编辑。",
+          "default": null
+        },
+        {
+          "name": "row",
+          "type": "T",
+          "optional": false,
+          "description": "当前行对象。",
+          "default": null
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false,
+          "description": "当前行序号。",
+          "default": null
+        },
+        {
+          "name": "column",
+          "type": "import('./table-engine').ResolvedTableColumn<T>",
+          "optional": false,
+          "description": "当前列。",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "TableEditable",
+      "inherits": null,
+      "props": [
+        {
+          "name": "editingCell",
+          "type": "TableCellAddress | undefined",
+          "optional": true,
+          "description": "受控编辑单元格地址；给了就不在组件内部保存编辑态，进入 / 退出只回调。",
+          "default": "undefined"
+        },
+        {
+          "name": "defaultEditingCell",
+          "type": "TableCellAddress",
+          "optional": true,
+          "description": "非受控编辑初值；只在 setup 期读一次。",
+          "default": "undefined"
+        },
+        {
+          "name": "onEditingCellChange",
+          "type": "(cell: TableCellAddress | undefined) => void",
+          "optional": true,
+          "description": "编辑态变化出口（进入与退出都发；退出时值为 `undefined`）。",
+          "default": null
+        },
+        {
+          "name": "onSave",
+          "type": "(change: TableCellSave<T>) => boolean | void | Promise<boolean | void>",
+          "optional": true,
+          "description": "保存出口；调用方在这里做 Form 校验与 `data` 回写。 返回 `false`（含 Promise）表示校验未通过，保留编辑态让用户改值；其余一律关闭。",
+          "default": null
+        },
+        {
+          "name": "onCancel",
+          "type": "(cell: TableCellAddress) => void",
+          "optional": true,
+          "description": "取消出口，参数是取消前的编辑地址。",
+          "default": null
+        },
+        {
+          "name": "renderEdit",
+          "type": "(context: TableCellEditContext<T>) => JSX.Element",
+          "optional": true,
+          "description": "自定义编辑控件；不传时用内置原生 input + 保存 / 取消按钮。 返回值落在 `<td>` 内，可组合 `<Form.Item>` 做校验。",
+          "default": "undefined"
+        }
+      ]
+    },
+    {
+      "name": "TableColumnSetting",
+      "inherits": null,
+      "props": [
+        {
+          "name": "visibleColumnKeys",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "受控可见列键；未列出的列隐藏。给了就不在内部保存显隐态。",
+          "default": "undefined"
+        },
+        {
+          "name": "defaultVisibleColumnKeys",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "非受控可见初值；未给时全部可见。只在 setup 期读一次。",
+          "default": "undefined"
+        },
+        {
+          "name": "onVisibleColumnKeysChange",
+          "type": "(keys: readonly string[]) => void",
+          "optional": true,
+          "description": "显隐变化出口，值是归一后的完整可见列键集合。",
+          "default": null
+        },
+        {
+          "name": "columnOrder",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "受控列顺序；未列出的列按原顺序排在末尾。",
+          "default": "undefined"
+        },
+        {
+          "name": "defaultColumnOrder",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "非受控顺序初值；只在 setup 期读一次。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "onColumnOrderChange",
+          "type": "(order: readonly string[]) => void",
+          "optional": true,
+          "description": "顺序变化出口，值是归一后的完整列键序列。",
+          "default": null
+        }
+      ]
+    },
+    {
       "name": "TableColumn",
       "inherits": null,
       "props": [
@@ -374,6 +579,13 @@
           "optional": true,
           "description": "自定义单元格渲染；给了就不走 `dataIndex` 的默认文本化。",
           "default": "undefined"
+        },
+        {
+          "name": "editable",
+          "type": "boolean",
+          "optional": true,
+          "description": "该列单元格可编辑；只在表格级 `editable` 存在时生效。",
+          "default": "false"
         },
         {
           "name": "sorter",
@@ -547,6 +759,20 @@
           "type": "VirtualScrollConfig",
           "optional": true,
           "description": "固定行高虚拟滚动配置。给了才启用；未给时保持既有全量渲染与 DOM。 服务端仍输出全量行，客户端 `onMount` 后切换为可见区（R4 合规口径）。 与分页同时启用时，可见区只在当前页数据上计算。",
+          "default": "undefined"
+        },
+        {
+          "name": "editable",
+          "type": "TableEditable<T>",
+          "optional": true,
+          "description": "可编辑单元格配置；配合列的 `editable: true` 生效。不传时不渲染任何编辑控件。",
+          "default": "undefined"
+        },
+        {
+          "name": "columnSetting",
+          "type": "TableColumnSetting",
+          "optional": true,
+          "description": "列设置配置；给了才渲染列设置入口。保存由调用方在回调里完成（SSR-safe）。",
           "default": "undefined"
         },
         {
