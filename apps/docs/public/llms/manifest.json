@@ -3,7 +3,7 @@
   "package": "solid-craft",
   "index": "llms.txt",
   "full": "llms-full.txt",
-  "pageCount": 168,
+  "pageCount": 171,
   "packageDocs": [
     "llms.txt",
     "llms-full.txt",
@@ -476,8 +476,23 @@
       "kind": "demos"
     },
     {
+      "path": "llms/demos/form-dependencies.md",
+      "title": "# Form 表单 · 字段联动与条件渲染（源码）",
+      "kind": "demos"
+    },
+    {
       "path": "llms/demos/form-layout.md",
       "title": "# Form 表单 · 布局与状态（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/form-list.md",
+      "title": "# Form 表单 · 动态数组字段（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/form-preserve.md",
+      "title": "# Form 表单 · 字段保留与错误路径（源码）",
       "kind": "demos"
     },
     {
@@ -985,7 +1000,10 @@
     "llms/demos/select-search.md",
     "llms/demos/select-states.md",
     "llms/demos/form-basic.md",
+    "llms/demos/form-dependencies.md",
     "llms/demos/form-layout.md",
+    "llms/demos/form-list.md",
+    "llms/demos/form-preserve.md",
     "llms/demos/form-real-form.md",
     "llms/demos/form-validation.md",
     "llms/demos/date-picker-basic.md",

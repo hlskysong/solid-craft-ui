@@ -2001,4 +2001,68 @@ test.describe('T3-13 Upload：上传 / 删除 / 取消 / 重试 / 表单接入',
     await nameOption.locator('[data-scui-role="column-move-up"]').click();
     await expect(page.locator('thead th').nth(0)).toContainText('姓名');
   });
+
+  test('Form.List：添加 / 删除 / 重排不改字段值（T5-04）', async ({ page }) => {
+    await page.goto('/components/form/list?standalone=1');
+    await expect(page.getByTestId('list-count')).toHaveText('2');
+    await expect(page.getByTestId('list-name-0')).toHaveValue('张三');
+
+    // 重排：值跟稳定 key 走，不按行号串行。
+    await page.getByTestId('list-up-1').click();
+    await expect(page.getByTestId('list-name-0')).toHaveValue('李四');
+    await expect(page.getByTestId('list-city-0')).toHaveValue('邯郸');
+
+    await page.getByTestId('list-add').click();
+    await expect(page.getByTestId('list-count')).toHaveText('3');
+    await page.getByTestId('list-name-2').fill('王五');
+    await page.getByTestId('list-submit').click();
+    await expect(page.getByTestId('list-result')).toContainText('王五');
+    await expect(page.getByTestId('list-result')).toContainText('members');
+
+    await page.getByTestId('list-remove-0').click();
+    await expect(page.getByTestId('list-count')).toHaveText('2');
+  });
+
+  test('Form dependencies / shouldUpdate：联动与条件渲染（T5-04）', async ({ page }) => {
+    await page.goto('/components/form/dependencies?standalone=1');
+    await expect(page.getByTestId('dep-should-update')).toHaveAttribute(
+      'data-scui-visible',
+      'false',
+    );
+
+    // Select 打开选「管理员」，依赖写值触发 shouldUpdate 子树出现。
+    await page.getByTestId('dep-role').click();
+    await page.locator('[data-scui-option="admin"]').click();
+    await expect(page.getByTestId('dep-should-update')).toHaveAttribute(
+      'data-scui-visible',
+      'true',
+    );
+    await expect(page.getByTestId('dep-reason')).toBeVisible();
+
+    // 空编码提交失败，联动校验提示出现。
+    await page.getByTestId('dep-submit').click();
+    await expect(page.getByTestId('dep-result')).toContainText('失败');
+  });
+
+  test('Form preserve：卸载清值、错误可测（T5-04）', async ({ page }) => {
+    await page.goto('/components/form/preserve?standalone=1');
+    await page.getByTestId('preserve-submit').click();
+    await expect(page.getByTestId('preserve-note-item')).toHaveAttribute(
+      'data-scui-invalid',
+      'true',
+    );
+    await expect(page.locator('[data-scui-field="note"] [role="alert"]')).toContainText(
+      '请输入备注',
+    );
+
+    await page.getByTestId('preserve-detail').fill('补充内容');
+    await expect(page.getByTestId('preserve-value')).toHaveText('补充内容');
+    await page.getByTestId('preserve-toggle').click();
+    await expect(page.getByTestId('preserve-detail-item')).toHaveCount(0);
+    await expect(page.getByTestId('preserve-value')).toHaveText('');
+
+    await page.getByTestId('preserve-note').fill('已填备注');
+    await page.getByTestId('preserve-submit').click();
+    await expect(page.getByTestId('preserve-result')).toContainText('通过');
+  });
 });

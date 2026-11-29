@@ -86,13 +86,16 @@ export type {
   SelectSize,
   SelectStatus,
 } from './components/select';
-export { Form, FormItem, useForm } from './components/form';
+export { Form, FormItem, FormList, useForm } from './components/form';
 export type {
   FieldValidator,
   FieldValueType,
   FormInstance,
   FormItemProps,
   FormLayout,
+  FormListField,
+  FormListOps,
+  FormListProps,
   FormProps,
   FormRule,
   FormValidateResult,

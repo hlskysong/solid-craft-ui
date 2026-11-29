@@ -121,14 +121,67 @@ export interface FormProps extends Omit<
 
 /** `<Form.Item>` 入参。label 必填，保证 label[for] 与 aria-labelledby 恒有真实目标。 */
 export interface FormItemProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'> {
-  /** 字段名，同时是错误滚动的定位值。 */
-  name: string;
-  /** 标签文案；不要传空串，否则读屏拿不到可访问名称。 */
-  label: string;
+  /**
+   * 字段名，同时是错误滚动的定位值。传 `shouldUpdate` 时可省略 —— 此时本项只做
+   * 条件渲染包裹、不注册字段、不渲染 label。
+   */
+  name?: string;
+  /** 标签文案；不要传空串，否则读屏拿不到可访问名称。条件渲染包裹时不需要。 */
+  label?: string;
   /** 校验规则，按数组顺序执行。 @default [] */
   rules?: readonly FormRule[];
   /** 单字段禁用，与 `<Form disabled>` 取或。 @default false */
   disabled?: boolean;
-  /** 控件；经 `FieldProvider` 拿到值、状态与 aria 三件套。 */
-  children?: JSX.Element;
+  /**
+   * 依赖字段名列表。任一依赖字段变化时清空本字段错误（联动重新校验的入口，
+   * 真正的校验在下次提交 / `validateFields()` 时按新值执行）。SSR 下不执行。
+   * @default []
+   */
+  dependencies?: readonly string[];
+  /**
+   * 条件渲染判定。`true` 表示任何字段变化都重渲染；函数接收变化前后快照，
+   * 返回 `true` 才渲染子树。传本属性时 `children` 支持函数形态 `(values) => JSX`。
+   * @default undefined
+   */
+  shouldUpdate?: boolean | ((prev: FormValues, cur: FormValues) => boolean);
+  /**
+   * 字段卸载时是否保留值。默认 `true`（与 AntD 一致）；传 `false` 时卸载即清字段，
+   * 供 Form.List 删除行 / 条件渲染隐藏字段时按语义清理。
+   * @default true
+   */
+  preserve?: boolean;
+  /** 控件；经 `FieldProvider` 拿到值、状态与 aria 三件套。条件渲染包裹时可传函数。 */
+  children?: JSX.Element | ((values: FormValues) => JSX.Element);
+}
+
+/** `<Form.List>` 渲染函数拿到的单行描述。 */
+export interface FormListField {
+  /** 稳定 key，供 `<For>` 按引用 diff 用；重排时行数据跟着 key 走，不会错位。 */
+  key: string;
+  /** 当前行序号（从 0 开始）。 */
+  index: number;
+  /** 行字段名前缀，形如 `members.row-1`，子字段拼成 `members.row-1.name`。 */
+  name: string;
+}
+
+/** `<Form.List>` 的增删重排操作。 */
+export interface FormListOps {
+  /** 追加一行；`initial` 是子字段初值（键为子字段名）。 */
+  add: (initial?: Record<string, unknown>) => void;
+  /** 按行序号删除；`preserve=false` 时同时清理该行字段值。 */
+  remove: (index: number) => void;
+  /** 把行从 `from` 移到 `to`；行数据（字段值）随行一起移动。 */
+  move: (from: number, to: number) => void;
+}
+
+/** `<Form.List>` 入参：数组字段容器，值桥仍走各子 `Form.Item` 的 `FieldProvider`。 */
+export interface FormListProps {
+  /** 数组字段名前缀。 */
+  name: string;
+  /** 初始行数据；每行是「子字段名 → 值」的对象。 @default [] */
+  initialValue?: readonly Record<string, unknown>[];
+  /** 删除行时是否保留已录入的值。 @default true */
+  preserve?: boolean;
+  /** 渲染函数；必须返回 `<For each={fields()}>` 之类的响应式列表。 */
+  children: (fields: () => readonly FormListField[], ops: FormListOps) => JSX.Element;
 }

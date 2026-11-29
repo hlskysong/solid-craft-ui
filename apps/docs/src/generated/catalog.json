@@ -449,10 +449,28 @@
           "description": "useForm 创建实例，Form.Item 接管控件取值，提交后回显全量快照。"
         },
         {
+          "name": "dependencies",
+          "path": "packages/core/src/components/form/demos/dependencies.tsx",
+          "title": "字段联动与条件渲染",
+          "description": "dependencies 在依赖写值时清空错误；shouldUpdate 按前后快照决定是否渲染子树。"
+        },
+        {
           "name": "layout",
           "path": "packages/core/src/components/form/demos/layout.tsx",
           "title": "布局与状态",
           "description": "水平、垂直、行内三种布局；标签宽度、冒号、必填标记与整表禁用。"
+        },
+        {
+          "name": "list",
+          "path": "packages/core/src/components/form/demos/list.tsx",
+          "title": "动态数组字段",
+          "description": "Form.List 用稳定 key 管理行，增删与重排不串行；提交快照自动组装成数组。"
+        },
+        {
+          "name": "preserve",
+          "path": "packages/core/src/components/form/demos/preserve.tsx",
+          "title": "字段保留与错误路径",
+          "description": "preserve=false 的字段卸载即清值；错误经 aria-invalid 与 role=alert 可测。"
         },
         {
           "name": "real-form",

@@ -24,10 +24,49 @@ export interface FieldEntry {
   readonly rules: () => readonly FormRule[];
 }
 
-/** 引擎比公共实例多两个内部能力：字段注册与遍历。 */
+/** 引擎比公共实例多六个内部能力：字段注册 / 遍历 / 清理 / 变更计数 / 列表顺序。 */
 export interface FormEngine extends FormInstance<FormValues> {
   register(name: string, rules: () => readonly FormRule[]): FieldEntry;
   entries(): readonly FieldEntry[];
+  /** 删除字段（preserve=false 的卸载路径）；已注册但已卸载的字段不再进快照与校验。 */
+  removeFields(names: readonly string[]): void;
+  /** 任意字段写值计数；`shouldUpdate` 据此订阅「任意变化」，不触碰字段级独立信号。 */
+  version: Accessor<number>;
+  /** Form.List 登记「数组字段名 → 稳定 key 顺序」，快照据此把对象段组装成数组。 */
+  setListOrder(name: string, keys: readonly string[]): void;
+  removeList(name: string): void;
+  /** 动态字段（Form.List 新增行）的初值补丁；register 与 resetFields 都会读到。 */
+  setFieldInitial(name: string, value: unknown): void;
+  clearFieldInitials(names: readonly string[]): void;
+  /** 读取表单初值（含补丁）；Form.List 据此决定初始行数。 */
+  getInitial(name: string): unknown;
+}
+
+/**
+ * 把扁平点路径快照组装成嵌套结构（T5-04）：`members.0.name` → `members: [{ name }]`。
+ * 纯点路径段是数字时落成数组，否则落成对象；无点字段原样保留，兼容 T2-08 既有契约。
+ */
+function nestValues(flat: FormValues): FormValues {
+  const root: FormValues = {};
+  for (const [key, value] of Object.entries(flat)) {
+    const parts = key.split('.');
+    if (parts.length === 1) {
+      root[key] = value;
+      continue;
+    }
+    let cursor: Record<string, unknown> = root;
+    for (let index = 0; index < parts.length - 1; index += 1) {
+      const part = parts[index]!;
+      const nextIsIndex = /^\d+$/.test(parts[index + 1]!);
+      const existing = cursor[part];
+      if (existing === undefined || existing === null || typeof existing !== 'object') {
+        cursor[part] = nextIsIndex ? [] : {};
+      }
+      cursor = cursor[part] as Record<string, unknown>;
+    }
+    cursor[parts.at(-1)!] = value;
+  }
+  return root;
 }
 
 /**
@@ -38,7 +77,11 @@ export interface FormEngine extends FormInstance<FormValues> {
  */
 export function createFormEngine(getInitialValues: () => FormValues): FormEngine {
   const fields = new Map<string, FieldEntry>();
-  const initialOf = (name: string): unknown => getInitialValues()[name];
+  const listOrders = new Map<string, readonly string[]>();
+  const initialPatches = new Map<string, unknown>();
+  const initialOf = (name: string): unknown =>
+    initialPatches.has(name) ? initialPatches.get(name) : getInitialValues()[name];
+  const [version, bumpVersion] = createSignal(0);
 
   const register = (name: string, rules: () => readonly FormRule[]): FieldEntry => {
     const existing = fields.get(name);
@@ -51,13 +94,21 @@ export function createFormEngine(getInitialValues: () => FormValues): FormEngine
       value,
       // createSignal 的 setter 把函数当作 updater；字段值是任意 unknown，
       // 统一用函数形式写入，避免值本身是函数时被吞掉（T2-05 踩过的同一个坑）。
-      setValue: (next) => writeValue(() => next),
+      setValue: (next) => {
+        writeValue(() => next);
+        bumpVersion((count) => count + 1);
+      },
       error,
       setError: (next) => writeError(() => next),
       rules,
     };
     fields.set(name, entry);
     return entry;
+  };
+
+  const removeFields = (names: readonly string[]): void => {
+    for (const name of names) fields.delete(name);
+    if (names.length > 0) bumpVersion((count) => count + 1);
   };
 
   const entries = (): readonly FieldEntry[] => [...fields.values()];
@@ -68,8 +119,22 @@ export function createFormEngine(getInitialValues: () => FormValues): FormEngine
           .filter((entry): entry is FieldEntry => entry !== undefined)
       : entries();
 
-  const snapshot = (): FormValues =>
-    Object.fromEntries(entries().map((entry) => [entry.name, entry.value()]));
+  const snapshot = (): FormValues => {
+    // 校验仍按扁平字段名（规则、errors 的 key 与 Form.Item name 一一对应），
+    // 只有对外快照组装嵌套结构，避免动到 T2-08 既有的校验 / 错误滚动契约。
+    const flat = Object.fromEntries(entries().map((entry) => [entry.name, entry.value()]));
+    const nested = nestValues(flat);
+    // Form.List 段在 nestValues 里落成以稳定 key 为属性的对象，这里按登记顺序转成数组。
+    for (const [name, keys] of listOrders) {
+      const segment = nested[name];
+      if (segment !== null && typeof segment === 'object' && !Array.isArray(segment)) {
+        nested[name] = keys.map((key) => (segment as Record<string, unknown>)[key]);
+      } else if (segment === undefined) {
+        nested[name] = [];
+      }
+    }
+    return nested;
+  };
 
   const setFieldValue = (name: string, value: unknown): void => {
     fields.get(name)?.setValue(value);
@@ -110,6 +175,23 @@ export function createFormEngine(getInitialValues: () => FormValues): FormEngine
   return {
     register,
     entries,
+    removeFields,
+    version,
+    setListOrder: (name, keys) => {
+      listOrders.set(name, [...keys]);
+      bumpVersion((count) => count + 1);
+    },
+    removeList: (name) => {
+      listOrders.delete(name);
+      bumpVersion((count) => count + 1);
+    },
+    setFieldInitial: (name, value) => {
+      initialPatches.set(name, value);
+    },
+    clearFieldInitials: (names) => {
+      for (const name of names) initialPatches.delete(name);
+    },
+    getInitial: initialOf,
     getFieldsValue: snapshot,
     getFieldValue: (name) => fields.get(name)?.value(),
     getFieldError: (name) => fields.get(name)?.error(),

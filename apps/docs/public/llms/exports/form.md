@@ -86,11 +86,45 @@ import { /* 导出符号 */ } from 'solid-craft/form';
 
 | 属性 | 类型 | 默认值 | 说明 | 必填 |
 | --- | --- | --- | --- | --- |
-| `name` | `string` | — | 字段名，同时是错误滚动的定位值。 | 是 |
-| `label` | `string` | — | 标签文案；不要传空串，否则读屏拿不到可访问名称。 | 是 |
+| `name` | `string` | — | 字段名，同时是错误滚动的定位值。传 `shouldUpdate` 时可省略 —— 此时本项只做 条件渲染包裹、不注册字段、不渲染 label。 | 否 |
+| `label` | `string` | — | 标签文案；不要传空串，否则读屏拿不到可访问名称。条件渲染包裹时不需要。 | 否 |
 | `rules` | `readonly FormRule[]` | — | 校验规则，按数组顺序执行。 @default [] | 否 |
 | `disabled` | `boolean` | — | 单字段禁用，与 `<Form disabled>` 取或。 @default false | 否 |
-| `children` | `JSX.Element` | — | 控件；经 `FieldProvider` 拿到值、状态与 aria 三件套。 | 否 |
+| `dependencies` | `readonly string[]` | `[]` | 依赖字段名列表。任一依赖字段变化时清空本字段错误（联动重新校验的入口， 真正的校验在下次提交 / `validateFields()` 时按新值执行）。SSR 下不执行。 | 否 |
+| `shouldUpdate` | `boolean \| ((prev: FormValues, cur: FormValues) => boolean)` | `undefined` | 条件渲染判定。`true` 表示任何字段变化都重渲染；函数接收变化前后快照， 返回 `true` 才渲染子树。传本属性时 `children` 支持函数形态 `(values) => JSX`。 | 否 |
+| `preserve` | `boolean` | `true` | 字段卸载时是否保留值。默认 `true`（与 AntD 一致）；传 `false` 时卸载即清字段， 供 Form.List 删除行 / 条件渲染隐藏字段时按语义清理。 | 否 |
+| `children` | `JSX.Element \| ((values: FormValues) => JSX.Element)` | — | 控件；经 `FieldProvider` 拿到值、状态与 aria 三件套。条件渲染包裹时可传函数。 | 否 |
+
+### FormListField
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `key` | `string` | — | 稳定 key，供 `<For>` 按引用 diff 用；重排时行数据跟着 key 走，不会错位。 | 是 |
+| `index` | `number` | — | 当前行序号（从 0 开始）。 | 是 |
+| `name` | `string` | — | 行字段名前缀，形如 `members.row-1`，子字段拼成 `members.row-1.name`。 | 是 |
+
+### FormListOps
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `add` | `(initial?: Record<string, unknown>) => void` | — | 追加一行；`initial` 是子字段初值（键为子字段名）。 | 是 |
+| `remove` | `(index: number) => void` | — | 按行序号删除；`preserve=false` 时同时清理该行字段值。 | 是 |
+| `move` | `(from: number, to: number) => void` | — | 把行从 `from` 移到 `to`；行数据（字段值）随行一起移动。 | 是 |
+
+### FormListProps
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `name` | `string` | — | 数组字段名前缀。 | 是 |
+| `initialValue` | `readonly Record<string, unknown>[]` | — | 初始行数据；每行是「子字段名 → 值」的对象。 @default [] | 否 |
+| `preserve` | `boolean` | — | 删除行时是否保留已录入的值。 @default true | 否 |
+| `children` | `(fields: () => readonly FormListField[], ops: FormListOps) => JSX.Element` | — | 渲染函数；必须返回 `<For each={fields()}>` 之类的响应式列表。 | 是 |
 
 
 ## 类型定义源码（含 JSDoc 全文）
@@ -221,23 +255,79 @@ export interface FormProps extends Omit<
 
 /** `<Form.Item>` 入参。label 必填，保证 label[for] 与 aria-labelledby 恒有真实目标。 */
 export interface FormItemProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'> {
-  /** 字段名，同时是错误滚动的定位值。 */
-  name: string;
-  /** 标签文案；不要传空串，否则读屏拿不到可访问名称。 */
-  label: string;
+  /**
+   * 字段名，同时是错误滚动的定位值。传 `shouldUpdate` 时可省略 —— 此时本项只做
+   * 条件渲染包裹、不注册字段、不渲染 label。
+   */
+  name?: string;
+  /** 标签文案；不要传空串，否则读屏拿不到可访问名称。条件渲染包裹时不需要。 */
+  label?: string;
   /** 校验规则，按数组顺序执行。 @default [] */
   rules?: readonly FormRule[];
   /** 单字段禁用，与 `<Form disabled>` 取或。 @default false */
   disabled?: boolean;
-  /** 控件；经 `FieldProvider` 拿到值、状态与 aria 三件套。 */
-  children?: JSX.Element;
+  /**
+   * 依赖字段名列表。任一依赖字段变化时清空本字段错误（联动重新校验的入口，
+   * 真正的校验在下次提交 / `validateFields()` 时按新值执行）。SSR 下不执行。
+   * @default []
+   */
+  dependencies?: readonly string[];
+  /**
+   * 条件渲染判定。`true` 表示任何字段变化都重渲染；函数接收变化前后快照，
+   * 返回 `true` 才渲染子树。传本属性时 `children` 支持函数形态 `(values) => JSX`。
+   * @default undefined
+   */
+  shouldUpdate?: boolean | ((prev: FormValues, cur: FormValues) => boolean);
+  /**
+   * 字段卸载时是否保留值。默认 `true`（与 AntD 一致）；传 `false` 时卸载即清字段，
+   * 供 Form.List 删除行 / 条件渲染隐藏字段时按语义清理。
+   * @default true
+   */
+  preserve?: boolean;
+  /** 控件；经 `FieldProvider` 拿到值、状态与 aria 三件套。条件渲染包裹时可传函数。 */
+  children?: JSX.Element | ((values: FormValues) => JSX.Element);
+}
+
+/** `<Form.List>` 渲染函数拿到的单行描述。 */
+export interface FormListField {
+  /** 稳定 key，供 `<For>` 按引用 diff 用；重排时行数据跟着 key 走，不会错位。 */
+  key: string;
+  /** 当前行序号（从 0 开始）。 */
+  index: number;
+  /** 行字段名前缀，形如 `members.row-1`，子字段拼成 `members.row-1.name`。 */
+  name: string;
+}
+
+/** `<Form.List>` 的增删重排操作。 */
+export interface FormListOps {
+  /** 追加一行；`initial` 是子字段初值（键为子字段名）。 */
+  add: (initial?: Record<string, unknown>) => void;
+  /** 按行序号删除；`preserve=false` 时同时清理该行字段值。 */
+  remove: (index: number) => void;
+  /** 把行从 `from` 移到 `to`；行数据（字段值）随行一起移动。 */
+  move: (from: number, to: number) => void;
+}
+
+/** `<Form.List>` 入参：数组字段容器，值桥仍走各子 `Form.Item` 的 `FieldProvider`。 */
+export interface FormListProps {
+  /** 数组字段名前缀。 */
+  name: string;
+  /** 初始行数据；每行是「子字段名 → 值」的对象。 @default [] */
+  initialValue?: readonly Record<string, unknown>[];
+  /** 删除行时是否保留已录入的值。 @default true */
+  preserve?: boolean;
+  /** 渲染函数；必须返回 `<For each={fields()}>` 之类的响应式列表。 */
+  children: (fields: () => readonly FormListField[], ops: FormListOps) => JSX.Element;
 }
 ```
 
 ## 相关 Demo（完整源码见链接页）
 
 - [基础用法](../demos/form-basic.md)：useForm 创建实例，Form.Item 接管控件取值，提交后回显全量快照。（源文件 `packages/core/src/components/form/demos/basic.tsx`）
+- [字段联动与条件渲染](../demos/form-dependencies.md)：dependencies 在依赖写值时清空错误；shouldUpdate 按前后快照决定是否渲染子树。（源文件 `packages/core/src/components/form/demos/dependencies.tsx`）
 - [布局与状态](../demos/form-layout.md)：水平、垂直、行内三种布局；标签宽度、冒号、必填标记与整表禁用。（源文件 `packages/core/src/components/form/demos/layout.tsx`）
+- [动态数组字段](../demos/form-list.md)：Form.List 用稳定 key 管理行，增删与重排不串行；提交快照自动组装成数组。（源文件 `packages/core/src/components/form/demos/list.tsx`）
+- [字段保留与错误路径](../demos/form-preserve.md)：preserve=false 的字段卸载即清值；错误经 aria-invalid 与 role=alert 可测。（源文件 `packages/core/src/components/form/demos/preserve.tsx`）
 - [真实表单页（新增 / 编辑）](../demos/form-real-form.md)：八字段覆盖 Input / Textarea / InputNumber / Checkbox / Radio / Switch / Select 七类控件，共用一条 useForm 实例；可载入既有记录编辑、切回新增、提交校验并回显全量快照。（源文件 `packages/core/src/components/form/demos/real-form.tsx`）
 - [校验规则](../demos/form-validation.md)：必填、长度、正则、类型与自定义规则按数组顺序执行，失败时展示错误并回显结果。（源文件 `packages/core/src/components/form/demos/validation.tsx`）
 

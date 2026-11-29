@@ -9,7 +9,16 @@
  * 提交事件或显式 `validateFields()` 时跑，错误滚动由 `scroll.ts` 的 `isServer` 短路。
  * `data-scui-invalid` 恒输出 `'true' | 'false'` 两态，避免 hydration 属性差。
  */
-import { createMemo, createUniqueId, Show, splitProps, type JSX } from 'solid-js';
+import {
+  createEffect,
+  createMemo,
+  createSignal,
+  createUniqueId,
+  onCleanup,
+  Show,
+  splitProps,
+  type JSX,
+} from 'solid-js';
 
 import { FieldProvider } from '../../form/field-context';
 import type { FieldIds } from '../../form/types';
@@ -17,6 +26,7 @@ import { CSS_PREFIX } from '../../scope';
 import { classNames } from '../../utils/class-names';
 import { FormContext, useFormContext } from './form-context';
 import { createFormEngine, type FormEngine } from './form-instance';
+import { FormList } from './FormList';
 import { scrollToFirstError } from './scroll';
 import type { FormItemProps, FormProps } from './types';
 
@@ -36,7 +46,17 @@ const FORM_PROPS = [
   'children',
 ] as const;
 
-const ITEM_PROPS = ['name', 'label', 'rules', 'disabled', 'class', 'children'] as const;
+const ITEM_PROPS = [
+  'name',
+  'label',
+  'rules',
+  'disabled',
+  'dependencies',
+  'shouldUpdate',
+  'preserve',
+  'class',
+  'children',
+] as const;
 
 function FormRoot(props: FormProps): JSX.Element {
   const [local, rest] = splitProps(props, FORM_PROPS);
@@ -113,6 +133,61 @@ function FormItem(props: FormItemProps): JSX.Element {
   const [local, rest] = splitProps(props, ITEM_PROPS);
   const context = useFormContext();
 
+  // T5-04 shouldUpdate：不注册字段、不产 label，只按前后快照决定是否渲染子树。
+  // Solid 组件只执行一次，分支在生命周期内恒定；SSR 下 memo 跑一次且 version=0，
+  // 首帧即输出条件判定结果，客户端 hydrate 与之一致。
+  if (local.shouldUpdate !== undefined) {
+    const initial = context.engine.getFieldsValue();
+    let previous = initial;
+    const [node, setNode] = createSignal<JSX.Element>(
+      local.shouldUpdate === true
+        ? typeof local.children === 'function'
+          ? (local.children as (values: typeof initial) => JSX.Element)(initial)
+          : local.children
+        : null,
+    );
+    const [visible, setVisible] = createSignal(local.shouldUpdate === true);
+
+    // 首帧由上面的 createSignal 初值保证 SSR / 客户端一致；客户端用 createMemo
+    // 直接订阅字段值（getFieldsValue 读 entry.value()），字段写值时同步重算子树。
+    // 不用 version：它会比字段 signal 晚一个 tick，导致 prev/cur 取到同一份值。
+    createMemo(() => {
+      const current = context.engine.getFieldsValue();
+      const next =
+        local.shouldUpdate === true
+          ? true
+          : (local.shouldUpdate as (prev: typeof initial, cur: typeof current) => boolean)(
+              previous,
+              current,
+            );
+      previous = current;
+      setVisible(next);
+      setNode(() =>
+        next && typeof local.children === 'function'
+          ? (local.children as (values: typeof current) => JSX.Element)(current)
+          : next
+            ? (local.children as JSX.Element)
+            : null,
+      );
+      return next;
+    });
+
+    return (
+      <div
+        {...rest}
+        data-scui-role="should-update"
+        data-scui-visible={visible() ? 'true' : 'false'}
+      >
+        {node()}
+      </div>
+    );
+  }
+
+  if (typeof local.name !== 'string' || local.name.length === 0) {
+    throw new Error('[solid-craft] <Form.Item> 需要 name；条件渲染请用 shouldUpdate 属性。');
+  }
+  const name = local.name;
+
   // id 三件套必须由宿主同源产出（T2-02 §30.18 的实测教训）：label[for]、
   // aria-labelledby 与 aria-describedby 指向同一组 id，控件只从 FieldProvider 读。
   const uid = createUniqueId();
@@ -122,7 +197,33 @@ function FormItem(props: FormItemProps): JSX.Element {
     message: `scui-field-${uid}-message`,
   };
 
-  const entry = context.engine.register(local.name, () => local.rules ?? []);
+  const entry = context.engine.register(name, () => local.rules ?? []);
+
+  // T5-04 dependencies：依赖字段写值时清空本字段错误（联动后重新校验由下次提交触发）。
+  // 用 version() 作统一触发点，跳过首帧，避免刚挂载就抹掉服务端带出的错误态。
+  const dependencies = local.dependencies ?? [];
+  if (dependencies.length > 0) {
+    let first = true;
+    createEffect(() => {
+      context.engine.version();
+      for (const dependency of dependencies) context.engine.getFieldValue(dependency);
+      if (first) {
+        first = false;
+        return;
+      }
+      entry.setError(undefined);
+    });
+  }
+
+  // T5-04 preserve=false：字段卸载即从引擎移除，resetFields 不再复活（Form.List 删行
+  // 会先走自己的清理，这里再删一次是幂等的 Map.delete）。
+  if (local.preserve === false) {
+    onCleanup(() => {
+      context.engine.removeFields([name]);
+      context.engine.clearFieldInitials([name]);
+    });
+  }
+
   const invalid = () => entry.error() !== undefined;
   const required = () => (local.rules ?? []).some((rule) => rule.required === true);
   const showRequired = () => required() && context.requiredMark();
@@ -133,7 +234,7 @@ function FormItem(props: FormItemProps): JSX.Element {
       {...rest}
       class={classNames(`${CSS_PREFIX}form-item`, local.class)}
       data-scui-role="form-item"
-      data-scui-field={local.name}
+      data-scui-field={name}
       data-scui-layout={context.layout()}
       data-scui-invalid={invalid() ? 'true' : 'false'}
       data-scui-required={showRequired() ? '' : undefined}
@@ -154,14 +255,14 @@ function FormItem(props: FormItemProps): JSX.Element {
       </label>
       <div class={`${CSS_PREFIX}form-item__control`}>
         <FieldProvider
-          name={local.name}
+          name={name}
           value={entry.value}
           setValue={entry.setValue}
           message={entry.error}
           disabled={disabled}
           ids={ids}
         >
-          {local.children}
+          {local.children as JSX.Element}
         </FieldProvider>
         <Show when={entry.error()}>
           {(message) => (
@@ -180,7 +281,7 @@ function FormItem(props: FormItemProps): JSX.Element {
   );
 }
 
-/** `Form.Item` 作为静态属性挂载，与 docs/04 §6.3 的用法示例一致。 */
-export const Form = Object.assign(FormRoot, { Item: FormItem });
+/** `Form.Item` / `Form.List` 作为静态属性挂载，与 docs/04 §6.3 的用法示例一致。 */
+export const Form = Object.assign(FormRoot, { Item: FormItem, List: FormList });
 
-export { FormItem };
+export { FormItem, FormList };

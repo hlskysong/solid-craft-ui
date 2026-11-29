@@ -1,4 +1,4 @@
-export { Form, FormItem } from './Form';
+export { Form, FormItem, FormList } from './Form';
 export { useForm } from './form-instance';
 export type {
   FieldValidator,
@@ -6,6 +6,9 @@ export type {
   FormInstance,
   FormItemProps,
   FormLayout,
+  FormListField,
+  FormListOps,
+  FormListProps,
   FormProps,
   FormRule,
   FormValidateResult,

@@ -474,6 +474,30 @@ const cases = [
     ],
   },
   {
+    // T5-04：Form.List / dependencies / shouldUpdate。服务端输出两行数组字段与
+    // 依赖字段骨架；shouldUpdate 子树初态为 null（函数型判定不在 setup 期执行），
+    // counts 锁 0，避免 hydration 首帧多出节点。
+    id: 'T5-04',
+    file: '/src/components/form/__tests__/ssr-advanced.tsx',
+    markers: [
+      'data-scui-role="form"',
+      'data-scui-role="form-list"',
+      'data-scui-list-name="members"',
+      'data-scui-field="members.row-0.title"',
+      'data-scui-field="members.row-1.title"',
+      'data-scui-field="role"',
+      'data-scui-role="should-update"',
+      'lang="zh-CN"',
+    ],
+    counts: [
+      ['data-scui-role="form"', 2],
+      ['data-scui-role="form-list"', 2],
+      ['data-scui-role="form-item"', 6],
+      ['data-testid="advanced-extra"', 0],
+      ['data-scui-role="field-error"', 0],
+    ],
+  },
+  {
     // T3-02：排序 / 筛选。触发器与状态属性在服务端必须完整输出，筛选面板初态关闭
     //（counts=0 钉住）、服务端模式不改数据（`filtered-row-count` 仍为 4），
     // 否则 hydration 首帧会与客户端差一个面板或差一组行。
