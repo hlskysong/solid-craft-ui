@@ -58,7 +58,13 @@
 | `data-scui-column` | `1 \| 2 \| 3` | **详情列表一行几列**，恒输出（默认 `2`）；与 `data-scui-span` 成对，由 CSS 派生 `--scui-descriptions-columns`。刻意新增而不复用 `data-scui-layout`：后者是 Form 的 `horizontal / vertical / inline` 布局，同名不同义违反 R1；AGENTS 硬约束 3 也没把「列数」指派给任何名字（T3-11） | Descriptions |
 | `data-scui-span` | `1 \| 2 \| 3` | **一个键值项跨几列**，恒输出（默认 `1`，SSR 与首帧一致）；AGENTS 硬约束 3 本就把 `-span` 指派给栅格布局，登记表此前漏登记，本轮补齐（同 T3-10 对 `-color` 的处理）。窄屏由 CSS 强制回落到 `1`，避免 `span 2` 在单列容器里造出隐式第二列而横向溢出（T3-11） | Descriptions |
 | `data-scui-status` | `ready \| uploading \| done \| error` | **单个文件的上传状态**，落在列表项上且恒输出（SSR 由 `defaultFileList` 给出静态三态）。刻意新增而不复用 `data-scui-state`：后者是原语层专用的 `open / closed` 槽位；也不复用 `-variant`（组件外观变体）或 `-tone`（文本语气），一个属性名只表达一个语义。进度交给原生 `<progress>`，属性只管状态边框色（T3-13） | Upload |
-| `data-scui-dragging` | `''`（存在即真） | 拖拽文件悬停在上传区上方；由原生 `dragover` / `dragleave` / `drop` 单点维护，禁用时恒不输出。不用 `-active`：后者已被 Skeleton 的微光动画占用（T3-13） | Upload |
+| `data-scui-dragging` | `''`（存在即真） | 拖拽文件悬停在上传区上方；由原生 `dragover` / `dragleave` / `drop` 单点维护，禁用时恒不输出。不用 `-active`：后者已被 Skeleton 的微光动画占用（T3-13）；T5-06 Tree 复用同一语义表达「正在被拖起的节点」 | Upload / Tree |
+| `data-scui-drop` | `before \| after \| inside` | 拖拽悬停相对目标节点的位置（T5-06），按行内相对高度三等分；由引擎单点维护，结束拖拽即清空；未悬停时属性缺席。不复用 `-position`（原语层槽位） | Tree |
+| `data-scui-checkable` / `data-scui-draggable` / `data-scui-virtual` | `''`（存在即真） | Tree 的三个能力开关（T5-06）：前两者由 props 恒输出（存在即真），`-virtual` 仅在客户端挂载后窗口化生效时输出，SSR 首帧恒不输出 | Tree |
+| `data-scui-level` | 数字字符串 | Tree 节点层级（从 1 起），与 `aria-level` 同源输出（T5-06）；供缩进样式与测试定位，不复用 `-index`（时间面板列内序号） | Tree |
+| `data-scui-key` | 节点键字符串 | Tree 节点键定位锚点（T5-06），与 `data-scui-row-key`（Table 行键）语义相同但宿主不同，各自独立 | Tree |
+| `data-scui-expandable` / `data-scui-expanded` | `''` / `'true' \| 'false'` | Tree 展开态双通道（T5-06）：`-expandable` 存在即真，`-expanded` 恒输出两态给可展开节点，叶子两者皆缺席；与 `aria-expanded` 同源 | Tree |
+| `data-scui-focused` / `data-scui-drop` | `''` / 位置枚举 | Tree 键盘焦点与拖拽落点（T5-06），焦点与 `tabindex` 同源同步，样式与测试只认属性，不按 DOM 顺序抓节点 | Tree |
 
 ## `data-scui-role` 取值清单
 
@@ -106,6 +112,7 @@
 | `app` / `app-host` / `message-viewport` / `notification-viewport` / `message` / `notification` | App | 结构锚点（T2-06）：`app` 是内联宿主，`app-host` 是脱离树时挂到 body 的全局宿主 |
 | `select` / `select-clear` / `select-search` / `select-empty` / `select-loading` | Select | 结构锚点（T2-07）：后三者只在客户端弹层内出现，SSR 不输出；`select` 是内联根节点 |
 | `upload` / `upload-input` / `upload-trigger` / `upload-list` / `upload-item` / `upload-name` / `upload-size` / `upload-progress` / `upload-error` / `upload-cancel` / `upload-retry` / `upload-remove` | Upload | 结构锚点（T3-13）：**内联渲染、SSR 全量输出**；`upload-input` 是 hidden 原生 `<input type="file">`、`upload-trigger` 是承载 `Form.Item` 的 `label[for]` 目标按钮；`upload-progress` / `upload-cancel` 只在 `uploading` 项出现，`upload-error` / `upload-retry` 只在 `error` 项出现，其余按内容缺席。`upload-item` 恒输出 `data-scui-status` |
+| `tree-root` / `tree` / `tree-item` / `tree-switch` / `tree-checkbox` / `tree-title` | Tree | 结构锚点（T5-06）：`tree-root` 是外层容器、`tree` 是 `role="tree"` 的滚动容器、`tree-item` 是 `role="treeitem"` 的行；服务端全量输出，`onMount` 后才窗口化。`tree-switch` / `tree-checkbox` 按能力与展开态出现，`tree-title` 恒输出 |
 
 > **`data-scui-checked` 为何不复用 `data-scui-selected`**（T2-05）：前者表达控件自身状态、
 > 有三态且恒输出（SSR 也要出 `'false'`）；后者表达「列表项被选中」、存在即真。

@@ -518,6 +518,28 @@ const cases = [
     ],
   },
   {
+    // T5-06：Tree 静态骨架。服务端输出全量节点与勾选三态，虚拟窗口 /
+    // 拖拽落点 / 异步加载都在客户端交互后才出现，counts 锁 0。
+    id: 'T5-06',
+    file: '/src/components/tree/__tests__/ssr-tree.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="tree"',
+      'data-scui-role="tree-item"',
+      'data-scui-key="a"',
+      'data-scui-key="a-1"',
+      'aria-level="2"',
+      'aria-checked="mixed"',
+    ],
+    counts: [
+      ['data-scui-role="tree"', 2],
+      ['data-scui-role="tree-item"', 5],
+      ['data-scui-virtual', 0],
+      ['data-scui-drop', 0],
+      ['data-scui-loading', 0],
+    ],
+  },
+  {
     // T3-02：排序 / 筛选。触发器与状态属性在服务端必须完整输出，筛选面板初态关闭
     //（counts=0 钉住）、服务端模式不改数据（`filtered-row-count` 仍为 4），
     // 否则 hydration 首帧会与客户端差一个面板或差一组行。

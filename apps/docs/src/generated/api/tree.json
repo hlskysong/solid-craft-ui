@@ -1,0 +1,282 @@
+{
+  "slug": "tree",
+  "source": "packages/core/src/components/tree/types.ts",
+  "interfaces": [
+    {
+      "name": "TreeNode",
+      "inherits": null,
+      "props": [
+        {
+          "name": "key",
+          "type": "TreeNodeKey",
+          "optional": false,
+          "description": "节点唯一键；同一树内不得重复。",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": "节点标题；无 `titleRender` 时作为可访问名称。",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "TreeNode[]",
+          "optional": true,
+          "description": "子节点；空数组等同末端节点。",
+          "default": null
+        },
+        {
+          "name": "isLeaf",
+          "type": "boolean",
+          "optional": true,
+          "description": "显式声明为末端节点（即便带 children 也不显示展开箭头）。 @default false",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "禁用展开 / 勾选 / 选中 / 拖拽。 @default false",
+          "default": null
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "optional": true,
+          "description": "初始勾选态（受控 `checkedKeys` 优先）。",
+          "default": null
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "optional": true,
+          "description": "初始选中态（受控 `selectedKeys` 优先）。",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "TreeFlattenNode",
+      "inherits": null,
+      "props": [
+        {
+          "name": "node",
+          "type": "TreeNode",
+          "optional": false,
+          "description": "原始节点。",
+          "default": null
+        },
+        {
+          "name": "level",
+          "type": "number",
+          "optional": false,
+          "description": "从 0 起的层级。",
+          "default": null
+        },
+        {
+          "name": "parentKey",
+          "type": "TreeNodeKey",
+          "optional": true,
+          "description": "父节点键；根节点为 `undefined`。",
+          "default": null
+        },
+        {
+          "name": "first",
+          "type": "boolean",
+          "optional": false,
+          "description": "是否为可见同级中的第一个 / 最后一个，供键盘上下移动定位。",
+          "default": null
+        },
+        {
+          "name": "last",
+          "type": "boolean",
+          "optional": false,
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "expandable",
+          "type": "boolean",
+          "optional": false,
+          "description": "是否有可见子节点（展开箭头按此显示）。",
+          "default": null
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": false,
+          "description": "加载中（异步 loadData 进行中）。",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "TreeDropInfo",
+      "inherits": null,
+      "props": [
+        {
+          "name": "dragKey",
+          "type": "TreeNodeKey",
+          "optional": false,
+          "description": "被拖节点键。",
+          "default": null
+        },
+        {
+          "name": "dropKey",
+          "type": "TreeNodeKey",
+          "optional": false,
+          "description": "目标节点键。",
+          "default": null
+        },
+        {
+          "name": "position",
+          "type": "TreeDropPosition",
+          "optional": false,
+          "description": "相对目标的位置。",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "TreeProps",
+      "inherits": "Omit<\n  JSX.HTMLAttributes<HTMLDivElement>,\n  'children' | 'onDrop' | 'onExpand' | 'onSelect' | 'onLoad' | 'onCheck'\n>",
+      "props": [
+        {
+          "name": "data",
+          "type": "readonly TreeNode[]",
+          "optional": false,
+          "description": "节点数据。",
+          "default": null
+        },
+        {
+          "name": "defaultExpandedKeys",
+          "type": "readonly TreeNodeKey[]",
+          "optional": true,
+          "description": "默认展开的键（非受控）。",
+          "default": null
+        },
+        {
+          "name": "expandedKeys",
+          "type": "readonly TreeNodeKey[]",
+          "optional": true,
+          "description": "受控展开键；提供后内部点击只发 `onExpand`。",
+          "default": null
+        },
+        {
+          "name": "defaultCheckedKeys",
+          "type": "readonly TreeNodeKey[]",
+          "optional": true,
+          "description": "默认勾选的键（非受控）。",
+          "default": null
+        },
+        {
+          "name": "checkedKeys",
+          "type": "readonly TreeNodeKey[]",
+          "optional": true,
+          "description": "受控勾选键。",
+          "default": null
+        },
+        {
+          "name": "defaultSelectedKeys",
+          "type": "readonly TreeNodeKey[]",
+          "optional": true,
+          "description": "默认选中的键（非受控）。",
+          "default": null
+        },
+        {
+          "name": "selectedKeys",
+          "type": "readonly TreeNodeKey[]",
+          "optional": true,
+          "description": "受控选中键；单选语义，取第一个。",
+          "default": null
+        },
+        {
+          "name": "checkable",
+          "type": "boolean",
+          "optional": true,
+          "description": "是否显示勾选框（可跨 T7 TreeSelect 复用）。 @default false",
+          "default": null
+        },
+        {
+          "name": "checkStrategy",
+          "type": "TreeCheckStrategy",
+          "optional": true,
+          "description": "勾选关联规则。 @default 'cascade'",
+          "default": null
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true,
+          "description": "是否多选（勾选框独立于 selected）。 @default false",
+          "default": null
+        },
+        {
+          "name": "loadData",
+          "type": "TreeLoadData",
+          "optional": true,
+          "description": "异步加载子节点；只在末端节点且未提供 children 时触发。",
+          "default": null
+        },
+        {
+          "name": "virtual",
+          "type": "{ rowHeight: number; height: number; overscan?: number }",
+          "optional": true,
+          "description": "虚拟滚动配置；缺省时全量渲染。",
+          "default": null
+        },
+        {
+          "name": "draggable",
+          "type": "boolean",
+          "optional": true,
+          "description": "是否允许原生拖拽（同层重排 + 跨层移动）。 @default false",
+          "default": null
+        },
+        {
+          "name": "onExpand",
+          "type": "(keys: TreeNodeKey[], node: TreeNode) => void",
+          "optional": true,
+          "description": "展开态变化回调。",
+          "default": null
+        },
+        {
+          "name": "onCheck",
+          "type": "(keys: TreeNodeKey[], node: TreeNode) => void",
+          "optional": true,
+          "description": "勾选态变化回调。",
+          "default": null
+        },
+        {
+          "name": "onSelect",
+          "type": "(keys: TreeNodeKey[], node: TreeNode) => void",
+          "optional": true,
+          "description": "选中态变化回调。",
+          "default": null
+        },
+        {
+          "name": "onLoad",
+          "type": "(node: TreeNode, children: TreeNode[]) => void",
+          "optional": true,
+          "description": "加载完成回调。",
+          "default": null
+        },
+        {
+          "name": "onDrop",
+          "type": "(info: TreeDropInfo) => void",
+          "optional": true,
+          "description": "拖拽提交回调；组件只算落点、不改 data，重排由调用方落库。",
+          "default": null
+        },
+        {
+          "name": "titleRender",
+          "type": "(node: TreeNode) => JSX.Element",
+          "optional": true,
+          "description": "自定义节点标题。",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

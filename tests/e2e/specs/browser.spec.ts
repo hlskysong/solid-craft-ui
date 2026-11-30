@@ -2100,3 +2100,73 @@ test.describe('T3-13 Upload：上传 / 删除 / 取消 / 重试 / 表单接入',
     await expect(page.getByTestId('resolver-result')).toContainText('通过');
   });
 });
+
+test.describe('Tree（T5-06）', () => {
+  test('展开 / 勾选 / 键盘导航：ARIA 树语义与三态实测', async ({ page }) => {
+    await page.goto('/components/tree/basic?standalone=1');
+    const tree = page.locator('[role="tree"]').first();
+    await expect(tree).toBeVisible();
+    await expect(page.locator('[data-scui-role="tree-item"]')).toHaveCount(6);
+    await expect(page.locator('[data-scui-key="dept-1"]')).toHaveAttribute('aria-expanded', 'true');
+    await tree.press('ArrowDown');
+    expect(await page.locator('[data-scui-key="dept-1"]').getAttribute('data-scui-focused')).toBe(
+      '',
+    );
+    await tree.press('End');
+    expect(await page.locator('[data-scui-key="dept-3"]').getAttribute('data-scui-focused')).toBe(
+      '',
+    );
+  });
+
+  test('勾选级联：父节点由 true 转 mixed', async ({ page }) => {
+    await page.goto('/components/tree/checkable?standalone=1');
+    const parent = page.locator('[data-scui-key="g1"]');
+    await expect(parent).toHaveAttribute('aria-checked', 'mixed');
+    await page.locator('[data-scui-key="g1-2"] [data-scui-role="tree-checkbox"]').click();
+    await expect(parent).toHaveAttribute('aria-checked', 'mixed');
+    await page.locator('[data-scui-key="g1-3"] [data-scui-role="tree-checkbox"]').click();
+    await expect(parent).toHaveAttribute('aria-checked', 'true');
+    await expect(page.getByTestId('tree-checked')).toContainText('g1-3');
+  });
+
+  test('异步加载与虚拟滚动：挂载后只渲染可见区', async ({ page }) => {
+    await page.goto('/components/tree/async?standalone=1');
+    await page.locator('[data-scui-key="root-a"] [data-scui-role="tree-switch"]').click();
+    await expect(page.locator('[data-scui-key="root-a-1"]')).toBeVisible();
+    await expect(page.getByTestId('tree-async-log')).toContainText('loaded:root-a');
+
+    await page.goto('/components/tree/virtual?standalone=1');
+    await expect(page.locator('[data-scui-virtual]')).toHaveCount(1);
+    const rendered = await page.locator('[data-scui-role="tree-item"]').count();
+    expect(rendered).toBeLessThan(100);
+  });
+
+  test('拖拽落点：拖起与悬停输出 data-scui-dragging / drop', async ({ page }) => {
+    await page.goto('/components/tree/draggable?standalone=1');
+    const source = page.locator('[data-scui-key="a-1"]');
+    const target = page.locator('[data-scui-key="b-1"]');
+    await source.dragTo(target);
+    await expect(page.getByTestId('tree-drop-result')).toContainText('a-1');
+    await expect(page.getByTestId('tree-drop-result')).toContainText('b-1');
+  });
+
+  test('axe 扫描：树语义无 serious / critical 违规', async ({ page }) => {
+    await page.goto('/components/tree/basic?standalone=1');
+    await expect(page.locator('[role="tree"]')).toBeVisible();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+      .analyze();
+    const serious = results.violations.filter(
+      (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+    );
+    for (const violation of serious) {
+      for (const node of violation.nodes.slice(0, 4)) {
+        const reason = (node.failureSummary ?? '').replaceAll('\n', ' ').slice(0, 200);
+        console.log(`[axe] tree ${violation.id} ${JSON.stringify(node.target)} :: ${reason}`);
+      }
+    }
+    expect(
+      serious.map((violation) => `${violation.id}(${violation.impact})×${violation.nodes.length}`),
+    ).toEqual([]);
+  });
+});

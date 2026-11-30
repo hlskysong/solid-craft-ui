@@ -138,6 +138,12 @@
       "import": "./dist/esm/components/table/index.js",
       "default": "./dist/esm/components/table/index.js"
     },
+    "./tree": {
+      "types": "./dist/types/components/tree/index.d.ts",
+      "solid": "./dist/source/components/tree/index.jsx",
+      "import": "./dist/esm/components/tree/index.js",
+      "default": "./dist/esm/components/tree/index.js"
+    },
     "./pagination": {
       "types": "./dist/types/components/pagination/index.d.ts",
       "solid": "./dist/source/components/pagination/index.jsx",
@@ -246,8 +252,12 @@
     "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
-    "valibot": { "optional": true },
-    "zod": { "optional": true }
+    "valibot": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",

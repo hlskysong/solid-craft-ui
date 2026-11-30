@@ -5026,6 +5026,300 @@
     "href": "/components/upload#api-children"
   },
   {
+    "type": "component",
+    "title": "Tree 树",
+    "description": "展开、勾选、选中、异步加载、虚拟滚动与原生拖拽五能力；ARIA 树语义与键盘导航齐备，交互状态收在单一引擎。",
+    "keywords": "tree solid-craft/tree",
+    "href": "/components/tree"
+  },
+  {
+    "type": "demo",
+    "title": "Tree 树 · 异步加载",
+    "description": "末端节点展开时调用 loadData；进行中输出 aria-busy，结果按序回填，后发不覆盖先发。",
+    "keywords": "tree async",
+    "href": "/components/tree/async"
+  },
+  {
+    "type": "demo",
+    "title": "Tree 树 · 基础用法",
+    "description": "展开、选中与键盘导航；方向键移动焦点，回车切换展开，根节点带 aria 树语义。",
+    "keywords": "tree basic",
+    "href": "/components/tree/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Tree 树 · 勾选与选中",
+    "description": "勾选按关联规则连带后代、子项齐全再补父级；半选态用 aria-checked mixed 表达。",
+    "keywords": "tree checkable",
+    "href": "/components/tree/checkable"
+  },
+  {
+    "type": "demo",
+    "title": "Tree 树 · 原生拖拽",
+    "description": "HTML5 拖起节点、悬停三等分落点；组件只回调落点，数据重排交给调用方。",
+    "keywords": "tree draggable",
+    "href": "/components/tree/draggable"
+  },
+  {
+    "type": "demo",
+    "title": "Tree 树 · 虚拟滚动",
+    "description": "复用 Table 的虚拟原语；服务端与首帧输出全量节点，挂载后只渲染可见区。",
+    "keywords": "tree virtual",
+    "href": "/components/tree/virtual"
+  },
+  {
+    "type": "api",
+    "title": "TreeNode.key",
+    "description": "节点唯一键；同一树内不得重复。",
+    "keywords": "tree TreeNodeKey",
+    "href": "/components/tree#api-key"
+  },
+  {
+    "type": "api",
+    "title": "TreeNode.title",
+    "description": "节点标题；无 `titleRender` 时作为可访问名称。",
+    "keywords": "tree string",
+    "href": "/components/tree#api-title"
+  },
+  {
+    "type": "api",
+    "title": "TreeNode.children",
+    "description": "子节点；空数组等同末端节点。",
+    "keywords": "tree TreeNode[]",
+    "href": "/components/tree#api-children"
+  },
+  {
+    "type": "api",
+    "title": "TreeNode.isLeaf",
+    "description": "显式声明为末端节点（即便带 children 也不显示展开箭头）。 @default false",
+    "keywords": "tree boolean",
+    "href": "/components/tree#api-isLeaf"
+  },
+  {
+    "type": "api",
+    "title": "TreeNode.disabled",
+    "description": "禁用展开 / 勾选 / 选中 / 拖拽。 @default false",
+    "keywords": "tree boolean",
+    "href": "/components/tree#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "TreeNode.checked",
+    "description": "初始勾选态（受控 `checkedKeys` 优先）。",
+    "keywords": "tree boolean",
+    "href": "/components/tree#api-checked"
+  },
+  {
+    "type": "api",
+    "title": "TreeNode.selected",
+    "description": "初始选中态（受控 `selectedKeys` 优先）。",
+    "keywords": "tree boolean",
+    "href": "/components/tree#api-selected"
+  },
+  {
+    "type": "api",
+    "title": "TreeFlattenNode.node",
+    "description": "原始节点。",
+    "keywords": "tree TreeNode",
+    "href": "/components/tree#api-node"
+  },
+  {
+    "type": "api",
+    "title": "TreeFlattenNode.level",
+    "description": "从 0 起的层级。",
+    "keywords": "tree number",
+    "href": "/components/tree#api-level"
+  },
+  {
+    "type": "api",
+    "title": "TreeFlattenNode.parentKey",
+    "description": "父节点键；根节点为 `undefined`。",
+    "keywords": "tree TreeNodeKey",
+    "href": "/components/tree#api-parentKey"
+  },
+  {
+    "type": "api",
+    "title": "TreeFlattenNode.first",
+    "description": "是否为可见同级中的第一个 / 最后一个，供键盘上下移动定位。",
+    "keywords": "tree boolean",
+    "href": "/components/tree#api-first"
+  },
+  {
+    "type": "api",
+    "title": "TreeFlattenNode.last",
+    "description": "",
+    "keywords": "tree boolean",
+    "href": "/components/tree#api-last"
+  },
+  {
+    "type": "api",
+    "title": "TreeFlattenNode.expandable",
+    "description": "是否有可见子节点（展开箭头按此显示）。",
+    "keywords": "tree boolean",
+    "href": "/components/tree#api-expandable"
+  },
+  {
+    "type": "api",
+    "title": "TreeFlattenNode.loading",
+    "description": "加载中（异步 loadData 进行中）。",
+    "keywords": "tree boolean",
+    "href": "/components/tree#api-loading"
+  },
+  {
+    "type": "api",
+    "title": "TreeDropInfo.dragKey",
+    "description": "被拖节点键。",
+    "keywords": "tree TreeNodeKey",
+    "href": "/components/tree#api-dragKey"
+  },
+  {
+    "type": "api",
+    "title": "TreeDropInfo.dropKey",
+    "description": "目标节点键。",
+    "keywords": "tree TreeNodeKey",
+    "href": "/components/tree#api-dropKey"
+  },
+  {
+    "type": "api",
+    "title": "TreeDropInfo.position",
+    "description": "相对目标的位置。",
+    "keywords": "tree TreeDropPosition",
+    "href": "/components/tree#api-position"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.data",
+    "description": "节点数据。",
+    "keywords": "tree readonly TreeNode[]",
+    "href": "/components/tree#api-data"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.defaultExpandedKeys",
+    "description": "默认展开的键（非受控）。",
+    "keywords": "tree readonly TreeNodeKey[]",
+    "href": "/components/tree#api-defaultExpandedKeys"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.expandedKeys",
+    "description": "受控展开键；提供后内部点击只发 `onExpand`。",
+    "keywords": "tree readonly TreeNodeKey[]",
+    "href": "/components/tree#api-expandedKeys"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.defaultCheckedKeys",
+    "description": "默认勾选的键（非受控）。",
+    "keywords": "tree readonly TreeNodeKey[]",
+    "href": "/components/tree#api-defaultCheckedKeys"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.checkedKeys",
+    "description": "受控勾选键。",
+    "keywords": "tree readonly TreeNodeKey[]",
+    "href": "/components/tree#api-checkedKeys"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.defaultSelectedKeys",
+    "description": "默认选中的键（非受控）。",
+    "keywords": "tree readonly TreeNodeKey[]",
+    "href": "/components/tree#api-defaultSelectedKeys"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.selectedKeys",
+    "description": "受控选中键；单选语义，取第一个。",
+    "keywords": "tree readonly TreeNodeKey[]",
+    "href": "/components/tree#api-selectedKeys"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.checkable",
+    "description": "是否显示勾选框（可跨 T7 TreeSelect 复用）。 @default false",
+    "keywords": "tree boolean",
+    "href": "/components/tree#api-checkable"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.checkStrategy",
+    "description": "勾选关联规则。 @default 'cascade'",
+    "keywords": "tree TreeCheckStrategy",
+    "href": "/components/tree#api-checkStrategy"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.multiple",
+    "description": "是否多选（勾选框独立于 selected）。 @default false",
+    "keywords": "tree boolean",
+    "href": "/components/tree#api-multiple"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.loadData",
+    "description": "异步加载子节点；只在末端节点且未提供 children 时触发。",
+    "keywords": "tree TreeLoadData",
+    "href": "/components/tree#api-loadData"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.virtual",
+    "description": "虚拟滚动配置；缺省时全量渲染。",
+    "keywords": "tree { rowHeight: number; height: number; overscan?: number }",
+    "href": "/components/tree#api-virtual"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.draggable",
+    "description": "是否允许原生拖拽（同层重排 + 跨层移动）。 @default false",
+    "keywords": "tree boolean",
+    "href": "/components/tree#api-draggable"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.onExpand",
+    "description": "展开态变化回调。",
+    "keywords": "tree (keys: TreeNodeKey[], node: TreeNode) => void",
+    "href": "/components/tree#api-onExpand"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.onCheck",
+    "description": "勾选态变化回调。",
+    "keywords": "tree (keys: TreeNodeKey[], node: TreeNode) => void",
+    "href": "/components/tree#api-onCheck"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.onSelect",
+    "description": "选中态变化回调。",
+    "keywords": "tree (keys: TreeNodeKey[], node: TreeNode) => void",
+    "href": "/components/tree#api-onSelect"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.onLoad",
+    "description": "加载完成回调。",
+    "keywords": "tree (node: TreeNode, children: TreeNode[]) => void",
+    "href": "/components/tree#api-onLoad"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.onDrop",
+    "description": "拖拽提交回调；组件只算落点、不改 data，重排由调用方落库。",
+    "keywords": "tree (info: TreeDropInfo) => void",
+    "href": "/components/tree#api-onDrop"
+  },
+  {
+    "type": "api",
+    "title": "TreeProps.titleRender",
+    "description": "自定义节点标题。",
+    "keywords": "tree (node: TreeNode) => JSX.Element",
+    "href": "/components/tree#api-titleRender"
+  },
+  {
     "type": "page",
     "title": "更新记录",
     "description": "Changesets 版本记录",

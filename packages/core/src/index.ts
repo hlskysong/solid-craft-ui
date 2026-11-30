@@ -217,6 +217,16 @@ export type {
   UploadProps,
   UploadRequestOptions,
 } from './components/upload';
+export { Tree } from './components/tree';
+export type {
+  TreeCheckStrategy,
+  TreeDropInfo,
+  TreeDropPosition,
+  TreeFlattenNode,
+  TreeNode,
+  TreeNodeKey,
+  TreeProps,
+} from './components/tree';
 export { resolveValue } from './utils/resolve-value';
 export type { MaybeAccessor } from './utils/resolve-value';
 export { ConfigProvider, useConfig, ConfigProviderContext } from './config-provider';

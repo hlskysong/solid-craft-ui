@@ -33,7 +33,8 @@
     "tag",
     "tabs",
     "descriptions",
-    "upload"
+    "upload",
+    "tree"
   ],
   "components": [
     {
@@ -1101,6 +1102,46 @@
           "path": "packages/core/src/components/upload/demos/progress.tsx",
           "title": "customRequest 进度 / 取消 / 重试",
           "description": "组件不内置任何传输实现：customRequest 拿到 onProgress / onSuccess / onError 与 AbortSignal，删除或取消时 abort 并清掉定时器。列表初始态直接给出 uploading / done / error 三态静态骨架。"
+        }
+      ]
+    },
+    {
+      "slug": "tree",
+      "title": "Tree 树",
+      "category": "数据展示",
+      "description": "展开、勾选、选中、异步加载、虚拟滚动与原生拖拽五能力；ARIA 树语义与键盘导航齐备，交互状态收在单一引擎。",
+      "exportPath": "solid-craft/tree",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "async",
+          "path": "packages/core/src/components/tree/demos/async.tsx",
+          "title": "异步加载",
+          "description": "末端节点展开时调用 loadData；进行中输出 aria-busy，结果按序回填，后发不覆盖先发。"
+        },
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/tree/demos/basic.tsx",
+          "title": "基础用法",
+          "description": "展开、选中与键盘导航；方向键移动焦点，回车切换展开，根节点带 aria 树语义。"
+        },
+        {
+          "name": "checkable",
+          "path": "packages/core/src/components/tree/demos/checkable.tsx",
+          "title": "勾选与选中",
+          "description": "勾选按关联规则连带后代、子项齐全再补父级；半选态用 aria-checked mixed 表达。"
+        },
+        {
+          "name": "draggable",
+          "path": "packages/core/src/components/tree/demos/draggable.tsx",
+          "title": "原生拖拽",
+          "description": "HTML5 拖起节点、悬停三等分落点；组件只回调落点，数据重排交给调用方。"
+        },
+        {
+          "name": "virtual",
+          "path": "packages/core/src/components/tree/demos/virtual.tsx",
+          "title": "虚拟滚动",
+          "description": "复用 Table 的虚拟原语；服务端与首帧输出全量节点，挂载后只渲染可见区。"
         }
       ]
     }

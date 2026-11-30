@@ -55,6 +55,7 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./time-picker` → [solid-craft/time-picker](../exports/time-picker.md)
 - `./form` → [solid-craft/form](../exports/form.md)
 - `./table` → [solid-craft/table](../exports/table.md)
+- `./tree` → [solid-craft/tree](../exports/tree.md)
 - `./pagination` → [solid-craft/pagination](../exports/pagination.md)
 - `./empty` → [solid-craft/empty](../exports/empty.md)
 - `./skeleton` → [solid-craft/skeleton](../exports/skeleton.md)

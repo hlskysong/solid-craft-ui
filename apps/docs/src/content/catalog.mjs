@@ -288,6 +288,15 @@ export const COMPONENTS = [
     exportPath: 'solid-craft/upload',
     hasApi: true,
   },
+  {
+    slug: 'tree',
+    title: 'Tree 树',
+    category: '数据展示',
+    description:
+      '展开、勾选、选中、异步加载、虚拟滚动与原生拖拽五能力；ARIA 树语义与键盘导航齐备，交互状态收在单一引擎。',
+    exportPath: 'solid-craft/tree',
+    hasApi: true,
+  },
 ];
 
 /** 非组件页面的补充 API 表（02 §12.3 的手工补充范围之外，仍由 oxc-parser 生成）。 */
