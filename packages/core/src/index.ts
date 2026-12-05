@@ -227,6 +227,20 @@ export type {
   TreeNodeKey,
   TreeProps,
 } from './components/tree';
+export { Cascader } from './components/cascader';
+export type {
+  CascaderChangeHandler,
+  CascaderOption,
+  CascaderProps,
+  CascaderValue,
+} from './components/cascader';
+export { TreeSelect } from './components/tree-select';
+export type {
+  TreeSelectChangeHandler,
+  TreeSelectNode,
+  TreeSelectProps,
+  TreeSelectValue,
+} from './components/tree-select';
 export { resolveValue } from './utils/resolve-value';
 export type { MaybeAccessor } from './utils/resolve-value';
 export { ConfigProvider, useConfig, ConfigProviderContext } from './config-provider';

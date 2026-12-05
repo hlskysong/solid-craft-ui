@@ -34,7 +34,9 @@
     "tabs",
     "descriptions",
     "upload",
-    "tree"
+    "tree",
+    "cascader",
+    "tree-select"
   ],
   "components": [
     {
@@ -1142,6 +1144,62 @@
           "path": "packages/core/src/components/tree/demos/virtual.tsx",
           "title": "虚拟滚动",
           "description": "复用 Table 的虚拟原语；服务端与首帧输出全量节点，挂载后只渲染可见区。"
+        }
+      ]
+    },
+    {
+      "slug": "cascader",
+      "title": "Cascader 级联选择",
+      "category": "表单",
+      "description": "逐列展开与路径回显，支持按标题搜索直达和异步加载；展开与取层复用 Tree 引擎，浮层复用锚定原语。",
+      "exportPath": "solid-craft/cascader",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "async",
+          "path": "packages/core/src/components/cascader/demos/async.tsx",
+          "title": "异步加载",
+          "description": "展开末端节点时按需取子数据，加载态在选项行上提示；对旧请求的回包不覆盖新结果。"
+        },
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/cascader/demos/basic.tsx",
+          "title": "基础用法",
+          "description": "逐列展开地区，选中末端回填完整路径；点触发器旁的清除按钮可重置。"
+        },
+        {
+          "name": "search",
+          "path": "packages/core/src/components/cascader/demos/search.tsx",
+          "title": "搜索直达",
+          "description": "输入标题关键字直接命中节点，结果展示从根到末端的完整路径，点选即回填。"
+        }
+      ]
+    },
+    {
+      "slug": "tree-select",
+      "title": "TreeSelect 树选择",
+      "category": "表单",
+      "description": "Tree 与 Select 组合：树面板直接复用 Tree 组件，支持单选回显、多选级联与搜索过滤；浮层由锚定原语承担。",
+      "exportPath": "solid-craft/tree-select",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "async",
+          "path": "packages/core/src/components/tree-select/demos/async.tsx",
+          "title": "异步加载",
+          "description": "展开末端节点时按需取子数据；Tree 的加载态与回调原样透传，面板无第二套加载实现。"
+        },
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/tree-select/demos/basic.tsx",
+          "title": "基础用法",
+          "description": "单选树形回显；树的展开、键盘导航与 ARIA 语义直接复用 Tree 组件。"
+        },
+        {
+          "name": "multiple",
+          "path": "packages/core/src/components/tree-select/demos/multiple.tsx",
+          "title": "多选与回显",
+          "description": "勾选框走 Tree 的级联三态，触发器按选中路径回显；面板保持打开便于连续选取。"
         }
       ]
     }

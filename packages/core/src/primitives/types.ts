@@ -200,7 +200,8 @@ export type PrimitiveAnchorPlacement =
 export type PrimitiveAnchoredAttributes = {
   class?: string;
   style?: string;
-} & Record<`data-${string}`, string | undefined>;
+} & Record<`data-${string}`, string | undefined> &
+  JSX.AriaAttributes;
 
 /** `PrimitiveTooltip` / `PrimitivePopover` 共有的锚定契约。 */
 export interface PrimitiveAnchoredProps {

@@ -540,6 +540,42 @@ const cases = [
     ],
   },
   {
+    // T5-07：Cascader / TreeSelect 静态骨架。服务端只输出两个触发器与隐藏字段，
+    // 列面板 / 树面板经 Portal 在客户端挂载，counts 锁 0 避免首帧多节点。
+    id: 'T5-07',
+    file: '/src/components/cascader/__tests__/ssr-cascader.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="cascader"',
+      'data-scui-role="cascader-trigger"',
+      'data-scui-value="a / a-1"',
+      'name="area"',
+      'data-scui-disabled',
+    ],
+    counts: [
+      ['data-scui-role="cascader"', 2],
+      ['data-scui-role="cascader-content"', 0],
+      ['data-scui-role="cascader-option"', 0],
+    ],
+  },
+  {
+    id: 'T5-07-tree-select',
+    file: '/src/components/tree-select/__tests__/ssr-tree-select.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="tree-select"',
+      'data-scui-role="tree-select-trigger"',
+      'data-scui-value="a-1"',
+      'name="dept"',
+      'data-scui-disabled',
+    ],
+    counts: [
+      ['data-scui-role="tree-select"', 2],
+      ['data-scui-role="tree-select-content"', 0],
+      ['data-scui-role="tree"', 0],
+    ],
+  },
+  {
     // T3-02：排序 / 筛选。触发器与状态属性在服务端必须完整输出，筛选面板初态关闭
     //（counts=0 钉住）、服务端模式不改数据（`filtered-row-count` 仍为 4），
     // 否则 hydration 首帧会与客户端差一个面板或差一组行。

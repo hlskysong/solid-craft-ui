@@ -1,6 +1,6 @@
 # solid-craft-ui · 完整文档（llms-full.txt）
 
-> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 178 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
+> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 186 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
 
 ---
 
@@ -12,7 +12,7 @@
 
 ## 概要
 
-SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 38 个 exports 子路径、33 个组件页、128 个 Demo。
+SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 40 个 exports 子路径、35 个组件页、134 个 Demo。
 
 ## 关键约定
 
@@ -80,6 +80,8 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [Descriptions 详情列表](llms/exports/descriptions.md) | `solid-craft/descriptions` | 详情页键值展示用原生 dl / dt / dd 语义；data-scui-column 派生网格列数、data-scui-span 控制跨列，窄屏强制单列，表头按内容缺席。 |
 | [Upload 上传](llms/exports/upload.md) | `solid-craft/upload` | 点击 / 拖拽共用原生文件入口，customRequest 单点注入传输并回调进度 / 成功 / 失败；文件列表支持删除、取消、重试与错误态，Form.Item 直接把 fileList 当字段值。 |
 | [Tree 树](llms/exports/tree.md) | `solid-craft/tree` | 展开、勾选、选中、异步加载、虚拟滚动与原生拖拽五能力；ARIA 树语义与键盘导航齐备，交互状态收在单一引擎。 |
+| [Cascader 级联选择](llms/exports/cascader.md) | `solid-craft/cascader` | 逐列展开与路径回显，支持按标题搜索直达和异步加载；展开与取层复用 Tree 引擎，浮层复用锚定原语。 |
+| [TreeSelect 树选择](llms/exports/tree-select.md) | `solid-craft/tree-select` | Tree 与 Select 组合：树面板直接复用 Tree 组件，支持单选回显、多选级联与搜索过滤；浮层由锚定原语承担。 |
 
 - [ConfigProvider 全局配置](llms/exports/config-provider.md) · [样式](llms/exports/styles-css.md) · [按组件样式通配](llms/exports/styles.md) · [package.json](llms/exports/package-json.md)
 
@@ -183,6 +185,8 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/descriptions` → Descriptions 详情列表：详情页键值展示用原生 dl / dt / dd 语义；data-scui-column 派生网格列数、data-scui-span 控制跨列，窄屏强制单列，表头按内容缺席。
 - `solid-craft/upload` → Upload 上传：点击 / 拖拽共用原生文件入口，customRequest 单点注入传输并回调进度 / 成功 / 失败；文件列表支持删除、取消、重试与错误态，Form.Item 直接把 fileList 当字段值。
 - `solid-craft/tree` → Tree 树：展开、勾选、选中、异步加载、虚拟滚动与原生拖拽五能力；ARIA 树语义与键盘导航齐备，交互状态收在单一引擎。
+- `solid-craft/cascader` → Cascader 级联选择：逐列展开与路径回显，支持按标题搜索直达和异步加载；展开与取层复用 Tree 引擎，浮层复用锚定原语。
+- `solid-craft/tree-select` → TreeSelect 树选择：Tree 与 Select 组合：树面板直接复用 Tree 组件，支持单选回显、多选级联与搜索过滤；浮层由锚定原语承担。
 
 - `solid-craft/config-provider` → ConfigProvider 全局配置
 
@@ -5106,6 +5110,339 @@ export interface ButtonProps
 
 ---
 
+<!-- source: llms/exports/cascader.md -->
+
+# Cascader 级联选择（`solid-craft/cascader`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+逐列展开与路径回显，支持按标题搜索直达和异步加载；展开与取层复用 Tree 引擎，浮层复用锚定原语。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/cascader/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/cascader/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/cascader/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/cascader/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/cascader';
+```
+
+## API
+
+### CascaderProps
+
+继承：`Omit<   JSX.HTMLAttributes<HTMLDivElement>,   'value' \| 'defaultValue' \| 'onChange' \| 'onLoad' \| 'children' >`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `options` | `MaybeAccessor<readonly CascaderOption[]>` | — | 级联数据；值 / getter 均可。 | 是 |
+| `value` | `MaybeAccessor<CascaderValue>` | — | 受控路径；支持传值或 getter。 | 否 |
+| `defaultValue` | `CascaderValue` | — | 非受控初始路径；仅在挂载时读取一次。 @default [] | 否 |
+| `onChange` | `CascaderChangeHandler` | — | 选中末端节点时触发，给出完整 key 路径与节点链。 | 否 |
+| `placeholder` | `string` | — | 未选中时的占位文案，同时作无障碍名称回落。 @default '请选择' | 否 |
+| `size` | `SelectionSize` | — | 尺寸。 @default 'medium' | 否 |
+| `status` | `SelectionStatus` | — | 校验态；`error` 时输出 `data-scui-invalid="true"`。 @default 'default' | 否 |
+| `disabled` | `MaybeAccessor<boolean>` | — | 禁用态。 @default false | 否 |
+| `searchable` | `boolean` | — | 全文搜索：按节点标题匹配并在结果中展示完整路径。 @default false | 否 |
+| `clearable` | `boolean` | — | 有值时渲染清除按钮。 @default false | 否 |
+| `loadData` | `(node: TreeNode) => Promise<TreeNode[]>` | — | 异步加载子节点；只在末端且未提供 children 时触发。 | 否 |
+| `onLoad` | `(node: TreeNode, children: TreeNode[]) => void` | — | 加载完成回调。 | 否 |
+| `searchPlaceholder` | `string` | — | 搜索框占位与无障碍名称。 @default '搜索' | 否 |
+| `emptyText` | `string` | — | 无匹配结果文案。 @default '无匹配结果' | 否 |
+| `loadingText` | `string` | — | 加载中文案。 @default '加载中' | 否 |
+| `clearLabel` | `string` | — | 清除按钮名称。 @default '清除' | 否 |
+| `separator` | `string` | — | 路径分隔符，用于触发器回显与搜索结果标题。 @default ' / ' | 否 |
+| `name` | `string` | — | 原生表单字段名，写入隐藏字段。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/cascader/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Cascader` 的公共类型（T5-07）。
+ *
+ * 数据是 Tree 的 `TreeNode`，不另立一套字段：级联面板按 `path` 逐层取子节点，
+ * 异步加载 / 键盘焦点复用 `tree-engine`，组件层只管「当前路径 + 搜索词」。
+ * 值对外是路径上的节点 key 数组（`string[]`），支持 Form 字段值与受控值。
+ */
+import type { JSX } from 'solid-js';
+
+import type { MaybeAccessor } from '../../utils/resolve-value';
+import type { SelectionSize, SelectionStatus } from '../selection/selection-types';
+import type { TreeNode } from '../tree';
+
+/** 级联节点，直接复用 Tree 的节点形状。 */
+export type CascaderOption = TreeNode;
+
+/** 值：由根到末端的节点 key 路径；空数组表示未选中。 */
+export type CascaderValue = string[];
+
+/** 值变更回调：同时给出 key 路径与对应节点，省去调用方二次查找。 */
+export type CascaderChangeHandler = (value: CascaderValue, nodes: readonly TreeNode[]) => void;
+
+/** `Cascader` 的入参；原生 `div` 属性照常透传。 */
+export interface CascaderProps extends Omit<
+  JSX.HTMLAttributes<HTMLDivElement>,
+  'value' | 'defaultValue' | 'onChange' | 'onLoad' | 'children'
+> {
+  /** 级联数据；值 / getter 均可。 */
+  options: MaybeAccessor<readonly CascaderOption[]>;
+  /** 受控路径；支持传值或 getter。 */
+  value?: MaybeAccessor<CascaderValue>;
+  /** 非受控初始路径；仅在挂载时读取一次。 @default [] */
+  defaultValue?: CascaderValue;
+  /** 选中末端节点时触发，给出完整 key 路径与节点链。 */
+  onChange?: CascaderChangeHandler;
+  /** 未选中时的占位文案，同时作无障碍名称回落。 @default '请选择' */
+  placeholder?: string;
+  /** 尺寸。 @default 'medium' */
+  size?: SelectionSize;
+  /** 校验态；`error` 时输出 `data-scui-invalid="true"`。 @default 'default' */
+  status?: SelectionStatus;
+  /** 禁用态。 @default false */
+  disabled?: MaybeAccessor<boolean>;
+  /** 全文搜索：按节点标题匹配并在结果中展示完整路径。 @default false */
+  searchable?: boolean;
+  /** 有值时渲染清除按钮。 @default false */
+  clearable?: boolean;
+  /** 异步加载子节点；只在末端且未提供 children 时触发。 */
+  loadData?: (node: TreeNode) => Promise<TreeNode[]>;
+  /** 加载完成回调。 */
+  onLoad?: (node: TreeNode, children: TreeNode[]) => void;
+  /** 搜索框占位与无障碍名称。 @default '搜索' */
+  searchPlaceholder?: string;
+  /** 无匹配结果文案。 @default '无匹配结果' */
+  emptyText?: string;
+  /** 加载中文案。 @default '加载中' */
+  loadingText?: string;
+  /** 清除按钮名称。 @default '清除' */
+  clearLabel?: string;
+  /** 路径分隔符，用于触发器回显与搜索结果标题。 @default ' / ' */
+  separator?: string;
+  /** 无障碍标签，缺省回落到占位文案。 */
+  'aria-label'?: string;
+  /** 原生表单字段名，写入隐藏字段。 */
+  name?: string;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [异步加载](llms/demos/cascader-async.md)：展开末端节点时按需取子数据，加载态在选项行上提示；对旧请求的回包不覆盖新结果。（源文件 `packages/core/src/components/cascader/demos/async.tsx`）
+- [基础用法](llms/demos/cascader-basic.md)：逐列展开地区，选中末端回填完整路径；点触发器旁的清除按钮可重置。（源文件 `packages/core/src/components/cascader/demos/basic.tsx`）
+- [搜索直达](llms/demos/cascader-search.md)：输入标题关键字直接命中节点，结果展示从根到末端的完整路径，点选即回填。（源文件 `packages/core/src/components/cascader/demos/search.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/tree-select.md -->
+
+# TreeSelect 树选择（`solid-craft/tree-select`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+Tree 与 Select 组合：树面板直接复用 Tree 组件，支持单选回显、多选级联与搜索过滤；浮层由锚定原语承担。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/tree-select/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/tree-select/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/tree-select/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/tree-select/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/tree-select';
+```
+
+## API
+
+### TreeSelectProps
+
+继承：`Omit<   JSX.HTMLAttributes<HTMLDivElement>,   'value' \| 'defaultValue' \| 'onChange' \| 'onLoad' \| 'children' >`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `data` | `MaybeAccessor<readonly TreeSelectNode[]>` | — | 树数据。 | 是 |
+| `value` | `MaybeAccessor<TreeSelectValue>` | — | 受控选中 key。 | 否 |
+| `defaultValue` | `TreeSelectValue` | — | 非受控初始值。 @default [] | 否 |
+| `onChange` | `TreeSelectChangeHandler` | — | 选中 / 勾选变化时触发。 | 否 |
+| `multiple` | `boolean` | — | 多选（勾选框 + 级联）。 @default false | 否 |
+| `placeholder` | `string` | — | 未选中占位文案，同时作无障碍名称回落。 @default '请选择' | 否 |
+| `size` | `SelectionSize` | — | 尺寸。 @default 'medium' | 否 |
+| `status` | `SelectionStatus` | — | 校验态。 @default 'default' | 否 |
+| `disabled` | `MaybeAccessor<boolean>` | — | 禁用态。 @default false | 否 |
+| `searchable` | `boolean` | — | 本地搜索：按标题过滤并保留命中节点的上层链。 @default false | 否 |
+| `clearable` | `boolean` | — | 有值时显示清除按钮。 @default false | 否 |
+| `defaultExpandedKeys` | `readonly string[]` | — | 默认展开的 key。 | 否 |
+| `expandedKeys` | `readonly string[]` | — | 受控展开 key。 | 否 |
+| `loadData` | `(node: TreeNode) => Promise<TreeNode[]>` | — | 异步加载子节点。 | 否 |
+| `onLoad` | `(node: TreeNode, children: TreeNode[]) => void` | — | 加载完成回调。 | 否 |
+| `searchPlaceholder` | `string` | — | 搜索框占位。 @default '搜索' | 否 |
+| `emptyText` | `string` | — | 无匹配文案。 @default '无匹配结果' | 否 |
+| `clearLabel` | `string` | — | 清除按钮名称。 @default '清除' | 否 |
+| `separator` | `string` | — | 多选回显分隔符。 @default '、' | 否 |
+| `name` | `string` | — | 原生表单字段名。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/tree-select/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `TreeSelect` 的公共类型（T5-07）。
+ *
+ * Tree + Select 组合：树面板直接用 `Tree` 组件（展开 / 勾选 / 异步全复用），
+ * 值形状是选中节点 key 数组；触发器与回显按 Select 口径（值桥 / 清除 / 空态）。
+ */
+import type { JSX } from 'solid-js';
+
+import type { MaybeAccessor } from '../../utils/resolve-value';
+import type { SelectionSize, SelectionStatus } from '../selection/selection-types';
+import type { TreeNode } from '../tree';
+
+/** 树节点，复用 Tree 的节点形状。 */
+export type TreeSelectNode = TreeNode;
+
+/** 值：选中节点 key 数组；单选时只有一个。 */
+export type TreeSelectValue = string[];
+
+/** 值变更回调：同时给出 key 与节点对象。 */
+export type TreeSelectChangeHandler = (value: TreeSelectValue, nodes: readonly TreeNode[]) => void;
+
+/** `TreeSelect` 的入参。 */
+export interface TreeSelectProps extends Omit<
+  JSX.HTMLAttributes<HTMLDivElement>,
+  'value' | 'defaultValue' | 'onChange' | 'onLoad' | 'children'
+> {
+  /** 树数据。 */
+  data: MaybeAccessor<readonly TreeSelectNode[]>;
+  /** 受控选中 key。 */
+  value?: MaybeAccessor<TreeSelectValue>;
+  /** 非受控初始值。 @default [] */
+  defaultValue?: TreeSelectValue;
+  /** 选中 / 勾选变化时触发。 */
+  onChange?: TreeSelectChangeHandler;
+  /** 多选（勾选框 + 级联）。 @default false */
+  multiple?: boolean;
+  /** 未选中占位文案，同时作无障碍名称回落。 @default '请选择' */
+  placeholder?: string;
+  /** 尺寸。 @default 'medium' */
+  size?: SelectionSize;
+  /** 校验态。 @default 'default' */
+  status?: SelectionStatus;
+  /** 禁用态。 @default false */
+  disabled?: MaybeAccessor<boolean>;
+  /** 本地搜索：按标题过滤并保留命中节点的上层链。 @default false */
+  searchable?: boolean;
+  /** 有值时显示清除按钮。 @default false */
+  clearable?: boolean;
+  /** 默认展开的 key。 */
+  defaultExpandedKeys?: readonly string[];
+  /** 受控展开 key。 */
+  expandedKeys?: readonly string[];
+  /** 异步加载子节点。 */
+  loadData?: (node: TreeNode) => Promise<TreeNode[]>;
+  /** 加载完成回调。 */
+  onLoad?: (node: TreeNode, children: TreeNode[]) => void;
+  /** 搜索框占位。 @default '搜索' */
+  searchPlaceholder?: string;
+  /** 无匹配文案。 @default '无匹配结果' */
+  emptyText?: string;
+  /** 清除按钮名称。 @default '清除' */
+  clearLabel?: string;
+  /** 多选回显分隔符。 @default '、' */
+  separator?: string;
+  /** 无障碍标签。 */
+  'aria-label'?: string;
+  /** 原生表单字段名。 */
+  name?: string;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [异步加载](llms/demos/tree-select-async.md)：展开末端节点时按需取子数据；Tree 的加载态与回调原样透传，面板无第二套加载实现。（源文件 `packages/core/src/components/tree-select/demos/async.tsx`）
+- [基础用法](llms/demos/tree-select-basic.md)：单选树形回显；树的展开、键盘导航与 ARIA 语义直接复用 Tree 组件。（源文件 `packages/core/src/components/tree-select/demos/basic.tsx`）
+- [多选与回显](llms/demos/tree-select-multiple.md)：勾选框走 Tree 的级联三态，触发器按选中路径回显；面板保持打开便于连续选取。（源文件 `packages/core/src/components/tree-select/demos/multiple.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
 <!-- source: llms/exports/pagination.md -->
 
 # Pagination 分页（`solid-craft/pagination`）
@@ -7705,6 +8042,8 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./form` → [solid-craft/form](llms/exports/form.md)
 - `./table` → [solid-craft/table](llms/exports/table.md)
 - `./tree` → [solid-craft/tree](llms/exports/tree.md)
+- `./cascader` → [solid-craft/cascader](llms/exports/cascader.md)
+- `./tree-select` → [solid-craft/tree-select](llms/exports/tree-select.md)
 - `./pagination` → [solid-craft/pagination](llms/exports/pagination.md)
 - `./empty` → [solid-craft/empty](llms/exports/empty.md)
 - `./skeleton` → [solid-craft/skeleton](llms/exports/skeleton.md)
@@ -18038,6 +18377,407 @@ export default function VirtualDemo() {
 ## 相关页面
 
 - [Tree 树 API](llms/exports/tree.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/cascader-async.md -->
+
+# Cascader 级联选择 · 异步加载（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/cascader/demos/async.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+展开末端节点时按需取子数据，加载态在选项行上提示；对旧请求的回包不覆盖新结果。
+
+## 完整源码
+
+```tsx
+import { Cascader } from 'solid-craft';
+import type { CascaderOption, TreeNode } from 'solid-craft';
+import { createSignal, For } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+const options: CascaderOption[] = [
+  { key: 'a', title: '一组' },
+  { key: 'b', title: '二组' },
+];
+
+const remote: Record<string, TreeNode[]> = {
+  a: [
+    { key: 'a-1', title: '成员一' },
+    { key: 'a-2', title: '成员二' },
+  ],
+  b: [{ key: 'b-1', title: '成员三' }],
+};
+
+export const demo = {
+  title: '异步加载',
+  description: '展开末端节点时按需取子数据，加载态在选项行上提示；对旧请求的回包不覆盖新结果。',
+};
+
+export default function AsyncDemo() {
+  const [log, setLog] = createSignal<string[]>([]);
+  const loadData = async (node: TreeNode): Promise<TreeNode[]> => {
+    await Promise.resolve();
+    setLog((items) => [...items, `loaded:${node.key}`]);
+    return remote[node.key] ?? [];
+  };
+  return (
+    <DemoSection title="异步级联">
+      <Cascader
+        options={options}
+        loadData={loadData}
+        placeholder="展开加载"
+        aria-label="异步级联"
+      />
+      <p data-testid="cascader-async-log">
+        <For each={log()}>{(item) => <span>{item} </span>}</For>
+      </p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Cascader 级联选择 API](llms/exports/cascader.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/cascader-basic.md -->
+
+# Cascader 级联选择 · 基础用法（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/cascader/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+逐列展开地区，选中末端回填完整路径；点触发器旁的清除按钮可重置。
+
+## 完整源码
+
+```tsx
+import { Cascader } from 'solid-craft';
+import type { CascaderOption, CascaderValue, TreeNode } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+const options: CascaderOption[] = [
+  {
+    key: 'bj',
+    title: '北京',
+    children: [
+      {
+        key: 'bj-1',
+        title: '一分部',
+        children: [
+          { key: 'bj-1-1', title: '一组' },
+          { key: 'bj-1-2', title: '二组' },
+        ],
+      },
+      { key: 'bj-2', title: '二分部' },
+    ],
+  },
+  {
+    key: 'sh',
+    title: '上海',
+    children: [
+      { key: 'sh-1', title: '一组' },
+      { key: 'sh-2', title: '二组' },
+    ],
+  },
+];
+
+export const demo = {
+  title: '基础用法',
+  description: '逐列展开地区，选中末端回填完整路径；点触发器旁的清除按钮可重置。',
+};
+
+export default function BasicDemo() {
+  const [value, setValue] = createSignal<CascaderValue>([]);
+  const [labels, setLabels] = createSignal<string[]>([]);
+  return (
+    <DemoSection title="级联选择">
+      <Cascader
+        options={options}
+        value={value()}
+        onChange={(next, nodes: readonly TreeNode[]) => {
+          setValue(next);
+          setLabels(nodes.map((node) => node.title));
+        }}
+        clearable
+        placeholder="请选择地区"
+        aria-label="地区级联"
+      />
+      <p data-testid="cascader-value">路径：{labels().join(' / ') || '空'}</p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Cascader 级联选择 API](llms/exports/cascader.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/cascader-search.md -->
+
+# Cascader 级联选择 · 搜索直达（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/cascader/demos/search.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+输入标题关键字直接命中节点，结果展示从根到末端的完整路径，点选即回填。
+
+## 完整源码
+
+```tsx
+import { Cascader } from 'solid-craft';
+import type { CascaderOption } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+const options: CascaderOption[] = [
+  {
+    key: 'rd',
+    title: '研发',
+    children: [
+      { key: 'fe', title: '前端' },
+      { key: 'be', title: '后端' },
+      { key: 'qa', title: '测试' },
+    ],
+  },
+  {
+    key: 'sj',
+    title: '设计',
+    children: [
+      { key: 'vi', title: '视觉' },
+      { key: 'ue', title: '交互' },
+    ],
+  },
+];
+
+export const demo = {
+  title: '搜索直达',
+  description: '输入标题关键字直接命中节点，结果展示从根到末端的完整路径，点选即回填。',
+};
+
+export default function SearchDemo() {
+  return (
+    <DemoSection title="级联搜索">
+      <Cascader options={options} searchable placeholder="搜索部门" aria-label="部门级联搜索" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Cascader 级联选择 API](llms/exports/cascader.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/tree-select-async.md -->
+
+# TreeSelect 树选择 · 异步加载（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/tree-select/demos/async.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+展开末端节点时按需取子数据；Tree 的加载态与回调原样透传，面板无第二套加载实现。
+
+## 完整源码
+
+```tsx
+import { TreeSelect } from 'solid-craft';
+import type { TreeNode, TreeSelectNode } from 'solid-craft';
+import { createSignal, For } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+const data: TreeSelectNode[] = [
+  { key: 'a', title: '一组' },
+  { key: 'b', title: '二组' },
+];
+
+const remote: Record<string, TreeNode[]> = {
+  a: [
+    { key: 'a-1', title: '成员一' },
+    { key: 'a-2', title: '成员二' },
+  ],
+  b: [{ key: 'b-1', title: '成员三' }],
+};
+
+export const demo = {
+  title: '异步加载',
+  description: '展开末端节点时按需取子数据；Tree 的加载态与回调原样透传，面板无第二套加载实现。',
+};
+
+export default function AsyncDemo() {
+  const [log, setLog] = createSignal<string[]>([]);
+  const loadData = async (node: TreeNode): Promise<TreeNode[]> => {
+    await Promise.resolve();
+    setLog((items) => [...items, `loaded:${node.key}`]);
+    return remote[node.key] ?? [];
+  };
+  return (
+    <DemoSection title="异步树选择">
+      <TreeSelect data={data} loadData={loadData} placeholder="展开加载" aria-label="异步树选择" />
+      <p data-testid="treeselect-async-log">
+        <For each={log()}>{(item) => <span>{item} </span>}</For>
+      </p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [TreeSelect 树选择 API](llms/exports/tree-select.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/tree-select-basic.md -->
+
+# TreeSelect 树选择 · 基础用法（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/tree-select/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+单选树形回显；树的展开、键盘导航与 ARIA 语义直接复用 Tree 组件。
+
+## 完整源码
+
+```tsx
+import { TreeSelect } from 'solid-craft';
+import type { TreeSelectNode, TreeSelectValue } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+const data: TreeSelectNode[] = [
+  {
+    key: 'rd',
+    title: '研发',
+    children: [
+      { key: 'fe', title: '前端' },
+      { key: 'be', title: '后端' },
+    ],
+  },
+  {
+    key: 'sj',
+    title: '设计',
+    children: [
+      { key: 'vi', title: '视觉' },
+      { key: 'ue', title: '交互' },
+    ],
+  },
+];
+
+export const demo = {
+  title: '基础用法',
+  description: '单选树形回显；树的展开、键盘导航与 ARIA 语义直接复用 Tree 组件。',
+};
+
+export default function BasicDemo() {
+  const [value, setValue] = createSignal<TreeSelectValue>([]);
+  return (
+    <DemoSection title="树选择">
+      <TreeSelect
+        data={data}
+        value={value()}
+        onChange={setValue}
+        defaultExpandedKeys={['rd']}
+        clearable
+        placeholder="请选择部门"
+        aria-label="部门树选择"
+      />
+      <p data-testid="treeselect-value">选中：{value().join('、') || '空'}</p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [TreeSelect 树选择 API](llms/exports/tree-select.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/tree-select-multiple.md -->
+
+# TreeSelect 树选择 · 多选与回显（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/tree-select/demos/multiple.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+勾选框走 Tree 的级联三态，触发器按选中路径回显；面板保持打开便于连续选取。
+
+## 完整源码
+
+```tsx
+import { TreeSelect } from 'solid-craft';
+import type { TreeSelectNode, TreeSelectValue } from 'solid-craft';
+import { createSignal, For } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+const data: TreeSelectNode[] = [
+  {
+    key: 'g1',
+    title: '一组',
+    children: [
+      { key: 'g1-1', title: '成员一' },
+      { key: 'g1-2', title: '成员二' },
+      { key: 'g1-3', title: '成员三' },
+    ],
+  },
+  {
+    key: 'g2',
+    title: '二组',
+    children: [{ key: 'g2-1', title: '成员四' }],
+  },
+];
+
+export const demo = {
+  title: '多选与回显',
+  description: '勾选框走 Tree 的级联三态，触发器按选中路径回显；面板保持打开便于连续选取。',
+};
+
+export default function MultipleDemo() {
+  const [value, setValue] = createSignal<TreeSelectValue>(['g1-1']);
+  return (
+    <DemoSection title="多选树选择">
+      <TreeSelect
+        data={data}
+        value={value()}
+        onChange={setValue}
+        multiple
+        searchable
+        defaultExpandedKeys={['g1']}
+        clearable
+        placeholder="选择成员"
+        aria-label="成员多选"
+      />
+      <p data-testid="treeselect-checked">
+        <For each={value()}>{(item) => <span>{item} </span>}</For>
+      </p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [TreeSelect 树选择 API](llms/exports/tree-select.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---

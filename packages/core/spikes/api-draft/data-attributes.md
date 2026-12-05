@@ -113,6 +113,8 @@
 | `select` / `select-clear` / `select-search` / `select-empty` / `select-loading` | Select | 结构锚点（T2-07）：后三者只在客户端弹层内出现，SSR 不输出；`select` 是内联根节点 |
 | `upload` / `upload-input` / `upload-trigger` / `upload-list` / `upload-item` / `upload-name` / `upload-size` / `upload-progress` / `upload-error` / `upload-cancel` / `upload-retry` / `upload-remove` | Upload | 结构锚点（T3-13）：**内联渲染、SSR 全量输出**；`upload-input` 是 hidden 原生 `<input type="file">`、`upload-trigger` 是承载 `Form.Item` 的 `label[for]` 目标按钮；`upload-progress` / `upload-cancel` 只在 `uploading` 项出现，`upload-error` / `upload-retry` 只在 `error` 项出现，其余按内容缺席。`upload-item` 恒输出 `data-scui-status` |
 | `tree-root` / `tree` / `tree-item` / `tree-switch` / `tree-checkbox` / `tree-title` | Tree | 结构锚点（T5-06）：`tree-root` 是外层容器、`tree` 是 `role="tree"` 的滚动容器、`tree-item` 是 `role="treeitem"` 的行；服务端全量输出，`onMount` 后才窗口化。`tree-switch` / `tree-checkbox` 按能力与展开态出现，`tree-title` 恒输出 |
+| `cascader` / `cascader-trigger` / `cascader-value` / `cascader-content` / `cascader-columns` / `cascader-column` / `cascader-option` / `cascader-hit` / `cascader-search` / `cascader-empty` / `cascader-loading` / `cascader-clear` | Cascader | 结构锚点（T5-07）：`cascader` 是内联根节点，列面板 / 搜索 / 命中项经 Portal 只在客户端出现，SSR 不输出；`cascader-option` 带 `data-scui-key` / `-active` / `-focused` / `-disabled` / `-loading` 五态 |
+| `tree-select` / `tree-select-trigger` / `tree-select-value` / `tree-select-content` / `tree-select-panel` / `tree-select-search` / `tree-select-empty` / `tree-select-clear` | TreeSelect | 结构锚点（T5-07）：`tree-select` 是内联根节点，树面板经 Portal 只在客户端出现，SSR 不输出；面板内的 `tree` / `tree-item` 沿用 Tree 的结构锚点，不另立一套 |
 
 > **`data-scui-checked` 为何不复用 `data-scui-selected`**（T2-05）：前者表达控件自身状态、
 > 有三态且恒输出（SSR 也要出 `'false'`）；后者表达「列表项被选中」、存在即真。

@@ -44,6 +44,8 @@ export interface TreeEngine {
   state(): TreeState;
   /** 当前节点的原始对象；找不到时undefined。 */
   node(key: TreeNodeKey): TreeNode | undefined;
+  /** 节点的有效子节点（异步加载结果优先）；T5-07 供 Cascader 逐列取层复用。 */
+  children(key: TreeNodeKey): readonly TreeNode[];
   /** 切换展开；返回的键集已按受控语义归一。 */
   toggleExpand(key: TreeNodeKey): void;
   /** 切换勾选（按级联规则连带后代 / 父节点）。 */
@@ -130,6 +132,12 @@ export function createTreeEngine(getProps: Accessor<TreeProps>): TreeEngine {
     loaded()[node.key] ?? node.children ?? [];
 
   const node = (key: TreeNodeKey): TreeNode | undefined => findNode(data(), key);
+
+  /** 异步加载结果优先的原始子节点；供上层按层取列，不暴露内部 loaded 信号。 */
+  const children = (key: TreeNodeKey): readonly TreeNode[] => {
+    const target = node(key);
+    return target ? childrenOf(target) : [];
+  };
 
   /** 用有效 children 逐层铺平；展开态 + 加载覆盖都会影响可见行。 */
   const flatten = (): readonly TreeFlattenNode[] => {
@@ -295,6 +303,7 @@ export function createTreeEngine(getProps: Accessor<TreeProps>): TreeEngine {
     flatten,
     state,
     node,
+    children,
     toggleExpand,
     toggleCheck,
     toggleSelect,

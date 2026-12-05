@@ -297,6 +297,24 @@ export const COMPONENTS = [
     exportPath: 'solid-craft/tree',
     hasApi: true,
   },
+  {
+    slug: 'cascader',
+    title: 'Cascader 级联选择',
+    category: '表单',
+    description:
+      '逐列展开与路径回显，支持按标题搜索直达和异步加载；展开与取层复用 Tree 引擎，浮层复用锚定原语。',
+    exportPath: 'solid-craft/cascader',
+    hasApi: true,
+  },
+  {
+    slug: 'tree-select',
+    title: 'TreeSelect 树选择',
+    category: '表单',
+    description:
+      'Tree 与 Select 组合：树面板直接复用 Tree 组件，支持单选回显、多选级联与搜索过滤；浮层由锚定原语承担。',
+    exportPath: 'solid-craft/tree-select',
+    hasApi: true,
+  },
 ];
 
 /** 非组件页面的补充 API 表（02 §12.3 的手工补充范围之外，仍由 oxc-parser 生成）。 */

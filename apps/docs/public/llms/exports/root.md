@@ -60,6 +60,8 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/descriptions` → Descriptions 详情列表：详情页键值展示用原生 dl / dt / dd 语义；data-scui-column 派生网格列数、data-scui-span 控制跨列，窄屏强制单列，表头按内容缺席。
 - `solid-craft/upload` → Upload 上传：点击 / 拖拽共用原生文件入口，customRequest 单点注入传输并回调进度 / 成功 / 失败；文件列表支持删除、取消、重试与错误态，Form.Item 直接把 fileList 当字段值。
 - `solid-craft/tree` → Tree 树：展开、勾选、选中、异步加载、虚拟滚动与原生拖拽五能力；ARIA 树语义与键盘导航齐备，交互状态收在单一引擎。
+- `solid-craft/cascader` → Cascader 级联选择：逐列展开与路径回显，支持按标题搜索直达和异步加载；展开与取层复用 Tree 引擎，浮层复用锚定原语。
+- `solid-craft/tree-select` → TreeSelect 树选择：Tree 与 Select 组合：树面板直接复用 Tree 组件，支持单选回显、多选级联与搜索过滤；浮层由锚定原语承担。
 
 - `solid-craft/config-provider` → ConfigProvider 全局配置
 

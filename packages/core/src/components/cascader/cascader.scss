@@ -1,0 +1,195 @@
+@use 'mixins' as m;
+@use 'motion' as motion;
+
+/* Cascader（T5-07）：触发器内联；列面板经 Portal 挂到 body，只用全局 token。 */
+
+:where(.scui-cascader) {
+  --scui-cascader-height: 36px;
+
+  position: relative;
+  display: inline-flex;
+  inline-size: 100%;
+  max-inline-size: 320px;
+  color: var(--scui-color-text-primary);
+  font: inherit;
+}
+
+:where(.scui-cascader[data-scui-size='small']) {
+  --scui-cascader-height: 28px;
+}
+
+:where(.scui-cascader[data-scui-size='large']) {
+  --scui-cascader-height: 44px;
+}
+
+:where(.scui-cascader__trigger) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--scui-space-2, 8px);
+  inline-size: 100%;
+  block-size: var(--scui-cascader-height);
+  padding: 0 var(--scui-space-3, 12px);
+  border: 1px solid var(--scui-color-border-strong);
+  border-radius: var(--scui-space-1, 4px);
+  background: var(--scui-color-bg-surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &::after {
+    content: '▾';
+    color: var(--scui-color-text-secondary);
+  }
+
+  &:focus-visible {
+    @include m.scui-focus-ring;
+  }
+}
+
+:where(.scui-cascader[data-scui-invalid='true'] .scui-cascader__trigger) {
+  border-color: var(--scui-color-danger);
+}
+
+:where(.scui-cascader[data-scui-open] .scui-cascader__trigger) {
+  border-color: var(--scui-color-primary);
+}
+
+:where(.scui-cascader[data-scui-disabled] .scui-cascader__trigger) {
+  color: var(--scui-color-text-disabled);
+  cursor: not-allowed;
+}
+
+:where(.scui-cascader__value) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+:where(.scui-cascader__clear) {
+  position: absolute;
+  inset-inline-end: 30px;
+  inset-block-start: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 18px;
+  block-size: 18px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: var(--scui-color-bg-subtle);
+  color: var(--scui-color-text-secondary);
+  cursor: pointer;
+
+  &:focus-visible {
+    @include m.scui-focus-ring;
+  }
+}
+
+:where(.scui-cascader__content) {
+  z-index: calc(var(--scui-z-index-base, 0) + 1100);
+  min-inline-size: 200px;
+  max-block-size: 300px;
+  overflow: auto;
+  padding: var(--scui-space-1, 4px);
+  border: 1px solid var(--scui-color-border-default);
+  border-radius: var(--scui-space-1, 4px);
+  background: var(--scui-color-bg-surface);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 12%);
+  color: var(--scui-color-text-primary);
+  font: inherit;
+  animation: scui-pop-in var(--scui-motion-duration-fast) var(--scui-motion-ease);
+
+  @include motion.scui-motion-reduce;
+}
+
+/* 可访问名称来自 Popover.Title，视觉上不重复占行。 */
+:where(.scui-cascader__title) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:where(.scui-cascader__panel) {
+  outline: none;
+}
+
+:where(.scui-cascader__search) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin-block-end: var(--scui-space-1, 4px);
+  padding: 6px 8px;
+  border: 1px solid var(--scui-color-border-default);
+  border-radius: 3px;
+  background: var(--scui-color-bg-surface);
+  color: inherit;
+  font: inherit;
+
+  &:focus-visible {
+    @include m.scui-focus-ring;
+  }
+}
+
+:where(.scui-cascader__columns) {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+
+:where(.scui-cascader__column) {
+  min-inline-size: 110px;
+  max-block-size: 240px;
+  overflow-y: auto;
+  border-inline-end: 1px solid var(--scui-color-border-default);
+
+  &:last-child {
+    border-inline-end: 0;
+  }
+}
+
+:where(.scui-cascader__option),
+:where(.scui-cascader__hit) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--scui-space-2, 8px);
+  padding: 6px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+
+  &:hover,
+  &[data-scui-focused] {
+    background: var(--scui-color-bg-subtle);
+  }
+
+  &[data-scui-active] {
+    color: var(--scui-color-primary);
+  }
+
+  &[data-scui-disabled] {
+    color: var(--scui-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    @include m.scui-focus-ring;
+  }
+}
+
+:where(.scui-cascader__next),
+:where(.scui-cascader__loading) {
+  color: var(--scui-color-text-secondary);
+}
+
+:where(.scui-cascader__status) {
+  padding: 10px 8px;
+  color: var(--scui-color-text-secondary);
+  text-align: center;
+}

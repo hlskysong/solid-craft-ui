@@ -144,6 +144,18 @@
       "import": "./dist/esm/components/tree/index.js",
       "default": "./dist/esm/components/tree/index.js"
     },
+    "./cascader": {
+      "types": "./dist/types/components/cascader/index.d.ts",
+      "solid": "./dist/source/components/cascader/index.jsx",
+      "import": "./dist/esm/components/cascader/index.js",
+      "default": "./dist/esm/components/cascader/index.js"
+    },
+    "./tree-select": {
+      "types": "./dist/types/components/tree-select/index.d.ts",
+      "solid": "./dist/source/components/tree-select/index.jsx",
+      "import": "./dist/esm/components/tree-select/index.js",
+      "default": "./dist/esm/components/tree-select/index.js"
+    },
     "./pagination": {
       "types": "./dist/types/components/pagination/index.d.ts",
       "solid": "./dist/source/components/pagination/index.jsx",

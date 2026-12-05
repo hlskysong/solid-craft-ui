@@ -3,7 +3,7 @@
   "package": "solid-craft",
   "index": "llms.txt",
   "full": "llms-full.txt",
-  "pageCount": 178,
+  "pageCount": 186,
   "packageDocs": [
     "llms.txt",
     "llms-full.txt",
@@ -113,6 +113,16 @@
     {
       "path": "llms/exports/tree.md",
       "title": "# Tree 树（`solid-craft/tree`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/cascader.md",
+      "title": "# Cascader 级联选择（`solid-craft/cascader`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/tree-select.md",
+      "title": "# TreeSelect 树选择（`solid-craft/tree-select`）",
       "kind": "exports"
     },
     {
@@ -899,6 +909,36 @@
       "path": "llms/demos/tree-virtual.md",
       "title": "# Tree 树 · 虚拟滚动（源码）",
       "kind": "demos"
+    },
+    {
+      "path": "llms/demos/cascader-async.md",
+      "title": "# Cascader 级联选择 · 异步加载（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/cascader-basic.md",
+      "title": "# Cascader 级联选择 · 基础用法（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/cascader-search.md",
+      "title": "# Cascader 级联选择 · 搜索直达（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/tree-select-async.md",
+      "title": "# TreeSelect 树选择 · 异步加载（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/tree-select-basic.md",
+      "title": "# TreeSelect 树选择 · 基础用法（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/tree-select-multiple.md",
+      "title": "# TreeSelect 树选择 · 多选与回显（源码）",
+      "kind": "demos"
     }
   ],
   "exports": {
@@ -922,6 +962,8 @@
     "./form": "llms/exports/form.md",
     "./table": "llms/exports/table.md",
     "./tree": "llms/exports/tree.md",
+    "./cascader": "llms/exports/cascader.md",
+    "./tree-select": "llms/exports/tree-select.md",
     "./pagination": "llms/exports/pagination.md",
     "./empty": "llms/exports/empty.md",
     "./skeleton": "llms/exports/skeleton.md",
@@ -963,6 +1005,8 @@
     "llms/exports/form.md",
     "llms/exports/table.md",
     "llms/exports/tree.md",
+    "llms/exports/cascader.md",
+    "llms/exports/tree-select.md",
     "llms/exports/pagination.md",
     "llms/exports/empty.md",
     "llms/exports/skeleton.md",
@@ -1120,7 +1164,13 @@
     "llms/demos/tree-basic.md",
     "llms/demos/tree-checkable.md",
     "llms/demos/tree-draggable.md",
-    "llms/demos/tree-virtual.md"
+    "llms/demos/tree-virtual.md",
+    "llms/demos/cascader-async.md",
+    "llms/demos/cascader-basic.md",
+    "llms/demos/cascader-search.md",
+    "llms/demos/tree-select-async.md",
+    "llms/demos/tree-select-basic.md",
+    "llms/demos/tree-select-multiple.md"
   ],
   "requiredSections": [
     "SSR 与 Hydration",

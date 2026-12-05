@@ -2170,3 +2170,64 @@ test.describe('Tree（T5-06）', () => {
     ).toEqual([]);
   });
 });
+
+test.describe('Cascader + TreeSelect（T5-07）', () => {
+  test('级联下钻：逐列展开并回填完整路径', async ({ page }) => {
+    await page.goto('/components/cascader/basic?standalone=1');
+    await page.locator('[data-scui-role="cascader-trigger"]').click();
+    await expect(page.locator('[data-scui-role="cascader-column"]')).toHaveCount(1);
+    await page.locator('[data-scui-key="bj"]').click();
+    await expect(page.locator('[data-scui-role="cascader-column"]')).toHaveCount(2);
+    await page.locator('[data-scui-key="bj-1"]').click();
+    await expect(page.locator('[data-scui-role="cascader-column"]')).toHaveCount(3);
+    await page.locator('[data-scui-key="bj-1-1"]').click();
+    await expect(page.getByTestId('cascader-value')).toContainText('北京');
+    await expect(page.getByTestId('cascader-value')).toContainText('一组');
+  });
+
+  test('级联搜索：按标题命中并给出完整路径', async ({ page }) => {
+    await page.goto('/components/cascader/search?standalone=1');
+    await page.locator('[data-scui-role="cascader-trigger"]').click();
+    await page.locator('[data-scui-role="cascader-search"]').fill('后端');
+    await expect(page.locator('[data-scui-role="cascader-hit"]')).toHaveCount(1);
+    await expect(page.locator('[data-scui-role="cascader-hit"]')).toContainText('研发');
+  });
+
+  test('树选择多选：勾选走 Tree 级联三态并回显', async ({ page }) => {
+    await page.goto('/components/tree-select/multiple?standalone=1');
+    await expect(page.locator('[data-scui-role="tree-select-trigger"]')).toContainText('成员一');
+    await page.locator('[data-scui-role="tree-select-trigger"]').click();
+    await expect(
+      page.locator('[data-scui-role="tree-select-content"] [role="tree"]'),
+    ).toBeVisible();
+    await page.locator('[data-scui-key="g1"] [data-scui-role="tree-checkbox"]').click();
+    await expect(page.locator('[data-scui-key="g1"]')).toHaveAttribute('aria-checked', 'true');
+    await expect(page.getByTestId('treeselect-checked')).toContainText('g1-3');
+  });
+
+  test('axe 扫描：级联与树选择无 serious / critical 违规', async ({ page }) => {
+    for (const path of [
+      '/components/cascader/basic?standalone=1',
+      '/components/tree-select/basic?standalone=1',
+    ]) {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+        .analyze();
+      const serious = results.violations.filter(
+        (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+      );
+      for (const violation of serious) {
+        for (const node of violation.nodes.slice(0, 4)) {
+          const reason = (node.failureSummary ?? '').replaceAll('\n', ' ').slice(0, 200);
+          console.log(`[axe] ${path} ${violation.id} ${JSON.stringify(node.target)} :: ${reason}`);
+        }
+      }
+      expect(
+        serious.map(
+          (violation) => `${violation.id}(${violation.impact})×${violation.nodes.length}`,
+        ),
+      ).toEqual([]);
+    }
+  });
+});

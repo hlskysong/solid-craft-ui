@@ -1,0 +1,152 @@
+{
+  "slug": "tree-select",
+  "source": "packages/core/src/components/tree-select/types.ts",
+  "interfaces": [
+    {
+      "name": "TreeSelectProps",
+      "inherits": "Omit<\n  JSX.HTMLAttributes<HTMLDivElement>,\n  'value' | 'defaultValue' | 'onChange' | 'onLoad' | 'children'\n>",
+      "props": [
+        {
+          "name": "data",
+          "type": "MaybeAccessor<readonly TreeSelectNode[]>",
+          "optional": false,
+          "description": "树数据。",
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "MaybeAccessor<TreeSelectValue>",
+          "optional": true,
+          "description": "受控选中 key。",
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "TreeSelectValue",
+          "optional": true,
+          "description": "非受控初始值。 @default []",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "TreeSelectChangeHandler",
+          "optional": true,
+          "description": "选中 / 勾选变化时触发。",
+          "default": null
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true,
+          "description": "多选（勾选框 + 级联）。 @default false",
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "未选中占位文案，同时作无障碍名称回落。 @default '请选择'",
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "SelectionSize",
+          "optional": true,
+          "description": "尺寸。 @default 'medium'",
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "SelectionStatus",
+          "optional": true,
+          "description": "校验态。 @default 'default'",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "MaybeAccessor<boolean>",
+          "optional": true,
+          "description": "禁用态。 @default false",
+          "default": null
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "optional": true,
+          "description": "本地搜索：按标题过滤并保留命中节点的上层链。 @default false",
+          "default": null
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "optional": true,
+          "description": "有值时显示清除按钮。 @default false",
+          "default": null
+        },
+        {
+          "name": "defaultExpandedKeys",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "默认展开的 key。",
+          "default": null
+        },
+        {
+          "name": "expandedKeys",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "受控展开 key。",
+          "default": null
+        },
+        {
+          "name": "loadData",
+          "type": "(node: TreeNode) => Promise<TreeNode[]>",
+          "optional": true,
+          "description": "异步加载子节点。",
+          "default": null
+        },
+        {
+          "name": "onLoad",
+          "type": "(node: TreeNode, children: TreeNode[]) => void",
+          "optional": true,
+          "description": "加载完成回调。",
+          "default": null
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "optional": true,
+          "description": "搜索框占位。 @default '搜索'",
+          "default": null
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "optional": true,
+          "description": "无匹配文案。 @default '无匹配结果'",
+          "default": null
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "optional": true,
+          "description": "清除按钮名称。 @default '清除'",
+          "default": null
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "optional": true,
+          "description": "多选回显分隔符。 @default '、'",
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "原生表单字段名。",
+          "default": null
+        }
+      ]
+    }
+  ]
+}
