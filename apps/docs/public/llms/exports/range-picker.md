@@ -4,7 +4,7 @@
 
 ## 概要
 
-双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。
+双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。
 
 ## 条件导出
 
@@ -47,6 +47,12 @@ import { /* 导出符号 */ } from 'solid-craft/range-picker';
 | `disabled` | `MaybeAccessor<boolean>` | `false` | 禁用；与 `<Form disabled>` 取或。 | 否 |
 | `allowClear` | `boolean` | `false` | 是否显示清除按钮（有值时出现）。 | 否 |
 | `clearLabel` | `string` | `'清除'` | 清除按钮的无障碍文案。 | 否 |
+| `showTime` | `boolean` | `false` | 两端同时选时间；值变为 `YYYY-MM-DDTHH:mm`（`showSeconds` 时带秒）。 关闭时与 T2-11 完全一致，只输出纯日期。 | 否 |
+| `showSeconds` | `boolean` | `false` | `showTime` 时时间部分带秒。 | 否 |
+| `hour12` | `MaybeAccessor<boolean>` | `false` | `showTime` 时用 12 小时制显示（值仍是 24 小时制）。 | 否 |
+| `disabledTime` | `(time: TimeValue) => boolean` | `undefined` | `showTime` 时禁用指定时间，两端共用。 | 否 |
+| `okLabel` | `string` | `'确定'` | `showTime` 时「确定」按钮文案。 | 否 |
+| `timeZone` | `MaybeAccessor<string>` | `undefined` | IANA 时区名。只影响面板偏移显示，**不改写两端值**。 传空串 / 非法名等同未传。 | 否 |
 | `name` | `string` | `undefined` | 表单字段名（透传到两个原生 `input` 的 `name`，起点为 `name`、终点为 `name-end`）。 | 否 |
 | `class` | `string` | `undefined` | 附加类名。 | 否 |
 
@@ -74,6 +80,7 @@ import type { JSX } from 'solid-js';
 
 import type { MaybeAccessor } from '../../utils/resolve-value';
 import type { DateValue, WeekStart } from '../date-picker/calendar';
+import type { TimeValue } from '../time-picker/types';
 
 /** 尺寸口径与全局一致：只有 `small` / `medium` / `large`。 */
 export type RangePickerSize = 'small' | 'medium' | 'large';
@@ -100,6 +107,10 @@ export type RangePickerChangeHandler = (value: RangePickerValue) => void;
 
 /**
  * `RangePicker` 的入参。原生 `fieldset` 属性照常透传，仅覆盖与控件语义冲突的项。
+ *
+ * `showTime` 时的组合边界（T5-09）：端点值是完整的 `YYYY-MM-DDTHH:mm[:ss]`，
+ * 字典序即时间序；反向点击仍按完整串交换；同一天出现「终点早于起点」时，
+ * 终点时间对齐起点（闭区间退化为同一时刻），不静默交换用户点出的两个日期。
  *
  * 根节点是 `<fieldset>` 而不是 `div`：两个输入框属于同一个逻辑控件，`fieldset` 自带
  * `group` 语义（WAI-ARIA 的「一组相关控件」），`aria-label` 也有合法宿主 ——
@@ -204,6 +215,38 @@ export interface RangePickerProps extends Omit<
    */
   clearLabel?: string;
   /**
+   * 两端同时选时间；值变为 `YYYY-MM-DDTHH:mm`（`showSeconds` 时带秒）。
+   * 关闭时与 T2-11 完全一致，只输出纯日期。
+   * @default false
+   */
+  showTime?: boolean;
+  /**
+   * `showTime` 时时间部分带秒。
+   * @default false
+   */
+  showSeconds?: boolean;
+  /**
+   * `showTime` 时用 12 小时制显示（值仍是 24 小时制）。
+   * @default false
+   */
+  hour12?: MaybeAccessor<boolean>;
+  /**
+   * `showTime` 时禁用指定时间，两端共用。
+   * @default undefined
+   */
+  disabledTime?: (time: TimeValue) => boolean;
+  /**
+   * `showTime` 时「确定」按钮文案。
+   * @default '确定'
+   */
+  okLabel?: string;
+  /**
+   * IANA 时区名。只影响面板偏移显示，**不改写两端值**。
+   * 传空串 / 非法名等同未传。
+   * @default undefined
+   */
+  timeZone?: MaybeAccessor<string>;
+  /**
    * 控件组无障碍名称；被 `<Form.Item>` 包裹时由字段 label 接管。
    * @default '日期范围'
    */
@@ -224,8 +267,11 @@ export interface RangePickerProps extends Omit<
 ## 相关 Demo（完整源码见链接页）
 
 - [基础用法](../demos/range-picker-basic.md)：非受控与受控两种取值方式、显示格式、三档尺寸。选完起点后悬停任意日期即可预览区间，移出日历回到单点。（源文件 `packages/core/src/components/range-picker/demos/basic.tsx`）
+- [组合边界](../demos/range-picker-boundary.md)：同一天终点时间前于起点时对齐起点，跨日反向点击自动交换；半截值不对外发。（源文件 `packages/core/src/components/range-picker/demos/boundary.tsx`）
 - [可选范围](../demos/range-picker-constraints.md)：min / max 闭区间、disabledDate 自定义禁用（两端共用同一约束）、同日选择，以及错误与禁用态。（源文件 `packages/core/src/components/range-picker/demos/constraints.tsx`）
 - [格式与尺寸](../demos/range-picker-format.md)：格式与分隔文案两端共用，三档尺寸与清除按钮。（源文件 `packages/core/src/components/range-picker/demos/format.tsx`）
+- [范围带时间](../demos/range-picker-show-time.md)：两端同时选时间，日期与时间段共用同一写值出口；值变为完整的本地时间串。（源文件 `packages/core/src/components/range-picker/demos/show-time.tsx`）
+- [范围与时区](../demos/range-picker-zone.md)：时区只影响面板偏移显示，不改写两端对外值；切换时区后两端仍是同一本地时间。（源文件 `packages/core/src/components/range-picker/demos/zone.tsx`）
 
 ## 相关规范
 

@@ -10,6 +10,7 @@
  * 不增加任何正确性。真正的日期运算（翻月、±1 天、周边界）仍然只在 `calendar.ts` 里发生 ——
  * 那是「不自造日期轮子」的边界所在。
  */
+import { datePart } from '../date-picker/calendar';
 import type { RangePickerValue } from './types';
 
 /** 空区间：两端都是空串。对外唯一表示「未选择」的形态。 */
@@ -72,6 +73,27 @@ export function rangeFlags(iso: string, range: OrderedRange): RangeFlags {
     start: inside && iso === range.from,
     end: inside && iso === range.to,
   };
+}
+
+/**
+ * 带时间的端点归一（T5-09）。
+ *
+ * 先按完整 ISO 交换保证 `from <= to`；同一天的倒挂不交换日期（用户点出的两天是明确的），
+ * 而是把终点时间对齐起点，闭区间退化为同一时刻。纯日期模式下与 `normalizePair` 等价。
+ */
+export function normalizeTimePair(first: string, second: string): OrderedRange {
+  if (first === '' || second === '') return { from: first, to: second };
+  // 不同日期：保留「两点确定区间」的交换语义。
+  if (datePart(first) !== datePart(second)) {
+    return first > second ? { from: second, to: first } : { from: first, to: second };
+  }
+  // 同一天：日期是用户点出来的，不能通过交换把两个端点对调；只把倒挂的时间对齐。
+  return first > second ? { from: first, to: first } : { from: first, to: second };
+}
+
+/** 日历按天高亮：端点带时间时先剥掉时间段，否则终点当天不会被着色。 */
+export function rangeDateFlags(iso: string, range: OrderedRange): RangeFlags {
+  return rangeFlags(iso, { from: datePart(range.from), to: datePart(range.to) });
 }
 
 /** 两端是否都不为空（用于「有值」判断：允许只有起点的半截态也算有内容）。 */

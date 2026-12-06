@@ -4,7 +4,7 @@
 
 ## 概要
 
-单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；日期运算走 @internationalized/date，SSR 不取当前时间。
+单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；支持时区偏移显示与按时区取今天，日期运算走 @internationalized/date，SSR 不取当前时间。
 
 ## 条件导出
 
@@ -49,6 +49,7 @@ import { /* 导出符号 */ } from 'solid-craft/date-picker';
 | `hour12` | `MaybeAccessor<boolean>` | `false` | `showTime` 时用 12 小时制显示时间（值仍是 24 小时制）。 | 否 |
 | `disabledTime` | `(time: TimeValue) => boolean` | `undefined` | `showTime` 时禁用指定时间。 | 否 |
 | `okLabel` | `string` | `'确定'` | `showTime` 时「确定」按钮文案。 | 否 |
+| `timeZone` | `MaybeAccessor<string>` | `undefined` | IANA 时区名（例如 `Asia/Shanghai`）。只影响面板偏移显示与「今天」的取日， **不改写对外值**：同一串 `YYYY-MM-DDTHH:mm` 在各时区都表示本地时间。 传空串 / 非法名等同未传（回落本地时区）。 | 否 |
 | `name` | `string` | `undefined` | 表单字段名（原生 `input` 的 `name`）。 | 否 |
 | `class` | `string` | `undefined` | 附加类名。 | 否 |
 
@@ -206,6 +207,13 @@ export interface DatePickerProps extends Omit<
    */
   okLabel?: string;
   /**
+   * IANA 时区名（例如 `Asia/Shanghai`）。只影响面板偏移显示与「今天」的取日，
+   * **不改写对外值**：同一串 `YYYY-MM-DDTHH:mm` 在各时区都表示本地时间。
+   * 传空串 / 非法名等同未传（回落本地时区）。
+   * @default undefined
+   */
+  timeZone?: MaybeAccessor<string>;
+  /**
    * 输入框无障碍名称；被 `<Form.Item>` 包裹时由字段 label 接管。
    * @default '日期'
    */
@@ -228,6 +236,9 @@ export interface DatePickerProps extends Omit<
 - [基础用法](../demos/date-picker-basic.md)：非受控与受控两种取值方式、显示格式、清除与三档尺寸。（源文件 `packages/core/src/components/date-picker/demos/basic.tsx`）
 - [可选范围](../demos/date-picker-constraints.md)：min / max 闭区间、disabledDate 自定义禁用，以及错误与禁用态。（源文件 `packages/core/src/components/date-picker/demos/constraints.tsx`）
 - [格式与尺寸](../demos/date-picker-format.md)：format 的 token 子集、三档尺寸、清除按钮，以及 showTime 日期时间同选。（源文件 `packages/core/src/components/date-picker/demos/format.tsx`）
+- [偏移显示](../demos/date-picker-offset.md)：按当前值显示指定时区的 UTC 偏移，换季偏移自动跟随；时区不参与值的解析。（源文件 `packages/core/src/components/date-picker/demos/offset.tsx`）
+- [时区切换](../demos/date-picker-timezone.md)：切换时区只改变面板偏移与今天取样，对外值始终是本地时间。（源文件 `packages/core/src/components/date-picker/demos/timezone.tsx`）
+- [按时区取今天](../demos/date-picker-zone-today.md)：点今天时按指定时区取当天日期；无效时区名等同未传，控件回落到本地时区。（源文件 `packages/core/src/components/date-picker/demos/zone-today.tsx`）
 
 ## 相关规范
 

@@ -1,6 +1,6 @@
 # solid-craft-ui · 完整文档（llms-full.txt）
 
-> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 194 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
+> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 200 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
 
 ---
 
@@ -12,7 +12,7 @@
 
 ## 概要
 
-SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 42 个 exports 子路径、37 个组件页、140 个 Demo。
+SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 42 个 exports 子路径、37 个组件页、146 个 Demo。
 
 ## 关键约定
 
@@ -61,8 +61,8 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [App 全局反馈](llms/exports/app.md) | `solid-craft/app` | Message / Notification 的上下文宿主与静态 API，脱离组件树亦可调用，错误提示可被 Form 复用。 |
 | [Select 选择器](llms/exports/select.md) | `solid-craft/select` | 单选下拉，支持本地搜索、清除、空态与加载态；键盘与弹层定位由原语承担，SSR 只输出触发器静态骨架。 |
 | [Form 表单](llms/exports/form.md) | `solid-craft/form` | 表单引擎与字段壳：受控值、六类校验规则、三种布局、错误滚动与 label 三件套，SSR 输出完整静态骨架。 |
-| [DatePicker 日期选择](llms/exports/date-picker.md) | `solid-craft/date-picker` | 单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；日期运算走 @internationalized/date，SSR 不取当前时间。 |
-| [RangePicker 日期范围](llms/exports/range-picker.md) | `solid-craft/range-picker` | 双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。 |
+| [DatePicker 日期选择](llms/exports/date-picker.md) | `solid-craft/date-picker` | 单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；支持时区偏移显示与按时区取今天，日期运算走 @internationalized/date，SSR 不取当前时间。 |
+| [RangePicker 日期范围](llms/exports/range-picker.md) | `solid-craft/range-picker` | 双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。 |
 | [TimePicker 时间选择](llms/exports/time-picker.md) | `solid-craft/time-picker` | 独立时间选择：时 / 分 / 秒列、12 / 24 小时制、min·max 与 disabledTime 禁用；值为 24 小时制 HH:mm，也可由 DatePicker showTime 复用同一面板。 |
 | [Table 表格](llms/exports/table.md) | `solid-craft/table` | 数据表格：列配置、排序筛选、行选择、客户端 / 服务端分页与空 / 加载态；直接组合 Pagination / Empty / Spin，onChange 一次给出三参完整快照，SSR 输出完整静态骨架。 |
 | [Pagination 分页](llms/exports/pagination.md) | `solid-craft/pagination` | 页码、每页条数、快速跳转三段式；总页数变化时当前页自动收敛不越界，受控与非受控同口径，窄屏换行不横向溢出。 |
@@ -168,8 +168,8 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/app` → App 全局反馈：Message / Notification 的上下文宿主与静态 API，脱离组件树亦可调用，错误提示可被 Form 复用。
 - `solid-craft/select` → Select 选择器：单选下拉，支持本地搜索、清除、空态与加载态；键盘与弹层定位由原语承担，SSR 只输出触发器静态骨架。
 - `solid-craft/form` → Form 表单：表单引擎与字段壳：受控值、六类校验规则、三种布局、错误滚动与 label 三件套，SSR 输出完整静态骨架。
-- `solid-craft/date-picker` → DatePicker 日期选择：单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；日期运算走 @internationalized/date，SSR 不取当前时间。
-- `solid-craft/range-picker` → RangePicker 日期范围：双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。
+- `solid-craft/date-picker` → DatePicker 日期选择：单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；支持时区偏移显示与按时区取今天，日期运算走 @internationalized/date，SSR 不取当前时间。
+- `solid-craft/range-picker` → RangePicker 日期范围：双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。
 - `solid-craft/time-picker` → TimePicker 时间选择：独立时间选择：时 / 分 / 秒列、12 / 24 小时制、min·max 与 disabledTime 禁用；值为 24 小时制 HH:mm，也可由 DatePicker showTime 复用同一面板。
 - `solid-craft/table` → Table 表格：数据表格：列配置、排序筛选、行选择、客户端 / 服务端分页与空 / 加载态；直接组合 Pagination / Empty / Spin，onChange 一次给出三参完整快照，SSR 输出完整静态骨架。
 - `solid-craft/pagination` → Pagination 分页：页码、每页条数、快速跳转三段式；总页数变化时当前页自动收敛不越界，受控与非受控同口径，窄屏换行不横向溢出。
@@ -2845,7 +2845,7 @@ export interface ButtonProps
 
 ## 概要
 
-单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；日期运算走 @internationalized/date，SSR 不取当前时间。
+单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；支持时区偏移显示与按时区取今天，日期运算走 @internationalized/date，SSR 不取当前时间。
 
 ## 条件导出
 
@@ -2890,6 +2890,7 @@ import { /* 导出符号 */ } from 'solid-craft/date-picker';
 | `hour12` | `MaybeAccessor<boolean>` | `false` | `showTime` 时用 12 小时制显示时间（值仍是 24 小时制）。 | 否 |
 | `disabledTime` | `(time: TimeValue) => boolean` | `undefined` | `showTime` 时禁用指定时间。 | 否 |
 | `okLabel` | `string` | `'确定'` | `showTime` 时「确定」按钮文案。 | 否 |
+| `timeZone` | `MaybeAccessor<string>` | `undefined` | IANA 时区名（例如 `Asia/Shanghai`）。只影响面板偏移显示与「今天」的取日， **不改写对外值**：同一串 `YYYY-MM-DDTHH:mm` 在各时区都表示本地时间。 传空串 / 非法名等同未传（回落本地时区）。 | 否 |
 | `name` | `string` | `undefined` | 表单字段名（原生 `input` 的 `name`）。 | 否 |
 | `class` | `string` | `undefined` | 附加类名。 | 否 |
 
@@ -3047,6 +3048,13 @@ export interface DatePickerProps extends Omit<
    */
   okLabel?: string;
   /**
+   * IANA 时区名（例如 `Asia/Shanghai`）。只影响面板偏移显示与「今天」的取日，
+   * **不改写对外值**：同一串 `YYYY-MM-DDTHH:mm` 在各时区都表示本地时间。
+   * 传空串 / 非法名等同未传（回落本地时区）。
+   * @default undefined
+   */
+  timeZone?: MaybeAccessor<string>;
+  /**
    * 输入框无障碍名称；被 `<Form.Item>` 包裹时由字段 label 接管。
    * @default '日期'
    */
@@ -3069,6 +3077,9 @@ export interface DatePickerProps extends Omit<
 - [基础用法](llms/demos/date-picker-basic.md)：非受控与受控两种取值方式、显示格式、清除与三档尺寸。（源文件 `packages/core/src/components/date-picker/demos/basic.tsx`）
 - [可选范围](llms/demos/date-picker-constraints.md)：min / max 闭区间、disabledDate 自定义禁用，以及错误与禁用态。（源文件 `packages/core/src/components/date-picker/demos/constraints.tsx`）
 - [格式与尺寸](llms/demos/date-picker-format.md)：format 的 token 子集、三档尺寸、清除按钮，以及 showTime 日期时间同选。（源文件 `packages/core/src/components/date-picker/demos/format.tsx`）
+- [偏移显示](llms/demos/date-picker-offset.md)：按当前值显示指定时区的 UTC 偏移，换季偏移自动跟随；时区不参与值的解析。（源文件 `packages/core/src/components/date-picker/demos/offset.tsx`）
+- [时区切换](llms/demos/date-picker-timezone.md)：切换时区只改变面板偏移与今天取样，对外值始终是本地时间。（源文件 `packages/core/src/components/date-picker/demos/timezone.tsx`）
+- [按时区取今天](llms/demos/date-picker-zone-today.md)：点今天时按指定时区取当天日期；无效时区名等同未传，控件回落到本地时区。（源文件 `packages/core/src/components/date-picker/demos/zone-today.tsx`）
 
 ## 相关规范
 
@@ -3110,7 +3121,7 @@ export interface ButtonProps
 
 ## 概要
 
-双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。
+双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。
 
 ## 条件导出
 
@@ -3153,6 +3164,12 @@ import { /* 导出符号 */ } from 'solid-craft/range-picker';
 | `disabled` | `MaybeAccessor<boolean>` | `false` | 禁用；与 `<Form disabled>` 取或。 | 否 |
 | `allowClear` | `boolean` | `false` | 是否显示清除按钮（有值时出现）。 | 否 |
 | `clearLabel` | `string` | `'清除'` | 清除按钮的无障碍文案。 | 否 |
+| `showTime` | `boolean` | `false` | 两端同时选时间；值变为 `YYYY-MM-DDTHH:mm`（`showSeconds` 时带秒）。 关闭时与 T2-11 完全一致，只输出纯日期。 | 否 |
+| `showSeconds` | `boolean` | `false` | `showTime` 时时间部分带秒。 | 否 |
+| `hour12` | `MaybeAccessor<boolean>` | `false` | `showTime` 时用 12 小时制显示（值仍是 24 小时制）。 | 否 |
+| `disabledTime` | `(time: TimeValue) => boolean` | `undefined` | `showTime` 时禁用指定时间，两端共用。 | 否 |
+| `okLabel` | `string` | `'确定'` | `showTime` 时「确定」按钮文案。 | 否 |
+| `timeZone` | `MaybeAccessor<string>` | `undefined` | IANA 时区名。只影响面板偏移显示，**不改写两端值**。 传空串 / 非法名等同未传。 | 否 |
 | `name` | `string` | `undefined` | 表单字段名（透传到两个原生 `input` 的 `name`，起点为 `name`、终点为 `name-end`）。 | 否 |
 | `class` | `string` | `undefined` | 附加类名。 | 否 |
 
@@ -3180,6 +3197,7 @@ import type { JSX } from 'solid-js';
 
 import type { MaybeAccessor } from '../../utils/resolve-value';
 import type { DateValue, WeekStart } from '../date-picker/calendar';
+import type { TimeValue } from '../time-picker/types';
 
 /** 尺寸口径与全局一致：只有 `small` / `medium` / `large`。 */
 export type RangePickerSize = 'small' | 'medium' | 'large';
@@ -3206,6 +3224,10 @@ export type RangePickerChangeHandler = (value: RangePickerValue) => void;
 
 /**
  * `RangePicker` 的入参。原生 `fieldset` 属性照常透传，仅覆盖与控件语义冲突的项。
+ *
+ * `showTime` 时的组合边界（T5-09）：端点值是完整的 `YYYY-MM-DDTHH:mm[:ss]`，
+ * 字典序即时间序；反向点击仍按完整串交换；同一天出现「终点早于起点」时，
+ * 终点时间对齐起点（闭区间退化为同一时刻），不静默交换用户点出的两个日期。
  *
  * 根节点是 `<fieldset>` 而不是 `div`：两个输入框属于同一个逻辑控件，`fieldset` 自带
  * `group` 语义（WAI-ARIA 的「一组相关控件」），`aria-label` 也有合法宿主 ——
@@ -3310,6 +3332,38 @@ export interface RangePickerProps extends Omit<
    */
   clearLabel?: string;
   /**
+   * 两端同时选时间；值变为 `YYYY-MM-DDTHH:mm`（`showSeconds` 时带秒）。
+   * 关闭时与 T2-11 完全一致，只输出纯日期。
+   * @default false
+   */
+  showTime?: boolean;
+  /**
+   * `showTime` 时时间部分带秒。
+   * @default false
+   */
+  showSeconds?: boolean;
+  /**
+   * `showTime` 时用 12 小时制显示（值仍是 24 小时制）。
+   * @default false
+   */
+  hour12?: MaybeAccessor<boolean>;
+  /**
+   * `showTime` 时禁用指定时间，两端共用。
+   * @default undefined
+   */
+  disabledTime?: (time: TimeValue) => boolean;
+  /**
+   * `showTime` 时「确定」按钮文案。
+   * @default '确定'
+   */
+  okLabel?: string;
+  /**
+   * IANA 时区名。只影响面板偏移显示，**不改写两端值**。
+   * 传空串 / 非法名等同未传。
+   * @default undefined
+   */
+  timeZone?: MaybeAccessor<string>;
+  /**
    * 控件组无障碍名称；被 `<Form.Item>` 包裹时由字段 label 接管。
    * @default '日期范围'
    */
@@ -3330,8 +3384,11 @@ export interface RangePickerProps extends Omit<
 ## 相关 Demo（完整源码见链接页）
 
 - [基础用法](llms/demos/range-picker-basic.md)：非受控与受控两种取值方式、显示格式、三档尺寸。选完起点后悬停任意日期即可预览区间，移出日历回到单点。（源文件 `packages/core/src/components/range-picker/demos/basic.tsx`）
+- [组合边界](llms/demos/range-picker-boundary.md)：同一天终点时间前于起点时对齐起点，跨日反向点击自动交换；半截值不对外发。（源文件 `packages/core/src/components/range-picker/demos/boundary.tsx`）
 - [可选范围](llms/demos/range-picker-constraints.md)：min / max 闭区间、disabledDate 自定义禁用（两端共用同一约束）、同日选择，以及错误与禁用态。（源文件 `packages/core/src/components/range-picker/demos/constraints.tsx`）
 - [格式与尺寸](llms/demos/range-picker-format.md)：格式与分隔文案两端共用，三档尺寸与清除按钮。（源文件 `packages/core/src/components/range-picker/demos/format.tsx`）
+- [范围带时间](llms/demos/range-picker-show-time.md)：两端同时选时间，日期与时间段共用同一写值出口；值变为完整的本地时间串。（源文件 `packages/core/src/components/range-picker/demos/show-time.tsx`）
+- [范围与时区](llms/demos/range-picker-zone.md)：时区只影响面板偏移显示，不改写两端对外值；切换时区后两端仍是同一本地时间。（源文件 `packages/core/src/components/range-picker/demos/zone.tsx`）
 
 ## 相关规范
 
@@ -13228,6 +13285,154 @@ export default function Format() {
 
 ---
 
+<!-- source: llms/demos/date-picker-offset.md -->
+
+# DatePicker 日期选择 · 偏移显示（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/date-picker/demos/offset.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+按当前值显示指定时区的 UTC 偏移，换季偏移自动跟随；时区不参与值的解析。
+
+## 完整源码
+
+```tsx
+import { DatePicker } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '偏移显示',
+  description: '按当前值显示指定时区的 UTC 偏移，换季偏移自动跟随；时区不参与值的解析。',
+};
+
+export default function OffsetDemo() {
+  return (
+    <DemoSection title="不同时区的同一值">
+      <DatePicker
+        showTime
+        defaultValue="2026-03-15T09:30"
+        timeZone="Asia/Shanghai"
+        aria-label="上海偏移"
+      />
+      <DatePicker
+        showTime
+        defaultValue="2026-03-15T09:30"
+        timeZone="America/New_York"
+        aria-label="另一时区偏移"
+      />
+      <DatePicker showTime defaultValue="2026-03-15T09:30" timeZone="UTC" aria-label="标准时偏移" />
+      <span>三个控件的值都是 2026-03-15T09:30。</span>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [DatePicker 日期选择 API](llms/exports/date-picker.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/date-picker-timezone.md -->
+
+# DatePicker 日期选择 · 时区切换（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/date-picker/demos/timezone.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+切换时区只改变面板偏移与今天取样，对外值始终是本地时间。
+
+## 完整源码
+
+```tsx
+import { createSignal } from 'solid-js';
+import { DatePicker } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '时区切换',
+  description: '切换时区只改变面板偏移与今天取样，对外值始终是本地时间。',
+};
+
+export default function TimezoneDemo() {
+  const [zone, setZone] = createSignal('Asia/Shanghai');
+  const [value, setValue] = createSignal('2026-03-15T09:30');
+
+  return (
+    <DemoSection title="时区切换">
+      <DatePicker
+        showTime
+        value={value()}
+        timeZone={zone()}
+        onChange={setValue}
+        aria-label="带时区的日期时间"
+      />
+      <span>
+        当前时区：{zone()}；当前值：<output data-testid="zone-value">{value()}</output>
+      </span>
+      <button type="button" onClick={() => setZone('Asia/Shanghai')}>
+        上海
+      </button>
+      <button type="button" onClick={() => setZone('America/New_York')}>
+        另一时区
+      </button>
+      <button type="button" onClick={() => setZone('UTC')}>
+        标准时
+      </button>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [DatePicker 日期选择 API](llms/exports/date-picker.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/date-picker-zone-today.md -->
+
+# DatePicker 日期选择 · 按时区取今天（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/date-picker/demos/zone-today.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+点今天时按指定时区取当天日期；无效时区名等同未传，控件回落到本地时区。
+
+## 完整源码
+
+```tsx
+import { DatePicker } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '按时区取今天',
+  description: '点今天时按指定时区取当天日期；无效时区名等同未传，控件回落到本地时区。',
+};
+
+export default function ZoneTodayDemo() {
+  return (
+    <DemoSection title="今天按钮">
+      <DatePicker timeZone="Asia/Shanghai" allowClear aria-label="上海今天" />
+      <DatePicker timeZone="America/New_York" allowClear aria-label="另一时区今天" />
+      <DatePicker timeZone="Not/AZone" allowClear aria-label="无效时区" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [DatePicker 日期选择 API](llms/exports/date-picker.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
 <!-- source: llms/demos/range-picker-basic.md -->
 
 # RangePicker 日期范围 · 基础用法（源码）
@@ -13316,6 +13521,58 @@ export default function BasicDemo() {
         />
       </DemoSection>
     </>
+  );
+}
+```
+
+## 相关页面
+
+- [RangePicker 日期范围 API](llms/exports/range-picker.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/range-picker-boundary.md -->
+
+# RangePicker 日期范围 · 组合边界（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/range-picker/demos/boundary.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+同一天终点时间前于起点时对齐起点，跨日反向点击自动交换；半截值不对外发。
+
+## 完整源码
+
+```tsx
+import { createSignal } from 'solid-js';
+import { RangePicker } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '组合边界',
+  description: '同一天终点时间前于起点时对齐起点，跨日反向点击自动交换；半截值不对外发。',
+};
+
+export default function BoundaryDemo() {
+  const [value, setValue] = createSignal<readonly [string, string]>([
+    '2026-03-10T14:00',
+    '2026-03-10T09:00',
+  ]);
+
+  return (
+    <DemoSection title="同日与跨日">
+      <RangePicker showTime value={value()} onChange={setValue} aria-label="同日范围" />
+      <span>
+        当前值：<output data-testid="range-boundary-value">{value().join(' / ')}</output>
+      </span>
+      <RangePicker
+        showTime
+        defaultValue={['2026-03-20T10:00', '2026-03-10T09:00']}
+        aria-label="跨日范围"
+      />
+      <span>跨日反向落点会按完整串交换。</span>
+    </DemoSection>
   );
 }
 ```
@@ -13448,6 +13705,118 @@ export default function Format() {
         <RangePicker allowClear defaultValue={['2026-03-10', '2026-03-20']} aria-label="可清除" />
       </DemoSection>
     </>
+  );
+}
+```
+
+## 相关页面
+
+- [RangePicker 日期范围 API](llms/exports/range-picker.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/range-picker-show-time.md -->
+
+# RangePicker 日期范围 · 范围带时间（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/range-picker/demos/show-time.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+两端同时选时间，日期与时间段共用同一写值出口；值变为完整的本地时间串。
+
+## 完整源码
+
+```tsx
+import { createSignal } from 'solid-js';
+import { RangePicker } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '范围带时间',
+  description: '两端同时选时间，日期与时间段共用同一写值出口；值变为完整的本地时间串。',
+};
+
+export default function ShowTimeDemo() {
+  const [value, setValue] = createSignal<readonly [string, string]>([
+    '2026-03-10T09:30',
+    '2026-03-12T18:45',
+  ]);
+
+  return (
+    <DemoSection title="日期时间范围">
+      <RangePicker showTime value={value()} onChange={setValue} aria-label="会议时间范围" />
+      <span>
+        当前值：<output data-testid="range-time-value">{value().join(' / ')}</output>
+      </span>
+      <RangePicker
+        showTime
+        showSeconds
+        hour12
+        defaultValue={['2026-03-10T14:05:30', '2026-03-12T18:45:00']}
+        aria-label="带秒的范围"
+      />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [RangePicker 日期范围 API](llms/exports/range-picker.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/range-picker-zone.md -->
+
+# RangePicker 日期范围 · 范围与时区（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/range-picker/demos/zone.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+时区只影响面板偏移显示，不改写两端对外值；切换时区后两端仍是同一本地时间。
+
+## 完整源码
+
+```tsx
+import { createSignal } from 'solid-js';
+import { RangePicker } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '范围与时区',
+  description: '时区只影响面板偏移显示，不改写两端对外值；切换时区后两端仍是同一本地时间。',
+};
+
+export default function ZoneDemo() {
+  const [zone, setZone] = createSignal('Asia/Shanghai');
+  const [value, setValue] = createSignal<readonly [string, string]>([
+    '2026-03-10T09:30',
+    '2026-03-12T18:45',
+  ]);
+
+  return (
+    <DemoSection title="时区切换">
+      <RangePicker
+        showTime
+        value={value()}
+        timeZone={zone()}
+        onChange={setValue}
+        aria-label="带时区的范围"
+      />
+      <span>
+        当前时区：{zone()}；当前值：<output>{value().join(' / ')}</output>
+      </span>
+      <button type="button" onClick={() => setZone('Asia/Shanghai')}>
+        上海
+      </button>
+      <button type="button" onClick={() => setZone('America/New_York')}>
+        另一时区
+      </button>
+    </DemoSection>
   );
 }
 ```

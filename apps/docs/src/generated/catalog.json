@@ -501,7 +501,7 @@
       "slug": "date-picker",
       "title": "DatePicker 日期选择",
       "category": "表单",
-      "description": "单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；日期运算走 @internationalized/date，SSR 不取当前时间。",
+      "description": "单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；支持时区偏移显示与按时区取今天，日期运算走 @internationalized/date，SSR 不取当前时间。",
       "exportPath": "solid-craft/date-picker",
       "hasApi": true,
       "demos": [
@@ -522,6 +522,24 @@
           "path": "packages/core/src/components/date-picker/demos/format.tsx",
           "title": "格式与尺寸",
           "description": "format 的 token 子集、三档尺寸、清除按钮，以及 showTime 日期时间同选。"
+        },
+        {
+          "name": "offset",
+          "path": "packages/core/src/components/date-picker/demos/offset.tsx",
+          "title": "偏移显示",
+          "description": "按当前值显示指定时区的 UTC 偏移，换季偏移自动跟随；时区不参与值的解析。"
+        },
+        {
+          "name": "timezone",
+          "path": "packages/core/src/components/date-picker/demos/timezone.tsx",
+          "title": "时区切换",
+          "description": "切换时区只改变面板偏移与今天取样，对外值始终是本地时间。"
+        },
+        {
+          "name": "zone-today",
+          "path": "packages/core/src/components/date-picker/demos/zone-today.tsx",
+          "title": "按时区取今天",
+          "description": "点今天时按指定时区取当天日期；无效时区名等同未传，控件回落到本地时区。"
         }
       ]
     },
@@ -529,7 +547,7 @@
       "slug": "range-picker",
       "title": "RangePicker 日期范围",
       "category": "表单",
-      "description": "双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。",
+      "description": "双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。",
       "exportPath": "solid-craft/range-picker",
       "hasApi": true,
       "demos": [
@@ -538,6 +556,12 @@
           "path": "packages/core/src/components/range-picker/demos/basic.tsx",
           "title": "基础用法",
           "description": "非受控与受控两种取值方式、显示格式、三档尺寸。选完起点后悬停任意日期即可预览区间，移出日历回到单点。"
+        },
+        {
+          "name": "boundary",
+          "path": "packages/core/src/components/range-picker/demos/boundary.tsx",
+          "title": "组合边界",
+          "description": "同一天终点时间前于起点时对齐起点，跨日反向点击自动交换；半截值不对外发。"
         },
         {
           "name": "constraints",
@@ -550,6 +574,18 @@
           "path": "packages/core/src/components/range-picker/demos/format.tsx",
           "title": "格式与尺寸",
           "description": "格式与分隔文案两端共用，三档尺寸与清除按钮。"
+        },
+        {
+          "name": "show-time",
+          "path": "packages/core/src/components/range-picker/demos/show-time.tsx",
+          "title": "范围带时间",
+          "description": "两端同时选时间，日期与时间段共用同一写值出口；值变为完整的本地时间串。"
+        },
+        {
+          "name": "zone",
+          "path": "packages/core/src/components/range-picker/demos/zone.tsx",
+          "title": "范围与时区",
+          "description": "时区只影响面板偏移显示，不改写两端对外值；切换时区后两端仍是同一本地时间。"
         }
       ]
     },

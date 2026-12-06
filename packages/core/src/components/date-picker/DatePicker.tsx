@@ -43,12 +43,14 @@ import {
   NAV_KEYS,
   parseIso,
   shiftMonths,
+  splitIso,
   todayIso,
   weekdayLabels,
   ZH_LOCALE,
   type DateLimits,
   type DateValue,
 } from './calendar';
+import { resolveTimeZone, zoneOffsetLabel } from './timezone';
 import type { DatePickerProps } from './types';
 
 export function DatePicker(props: DatePickerProps): JSX.Element {
@@ -73,6 +75,7 @@ export function DatePicker(props: DatePickerProps): JSX.Element {
     'hour12',
     'disabledTime',
     'okLabel',
+    'timeZone',
     'aria-label',
     'name',
     'class',
@@ -124,16 +127,18 @@ export function DatePicker(props: DatePickerProps): JSX.Element {
   const timePattern = () => (twelve() ? 'A ' : '') + (withSeconds() ? 'HH:mm:ss' : 'HH:mm');
 
   /** `showTime` 时值是 `YYYY-MM-DDTHH:mm[:ss]`，拆开后日期 / 时间各自复用既有内核。 */
-  const valueParts = createMemo(() => {
-    const raw = bridge.value();
-    const at = raw.indexOf('T');
-    return at < 0 ? { date: raw, time: '' } : { date: raw.slice(0, at), time: raw.slice(at + 1) };
-  });
+  const valueParts = createMemo(() => splitIso(bridge.value()));
   const selected = createMemo<DateValue | null>(() => parseIso(valueParts().date));
   const selectedTime = createMemo(() => parseTime(valueParts().time) ?? { ...DEFAULT_TIME });
   const timeLimits = createMemo<TimeLimits>(() => ({ disabledTime: local.disabledTime }));
   const selectedIso = () => selected()?.toString() ?? '';
   const focusedIso = () => focused().toString();
+
+  /** 时区只做显示映射；非法名归一成 undefined，绝不参与值的解析或合成。 */
+  const zone = createMemo(() => resolveTimeZone(resolveValue(local.timeZone)));
+  /** 面板偏移标签按「当前选中日期 + 时间」算，未选中时用聚焦日与固定锚点时间。 */
+  const offsetLabel = () =>
+    zoneOffsetLabel(`${selectedIso() || focusedIso()}T${valueParts().time || '00:00'}`, zone());
 
   /** 组合完整值；无 `showTime` 时完全等价于原来的 `YYYY-MM-DD`。 */
   const combine = (dateIso: string, time: TimeValue): string =>
@@ -272,7 +277,7 @@ export function DatePicker(props: DatePickerProps): JSX.Element {
   };
 
   const chooseToday = () => {
-    const date = parseIso(todayIso());
+    const date = parseIso(todayIso(zone()));
     if (date) choose(date);
   };
 
@@ -288,6 +293,7 @@ export function DatePicker(props: DatePickerProps): JSX.Element {
       data-scui-invalid={invalid() ? 'true' : 'false'}
       data-scui-disabled={disabled() ? '' : undefined}
       data-scui-open={open() ? '' : undefined}
+      data-scui-timezone={zone()}
       lang={ZH_LOCALE}
       onFocusOut={(event) => {
         const next = event.relatedTarget;
@@ -447,6 +453,11 @@ export function DatePicker(props: DatePickerProps): JSX.Element {
           </Show>
 
           <div class={`${CSS_PREFIX}date-picker__footer`}>
+            <Show when={showTime() && offsetLabel() !== ''}>
+              <span class={`${CSS_PREFIX}date-picker__zone`} data-scui-role="date-zone">
+                {offsetLabel()}
+              </span>
+            </Show>
             <button
               type="button"
               class={`${CSS_PREFIX}date-picker__action`}

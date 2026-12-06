@@ -16,6 +16,7 @@ import type { JSX } from 'solid-js';
 
 import type { MaybeAccessor } from '../../utils/resolve-value';
 import type { DateValue, WeekStart } from '../date-picker/calendar';
+import type { TimeValue } from '../time-picker/types';
 
 /** 尺寸口径与全局一致：只有 `small` / `medium` / `large`。 */
 export type RangePickerSize = 'small' | 'medium' | 'large';
@@ -42,6 +43,10 @@ export type RangePickerChangeHandler = (value: RangePickerValue) => void;
 
 /**
  * `RangePicker` 的入参。原生 `fieldset` 属性照常透传，仅覆盖与控件语义冲突的项。
+ *
+ * `showTime` 时的组合边界（T5-09）：端点值是完整的 `YYYY-MM-DDTHH:mm[:ss]`，
+ * 字典序即时间序；反向点击仍按完整串交换；同一天出现「终点早于起点」时，
+ * 终点时间对齐起点（闭区间退化为同一时刻），不静默交换用户点出的两个日期。
  *
  * 根节点是 `<fieldset>` 而不是 `div`：两个输入框属于同一个逻辑控件，`fieldset` 自带
  * `group` 语义（WAI-ARIA 的「一组相关控件」），`aria-label` 也有合法宿主 ——
@@ -145,6 +150,38 @@ export interface RangePickerProps extends Omit<
    * @default '清除'
    */
   clearLabel?: string;
+  /**
+   * 两端同时选时间；值变为 `YYYY-MM-DDTHH:mm`（`showSeconds` 时带秒）。
+   * 关闭时与 T2-11 完全一致，只输出纯日期。
+   * @default false
+   */
+  showTime?: boolean;
+  /**
+   * `showTime` 时时间部分带秒。
+   * @default false
+   */
+  showSeconds?: boolean;
+  /**
+   * `showTime` 时用 12 小时制显示（值仍是 24 小时制）。
+   * @default false
+   */
+  hour12?: MaybeAccessor<boolean>;
+  /**
+   * `showTime` 时禁用指定时间，两端共用。
+   * @default undefined
+   */
+  disabledTime?: (time: TimeValue) => boolean;
+  /**
+   * `showTime` 时「确定」按钮文案。
+   * @default '确定'
+   */
+  okLabel?: string;
+  /**
+   * IANA 时区名。只影响面板偏移显示，**不改写两端值**。
+   * 传空串 / 非法名等同未传。
+   * @default undefined
+   */
+  timeZone?: MaybeAccessor<string>;
   /**
    * 控件组无障碍名称；被 `<Form.Item>` 包裹时由字段 label 接管。
    * @default '日期范围'

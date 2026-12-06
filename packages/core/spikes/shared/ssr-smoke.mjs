@@ -618,6 +618,45 @@ const cases = [
     ],
   },
   {
+    // T5-09：时区 + showTime 骨架。服务端只输出输入框与状态属性，偏移标签 / 时间面板
+    // 属于弹层内容必须缺席；非法时区名不得输出 data-scui-timezone（counts=2 钉住）。
+    id: 'T5-09-date-timezone',
+    file: '/src/components/date-picker/__tests__/ssr-timezone.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="date-picker"',
+      'data-scui-timezone="Asia/Shanghai"',
+      'data-scui-timezone="America/New_York"',
+      'value="2026-03-15 09:30"',
+    ],
+    counts: [
+      ['data-scui-role="date-picker"', 3],
+      ['data-scui-timezone=', 2],
+      ['data-scui-role="date-zone"', 0],
+      ['data-scui-role="time-panel"', 0],
+      ['value="2026-03-15 09:30"', 3],
+    ],
+  },
+  {
+    // T5-09：RangePicker 带时间的双输入框骨架；倒挂存量值按值原样回显，服务端不归一。
+    id: 'T5-09-range-show-time',
+    file: '/src/components/range-picker/__tests__/ssr-show-time.tsx',
+    markers: [
+      'lang="zh-CN"',
+      '<fieldset',
+      'data-scui-role="range-start-input"',
+      'data-scui-timezone="Asia/Shanghai"',
+      'value="2026-03-10 09:30"',
+    ],
+    counts: [
+      ['data-scui-role="range-picker"', 3],
+      ['data-scui-role="range-start-input"', 3],
+      ['data-scui-timezone=', 1],
+      ['data-scui-role="range-zone"', 0],
+      ['data-scui-role="time-panel"', 0],
+    ],
+  },
+  {
     // T3-02：排序 / 筛选。触发器与状态属性在服务端必须完整输出，筛选面板初态关闭
     //（counts=0 钉住）、服务端模式不改数据（`filtered-row-count` 仍为 4），
     // 否则 hydration 首帧会与客户端差一个面板或差一组行。

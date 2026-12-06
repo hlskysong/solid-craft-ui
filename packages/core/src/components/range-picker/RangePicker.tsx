@@ -38,6 +38,8 @@ import { resolveValue } from '../../utils/resolve-value';
 import { resolveStatus } from '../input/use-input-value';
 import {
   buildMonthGrid,
+  combineIso,
+  datePart,
   DEFAULT_ANCHOR,
   dayLabel,
   formatDate,
@@ -47,17 +49,21 @@ import {
   NAV_KEYS,
   parseIso,
   shiftMonths,
+  splitIso,
   weekdayLabels,
   ZH_LOCALE,
   type DateLimits,
   type DateValue,
 } from '../date-picker/calendar';
+import { resolveTimeZone, zoneOffsetLabel } from '../date-picker/timezone';
+import { TimePanel } from '../time-picker/TimePanel';
+import { DEFAULT_TIME, formatTime, isTimeAllowed, parseTime, timeIso } from '../time-picker/time';
+import type { TimeLimits, TimeValue } from '../time-picker/types';
 import {
   hasAnyEndpoint,
   isCompleteRange,
-  normalizePair,
-  normalizeRange,
-  rangeFlags,
+  normalizeTimePair,
+  rangeDateFlags,
   sameRange,
   type OrderedRange,
 } from './calendar-range';
@@ -87,6 +93,12 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
     'disabled',
     'allowClear',
     'clearLabel',
+    'showTime',
+    'showSeconds',
+    'hour12',
+    'disabledTime',
+    'okLabel',
+    'timeZone',
     'aria-label',
     'name',
     'class',
@@ -110,6 +122,9 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
   const [open, setOpen] = createSignal(false);
   const [picking, setPicking] = createSignal<Endpoint>('start');
   const [pendingStart, setPendingStart] = createSignal('');
+  /** `showTime` 时两端日期尚未落定，先记住用户选好的时间；纯日期模式下恒为空。 */
+  const [pendingStartTime, setPendingStartTime] = createSignal('');
+  const [pendingEndTime, setPendingEndTime] = createSignal('');
   const [hovered, setHovered] = createSignal<DateValue | null>(null);
   const [focused, setFocused] = createSignal<DateValue>(DEFAULT_ANCHOR);
   const [editing, setEditing] = createSignal<Endpoint | ''>('');
@@ -155,20 +170,50 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
     disabledDate: local.disabledDate,
   }));
 
-  const pair = () => bridge.value();
-  const startDate = () => parseIso(pair()[0]);
-  const endDate = () => parseIso(pair()[1]);
+  const showTime = () => local.showTime === true;
+  const withSeconds = () => local.showSeconds === true;
+  const twelve = () => Boolean(resolveValue(local.hour12 ?? false));
+  const timePattern = () => (twelve() ? 'A ' : '') + (withSeconds() ? 'HH:mm:ss' : 'HH:mm');
+  const timeLimits = createMemo<TimeLimits>(() => ({ disabledTime: local.disabledTime }));
+  const zone = createMemo(() => resolveTimeZone(resolveValue(local.timeZone)));
 
-  /** 已确定（或待定）的起点 —— 终点选择与 hover 预览的锚点。 */
-  const anchorIso = () => pendingStart() || (startDate()?.toString() ?? '');
+  /** ISO 端点 → 日期段 / 时间段；值与 DatePicker 共用同一套拆分口径。 */
+  const timeOf = (iso: string): string => splitIso(iso).time;
+  const dateOf = (iso: string): string => splitIso(iso).date;
+  /** 日期格 + 时间 → 端点值；无 showTime 时完全等价于原来的纯日期。 */
+  const combine = (dateIso: string, time: string): string =>
+    showTime() ? combineIso(dateIso, time || timeIso(DEFAULT_TIME, withSeconds())) : dateIso;
+
+  const pair = () => bridge.value();
+  /** 带时间时先把端点剥到日期段再交给 `parseIso`，避免把 `T09:30` 当非法日期。 */
+  const startDate = () => parseIso(dateOf(pair()[0]));
+  const endDate = () => parseIso(dateOf(pair()[1]));
+
+  /** 已确定（或待定）的起点 —— 终点选择与 hover 预览的锚点；带时间时保留完整串。 */
+  const anchorIso = () => pendingStart() || pair()[0];
   const previewAnchor = () => (picking() === 'end' ? anchorIso() : '');
-  const committed = createMemo<OrderedRange>(() => normalizeRange(bridge.value()));
+  // `normalizeTimePair` 在无时间时退化为原来的日期交换，所以两条路径共用同一出口。
+  const committed = createMemo<OrderedRange>(() => normalizeTimePair(pair()[0], pair()[1]));
+
+  /** hover 预览也要带时间，否则 showTime 下按天比较会把终点那一格漏掉。 */
+  const hoveredIso = (): string => {
+    const day = hovered()?.toString() ?? '';
+    if (day === '' || !showTime()) return day;
+    const time =
+      active() === 'end'
+        ? pendingEndTime() ||
+          timeOf(pair()[1]) ||
+          pendingStartTime() ||
+          timeIso(DEFAULT_TIME, withSeconds())
+        : timeOf(pendingStart() || pair()[0]);
+    return combine(day, time);
+  };
 
   /** 当前要高亮的区间：选终点过程中跟着 hover 走，其余时候就是已确定的区间。 */
   const highlight = createMemo<OrderedRange>(() => {
     const anchor = previewAnchor();
     if (anchor === '') return committed();
-    return normalizePair(anchor, hovered()?.toString() ?? anchor);
+    return normalizeTimePair(anchor, hoveredIso() || anchor);
   });
 
   const grid = createMemo(() =>
@@ -177,8 +222,24 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
 
   /** ISO → 显示串；非法存量值原样回显（不吞数据）。 */
   const formatIso = (iso: string): string => {
-    const date = parseIso(iso);
-    return date ? formatDate(date, pattern()) : iso;
+    const parts = splitIso(iso);
+    const date = parseIso(parts.date);
+    if (!date) return iso;
+    const base = formatDate(date, pattern());
+    if (!showTime() || parts.time === '') return base;
+    const time = parseTime(parts.time);
+    return time ? `${base} ${formatTime(time, timePattern(), twelve())}` : iso;
+  };
+
+  /** 面板偏移标签按当前端点值算；未选时取固定锚点，不读系统时间。 */
+  const offsetLabel = (): string => {
+    if (!showTime()) return '';
+    const wall = `${dateOf(pendingStart() || pair()[0]) || DEFAULT_ANCHOR.toString()}T${
+      timeOf(pendingStart() || pair()[0]) ||
+      timeOf(pair()[1]) ||
+      timeIso(DEFAULT_TIME, withSeconds())
+    }`;
+    return zoneOffsetLabel(wall, zone());
   };
 
   // 编辑态显示 draft；否则显示待定起点 > 已确定起点 > 原始值。
@@ -212,6 +273,8 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
   const close = (restoreFocus: boolean, target?: Endpoint) => {
     setOpen(false);
     setPendingStart('');
+    setPendingStartTime('');
+    setPendingEndTime('');
     setPicking('start');
     setHovered(null);
     if (!restoreFocus) return;
@@ -236,6 +299,8 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
       (which === 'start' ? startDate() : endDate()) ?? startDate() ?? minDate() ?? DEFAULT_ANCHOR,
     );
     setPendingStart('');
+    setPendingStartTime(which === 'start' ? timeOf(pair()[0]) : '');
+    setPendingEndTime(which === 'end' ? timeOf(pair()[1]) : '');
     setHovered(null);
     setOpen(true);
   };
@@ -245,14 +310,15 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
     const iso = date.toString();
 
     if (picking() === 'start' || anchorIso() === '') {
-      setPendingStart(iso);
+      setPendingStart(combine(iso, timeOf(pendingStart() || pair()[0]) || pendingStartTime()));
       setPicking('end');
       setFocused(date);
       setHovered(null);
       return;
     }
 
-    const range = normalizePair(anchorIso(), iso);
+    const end = combine(iso, pendingEndTime() || timeOf(pair()[1]) || pendingStartTime());
+    const range = normalizeTimePair(anchorIso(), end);
     commit(range.from, range.to);
     close(false);
     endControl?.focus();
@@ -271,13 +337,21 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
     setEditing('');
     setDraft('');
 
-    const parsed = parseIso(text);
+    const parts = splitIso(text.trim());
+    const parsed = parseIso(parts.date);
+    const parsedTime = showTime()
+      ? parts.time === ''
+        ? { ...DEFAULT_TIME }
+        : parseTime(parts.time)
+      : null;
     // 非法 / 越界：丢弃 draft 回到当前值（可恢复）。
-    if (!parsed || !isAllowed(parsed, limits())) return;
-    const iso = parsed.toString();
+    if (!parsed || !isAllowed(parsed, limits()) || (showTime() && !parsedTime)) return;
+    const iso = showTime()
+      ? combineIso(parsed.toString(), timeIso(parsedTime!, withSeconds()))
+      : parsed.toString();
 
     if (which === 'start') {
-      const to = endDate()?.toString() ?? '';
+      const to = pair()[1];
       if (to === '') {
         // 只有起点：留在控件内部当锚点，不对外发半截值。
         setPendingStart(iso);
@@ -363,6 +437,49 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
     openFrom(which);
   };
 
+  /** 时间面板只服务当前聚焦端，值取该端已有时间或待定时间，锚点固定不读系统时间。 */
+  const activeTimeIso = (): string => {
+    if (!showTime()) return '';
+    if (active() === 'start') {
+      return (
+        timeOf(pendingStart() || pair()[0]) ||
+        pendingStartTime() ||
+        timeIso(DEFAULT_TIME, withSeconds())
+      );
+    }
+    return (
+      pendingEndTime() ||
+      timeOf(pair()[1]) ||
+      pendingStartTime() ||
+      timeIso(DEFAULT_TIME, withSeconds())
+    );
+  };
+
+  /** 时间改动与日期共用 `combine` / `normalizeTimePair`，不引入第二条写值路径。 */
+  const applyTime = (next: string): void => {
+    if (!showTime() || disabled()) return;
+    if (active() === 'start') {
+      if (pendingStart() !== '') {
+        setPendingStart(combine(dateOf(pendingStart()), next));
+        return;
+      }
+      const day = dateOf(pair()[0]);
+      if (day === '') {
+        setPendingStartTime(next);
+        return;
+      }
+      const ordered = normalizeTimePair(combine(day, next), pair()[1]);
+      commit(ordered.from, ordered.to);
+      return;
+    }
+    if (pair()[1] !== '' && dateOf(pair()[1]) !== '') {
+      const ordered = normalizeTimePair(pair()[0], combine(dateOf(pair()[1]), next));
+      commit(ordered.from, ordered.to);
+      return;
+    }
+    setPendingEndTime(next);
+  };
+
   return (
     // 根是 <fieldset>：两个输入框属于同一个逻辑控件，fieldset 自带 group 语义，
     // `aria-label` 有合法宿主。给 div 硬挂 role="group" 会被 Biome 的
@@ -376,6 +493,7 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
       data-scui-disabled={disabled() ? '' : undefined}
       data-scui-open={open() ? '' : undefined}
       data-scui-picking={picking()}
+      data-scui-timezone={zone()}
       aria-label={local['aria-label']}
       lang={ZH_LOCALE}
       onFocusOut={(event) => {
@@ -532,7 +650,7 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
                   <tr>
                     <For each={week}>
                       {(cell) => {
-                        const flags = () => rangeFlags(cell.iso, highlight());
+                        const flags = () => rangeDateFlags(cell.iso, highlight());
                         return (
                           <td>
                             <button
@@ -569,10 +687,46 @@ export function RangePicker(props: RangePickerProps): JSX.Element {
             </tbody>
           </table>
 
+          <Show when={showTime()}>
+            <div class={`${CSS_PREFIX}range-picker__time`}>
+              <TimePanel
+                value={activeTimeIso()}
+                onChange={applyTime}
+                showSeconds={withSeconds()}
+                hour12={twelve()}
+                limits={timeLimits()}
+                disabled={disabled()}
+              />
+            </div>
+          </Show>
+
           <div class={`${CSS_PREFIX}range-picker__footer`}>
             <span class={`${CSS_PREFIX}range-picker__summary`} data-scui-role="range-summary">
               {summary()}
             </span>
+            <Show when={offsetLabel() !== ''}>
+              <span class={`${CSS_PREFIX}range-picker__zone`} data-scui-role="range-zone">
+                {offsetLabel()}
+              </span>
+            </Show>
+            <Show when={showTime()}>
+              <button
+                type="button"
+                class={`${CSS_PREFIX}range-picker__action`}
+                data-scui-role="range-cancel"
+                onClick={() => close(true)}
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                class={`${CSS_PREFIX}range-picker__action`}
+                data-scui-role="range-ok"
+                onClick={() => close(true)}
+              >
+                {local.okLabel ?? '确定'}
+              </button>
+            </Show>
             <Show when={local.allowClear && hasAnyEndpoint(pair()) && !disabled()}>
               <button
                 type="button"

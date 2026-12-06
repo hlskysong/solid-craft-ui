@@ -225,6 +225,14 @@
   border-block-start: 1px solid var(--scui-color-border-default);
 }
 
+:where(.scui-date-picker__zone) {
+  margin-inline-end: auto;
+  align-self: center;
+  color: var(--scui-color-text-secondary);
+  font-size: var(--scui-font-size-sm, 12px);
+  font-variant-numeric: tabular-nums;
+}
+
 :where(.scui-date-picker__action) {
   padding: 2px 8px;
   border: 1px solid transparent;

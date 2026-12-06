@@ -131,7 +131,7 @@ export const COMPONENTS = [
     title: 'DatePicker 日期选择',
     category: '表单',
     description:
-      '单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；日期运算走 @internationalized/date，SSR 不取当前时间。',
+      '单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；支持时区偏移显示与按时区取今天，日期运算走 @internationalized/date，SSR 不取当前时间。',
     exportPath: 'solid-craft/date-picker',
     hasApi: true,
   },
@@ -140,7 +140,7 @@ export const COMPONENTS = [
     title: 'RangePicker 日期范围',
     category: '表单',
     description:
-      '双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。',
+      '双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。',
     exportPath: 'solid-craft/range-picker',
     hasApi: true,
   },

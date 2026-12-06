@@ -101,6 +101,7 @@
 | `range-picker` / `range-start-input` / `range-end-input` | RangePicker | 结构锚点（T2-11）：三个锚点在 SSR 全部输出（区间是双输入框） |
 | `time-picker` / `time-input` / `time-clear` / `time-popup` / `time-panel` / `time-column` / `time-option` / `time-ok` | TimePicker / DatePicker（showTime） | 结构锚点（T4-13）：SSR 只输出 `time-picker` 与 `time-input`（有值时另有 `time-clear`），面板与按钮只在客户端弹层出现；DatePicker 的 `showTime` 复用 `time-panel` / `time-column` / `time-option`，不另造角色名 |
 | `range-popup` / `range-calendar` / `range-summary` / `range-clear` / `range-popup-clear` | RangePicker | 结构锚点（T2-11）：后四者只在客户端弹层内出现，SSR 零输出；`range-clear` 是输入框右侧清除按钮、`range-popup-clear` 是弹层页脚清除。翻月与表头复用 DatePicker 的 `month-prev` / `month-next` / `month-label` / `weekdays` 角色值（同一语义不另起新名） |
+| `date-zone` / `range-zone` | DatePicker / RangePicker | 结构锚点（T5-09）：仅 `showTime` 且 `timeZone` 有效时于客户端弹层页脚出现，显示该墙上时刻的 UTC 偏移；根节点恒带 `data-scui-timezone`（有效时区名）。切换时区只改显示与「今天」取样，不改写任何对外值 |
 | `form` / `form-item` / `field-error` / `form-submit` | Form | 结构锚点 |
 | `layout-content` | Layout | 结构锚点（T2-13）：`Content` 渲染成 `<div data-scui-role="layout-content">` 而**不是 `<main>`** —— `main` landmark 只能由页面提供，组件里再渲染一个会让「Layout 嵌进已有 main 的页面」出现两个 main |
 | `input` / `input-clear` / `input-password-toggle` / `input-search` | Input | 结构锚点（T2-03） |

@@ -147,6 +147,13 @@
           "default": "'确定'"
         },
         {
+          "name": "timeZone",
+          "type": "MaybeAccessor<string>",
+          "optional": true,
+          "description": "IANA 时区名（例如 `Asia/Shanghai`）。只影响面板偏移显示与「今天」的取日， **不改写对外值**：同一串 `YYYY-MM-DDTHH:mm` 在各时区都表示本地时间。 传空串 / 非法名等同未传（回落本地时区）。",
+          "default": "undefined"
+        },
+        {
           "name": "name",
           "type": "string",
           "optional": true,

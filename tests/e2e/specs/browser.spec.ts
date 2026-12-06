@@ -2297,3 +2297,62 @@ test.describe('Slider + Rate（T5-08）', () => {
     }
   });
 });
+
+test.describe('时区与范围增强（T5-09）', () => {
+  test('时区切换不改变日期时间的本地值', async ({ page }) => {
+    await page.goto('/components/date-picker/timezone?standalone=1');
+    const value = page.getByTestId('zone-value');
+    await expect(value).toHaveText('2026-03-15T09:30');
+    await page.getByRole('button', { name: '另一时区' }).click();
+    await expect(value).toHaveText('2026-03-15T09:30');
+    await expect(page.locator('[data-scui-role="date-picker"]').first()).toHaveAttribute(
+      'data-scui-timezone',
+      'America/New_York',
+    );
+  });
+
+  test('带时间的范围输出完整端点串', async ({ page }) => {
+    await page.goto('/components/range-picker/show-time?standalone=1');
+    await expect(page.getByTestId('range-time-value')).toHaveText(
+      '2026-03-10T09:30 / 2026-03-12T18:45',
+    );
+  });
+
+  test('同日倒挂落点对齐起点', async ({ page }) => {
+    await page.goto('/components/range-picker/boundary?standalone=1');
+    await page.locator('[data-scui-role="range-start-input"]').first().click();
+    await page.locator('button[data-scui-day="2026-03-10"]').click();
+    await page.locator('[data-scui-role="range-end-input"]').first().click();
+    await page.locator('button[data-scui-day="2026-03-10"]').click();
+    await expect(page.getByTestId('range-boundary-value')).toHaveText(
+      '2026-03-10T14:00 / 2026-03-10T14:00',
+    );
+  });
+
+  test('axe 扫描：时区与带时间范围无 serious / critical 违规', async ({ page }) => {
+    for (const path of [
+      '/components/date-picker/timezone?standalone=1',
+      '/components/range-picker/show-time?standalone=1',
+      '/components/range-picker/zone?standalone=1',
+    ]) {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+        .analyze();
+      const serious = results.violations.filter(
+        (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+      );
+      for (const violation of serious) {
+        for (const node of violation.nodes.slice(0, 4)) {
+          const reason = (node.failureSummary ?? '').replaceAll('\n', ' ').slice(0, 200);
+          console.log(`[axe] ${path} ${violation.id} ${JSON.stringify(node.target)} :: ${reason}`);
+        }
+      }
+      expect(
+        serious.map(
+          (violation) => `${violation.id}(${violation.impact})×${violation.nodes.length}`,
+        ),
+      ).toEqual([]);
+    }
+  });
+});

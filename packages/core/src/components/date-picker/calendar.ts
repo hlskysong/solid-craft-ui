@@ -224,12 +224,29 @@ export function shiftMonths(date: DateValue, delta: number): DateValue {
   return asCalendarDate(date).add({ months: delta });
 }
 
+/** 把 `YYYY-MM-DDTHH:mm[:ss]` 拆成「日期 / 时间」两段；无时间时后者为空串。 */
+export function splitIso(iso: string): { date: string; time: string } {
+  const at = iso.indexOf('T');
+  return at < 0 ? { date: iso, time: '' } : { date: iso.slice(0, at), time: iso.slice(at + 1) };
+}
+
+/** 只取 ISO 的日期段；范围控件按天高亮时必须剥掉时间，否则终点当天不会着色。 */
+export function datePart(iso: string): string {
+  return splitIso(iso).date;
+}
+
+/** 日期段 + 时间段合成对外值；时间为空时退回纯日期。 */
+export function combineIso(dateIso: string, time: string): string {
+  return time === '' ? dateIso : `${dateIso}T${time}`;
+}
+
 /**
- * 客户端「今天」。
+ * 客户端「今天」（T5-09 起可指定 IANA 时区）。
  *
  * 这是本组件**唯一**读取系统时间的入口，且只由点击触发；SSR 阶段永远不会执行，
- * 所以默认值 / 首帧渲染都不受运行环境影响。
+ * 所以默认值 / 首帧渲染都不受运行环境影响。传入时区只影响「今天是哪一天」，
+ * 不改写任何已有值 —— 切换时区不改变本地时间的本地语义。
  */
-export function todayIso(): string {
-  return today(getLocalTimeZone()).toString();
+export function todayIso(zone?: string): string {
+  return today(zone ?? getLocalTimeZone()).toString();
 }

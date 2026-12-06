@@ -2123,7 +2123,7 @@
   {
     "type": "component",
     "title": "DatePicker 日期选择",
-    "description": "单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；日期运算走 @internationalized/date，SSR 不取当前时间。",
+    "description": "单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；支持时区偏移显示与按时区取今天，日期运算走 @internationalized/date，SSR 不取当前时间。",
     "keywords": "date-picker solid-craft/date-picker",
     "href": "/components/date-picker"
   },
@@ -2147,6 +2147,27 @@
     "description": "format 的 token 子集、三档尺寸、清除按钮，以及 showTime 日期时间同选。",
     "keywords": "date-picker format",
     "href": "/components/date-picker/format"
+  },
+  {
+    "type": "demo",
+    "title": "DatePicker 日期选择 · 偏移显示",
+    "description": "按当前值显示指定时区的 UTC 偏移，换季偏移自动跟随；时区不参与值的解析。",
+    "keywords": "date-picker offset",
+    "href": "/components/date-picker/offset"
+  },
+  {
+    "type": "demo",
+    "title": "DatePicker 日期选择 · 时区切换",
+    "description": "切换时区只改变面板偏移与今天取样，对外值始终是本地时间。",
+    "keywords": "date-picker timezone",
+    "href": "/components/date-picker/timezone"
+  },
+  {
+    "type": "demo",
+    "title": "DatePicker 日期选择 · 按时区取今天",
+    "description": "点今天时按指定时区取当天日期；无效时区名等同未传，控件回落到本地时区。",
+    "keywords": "date-picker zone-today",
+    "href": "/components/date-picker/zone-today"
   },
   {
     "type": "api",
@@ -2290,6 +2311,13 @@
   },
   {
     "type": "api",
+    "title": "DatePickerProps.timeZone",
+    "description": "IANA 时区名（例如 `Asia/Shanghai`）。只影响面板偏移显示与「今天」的取日， **不改写对外值**：同一串 `YYYY-MM-DDTHH:mm` 在各时区都表示本地时间。 传空串 / 非法名等同未传（回落本地时区）。",
+    "keywords": "date-picker MaybeAccessor<string>",
+    "href": "/components/date-picker#api-timeZone"
+  },
+  {
+    "type": "api",
     "title": "DatePickerProps.name",
     "description": "表单字段名（原生 `input` 的 `name`）。",
     "keywords": "date-picker string",
@@ -2305,7 +2333,7 @@
   {
     "type": "component",
     "title": "RangePicker 日期范围",
-    "description": "双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。",
+    "description": "双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。",
     "keywords": "range-picker solid-craft/range-picker",
     "href": "/components/range-picker"
   },
@@ -2315,6 +2343,13 @@
     "description": "非受控与受控两种取值方式、显示格式、三档尺寸。选完起点后悬停任意日期即可预览区间，移出日历回到单点。",
     "keywords": "range-picker basic",
     "href": "/components/range-picker/basic"
+  },
+  {
+    "type": "demo",
+    "title": "RangePicker 日期范围 · 组合边界",
+    "description": "同一天终点时间前于起点时对齐起点，跨日反向点击自动交换；半截值不对外发。",
+    "keywords": "range-picker boundary",
+    "href": "/components/range-picker/boundary"
   },
   {
     "type": "demo",
@@ -2329,6 +2364,20 @@
     "description": "格式与分隔文案两端共用，三档尺寸与清除按钮。",
     "keywords": "range-picker format",
     "href": "/components/range-picker/format"
+  },
+  {
+    "type": "demo",
+    "title": "RangePicker 日期范围 · 范围带时间",
+    "description": "两端同时选时间，日期与时间段共用同一写值出口；值变为完整的本地时间串。",
+    "keywords": "range-picker show-time",
+    "href": "/components/range-picker/show-time"
+  },
+  {
+    "type": "demo",
+    "title": "RangePicker 日期范围 · 范围与时区",
+    "description": "时区只影响面板偏移显示，不改写两端对外值；切换时区后两端仍是同一本地时间。",
+    "keywords": "range-picker zone",
+    "href": "/components/range-picker/zone"
   },
   {
     "type": "api",
@@ -2455,6 +2504,48 @@
     "description": "清除按钮的无障碍文案。",
     "keywords": "range-picker string",
     "href": "/components/range-picker#api-clearLabel"
+  },
+  {
+    "type": "api",
+    "title": "RangePickerProps.showTime",
+    "description": "两端同时选时间；值变为 `YYYY-MM-DDTHH:mm`（`showSeconds` 时带秒）。 关闭时与 T2-11 完全一致，只输出纯日期。",
+    "keywords": "range-picker boolean",
+    "href": "/components/range-picker#api-showTime"
+  },
+  {
+    "type": "api",
+    "title": "RangePickerProps.showSeconds",
+    "description": "`showTime` 时时间部分带秒。",
+    "keywords": "range-picker boolean",
+    "href": "/components/range-picker#api-showSeconds"
+  },
+  {
+    "type": "api",
+    "title": "RangePickerProps.hour12",
+    "description": "`showTime` 时用 12 小时制显示（值仍是 24 小时制）。",
+    "keywords": "range-picker MaybeAccessor<boolean>",
+    "href": "/components/range-picker#api-hour12"
+  },
+  {
+    "type": "api",
+    "title": "RangePickerProps.disabledTime",
+    "description": "`showTime` 时禁用指定时间，两端共用。",
+    "keywords": "range-picker (time: TimeValue) => boolean",
+    "href": "/components/range-picker#api-disabledTime"
+  },
+  {
+    "type": "api",
+    "title": "RangePickerProps.okLabel",
+    "description": "`showTime` 时「确定」按钮文案。",
+    "keywords": "range-picker string",
+    "href": "/components/range-picker#api-okLabel"
+  },
+  {
+    "type": "api",
+    "title": "RangePickerProps.timeZone",
+    "description": "IANA 时区名。只影响面板偏移显示，**不改写两端值**。 传空串 / 非法名等同未传。",
+    "keywords": "range-picker MaybeAccessor<string>",
+    "href": "/components/range-picker#api-timeZone"
   },
   {
     "type": "api",

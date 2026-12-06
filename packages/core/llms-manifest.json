@@ -3,7 +3,7 @@
   "package": "solid-craft",
   "index": "llms.txt",
   "full": "llms-full.txt",
-  "pageCount": 194,
+  "pageCount": 200,
   "packageDocs": [
     "llms.txt",
     "llms-full.txt",
@@ -551,8 +551,28 @@
       "kind": "demos"
     },
     {
+      "path": "llms/demos/date-picker-offset.md",
+      "title": "# DatePicker 日期选择 · 偏移显示（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/date-picker-timezone.md",
+      "title": "# DatePicker 日期选择 · 时区切换（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/date-picker-zone-today.md",
+      "title": "# DatePicker 日期选择 · 按时区取今天（源码）",
+      "kind": "demos"
+    },
+    {
       "path": "llms/demos/range-picker-basic.md",
       "title": "# RangePicker 日期范围 · 基础用法（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/range-picker-boundary.md",
+      "title": "# RangePicker 日期范围 · 组合边界（源码）",
       "kind": "demos"
     },
     {
@@ -563,6 +583,16 @@
     {
       "path": "llms/demos/range-picker-format.md",
       "title": "# RangePicker 日期范围 · 格式与尺寸（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/range-picker-show-time.md",
+      "title": "# RangePicker 日期范围 · 范围带时间（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/range-picker-zone.md",
+      "title": "# RangePicker 日期范围 · 范围与时区（源码）",
       "kind": "demos"
     },
     {
@@ -1135,9 +1165,15 @@
     "llms/demos/date-picker-basic.md",
     "llms/demos/date-picker-constraints.md",
     "llms/demos/date-picker-format.md",
+    "llms/demos/date-picker-offset.md",
+    "llms/demos/date-picker-timezone.md",
+    "llms/demos/date-picker-zone-today.md",
     "llms/demos/range-picker-basic.md",
+    "llms/demos/range-picker-boundary.md",
     "llms/demos/range-picker-constraints.md",
     "llms/demos/range-picker-format.md",
+    "llms/demos/range-picker-show-time.md",
+    "llms/demos/range-picker-zone.md",
     "llms/demos/time-picker-basic.md",
     "llms/demos/time-picker-constraints.md",
     "llms/demos/time-picker-format.md",

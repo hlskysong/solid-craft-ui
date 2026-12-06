@@ -230,6 +230,18 @@
   }
 }
 
+:where(.scui-range-picker__time) {
+  margin-block-start: var(--scui-space-2, 8px);
+  padding-block-start: var(--scui-space-2, 8px);
+  border-block-start: 1px solid var(--scui-color-border-default);
+}
+
+:where(.scui-range-picker__zone) {
+  color: var(--scui-color-text-secondary);
+  font-size: var(--scui-font-size-sm, 12px);
+  font-variant-numeric: tabular-nums;
+}
+
 :where(.scui-range-picker__footer) {
   display: flex;
   align-items: center;

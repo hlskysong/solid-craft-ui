@@ -146,6 +146,13 @@ export interface DatePickerProps extends Omit<
    */
   okLabel?: string;
   /**
+   * IANA 时区名（例如 `Asia/Shanghai`）。只影响面板偏移显示与「今天」的取日，
+   * **不改写对外值**：同一串 `YYYY-MM-DDTHH:mm` 在各时区都表示本地时间。
+   * 传空串 / 非法名等同未传（回落本地时区）。
+   * @default undefined
+   */
+  timeZone?: MaybeAccessor<string>;
+  /**
    * 输入框无障碍名称；被 `<Form.Item>` 包裹时由字段 label 接管。
    * @default '日期'
    */
