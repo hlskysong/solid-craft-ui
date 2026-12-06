@@ -36,7 +36,9 @@
     "upload",
     "tree",
     "cascader",
-    "tree-select"
+    "tree-select",
+    "slider",
+    "rate"
   ],
   "components": [
     {
@@ -1200,6 +1202,62 @@
           "path": "packages/core/src/components/tree-select/demos/multiple.tsx",
           "title": "多选与回显",
           "description": "勾选框走 Tree 的级联三态，触发器按选中路径回显；面板保持打开便于连续选取。"
+        }
+      ]
+    },
+    {
+      "slug": "slider",
+      "title": "Slider 选择范围",
+      "category": "表单",
+      "description": "单值与范围选择，支持刻度、键盘步进与数值输入；端点各自有可访问数值语义，横条指针与输入框共用同一写入出口。",
+      "exportPath": "solid-craft/slider",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/slider/demos/basic.tsx",
+          "title": "单值与刻度",
+          "description": "单值与刻度：单值选择支持刻度与键盘步进，方向键调整当前值。"
+        },
+        {
+          "name": "input",
+          "path": "packages/core/src/components/slider/demos/input.tsx",
+          "title": "数值输入",
+          "description": "数值输入：开启数值输入后可与拖动联动，取值范围自动夹在上下限内。"
+        },
+        {
+          "name": "range",
+          "path": "packages/core/src/components/slider/demos/range.tsx",
+          "title": "范围选择",
+          "description": "范围选择：双端范围选择，拖动两个端点分别调整下限与上限。"
+        }
+      ]
+    },
+    {
+      "slug": "rate",
+      "title": "Rate 星级",
+      "category": "表单",
+      "description": "星级选择，支持半星、只读与清除；单个数值语义承载键盘与点击，星形用图形路径不占字符。",
+      "exportPath": "solid-craft/rate",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/rate/demos/basic.tsx",
+          "title": "星级选择",
+          "description": "星级选择：点击星级或用方向键调整，当前值实时回显。"
+        },
+        {
+          "name": "clear",
+          "path": "packages/core/src/components/rate/demos/clear.tsx",
+          "title": "受控与清除",
+          "description": "受控与清除：再次点击已选值可清除，受控值变化时面板同步回显。"
+        },
+        {
+          "name": "half",
+          "path": "packages/core/src/components/rate/demos/half.tsx",
+          "title": "半星与只读",
+          "description": "半星与只读：允许半星时按星的左半边取半档，只读态只展示不提交。"
         }
       ]
     }

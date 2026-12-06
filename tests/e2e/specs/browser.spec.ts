@@ -2231,3 +2231,69 @@ test.describe('Cascader + TreeSelect（T5-07）', () => {
     }
   });
 });
+
+test.describe('Slider + Rate（T5-08）', () => {
+  test('单值键盘步进：方向键改变当前值并保持焦点', async ({ page }) => {
+    await page.goto('/components/slider/basic?standalone=1');
+    const handle = page.locator('[data-scui-role="slider-handle"]').first();
+    await handle.focus();
+    await handle.press('ArrowRight');
+    await expect(page.getByTestId('slider-value')).toContainText('31');
+    await expect(handle).toBeFocused();
+  });
+
+  test('范围端点：轨道指针只改命中端并保序', async ({ page }) => {
+    await page.goto('/components/slider/range?standalone=1');
+    await expect(page.locator('[data-scui-role="slider-handle"]')).toHaveCount(2);
+    const rail = page.locator('[data-scui-role="slider-rail"]');
+    const box = await rail.boundingBox();
+    expect(box).not.toBeNull();
+    await rail.click({ position: { x: box!.width * 0.9, y: box!.height / 2 } });
+    await expect(page.getByTestId('slider-range-value')).toContainText('上限：90');
+  });
+
+  test('半星：左半边取半档，右半边取整档', async ({ page }) => {
+    await page.goto('/components/rate/half?standalone=1');
+    const rate = page.locator('[data-scui-role="rate"]').first();
+    const star = rate.locator('[data-scui-role="rate-star"]').first();
+    const box = await star.boundingBox();
+    expect(box).not.toBeNull();
+    await star.click({ position: { x: 4, y: box!.height / 2 } });
+    await expect(page.getByTestId('rate-half-value')).toContainText('0.5');
+  });
+
+  test('清除：再次点击同值归零', async ({ page }) => {
+    await page.goto('/components/rate/clear?standalone=1');
+    await expect(page.getByTestId('rate-clear-value')).toContainText('4');
+    const star = page.locator('[data-scui-role="rate-star"]').nth(3);
+    await star.click();
+    await expect(page.getByTestId('rate-clear-value')).toContainText('0');
+  });
+
+  test('axe 扫描：选择与星级无 serious / critical 违规', async ({ page }) => {
+    for (const path of [
+      '/components/slider/basic?standalone=1',
+      '/components/slider/range?standalone=1',
+      '/components/rate/half?standalone=1',
+    ]) {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+        .analyze();
+      const serious = results.violations.filter(
+        (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+      );
+      for (const violation of serious) {
+        for (const node of violation.nodes.slice(0, 4)) {
+          const reason = (node.failureSummary ?? '').replaceAll('\n', ' ').slice(0, 200);
+          console.log(`[axe] ${path} ${violation.id} ${JSON.stringify(node.target)} :: ${reason}`);
+        }
+      }
+      expect(
+        serious.map(
+          (violation) => `${violation.id}(${violation.impact})×${violation.nodes.length}`,
+        ),
+      ).toEqual([]);
+    }
+  });
+});

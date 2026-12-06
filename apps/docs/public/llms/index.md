@@ -4,7 +4,7 @@
 
 ## 概要
 
-SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 40 个 exports 子路径、35 个组件页、134 个 Demo。
+SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 42 个 exports 子路径、37 个组件页、140 个 Demo。
 
 ## 关键约定
 
@@ -74,6 +74,8 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [Tree 树](exports/tree.md) | `solid-craft/tree` | 展开、勾选、选中、异步加载、虚拟滚动与原生拖拽五能力；ARIA 树语义与键盘导航齐备，交互状态收在单一引擎。 |
 | [Cascader 级联选择](exports/cascader.md) | `solid-craft/cascader` | 逐列展开与路径回显，支持按标题搜索直达和异步加载；展开与取层复用 Tree 引擎，浮层复用锚定原语。 |
 | [TreeSelect 树选择](exports/tree-select.md) | `solid-craft/tree-select` | Tree 与 Select 组合：树面板直接复用 Tree 组件，支持单选回显、多选级联与搜索过滤；浮层由锚定原语承担。 |
+| [Slider 选择范围](exports/slider.md) | `solid-craft/slider` | 单值与范围选择，支持刻度、键盘步进与数值输入；端点各自有可访问数值语义，横条指针与输入框共用同一写入出口。 |
+| [Rate 星级](exports/rate.md) | `solid-craft/rate` | 星级选择，支持半星、只读与清除；单个数值语义承载键盘与点击，星形用图形路径不占字符。 |
 
 - [ConfigProvider 全局配置](exports/config-provider.md) · [样式](exports/styles-css.md) · [按组件样式通配](exports/styles.md) · [package.json](exports/package-json.md)
 

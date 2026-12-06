@@ -1,0 +1,96 @@
+{
+  "slug": "slider",
+  "source": "packages/core/src/components/slider/types.ts",
+  "interfaces": [
+    {
+      "name": "SliderProps",
+      "inherits": null,
+      "props": [
+        {
+          "name": "value",
+          "type": "MaybeAccessor<SliderValue>",
+          "optional": true,
+          "description": "受控值；支持传值或 getter（`MaybeAccessor`）。传了 `value` 即为受控，内部只发回调不自行回弹。",
+          "default": "undefined"
+        },
+        {
+          "name": "defaultValue",
+          "type": "SliderValue",
+          "optional": true,
+          "description": "非受控初始值；只在挂载时读取一次。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": "下界。 @default 0",
+          "default": null
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "上界。 @default 100",
+          "default": null
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": "步距；非正值按 1 处理。 @default 1",
+          "default": null
+        },
+        {
+          "name": "marks",
+          "type": "SliderMarks",
+          "optional": true,
+          "description": "刻度文案，按数值升序展示。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "range",
+          "type": "boolean",
+          "optional": true,
+          "description": "双端范围；传数组值时自动开启。 @default false",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "禁用：横条不再响应指针与键盘。 @default false",
+          "default": null
+        },
+        {
+          "name": "showInput",
+          "type": "boolean",
+          "optional": true,
+          "description": "右侧数值输入框；与拖动、键盘共用同一写入出口。 @default false",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "SliderChangeHandler",
+          "optional": true,
+          "description": "值变更回调。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "description": "附加类名。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "string | JSX.CSSProperties",
+          "optional": true,
+          "description": "行内样式。 @default undefined",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

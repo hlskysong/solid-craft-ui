@@ -3,7 +3,7 @@
   "package": "solid-craft",
   "index": "llms.txt",
   "full": "llms-full.txt",
-  "pageCount": 186,
+  "pageCount": 194,
   "packageDocs": [
     "llms.txt",
     "llms-full.txt",
@@ -123,6 +123,16 @@
     {
       "path": "llms/exports/tree-select.md",
       "title": "# TreeSelect 树选择（`solid-craft/tree-select`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/slider.md",
+      "title": "# Slider 选择范围（`solid-craft/slider`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/rate.md",
+      "title": "# Rate 星级（`solid-craft/rate`）",
       "kind": "exports"
     },
     {
@@ -939,6 +949,36 @@
       "path": "llms/demos/tree-select-multiple.md",
       "title": "# TreeSelect 树选择 · 多选与回显（源码）",
       "kind": "demos"
+    },
+    {
+      "path": "llms/demos/slider-basic.md",
+      "title": "# Slider 选择范围 · 单值与刻度（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/slider-input.md",
+      "title": "# Slider 选择范围 · 数值输入（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/slider-range.md",
+      "title": "# Slider 选择范围 · 范围选择（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/rate-basic.md",
+      "title": "# Rate 星级 · 星级选择（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/rate-clear.md",
+      "title": "# Rate 星级 · 受控与清除（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/rate-half.md",
+      "title": "# Rate 星级 · 半星与只读（源码）",
+      "kind": "demos"
     }
   ],
   "exports": {
@@ -964,6 +1004,8 @@
     "./tree": "llms/exports/tree.md",
     "./cascader": "llms/exports/cascader.md",
     "./tree-select": "llms/exports/tree-select.md",
+    "./slider": "llms/exports/slider.md",
+    "./rate": "llms/exports/rate.md",
     "./pagination": "llms/exports/pagination.md",
     "./empty": "llms/exports/empty.md",
     "./skeleton": "llms/exports/skeleton.md",
@@ -1007,6 +1049,8 @@
     "llms/exports/tree.md",
     "llms/exports/cascader.md",
     "llms/exports/tree-select.md",
+    "llms/exports/slider.md",
+    "llms/exports/rate.md",
     "llms/exports/pagination.md",
     "llms/exports/empty.md",
     "llms/exports/skeleton.md",
@@ -1170,7 +1214,13 @@
     "llms/demos/cascader-search.md",
     "llms/demos/tree-select-async.md",
     "llms/demos/tree-select-basic.md",
-    "llms/demos/tree-select-multiple.md"
+    "llms/demos/tree-select-multiple.md",
+    "llms/demos/slider-basic.md",
+    "llms/demos/slider-input.md",
+    "llms/demos/slider-range.md",
+    "llms/demos/rate-basic.md",
+    "llms/demos/rate-clear.md",
+    "llms/demos/rate-half.md"
   ],
   "requiredSections": [
     "SSR 与 Hydration",

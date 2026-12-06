@@ -576,6 +576,48 @@ const cases = [
     ],
   },
   {
+    // T5-08：Slider 静态骨架。轨道 / 刻度 / 端点服务端全量输出，
+    // 单值 1 个端点、范围 2 个端点，aria-valuenow 与受控值同源。
+    id: 'T5-08-slider',
+    file: '/src/components/slider/__tests__/ssr-slider.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="slider"',
+      'data-scui-role="slider-rail"',
+      'data-scui-role="slider-handle"',
+      'aria-valuenow="30"',
+      'data-scui-role="slider-mark"',
+      'data-scui-range="true"',
+      'aria-disabled="true"',
+    ],
+    counts: [
+      ['data-scui-role="slider"', 3],
+      ['data-scui-role="slider-handle"', 4],
+      ['data-scui-role="slider-mark"', 3],
+    ],
+  },
+  {
+    // T5-08：Rate 静态骨架。星形是矢量路径，半星靠等宽裁切层，
+    // 服务端首帧即输出 fill 宽度与只读 / 可清除两态。
+    id: 'T5-08-rate',
+    file: '/src/components/rate/__tests__/ssr-rate.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="rate"',
+      'data-scui-role="rate-star"',
+      'data-scui-role="rate-fill"',
+      'aria-valuenow="3.5"',
+      'aria-valuemax="5"',
+      'aria-readonly="true"',
+      'data-scui-role="rate-clear"',
+    ],
+    counts: [
+      ['data-scui-role="rate"', 3],
+      ['data-scui-role="rate-star"', 15],
+      ['data-scui-role="rate-clear"', 1],
+    ],
+  },
+  {
     // T3-02：排序 / 筛选。触发器与状态属性在服务端必须完整输出，筛选面板初态关闭
     //（counts=0 钉住）、服务端模式不改数据（`filtered-row-count` 仍为 4），
     // 否则 hydration 首帧会与客户端差一个面板或差一组行。

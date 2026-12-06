@@ -58,6 +58,8 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./tree` → [solid-craft/tree](../exports/tree.md)
 - `./cascader` → [solid-craft/cascader](../exports/cascader.md)
 - `./tree-select` → [solid-craft/tree-select](../exports/tree-select.md)
+- `./slider` → [solid-craft/slider](../exports/slider.md)
+- `./rate` → [solid-craft/rate](../exports/rate.md)
 - `./pagination` → [solid-craft/pagination](../exports/pagination.md)
 - `./empty` → [solid-craft/empty](../exports/empty.md)
 - `./skeleton` → [solid-craft/skeleton](../exports/skeleton.md)

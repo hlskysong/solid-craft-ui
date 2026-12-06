@@ -1,0 +1,82 @@
+{
+  "slug": "rate",
+  "source": "packages/core/src/components/rate/types.ts",
+  "interfaces": [
+    {
+      "name": "RateProps",
+      "inherits": null,
+      "props": [
+        {
+          "name": "value",
+          "type": "MaybeAccessor<number>",
+          "optional": true,
+          "description": "受控值；支持传值或 getter。传了 `value` 即为受控，内部只发回调不自行回弹。",
+          "default": "undefined"
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "optional": true,
+          "description": "非受控初始值。 @default 0",
+          "default": null
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true,
+          "description": "星数。 @default 5",
+          "default": null
+        },
+        {
+          "name": "allowHalf",
+          "type": "boolean",
+          "optional": true,
+          "description": "允许半星；点击星的左半边取半档。 @default false",
+          "default": null
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "optional": true,
+          "description": "再次点击已选值即清除为 0，并显示清除按钮。 @default false",
+          "default": null
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "optional": true,
+          "description": "只读：展示当前值但不响应交互。 @default false",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "禁用：不响应交互且焦点移出 Tab 顺序。 @default false",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "RateChangeHandler",
+          "optional": true,
+          "description": "值变更回调。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "description": "附加类名。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "string | JSX.CSSProperties",
+          "optional": true,
+          "description": "行内样式。 @default undefined",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

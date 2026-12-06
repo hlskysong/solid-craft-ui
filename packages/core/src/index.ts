@@ -241,6 +241,15 @@ export type {
   TreeSelectProps,
   TreeSelectValue,
 } from './components/tree-select';
+export { Slider } from './components/slider';
+export type {
+  SliderChangeHandler,
+  SliderMarks,
+  SliderProps,
+  SliderValue,
+} from './components/slider';
+export { Rate } from './components/rate';
+export type { RateChangeHandler, RateProps } from './components/rate';
 export { resolveValue } from './utils/resolve-value';
 export type { MaybeAccessor } from './utils/resolve-value';
 export { ConfigProvider, useConfig, ConfigProviderContext } from './config-provider';

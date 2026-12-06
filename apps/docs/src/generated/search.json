@@ -5642,6 +5642,216 @@
     "href": "/components/tree-select#api-name"
   },
   {
+    "type": "component",
+    "title": "Slider 选择范围",
+    "description": "单值与范围选择，支持刻度、键盘步进与数值输入；端点各自有可访问数值语义，横条指针与输入框共用同一写入出口。",
+    "keywords": "slider solid-craft/slider",
+    "href": "/components/slider"
+  },
+  {
+    "type": "demo",
+    "title": "Slider 选择范围 · 单值与刻度",
+    "description": "单值与刻度：单值选择支持刻度与键盘步进，方向键调整当前值。",
+    "keywords": "slider basic",
+    "href": "/components/slider/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Slider 选择范围 · 数值输入",
+    "description": "数值输入：开启数值输入后可与拖动联动，取值范围自动夹在上下限内。",
+    "keywords": "slider input",
+    "href": "/components/slider/input"
+  },
+  {
+    "type": "demo",
+    "title": "Slider 选择范围 · 范围选择",
+    "description": "范围选择：双端范围选择，拖动两个端点分别调整下限与上限。",
+    "keywords": "slider range",
+    "href": "/components/slider/range"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.value",
+    "description": "受控值；支持传值或 getter（`MaybeAccessor`）。传了 `value` 即为受控，内部只发回调不自行回弹。",
+    "keywords": "slider MaybeAccessor<SliderValue>",
+    "href": "/components/slider#api-value"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.defaultValue",
+    "description": "非受控初始值；只在挂载时读取一次。 @default undefined",
+    "keywords": "slider SliderValue",
+    "href": "/components/slider#api-defaultValue"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.min",
+    "description": "下界。 @default 0",
+    "keywords": "slider number",
+    "href": "/components/slider#api-min"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.max",
+    "description": "上界。 @default 100",
+    "keywords": "slider number",
+    "href": "/components/slider#api-max"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.step",
+    "description": "步距；非正值按 1 处理。 @default 1",
+    "keywords": "slider number",
+    "href": "/components/slider#api-step"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.marks",
+    "description": "刻度文案，按数值升序展示。 @default undefined",
+    "keywords": "slider SliderMarks",
+    "href": "/components/slider#api-marks"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.range",
+    "description": "双端范围；传数组值时自动开启。 @default false",
+    "keywords": "slider boolean",
+    "href": "/components/slider#api-range"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.disabled",
+    "description": "禁用：横条不再响应指针与键盘。 @default false",
+    "keywords": "slider boolean",
+    "href": "/components/slider#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.showInput",
+    "description": "右侧数值输入框；与拖动、键盘共用同一写入出口。 @default false",
+    "keywords": "slider boolean",
+    "href": "/components/slider#api-showInput"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.onChange",
+    "description": "值变更回调。 @default undefined",
+    "keywords": "slider SliderChangeHandler",
+    "href": "/components/slider#api-onChange"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.class",
+    "description": "附加类名。 @default undefined",
+    "keywords": "slider string",
+    "href": "/components/slider#api-class"
+  },
+  {
+    "type": "api",
+    "title": "SliderProps.style",
+    "description": "行内样式。 @default undefined",
+    "keywords": "slider string | JSX.CSSProperties",
+    "href": "/components/slider#api-style"
+  },
+  {
+    "type": "component",
+    "title": "Rate 星级",
+    "description": "星级选择，支持半星、只读与清除；单个数值语义承载键盘与点击，星形用图形路径不占字符。",
+    "keywords": "rate solid-craft/rate",
+    "href": "/components/rate"
+  },
+  {
+    "type": "demo",
+    "title": "Rate 星级 · 星级选择",
+    "description": "星级选择：点击星级或用方向键调整，当前值实时回显。",
+    "keywords": "rate basic",
+    "href": "/components/rate/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Rate 星级 · 受控与清除",
+    "description": "受控与清除：再次点击已选值可清除，受控值变化时面板同步回显。",
+    "keywords": "rate clear",
+    "href": "/components/rate/clear"
+  },
+  {
+    "type": "demo",
+    "title": "Rate 星级 · 半星与只读",
+    "description": "半星与只读：允许半星时按星的左半边取半档，只读态只展示不提交。",
+    "keywords": "rate half",
+    "href": "/components/rate/half"
+  },
+  {
+    "type": "api",
+    "title": "RateProps.value",
+    "description": "受控值；支持传值或 getter。传了 `value` 即为受控，内部只发回调不自行回弹。",
+    "keywords": "rate MaybeAccessor<number>",
+    "href": "/components/rate#api-value"
+  },
+  {
+    "type": "api",
+    "title": "RateProps.defaultValue",
+    "description": "非受控初始值。 @default 0",
+    "keywords": "rate number",
+    "href": "/components/rate#api-defaultValue"
+  },
+  {
+    "type": "api",
+    "title": "RateProps.count",
+    "description": "星数。 @default 5",
+    "keywords": "rate number",
+    "href": "/components/rate#api-count"
+  },
+  {
+    "type": "api",
+    "title": "RateProps.allowHalf",
+    "description": "允许半星；点击星的左半边取半档。 @default false",
+    "keywords": "rate boolean",
+    "href": "/components/rate#api-allowHalf"
+  },
+  {
+    "type": "api",
+    "title": "RateProps.clearable",
+    "description": "再次点击已选值即清除为 0，并显示清除按钮。 @default false",
+    "keywords": "rate boolean",
+    "href": "/components/rate#api-clearable"
+  },
+  {
+    "type": "api",
+    "title": "RateProps.readOnly",
+    "description": "只读：展示当前值但不响应交互。 @default false",
+    "keywords": "rate boolean",
+    "href": "/components/rate#api-readOnly"
+  },
+  {
+    "type": "api",
+    "title": "RateProps.disabled",
+    "description": "禁用：不响应交互且焦点移出 Tab 顺序。 @default false",
+    "keywords": "rate boolean",
+    "href": "/components/rate#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "RateProps.onChange",
+    "description": "值变更回调。 @default undefined",
+    "keywords": "rate RateChangeHandler",
+    "href": "/components/rate#api-onChange"
+  },
+  {
+    "type": "api",
+    "title": "RateProps.class",
+    "description": "附加类名。 @default undefined",
+    "keywords": "rate string",
+    "href": "/components/rate#api-class"
+  },
+  {
+    "type": "api",
+    "title": "RateProps.style",
+    "description": "行内样式。 @default undefined",
+    "keywords": "rate string | JSX.CSSProperties",
+    "href": "/components/rate#api-style"
+  },
+  {
     "type": "page",
     "title": "更新记录",
     "description": "Changesets 版本记录",

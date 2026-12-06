@@ -315,6 +315,24 @@ export const COMPONENTS = [
     exportPath: 'solid-craft/tree-select',
     hasApi: true,
   },
+  {
+    slug: 'slider',
+    title: 'Slider 选择范围',
+    category: '表单',
+    description:
+      '单值与范围选择，支持刻度、键盘步进与数值输入；端点各自有可访问数值语义，横条指针与输入框共用同一写入出口。',
+    exportPath: 'solid-craft/slider',
+    hasApi: true,
+  },
+  {
+    slug: 'rate',
+    title: 'Rate 星级',
+    category: '表单',
+    description:
+      '星级选择，支持半星、只读与清除；单个数值语义承载键盘与点击，星形用图形路径不占字符。',
+    exportPath: 'solid-craft/rate',
+    hasApi: true,
+  },
 ];
 
 /** 非组件页面的补充 API 表（02 §12.3 的手工补充范围之外，仍由 oxc-parser 生成）。 */

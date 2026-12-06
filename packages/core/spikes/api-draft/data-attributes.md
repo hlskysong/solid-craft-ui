@@ -115,6 +115,8 @@
 | `tree-root` / `tree` / `tree-item` / `tree-switch` / `tree-checkbox` / `tree-title` | Tree | 结构锚点（T5-06）：`tree-root` 是外层容器、`tree` 是 `role="tree"` 的滚动容器、`tree-item` 是 `role="treeitem"` 的行；服务端全量输出，`onMount` 后才窗口化。`tree-switch` / `tree-checkbox` 按能力与展开态出现，`tree-title` 恒输出 |
 | `cascader` / `cascader-trigger` / `cascader-value` / `cascader-content` / `cascader-columns` / `cascader-column` / `cascader-option` / `cascader-hit` / `cascader-search` / `cascader-empty` / `cascader-loading` / `cascader-clear` | Cascader | 结构锚点（T5-07）：`cascader` 是内联根节点，列面板 / 搜索 / 命中项经 Portal 只在客户端出现，SSR 不输出；`cascader-option` 带 `data-scui-key` / `-active` / `-focused` / `-disabled` / `-loading` 五态 |
 | `tree-select` / `tree-select-trigger` / `tree-select-value` / `tree-select-content` / `tree-select-panel` / `tree-select-search` / `tree-select-empty` / `tree-select-clear` | TreeSelect | 结构锚点（T5-07）：`tree-select` 是内联根节点，树面板经 Portal 只在客户端出现，SSR 不输出；面板内的 `tree` / `tree-item` 沿用 Tree 的结构锚点，不另立一套 |
+| `slider` / `slider-rail` / `slider-fill` / `slider-handle` / `slider-marks` / `slider-mark` / `slider-inputs` | Slider | 结构锚点（T5-08）：内联渲染、SSR 全量输出；`slider-handle` 是真 `role="slider"`，单值 1 个 / 范围 2 个，各自带 `aria-valuenow`；`slider-mark` / `slider-inputs` 按配置缺席。轨道只做指针代理，不新造可聚焦语义 |
+| `rate` / `rate-star` / `rate-fill` / `rate-clear` | Rate | 结构锚点（T5-08）：内联渲染、SSR 全量输出；单个 `role="slider"` 容器承载键盘与可访问数值，星形 `rate-star` 是纯展示子项、`rate-fill` 用等宽裁切表达半星；`rate-clear` 只在 `clearable` 且有值时出现 |
 
 > **`data-scui-checked` 为何不复用 `data-scui-selected`**（T2-05）：前者表达控件自身状态、
 > 有三态且恒输出（SSR 也要出 `'false'`）；后者表达「列表项被选中」、存在即真。

@@ -156,6 +156,18 @@
       "import": "./dist/esm/components/tree-select/index.js",
       "default": "./dist/esm/components/tree-select/index.js"
     },
+    "./slider": {
+      "types": "./dist/types/components/slider/index.d.ts",
+      "solid": "./dist/source/components/slider/index.jsx",
+      "import": "./dist/esm/components/slider/index.js",
+      "default": "./dist/esm/components/slider/index.js"
+    },
+    "./rate": {
+      "types": "./dist/types/components/rate/index.d.ts",
+      "solid": "./dist/source/components/rate/index.jsx",
+      "import": "./dist/esm/components/rate/index.js",
+      "default": "./dist/esm/components/rate/index.js"
+    },
     "./pagination": {
       "types": "./dist/types/components/pagination/index.d.ts",
       "solid": "./dist/source/components/pagination/index.jsx",

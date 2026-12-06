@@ -62,6 +62,8 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/tree` → Tree 树：展开、勾选、选中、异步加载、虚拟滚动与原生拖拽五能力；ARIA 树语义与键盘导航齐备，交互状态收在单一引擎。
 - `solid-craft/cascader` → Cascader 级联选择：逐列展开与路径回显，支持按标题搜索直达和异步加载；展开与取层复用 Tree 引擎，浮层复用锚定原语。
 - `solid-craft/tree-select` → TreeSelect 树选择：Tree 与 Select 组合：树面板直接复用 Tree 组件，支持单选回显、多选级联与搜索过滤；浮层由锚定原语承担。
+- `solid-craft/slider` → Slider 选择范围：单值与范围选择，支持刻度、键盘步进与数值输入；端点各自有可访问数值语义，横条指针与输入框共用同一写入出口。
+- `solid-craft/rate` → Rate 星级：星级选择，支持半星、只读与清除；单个数值语义承载键盘与点击，星形用图形路径不占字符。
 
 - `solid-craft/config-provider` → ConfigProvider 全局配置
 
