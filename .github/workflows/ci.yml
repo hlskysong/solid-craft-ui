@@ -14,7 +14,7 @@ name: CI
 # 用量红线（2026-11-11 §30.17，Aming 提出）：一次 push 只允许跑 1 个 job。
 # 公开仓库不按分钟计费，但短时间内大量 workflow run / job 会触发用量告警甚至封号；
 # 本仓单维护者、每次提交前都在本机跑完整 pnpm verify，CI 只当第二意见，不必每条链都上 CI。
-#   - verify：macOS 主门禁，只在 push main、tag、手动、夜间跑全量；
+#   - verify：macOS 主门禁，只在 push main、tag、手动派发时跑全量；
 #   - platform-packages：三架构跨平台矩阵，只在 workflow_dispatch 跑（出包前 / 定期人工校验），
 #     macOS 架构已由 verify 覆盖，故不随每次 push 付三个 runner；
 #   - 不接 pull_request：本仓无 PR 流程，发版才合并 main，接上等于每个 PR 再跑一整套；
@@ -25,18 +25,22 @@ name: CI
 #   - dev 与其他开发分支：push 一律不触发 CI。日常每轮已在本地跑完整 `pnpm verify`，
 #     CI 不再为开发分支的推进付 runner 分钟，也不占用并发额度。
 #   - main：只有发版合并才 push，push 一律走全量 26 阶段复验 —— 这是唯一的 push 触发面。
-#   - tag `v*` / workflow_dispatch / schedule 仍走全量：tag 是发布前复验，
-#     手动与夜间是「不发版也要有兜底」的补充通道。
+#   - tag `v*` / workflow_dispatch 仍走全量：tag 是发布前复验，
+#     手动是「不发版也要有兜底」的补充通道。
+#   - 夜间 schedule 已于 2026-12-12 取消（§30.84，Aming 裁决）：夜间 runner 分配不稳定
+#     （run 48815348510 与 46979358186 均为 0 步骤被取消，见 §30.84 诊断），
+#     cron 在公开仓库实际延迟 10~15 小时，兜底价值低于噪音成本；长期漂移改由
+#     「发版合并 main / tag / 手动派发」覆盖。判据反向钉住：schedule 不得被接回。
 #   - 增量门（scripts/affected.mjs + pnpm verify:main）保留在仓库供本地按需调用，
 #     但不再接进 CI：CI 每个 run 都是全量，不存在「算作用域却不用」的中间态。
 #
 # 用量与现实（原 §30.33 的动因仍成立，只是收口方式换了）：
 #   - verify 的 26 阶段里 e2e 吃时间最多（CI 实测 browser 159s + visual 142s）；
-#   - 既然 dev push 完全不跑，全量重跑的成本只落在「发版合并 main / 手动 / 夜间」，
+#   - 既然 dev push 完全不跑，全量重跑的成本只落在「发版合并 main / tag / 手动」，
 #     频次从每天数次降到每周个位数，不再需要用 diff 推断来省时间；
 #   - 门禁链仍全部收敛到 `pnpm verify`：加一条检查就加进 verify，不新开 workflow 或 job。
-#   - 过渡期边界：schedule / workflow_dispatch 只读默认分支的 workflow 文件；本仓默认分支
-#     是 dev，因此这两条通道要等本文件合并进 main 后才按新策略执行（旧版全量不会退化）。
+#   - 过渡期边界：workflow_dispatch 只读默认分支的 workflow 文件；本仓默认分支
+#     是 dev，因此这条通道要等本文件合并进 main 后才按新策略执行（旧版全量不会退化）。
 # 判据机器化：scripts/check-ci.mjs 第 4 条按「每次 push 运行的 job 数 ≤ 1」计数，
 # 新增 job 不显式 gate 就红灯 —— 省用量这件事靠脚本，不靠记性。
 
@@ -48,10 +52,6 @@ on:
     # 打 tag 走全量：发布前必须有一次完整 26 阶段。
     tags: ['v*']
   workflow_dispatch:
-  schedule:
-    # 夜间全量兜底：不发版时视觉 / axe 的长期漂移最迟次日早上被抓到
-    # （UTC 00:30 = 北京 08:30）；schedule 只用默认分支的 workflow 定义。
-    - cron: '30 0 * * *'
 
 permissions:
   contents: read
@@ -84,8 +84,8 @@ jobs:
       # 99 MiB headless-shell（本机代理下已证实卡住，CI 不必承担同一失败面）。
       - run: pnpm exec playwright install chromium --no-shell
       - run: pnpm exec tsc --version
-      # §30.83：CI 只剩一个门 —— push main（发版合并）/ tag / 手动 / 夜间一律全量，
-      # dev 与其他开发分支不触发。条件显式写明，便于 check:ci 判据机器校验。
+      # §30.83 / §30.84：CI 只剩一个门 —— push main（发版合并）/ tag / 手动一律全量，
+      # dev 与其他开发分支不触发，夜间 schedule 已取消。条件显式写明，便于 check:ci 判据机器校验。
       - name: Full gate (pnpm verify)
         if: github.event_name != 'push' || github.ref == 'refs/heads/main'
         run: pnpm verify
