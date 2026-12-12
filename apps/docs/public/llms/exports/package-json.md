@@ -81,3 +81,8 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./styles.css` → [solid-craft/styles.css](../exports/styles-css.md)
 - `./styles/*` → [solid-craft/styles/*](../exports/styles.md)
 - `./package.json` → [solid-craft/package.json](../exports/package-json.md)
+- `./dropdown` → [solid-craft/dropdown](../exports/dropdown.md)
+- `./popover` → [solid-craft/popover](../exports/popover.md)
+- `./notification` → [solid-craft/notification](../exports/notification.md)
+- `./progress` → [solid-craft/progress](../exports/progress.md)
+- `./result` → [solid-craft/result](../exports/result.md)

@@ -1,6 +1,6 @@
 # solid-craft-ui · 完整文档（llms-full.txt）
 
-> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 212 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
+> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 232 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
 
 ---
 
@@ -12,7 +12,7 @@
 
 ## 概要
 
-SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 45 个 exports 子路径、40 个组件页、155 个 Demo。
+SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 50 个 exports 子路径、45 个组件页、170 个 Demo。
 
 ## 关键约定
 
@@ -87,6 +87,11 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [Menu 导航菜单](llms/exports/menu.md) | `solid-craft/menu` | 垂直 / 水平 / 内嵌三档与折叠态；子菜单就地铺平，方向键、Home / End 与 Enter / Space 键盘可达，不依赖路由。 |
 | [Breadcrumb 面包屑](llms/exports/breadcrumb.md) | `solid-craft/breadcrumb` | 层级路径与装饰性分隔符；末项标记当前页，中间项的下拉复用锚定浮层原语，组件层零重复实现。 |
 | [Steps 流程条](llms/exports/steps.md) | `solid-craft/steps` | 线型 / 内联两档与水平 / 垂直方向；前序完成、当前态、后续等待由当前步单点推导，点击可回写索引。 |
+| [Dropdown 下拉菜单](llms/exports/dropdown.md) | `solid-craft/dropdown` | 菜单项、分割线与禁用态；浮层、定位与焦点全部由锚定原语承担。 |
+| [Popover 气泡](llms/exports/popover.md) | `solid-craft/popover` | 标题、说明与正文分层的富内容气泡，浮层与关闭出口由锚定原语负责。 |
+| [Notification 通知](llms/exports/notification.md) | `solid-craft/notification` | 单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。 |
+| [Progress 进度](llms/exports/progress.md) | `solid-craft/progress` | 线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。 |
+| [Result 结果](llms/exports/result.md) | `solid-craft/result` | 成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。 |
 
 - [ConfigProvider 全局配置](llms/exports/config-provider.md) · [样式](llms/exports/styles-css.md) · [按组件样式通配](llms/exports/styles.md) · [package.json](llms/exports/package-json.md)
 
@@ -197,6 +202,11 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/menu` → Menu 导航菜单：垂直 / 水平 / 内嵌三档与折叠态；子菜单就地铺平，方向键、Home / End 与 Enter / Space 键盘可达，不依赖路由。
 - `solid-craft/breadcrumb` → Breadcrumb 面包屑：层级路径与装饰性分隔符；末项标记当前页，中间项的下拉复用锚定浮层原语，组件层零重复实现。
 - `solid-craft/steps` → Steps 流程条：线型 / 内联两档与水平 / 垂直方向；前序完成、当前态、后续等待由当前步单点推导，点击可回写索引。
+- `solid-craft/dropdown` → Dropdown 下拉菜单：菜单项、分割线与禁用态；浮层、定位与焦点全部由锚定原语承担。
+- `solid-craft/popover` → Popover 气泡：标题、说明与正文分层的富内容气泡，浮层与关闭出口由锚定原语负责。
+- `solid-craft/notification` → Notification 通知：单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。
+- `solid-craft/progress` → Progress 进度：线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。
+- `solid-craft/result` → Result 结果：成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。
 
 - `solid-craft/config-provider` → ConfigProvider 全局配置
 
@@ -2403,6 +2413,7 @@ import { /* 导出符号 */ } from 'solid-craft/app';
 | --- | --- | --- | --- | --- |
 | `content` | `JSX.Element` | — | 主文案；允许任意 JSX，便于 Form 把整段校验错误复用到这里。 | 是 |
 | `description` | `JSX.Element` | — | 副文案；仅 `notification` 展示。 | 否 |
+| `action` | `JSX.Element` | — | 右侧操作区；仅 `notification` 展示，缺席时不渲染空盒。 | 否 |
 | `kind` | `NoticeKind` | `'info'` | 语义类型。 | 否 |
 | `duration` | `number` | `3000（message）/ 4500（notification）` | 自动关闭毫秒数；`0` 表示常驻，需手动 `close()`。 | 否 |
 | `closable` | `boolean` | `false（message）/ true（notification）` | 是否显示关闭按钮。 | 否 |
@@ -2499,6 +2510,8 @@ export interface NoticeOptions {
   content: JSX.Element;
   /** 副文案；仅 `notification` 展示。 */
   description?: JSX.Element;
+  /** 右侧操作区；仅 `notification` 展示，缺席时不渲染空盒。 */
+  action?: JSX.Element;
   /**
    * 语义类型。
    * @default 'info'
@@ -8864,6 +8877,643 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./styles.css` → [solid-craft/styles.css](llms/exports/styles-css.md)
 - `./styles/*` → [solid-craft/styles/*](llms/exports/styles.md)
 - `./package.json` → [solid-craft/package.json](llms/exports/package-json.md)
+- `./dropdown` → [solid-craft/dropdown](llms/exports/dropdown.md)
+- `./popover` → [solid-craft/popover](llms/exports/popover.md)
+- `./notification` → [solid-craft/notification](llms/exports/notification.md)
+- `./progress` → [solid-craft/progress](llms/exports/progress.md)
+- `./result` → [solid-craft/result](llms/exports/result.md)
+
+---
+
+<!-- source: llms/exports/dropdown.md -->
+
+# Dropdown 下拉菜单（`solid-craft/dropdown`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+菜单项、分割线与禁用态；浮层、定位与焦点全部由锚定原语承担。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/dropdown/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/dropdown/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/dropdown/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/dropdown/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/dropdown';
+```
+
+## API
+
+### DropdownItem
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `key` | `string` | — | 唯一标识，选中时原样回传给 `onSelect`。 | 是 |
+| `label` | `JSX.Element` | — | 展示文案。 | 是 |
+| `disabled` | `boolean` | — | 禁用项不可选中，也不参与键盘可达。 | 否 |
+| `divided` | `boolean` | — | 该项之前插入一条分割线；首项显式为真时也不渲染。 | 否 |
+
+### DropdownProps
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `items` | `DropdownItem[]` | — | 菜单项；分割线用 `divided` 表达，不混进普通项。 | 是 |
+| `children` | `JSX.Element` | — | 触发元素；原语会把它包成按钮语义。 | 否 |
+| `placement` | `PrimitiveAnchorPlacement` | — | 锚定方向。 @default 'bottom-start' | 否 |
+| `open` | `boolean` | — | 受控打开状态。 | 否 |
+| `defaultOpen` | `boolean` | — | 非受控初始状态。 | 否 |
+| `onOpenChange` | `(open: boolean) => void` | — | 打开状态变化出口。 | 否 |
+| `onSelect` | `(key: string) => void` | — | 选中回写；回调后统一关闭浮层。 | 否 |
+| `arrow` | `boolean` | — | 是否渲染箭头。 @default true | 否 |
+| `disabled` | `boolean` | — | 是否禁用触发。 @default false | 否 |
+| `class` | `string` | — | 根节点自定义类名。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/dropdown/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Dropdown` 的公共类型（T5-11，docs/04 §2.4「菜单、触发方式、分割线」）。
+ *
+ * 浮层完全交给 `primitives/anchored`：Portal / 定位 / ESC / outside dismiss /
+ * 关闭后焦点归还触发元素都由 Kobalte 承担，本组件只管菜单项与选中回写。
+ */
+import type { JSX } from 'solid-js';
+import type { PrimitiveAnchorPlacement } from '../../primitives';
+
+export interface DropdownItem {
+  /** 唯一标识，选中时原样回传给 `onSelect`。 */
+  key: string;
+  /** 展示文案。 */
+  label: JSX.Element;
+  /** 禁用项不可选中，也不参与键盘可达。 */
+  disabled?: boolean;
+  /** 该项之前插入一条分割线；首项显式为真时也不渲染。 */
+  divided?: boolean;
+}
+
+export interface DropdownProps {
+  /** 菜单项；分割线用 `divided` 表达，不混进普通项。 */
+  items: DropdownItem[];
+  /** 触发元素；原语会把它包成按钮语义。 */
+  children?: JSX.Element;
+  /** 锚定方向。 @default 'bottom-start' */
+  placement?: PrimitiveAnchorPlacement;
+  /** 受控打开状态。 */
+  open?: boolean;
+  /** 非受控初始状态。 */
+  defaultOpen?: boolean;
+  /** 打开状态变化出口。 */
+  onOpenChange?: (open: boolean) => void;
+  /** 选中回写；回调后统一关闭浮层。 */
+  onSelect?: (key: string) => void;
+  /** 是否渲染箭头。 @default true */
+  arrow?: boolean;
+  /** 是否禁用触发。 @default false */
+  disabled?: boolean;
+  /** 菜单的无障碍名称。 */
+  'aria-label'?: string;
+  /** 根节点自定义类名。 */
+  class?: string;
+  /** 任意 data-* 透传到触发器。 */
+  [key: `data-${string}`]: string | undefined;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [基础菜单](llms/demos/dropdown-basic.md)：点击触发器展开菜单，选中回写当前项并关闭浮层。（源文件 `packages/core/src/components/dropdown/demos/basic.tsx`）
+- [分割线与禁用项](llms/demos/dropdown-divider.md)：分割线按项声明，禁用项保留结构但不参与选中。（源文件 `packages/core/src/components/dropdown/demos/divider.tsx`）
+- [锚定方向与箭头](llms/demos/dropdown-placement.md)：方向交给浮层原语，箭头可关闭；组件层不重复实现定位。（源文件 `packages/core/src/components/dropdown/demos/placement.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/popover.md -->
+
+# Popover 气泡（`solid-craft/popover`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+标题、说明与正文分层的富内容气泡，浮层与关闭出口由锚定原语负责。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/popover/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/popover/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/popover/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/popover/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/popover';
+```
+
+## API
+
+### PopoverProps
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `trigger` | `JSX.Element` | — | 触发器；原语负责包成按钮语义。 | 是 |
+| `title` | `JSX.Element` | — | 标题，渲染进浮层标题并成为无障碍名称来源。 | 是 |
+| `description` | `JSX.Element` | — | 描述，渲染进浮层描述并成为无障碍说明来源。 | 否 |
+| `children` | `JSX.Element` | — | 富内容正文。 | 否 |
+| `placement` | `PrimitiveAnchorPlacement` | — | 锚定方向。 @default 'top' | 否 |
+| `open` | `boolean` | — | 受控打开状态。 | 否 |
+| `defaultOpen` | `boolean` | — | 非受控初始状态。 | 否 |
+| `onOpenChange` | `(open: boolean) => void` | — | 打开状态变化出口。 | 否 |
+| `arrow` | `boolean` | — | 是否渲染箭头。 @default true | 否 |
+| `disabled` | `boolean` | — | 是否禁用触发。 @default false | 否 |
+| `class` | `string` | — | 根节点自定义类名。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/popover/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Popover` 的公共类型（T5-11，docs/04 §2.4「富内容气泡」）。
+ *
+ * 与 `Popconfirm` 同为 `primitives/anchored` 的消费方：Popconfirm 是确认动作，
+ * 本组件是任意富内容承载，两者都不在组件层实现 Portal / 焦点 / ESC。
+ */
+import type { JSX } from 'solid-js';
+import type { PrimitiveAnchorPlacement } from '../../primitives';
+
+export interface PopoverProps {
+  /** 触发器；原语负责包成按钮语义。 */
+  trigger: JSX.Element;
+  /** 标题，渲染进浮层标题并成为无障碍名称来源。 */
+  title: JSX.Element;
+  /** 描述，渲染进浮层描述并成为无障碍说明来源。 */
+  description?: JSX.Element;
+  /** 富内容正文。 */
+  children?: JSX.Element;
+  /** 锚定方向。 @default 'top' */
+  placement?: PrimitiveAnchorPlacement;
+  /** 受控打开状态。 */
+  open?: boolean;
+  /** 非受控初始状态。 */
+  defaultOpen?: boolean;
+  /** 打开状态变化出口。 */
+  onOpenChange?: (open: boolean) => void;
+  /** 是否渲染箭头。 @default true */
+  arrow?: boolean;
+  /** 是否禁用触发。 @default false */
+  disabled?: boolean;
+  /** 根节点自定义类名。 */
+  class?: string;
+  /** 任意 data-* 透传到触发器。 */
+  [key: `data-${string}`]: string | undefined;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [基础气泡](llms/demos/popover-basic.md)：标题、说明与富内容分层，浮层定位与焦点由原语承担。（源文件 `packages/core/src/components/popover/demos/basic.tsx`）
+- [方向与箭头](llms/demos/popover-placement.md)：十二向锚定由原语处理，组件只声明方向并决定是否显示箭头。（源文件 `packages/core/src/components/popover/demos/placement.tsx`）
+- [富内容与操作](llms/demos/popover-rich.md)：气泡里可以放按钮等交互节点，关闭出口仍只有原语一条。（源文件 `packages/core/src/components/popover/demos/rich.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/notification.md -->
+
+# Notification 通知（`solid-craft/notification`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/notification/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/notification/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/notification/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/notification/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/notification';
+```
+
+## API
+
+### NotificationProps
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `kind` | `NotificationKind` | — | 语义类型。 @default 'info' | 否 |
+| `content` | `JSX.Element` | — | 主文案。 | 是 |
+| `description` | `JSX.Element` | — | 副文案；缺席时不渲染。 | 否 |
+| `action` | `JSX.Element` | — | 右侧操作区；缺席时不渲染空盒。 | 否 |
+| `closable` | `boolean` | — | 是否显示关闭按钮。 @default true | 否 |
+| `closeLabel` | `string` | — | 关闭按钮的无障碍文案。 @default '关闭通知' | 否 |
+| `duration` | `number` | — | 自动关闭毫秒数；`0` 表示交由外部队列管理。 @default 0 | 否 |
+| `onClose` | `() => void` | — | 关闭出口（自动到期、手动点击都会触发一次）。 | 否 |
+| `class` | `string` | — | 根节点自定义类名。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/notification/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Notification` 的公共类型（T5-11，docs/04 §2.4「位置、持续时间、操作」）。
+ *
+ * 这是通知条目的**视图**：位置和队列由 `App` 的 viewport 负责，持续时间既可由
+ * 视图自己管（独立使用时传 `duration`），也可交给队列（viewport 传 0）。
+ * 不与 `components/app` 的静态 API 形成第二套队列。
+ */
+import type { JSX } from 'solid-js';
+
+export type NotificationKind = 'info' | 'success' | 'warning' | 'error';
+
+export interface NotificationProps {
+  /** 语义类型。 @default 'info' */
+  kind?: NotificationKind;
+  /** 主文案。 */
+  content: JSX.Element;
+  /** 副文案；缺席时不渲染。 */
+  description?: JSX.Element;
+  /** 右侧操作区；缺席时不渲染空盒。 */
+  action?: JSX.Element;
+  /** 是否显示关闭按钮。 @default true */
+  closable?: boolean;
+  /** 关闭按钮的无障碍文案。 @default '关闭通知' */
+  closeLabel?: string;
+  /** 自动关闭毫秒数；`0` 表示交由外部队列管理。 @default 0 */
+  duration?: number;
+  /** 关闭出口（自动到期、手动点击都会触发一次）。 */
+  onClose?: () => void;
+  /** 根节点自定义类名。 */
+  class?: string;
+  /** 任意 data-* 透传到根节点。 */
+  [key: `data-${string}`]: string | undefined;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [操作区](llms/demos/notification-action.md)：通知可带操作按钮，关闭按钮的无障碍文案可以替换。（源文件 `packages/core/src/components/notification/demos/action.tsx`）
+- [四种语义](llms/demos/notification-basic.md)：信息、成功、警告与错误各有独立图形，语义不只靠颜色表达。（源文件 `packages/core/src/components/notification/demos/basic.tsx`）
+- [持续时间](llms/demos/notification-duration.md)：传正数到期自动关闭，零表示常驻；卸载时定时器会被清理。（源文件 `packages/core/src/components/notification/demos/duration.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/progress.md -->
+
+# Progress 进度（`solid-craft/progress`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/progress/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/progress/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/progress/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/progress/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/progress';
+```
+
+## API
+
+### ProgressProps
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `percent` | `number` | — | 当前进度，落在 0~100；不内部改写，交给浏览器与 SVG 输出。 | 是 |
+| `variant` | `ProgressVariant` | — | 输出形态。 @default 'line' | 否 |
+| `status` | `ProgressStatus` | — | 语义状态。 @default 'normal' | 否 |
+| `steps` | `number` | — | 分段档的段数。 @default 5 | 否 |
+| `strokeWidth` | `number` | — | 圆形档的描边宽度。 @default 8 | 否 |
+| `size` | `number` | — | 圆形档的外径（px）。 @default 120 | 否 |
+| `showInfo` | `boolean` | — | 是否显示百分比文案。 @default true | 否 |
+| `format` | `(percent: number) => JSX.Element` | — | 自定义文案；不传时输出「百分比%」。 | 否 |
+| `class` | `string` | — | 根节点自定义类名。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/progress/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Progress` 的公共类型（T5-11，docs/04 §2.4「线/圆、状态、分段」）。
+ *
+ * R1：变体走 `data-scui-variant`、状态走 `data-scui-status`（T5-10 Steps 已用同类
+ * 语义，但取值域不同、各自带 `.scui-` 类作用域，复用属性名不复用样式命中）。
+ */
+import type { JSX } from 'solid-js';
+
+export type ProgressVariant = 'line' | 'circle' | 'steps';
+
+export type ProgressStatus = 'normal' | 'success' | 'error' | 'warning';
+
+export interface ProgressProps {
+  /** 当前进度，落在 0~100；不内部改写，交给浏览器与 SVG 输出。 */
+  percent: number;
+  /** 输出形态。 @default 'line' */
+  variant?: ProgressVariant;
+  /** 语义状态。 @default 'normal' */
+  status?: ProgressStatus;
+  /** 分段档的段数。 @default 5 */
+  steps?: number;
+  /** 圆形档的描边宽度。 @default 8 */
+  strokeWidth?: number;
+  /** 圆形档的外径（px）。 @default 120 */
+  size?: number;
+  /** 是否显示百分比文案。 @default true */
+  showInfo?: boolean;
+  /** 自定义文案；不传时输出「百分比%」。 */
+  format?: (percent: number) => JSX.Element;
+  /** 进度条的无障碍名称。 */
+  'aria-label'?: string;
+  /** 根节点自定义类名。 */
+  class?: string;
+  /** 任意 data-* 透传到根节点。 */
+  [key: `data-${string}`]: string | undefined;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [线条与状态](llms/demos/progress-basic.md)：线形进度，四种语义状态共用一个数值出口。（源文件 `packages/core/src/components/progress/demos/basic.tsx`）
+- [圆形进度](llms/demos/progress-circle.md)：圆形档用图形路径标记直接使用百分比，描边宽度与外径可调。（源文件 `packages/core/src/components/progress/demos/circle.tsx`）
+- [分段进度](llms/demos/progress-steps.md)：等宽分段填充由样式层计算，每段保留自己的填充比例。（源文件 `packages/core/src/components/progress/demos/steps.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/result.md -->
+
+# Result 结果（`solid-craft/result`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/result/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/result/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/result/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/result/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/result';
+```
+
+## API
+
+### ResultProps
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `status` | `ResultStatus` | — | 结果语义；预设文案与图形都由本组件提供，不另设独立组件计数。 @default 'info' | 否 |
+| `title` | `JSX.Element` | — | 覆盖预设标题。 | 否 |
+| `subtitle` | `JSX.Element` | — | 覆盖预设副标题。 | 否 |
+| `icon` | `JSX.Element \| null` | — | 自定义图形；传 `null` 表示整块不渲染。 | 否 |
+| `extra` | `JSX.Element` | — | 底部操作区；不传时整块缺席。 | 否 |
+| `children` | `JSX.Element` | — | 补充说明，置于操作区之前。 | 否 |
+| `class` | `string` | — | 根节点自定义类名。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/result/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Result` 的公共类型（T5-11，docs/04 §2.4「成功/失败/403/404/500；预设由本组件提供」）。
+ */
+import type { JSX } from 'solid-js';
+
+export type ResultStatus = 'success' | 'error' | 'warning' | 'info' | '403' | '404' | '500';
+
+export interface ResultProps {
+  /** 结果语义；预设文案与图形都由本组件提供，不另设独立组件计数。 @default 'info' */
+  status?: ResultStatus;
+  /** 覆盖预设标题。 */
+  title?: JSX.Element;
+  /** 覆盖预设副标题。 */
+  subtitle?: JSX.Element;
+  /** 自定义图形；传 `null` 表示整块不渲染。 */
+  icon?: JSX.Element | null;
+  /** 底部操作区；不传时整块缺席。 */
+  extra?: JSX.Element;
+  /** 补充说明，置于操作区之前。 */
+  children?: JSX.Element;
+  /** 根节点自定义类名。 */
+  class?: string;
+  /** 任意 data-* 透传到根节点。 */
+  [key: `data-${string}`]: string | undefined;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [成功与失败](llms/demos/result-basic.md)：预设由组件提供，标题与副标题可在业务侧单点覆盖。（源文件 `packages/core/src/components/result/demos/basic.tsx`）
+- [自定义内容与操作](llms/demos/result-custom.md)：图文与底部操作区都由插槽提供，预设文案可被覆盖。（源文件 `packages/core/src/components/result/demos/custom.tsx`）
+- [异常状态](llms/demos/result-status.md)：403、404 与 500 的预设文案按语义给出，无需业务侧再写一份。（源文件 `packages/core/src/components/result/demos/status.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
 
 ---
 
@@ -20583,6 +21233,647 @@ export default function InlineDemo() {
 ## 相关页面
 
 - [Steps 流程条 API](llms/exports/steps.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/dropdown-basic.md -->
+
+# Dropdown 下拉菜单 · 基础菜单（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/dropdown/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+点击触发器展开菜单，选中回写当前项并关闭浮层。
+
+## 完整源码
+
+```tsx
+import { Dropdown } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '基础菜单',
+  description: '点击触发器展开菜单，选中回写当前项并关闭浮层。',
+};
+
+const items = [
+  { key: 'edit', label: '编辑' },
+  { key: 'copy', label: '复制' },
+  { key: 'share', label: '转发' },
+];
+
+export default function BasicDemo() {
+  const [picked, setPicked] = createSignal('');
+  return (
+    <DemoSection title="下拉菜单">
+      <Dropdown items={items} onSelect={setPicked} data-testid="dropdown-basic">
+        操作
+      </Dropdown>
+      <p data-testid="dropdown-picked">当前项：{picked()}</p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Dropdown 下拉菜单 API](llms/exports/dropdown.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/dropdown-divider.md -->
+
+# Dropdown 下拉菜单 · 分割线与禁用项（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/dropdown/demos/divider.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+分割线按项声明，禁用项保留结构但不参与选中。
+
+## 完整源码
+
+```tsx
+import { Dropdown } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '分割线与禁用项',
+  description: '分割线按项声明，禁用项保留结构但不参与选中。',
+};
+
+const items = [
+  { key: 'rename', label: '重命名' },
+  { key: 'duplicate', label: '创建副本', divided: true },
+  { key: 'archive', label: '归档', disabled: true },
+];
+
+export default function DividerDemo() {
+  return (
+    <DemoSection title="分组菜单">
+      <Dropdown items={items} data-testid="dropdown-divider">
+        更多
+      </Dropdown>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Dropdown 下拉菜单 API](llms/exports/dropdown.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/dropdown-placement.md -->
+
+# Dropdown 下拉菜单 · 锚定方向与箭头（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/dropdown/demos/placement.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+方向交给浮层原语，箭头可关闭；组件层不重复实现定位。
+
+## 完整源码
+
+```tsx
+import { Dropdown } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '锚定方向与箭头',
+  description: '方向交给浮层原语，箭头可关闭；组件层不重复实现定位。',
+};
+
+const items = [
+  { key: 'top', label: '顶部' },
+  { key: 'bottom', label: '底部' },
+];
+
+export default function PlacementDemo() {
+  return (
+    <DemoSection title="方向与箭头">
+      <Dropdown items={items} placement="top-start" data-testid="dropdown-top">
+        向上展开
+      </Dropdown>
+      <Dropdown items={items} placement="bottom-end" arrow={false} data-testid="dropdown-bottom">
+        向下展开
+      </Dropdown>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Dropdown 下拉菜单 API](llms/exports/dropdown.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/popover-basic.md -->
+
+# Popover 气泡 · 基础气泡（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/popover/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+标题、说明与富内容分层，浮层定位与焦点由原语承担。
+
+## 完整源码
+
+```tsx
+import { Popover } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '基础气泡',
+  description: '标题、说明与富内容分层，浮层定位与焦点由原语承担。',
+};
+
+export default function BasicDemo() {
+  return (
+    <DemoSection title="说明气泡">
+      <Popover title="项目说明" description="标题与说明分别成为无障碍名称与描述" trigger="说明">
+        <p>这里放任意富内容。</p>
+      </Popover>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Popover 气泡 API](llms/exports/popover.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/popover-placement.md -->
+
+# Popover 气泡 · 方向与箭头（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/popover/demos/placement.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+十二向锚定由原语处理，组件只声明方向并决定是否显示箭头。
+
+## 完整源码
+
+```tsx
+import { Popover } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '方向与箭头',
+  description: '十二向锚定由原语处理，组件只声明方向并决定是否显示箭头。',
+};
+
+export default function PlacementDemo() {
+  return (
+    <DemoSection title="锚定方向">
+      <Popover title="上方" placement="top-start" trigger="向上">
+        <span>上方内容</span>
+      </Popover>
+      <Popover title="右侧" placement="right" arrow={false} trigger="向右">
+        <span>右侧内容</span>
+      </Popover>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Popover 气泡 API](llms/exports/popover.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/popover-rich.md -->
+
+# Popover 气泡 · 富内容与操作（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/popover/demos/rich.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+气泡里可以放按钮等交互节点，关闭出口仍只有原语一条。
+
+## 完整源码
+
+```tsx
+import { Popover } from 'solid-craft';
+import { Button } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '富内容与操作',
+  description: '气泡里可以放按钮等交互节点，关闭出口仍只有原语一条。',
+};
+
+export default function RichDemo() {
+  return (
+    <DemoSection title="带操作的气泡">
+      <Popover title="详情" trigger="查看详情">
+        <p>关键信息放在这里。</p>
+        <Button size="small">知道了</Button>
+      </Popover>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Popover 气泡 API](llms/exports/popover.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/notification-action.md -->
+
+# Notification 通知 · 操作区（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/notification/demos/action.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+通知可带操作按钮，关闭按钮的无障碍文案可以替换。
+
+## 完整源码
+
+```tsx
+import { Notification } from 'solid-craft';
+import { Button } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '操作区',
+  description: '通知可带操作按钮，关闭按钮的无障碍文案可以替换。',
+};
+
+export default function ActionDemo() {
+  return (
+    <DemoSection title="带操作的通知">
+      <Notification
+        content="有新的待办"
+        description="点击查看分配详情"
+        kind="info"
+        action={<Button size="small">立即查看</Button>}
+        closeLabel="关闭这条通知"
+      />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Notification 通知 API](llms/exports/notification.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/notification-basic.md -->
+
+# Notification 通知 · 四种语义（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/notification/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+信息、成功、警告与错误各有独立图形，语义不只靠颜色表达。
+
+## 完整源码
+
+```tsx
+import { Notification } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '四种语义',
+  description: '信息、成功、警告与错误各有独立图形，语义不只靠颜色表达。',
+};
+
+export default function BasicDemo() {
+  return (
+    <DemoSection title="通知语义">
+      <Notification content="系统提示" description="这里是一条说明" />
+      <Notification content="保存成功" kind="success" />
+      <Notification content="余额不足" kind="warning" />
+      <Notification content="提交失败" kind="error" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Notification 通知 API](llms/exports/notification.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/notification-duration.md -->
+
+# Notification 通知 · 持续时间（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/notification/demos/duration.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+传正数到期自动关闭，零表示常驻；卸载时定时器会被清理。
+
+## 完整源码
+
+```tsx
+import { Notification } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '持续时间',
+  description: '传正数到期自动关闭，零表示常驻；卸载时定时器会被清理。',
+};
+
+export default function DurationDemo() {
+  const [shown, setShown] = createSignal(true);
+  return (
+    <DemoSection title="自动关闭">
+      <button type="button" data-testid="notification-reset" onClick={() => setShown(true)}>
+        重新显示
+      </button>
+      {shown() && (
+        <Notification
+          content="五秒后关闭"
+          kind="success"
+          duration={5000}
+          onClose={() => setShown(false)}
+        />
+      )}
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Notification 通知 API](llms/exports/notification.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/progress-basic.md -->
+
+# Progress 进度 · 线条与状态（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/progress/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+线形进度，四种语义状态共用一个数值出口。
+
+## 完整源码
+
+```tsx
+import { Progress } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '线条与状态',
+  description: '线形进度，四种语义状态共用一个数值出口。',
+};
+
+export default function BasicDemo() {
+  return (
+    <DemoSection title="线形进度">
+      <Progress percent={35} aria-label="下载进度" />
+      <Progress percent={68} status="success" aria-label="完成进度" />
+      <Progress percent={24} status="warning" aria-label="等待进度" />
+      <Progress percent={90} status="error" aria-label="失败进度" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Progress 进度 API](llms/exports/progress.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/progress-circle.md -->
+
+# Progress 进度 · 圆形进度（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/progress/demos/circle.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+圆形档用图形路径标记直接使用百分比，描边宽度与外径可调。
+
+## 完整源码
+
+```tsx
+import { Progress } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '圆形进度',
+  description: '圆形档用图形路径标记直接使用百分比，描边宽度与外径可调。',
+};
+
+export default function CircleDemo() {
+  return (
+    <DemoSection title="圆形进度">
+      <Progress percent={25} variant="circle" size={96} aria-label="圆形进度一" />
+      <Progress percent={60} variant="circle" size={96} strokeWidth={12} aria-label="圆形进度二" />
+      <Progress
+        percent={85}
+        variant="circle"
+        size={96}
+        status="success"
+        showInfo={false}
+        aria-label="圆形进度三"
+      />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Progress 进度 API](llms/exports/progress.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/progress-steps.md -->
+
+# Progress 进度 · 分段进度（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/progress/demos/steps.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+等宽分段填充由样式层计算，每段保留自己的填充比例。
+
+## 完整源码
+
+```tsx
+import { Progress } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '分段进度',
+  description: '等宽分段填充由样式层计算，每段保留自己的填充比例。',
+};
+
+export default function StepsDemo() {
+  return (
+    <DemoSection title="分段进度">
+      <Progress percent={20} variant="steps" steps={5} aria-label="分段进度一" />
+      <Progress percent={50} variant="steps" steps={5} aria-label="分段进度二" />
+      <Progress percent={100} variant="steps" steps={8} status="success" aria-label="分段进度三" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Progress 进度 API](llms/exports/progress.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/result-basic.md -->
+
+# Result 结果 · 成功与失败（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/result/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+预设由组件提供，标题与副标题可在业务侧单点覆盖。
+
+## 完整源码
+
+```tsx
+import { Result } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '成功与失败',
+  description: '预设由组件提供，标题与副标题可在业务侧单点覆盖。',
+};
+
+export default function BasicDemo() {
+  return (
+    <DemoSection title="操作结果">
+      <Result status="success" />
+      <Result status="error" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Result 结果 API](llms/exports/result.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/result-custom.md -->
+
+# Result 结果 · 自定义内容与操作（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/result/demos/custom.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+图文与底部操作区都由插槽提供，预设文案可被覆盖。
+
+## 完整源码
+
+```tsx
+import { Result } from 'solid-craft';
+import { Button } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '自定义内容与操作',
+  description: '图文与底部操作区都由插槽提供，预设文案可被覆盖。',
+};
+
+export default function CustomDemo() {
+  return (
+    <DemoSection title="带操作的结果">
+      <Result status="success" title="提交完成" subtitle="单号已生成">
+        更多说明放在这里
+        <div class="scui-result__extra">
+          <Button>返回列表</Button>
+          <Button variant="outline">查看详情</Button>
+        </div>
+      </Result>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Result 结果 API](llms/exports/result.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/result-status.md -->
+
+# Result 结果 · 异常状态（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/result/demos/status.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+403、404 与 500 的预设文案按语义给出，无需业务侧再写一份。
+
+## 完整源码
+
+```tsx
+import { Result } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '异常状态',
+  description: '403、404 与 500 的预设文案按语义给出，无需业务侧再写一份。',
+};
+
+export default function StatusDemo() {
+  return (
+    <DemoSection title="异常结果">
+      <Result status="403" />
+      <Result status="404" />
+      <Result status="500" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Result 结果 API](llms/exports/result.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---

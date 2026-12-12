@@ -24,6 +24,8 @@ export interface NoticeOptions {
   content: JSX.Element;
   /** 副文案；仅 `notification` 展示。 */
   description?: JSX.Element;
+  /** 右侧操作区；仅 `notification` 展示，缺席时不渲染空盒。 */
+  action?: JSX.Element;
   /**
    * 语义类型。
    * @default 'info'

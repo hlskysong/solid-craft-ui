@@ -3,7 +3,7 @@
   "package": "solid-craft",
   "index": "llms.txt",
   "full": "llms-full.txt",
-  "pageCount": 212,
+  "pageCount": 232,
   "packageDocs": [
     "llms.txt",
     "llms-full.txt",
@@ -238,6 +238,31 @@
     {
       "path": "llms/exports/package-json.md",
       "title": "# 子路径 `solid-craft/package.json`",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/dropdown.md",
+      "title": "# Dropdown 下拉菜单（`solid-craft/dropdown`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/popover.md",
+      "title": "# Popover 气泡（`solid-craft/popover`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/notification.md",
+      "title": "# Notification 通知（`solid-craft/notification`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/progress.md",
+      "title": "# Progress 进度（`solid-craft/progress`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/result.md",
+      "title": "# Result 结果（`solid-craft/result`）",
       "kind": "exports"
     },
     {
@@ -1069,6 +1094,81 @@
       "path": "llms/demos/steps-inline.md",
       "title": "# Steps 流程条 · 内联与垂直（源码）",
       "kind": "demos"
+    },
+    {
+      "path": "llms/demos/dropdown-basic.md",
+      "title": "# Dropdown 下拉菜单 · 基础菜单（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/dropdown-divider.md",
+      "title": "# Dropdown 下拉菜单 · 分割线与禁用项（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/dropdown-placement.md",
+      "title": "# Dropdown 下拉菜单 · 锚定方向与箭头（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/popover-basic.md",
+      "title": "# Popover 气泡 · 基础气泡（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/popover-placement.md",
+      "title": "# Popover 气泡 · 方向与箭头（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/popover-rich.md",
+      "title": "# Popover 气泡 · 富内容与操作（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/notification-action.md",
+      "title": "# Notification 通知 · 操作区（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/notification-basic.md",
+      "title": "# Notification 通知 · 四种语义（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/notification-duration.md",
+      "title": "# Notification 通知 · 持续时间（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/progress-basic.md",
+      "title": "# Progress 进度 · 线条与状态（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/progress-circle.md",
+      "title": "# Progress 进度 · 圆形进度（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/progress-steps.md",
+      "title": "# Progress 进度 · 分段进度（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/result-basic.md",
+      "title": "# Result 结果 · 成功与失败（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/result-custom.md",
+      "title": "# Result 结果 · 自定义内容与操作（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/result-status.md",
+      "title": "# Result 结果 · 异常状态（源码）",
+      "kind": "demos"
     }
   ],
   "exports": {
@@ -1116,7 +1216,12 @@
     "./config-provider": "llms/exports/config-provider.md",
     "./styles.css": "llms/exports/styles-css.md",
     "./styles/*": "llms/exports/styles.md",
-    "./package.json": "llms/exports/package-json.md"
+    "./package.json": "llms/exports/package-json.md",
+    "./dropdown": "llms/exports/dropdown.md",
+    "./popover": "llms/exports/popover.md",
+    "./notification": "llms/exports/notification.md",
+    "./progress": "llms/exports/progress.md",
+    "./result": "llms/exports/result.md"
   },
   "links": [
     "llms/index.md",
@@ -1165,6 +1270,11 @@
     "llms/exports/styles-css.md",
     "llms/exports/styles.md",
     "llms/exports/package-json.md",
+    "llms/exports/dropdown.md",
+    "llms/exports/popover.md",
+    "llms/exports/notification.md",
+    "llms/exports/progress.md",
+    "llms/exports/result.md",
     "llms/design/tokens.md",
     "llms/design/color.md",
     "llms/design/layout.md",
@@ -1331,7 +1441,22 @@
     "llms/demos/breadcrumb-separator.md",
     "llms/demos/steps-basic.md",
     "llms/demos/steps-clickable.md",
-    "llms/demos/steps-inline.md"
+    "llms/demos/steps-inline.md",
+    "llms/demos/dropdown-basic.md",
+    "llms/demos/dropdown-divider.md",
+    "llms/demos/dropdown-placement.md",
+    "llms/demos/popover-basic.md",
+    "llms/demos/popover-placement.md",
+    "llms/demos/popover-rich.md",
+    "llms/demos/notification-action.md",
+    "llms/demos/notification-basic.md",
+    "llms/demos/notification-duration.md",
+    "llms/demos/progress-basic.md",
+    "llms/demos/progress-circle.md",
+    "llms/demos/progress-steps.md",
+    "llms/demos/result-basic.md",
+    "llms/demos/result-custom.md",
+    "llms/demos/result-status.md"
   ],
   "requiredSections": [
     "SSR 与 Hydration",

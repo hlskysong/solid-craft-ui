@@ -1,0 +1,63 @@
+.scui-notification__icon {
+  flex: 0 0 auto;
+  line-height: 1;
+}
+
+.scui-notification {
+  display: flex;
+  gap: 12px;
+  width: 320px;
+  padding: 14px 16px;
+  background: var(--scui-color-bg-surface);
+  border: 1px solid var(--scui-color-border-default);
+  border-radius: var(--scui-radius-2);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 12%);
+  color: var(--scui-color-text-primary);
+
+  &[data-scui-kind='success'] .scui-notification__icon {
+    color: var(--scui-color-success);
+  }
+
+  &[data-scui-kind='warning'] .scui-notification__icon {
+    color: var(--scui-color-warning);
+  }
+
+  &[data-scui-kind='error'] .scui-notification__icon {
+    color: var(--scui-color-danger);
+  }
+
+  &[data-scui-kind='info'] .scui-notification__icon {
+    color: var(--scui-color-primary);
+  }
+}
+
+.scui-notification__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.scui-notification__content {
+  font-weight: 600;
+}
+
+.scui-notification__description {
+  margin-block-start: 4px;
+  color: var(--scui-color-text-secondary);
+  font-size: var(--scui-font-size-sm);
+}
+
+.scui-notification__action {
+  display: flex;
+  gap: 8px;
+  margin-block-start: 10px;
+}
+
+.scui-notification__close {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  padding: 2px;
+  color: var(--scui-color-text-secondary);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}

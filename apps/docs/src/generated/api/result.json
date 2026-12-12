@@ -1,0 +1,61 @@
+{
+  "slug": "result",
+  "source": "packages/core/src/components/result/types.ts",
+  "interfaces": [
+    {
+      "name": "ResultProps",
+      "inherits": null,
+      "props": [
+        {
+          "name": "status",
+          "type": "ResultStatus",
+          "optional": true,
+          "description": "结果语义；预设文案与图形都由本组件提供，不另设独立组件计数。 @default 'info'",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "覆盖预设标题。",
+          "default": null
+        },
+        {
+          "name": "subtitle",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "覆盖预设副标题。",
+          "default": null
+        },
+        {
+          "name": "icon",
+          "type": "JSX.Element | null",
+          "optional": true,
+          "description": "自定义图形；传 `null` 表示整块不渲染。",
+          "default": null
+        },
+        {
+          "name": "extra",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "底部操作区；不传时整块缺席。",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "补充说明，置于操作区之前。",
+          "default": null
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "description": "根节点自定义类名。",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

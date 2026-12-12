@@ -1,0 +1,91 @@
+.scui-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--scui-color-text-primary);
+  font-size: var(--scui-font-size-sm);
+
+  &[data-scui-status='success'] {
+    color: var(--scui-color-success);
+  }
+
+  &[data-scui-status='error'] {
+    color: var(--scui-color-danger);
+  }
+
+  &[data-scui-status='warning'] {
+    color: var(--scui-color-warning);
+  }
+}
+
+.scui-progress__track {
+  position: relative;
+  width: 220px;
+  height: 8px;
+  overflow: hidden;
+  background: var(--scui-color-bg-subtle);
+  border-radius: 999px;
+}
+
+.scui-progress__fill {
+  height: 100%;
+  background: currentcolor;
+  border-radius: inherit;
+  transition: width 0.2s ease;
+}
+
+.scui-progress__circle {
+  flex: 0 0 auto;
+}
+
+.scui-progress__circle-track {
+  stroke: var(--scui-color-bg-subtle);
+}
+
+.scui-progress__circle-fill {
+  stroke: currentcolor;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.2s ease;
+}
+
+.scui-progress__steps {
+  display: flex;
+  gap: 4px;
+  width: 220px;
+}
+
+.scui-progress__step {
+  flex: 1 1 0;
+  height: 8px;
+  overflow: hidden;
+  background: var(--scui-color-bg-subtle);
+  border-radius: 2px;
+}
+
+.scui-progress__step-fill {
+  display: block;
+  height: 100%;
+  background: currentcolor;
+
+  // Prettier 会在 calc 的操作符后拆行，与 stylelint 的 operator-no-newline-after 冲突；
+  // 这里只在该声明块内放行，静默注释不进 CSS 产物。
+  // stylelint-disable scss/operator-no-newline-after
+  width: clamp(
+    0%,
+    calc(
+      (
+          var(--scui-progress-percent) - var(--scui-progress-index) * 100% /
+            var(--scui-progress-count)
+        ) *
+        var(--scui-progress-count)
+    ),
+    100%
+  );
+  // stylelint-enable scss/operator-no-newline-after
+}
+
+.scui-progress__info {
+  min-width: 44px;
+  color: var(--scui-color-text-secondary);
+  text-align: end;
+}

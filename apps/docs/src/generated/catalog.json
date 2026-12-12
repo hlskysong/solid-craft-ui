@@ -41,7 +41,12 @@
     "rate",
     "menu",
     "breadcrumb",
-    "steps"
+    "steps",
+    "dropdown",
+    "popover",
+    "notification",
+    "progress",
+    "result"
   ],
   "components": [
     {
@@ -1381,6 +1386,146 @@
           "path": "packages/core/src/components/steps/demos/inline.tsx",
           "title": "内联与垂直",
           "description": "内联与垂直：紧凑内联排版省去描述与连接线，垂直方向逐行展示流程。"
+        }
+      ]
+    },
+    {
+      "slug": "dropdown",
+      "title": "Dropdown 下拉菜单",
+      "category": "反馈",
+      "description": "菜单项、分割线与禁用态；浮层、定位与焦点全部由锚定原语承担。",
+      "exportPath": "solid-craft/dropdown",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/dropdown/demos/basic.tsx",
+          "title": "基础菜单",
+          "description": "点击触发器展开菜单，选中回写当前项并关闭浮层。"
+        },
+        {
+          "name": "divider",
+          "path": "packages/core/src/components/dropdown/demos/divider.tsx",
+          "title": "分割线与禁用项",
+          "description": "分割线按项声明，禁用项保留结构但不参与选中。"
+        },
+        {
+          "name": "placement",
+          "path": "packages/core/src/components/dropdown/demos/placement.tsx",
+          "title": "锚定方向与箭头",
+          "description": "方向交给浮层原语，箭头可关闭；组件层不重复实现定位。"
+        }
+      ]
+    },
+    {
+      "slug": "popover",
+      "title": "Popover 气泡",
+      "category": "反馈",
+      "description": "标题、说明与正文分层的富内容气泡，浮层与关闭出口由锚定原语负责。",
+      "exportPath": "solid-craft/popover",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/popover/demos/basic.tsx",
+          "title": "基础气泡",
+          "description": "标题、说明与富内容分层，浮层定位与焦点由原语承担。"
+        },
+        {
+          "name": "placement",
+          "path": "packages/core/src/components/popover/demos/placement.tsx",
+          "title": "方向与箭头",
+          "description": "十二向锚定由原语处理，组件只声明方向并决定是否显示箭头。"
+        },
+        {
+          "name": "rich",
+          "path": "packages/core/src/components/popover/demos/rich.tsx",
+          "title": "富内容与操作",
+          "description": "气泡里可以放按钮等交互节点，关闭出口仍只有原语一条。"
+        }
+      ]
+    },
+    {
+      "slug": "notification",
+      "title": "Notification 通知",
+      "category": "反馈",
+      "description": "单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。",
+      "exportPath": "solid-craft/notification",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "action",
+          "path": "packages/core/src/components/notification/demos/action.tsx",
+          "title": "操作区",
+          "description": "通知可带操作按钮，关闭按钮的无障碍文案可以替换。"
+        },
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/notification/demos/basic.tsx",
+          "title": "四种语义",
+          "description": "信息、成功、警告与错误各有独立图形，语义不只靠颜色表达。"
+        },
+        {
+          "name": "duration",
+          "path": "packages/core/src/components/notification/demos/duration.tsx",
+          "title": "持续时间",
+          "description": "传正数到期自动关闭，零表示常驻；卸载时定时器会被清理。"
+        }
+      ]
+    },
+    {
+      "slug": "progress",
+      "title": "Progress 进度",
+      "category": "反馈",
+      "description": "线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。",
+      "exportPath": "solid-craft/progress",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/progress/demos/basic.tsx",
+          "title": "线条与状态",
+          "description": "线形进度，四种语义状态共用一个数值出口。"
+        },
+        {
+          "name": "circle",
+          "path": "packages/core/src/components/progress/demos/circle.tsx",
+          "title": "圆形进度",
+          "description": "圆形档用图形路径标记直接使用百分比，描边宽度与外径可调。"
+        },
+        {
+          "name": "steps",
+          "path": "packages/core/src/components/progress/demos/steps.tsx",
+          "title": "分段进度",
+          "description": "等宽分段填充由样式层计算，每段保留自己的填充比例。"
+        }
+      ]
+    },
+    {
+      "slug": "result",
+      "title": "Result 结果",
+      "category": "反馈",
+      "description": "成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。",
+      "exportPath": "solid-craft/result",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/result/demos/basic.tsx",
+          "title": "成功与失败",
+          "description": "预设由组件提供，标题与副标题可在业务侧单点覆盖。"
+        },
+        {
+          "name": "custom",
+          "path": "packages/core/src/components/result/demos/custom.tsx",
+          "title": "自定义内容与操作",
+          "description": "图文与底部操作区都由插槽提供，预设文案可被覆盖。"
+        },
+        {
+          "name": "status",
+          "path": "packages/core/src/components/result/demos/status.tsx",
+          "title": "异常状态",
+          "description": "403、404 与 500 的预设文案按语义给出，无需业务侧再写一份。"
         }
       ]
     }

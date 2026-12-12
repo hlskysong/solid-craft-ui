@@ -17,6 +17,7 @@ export interface NoticeItem {
   readonly kind: NoticeKind;
   readonly content: JSX.Element;
   readonly description?: JSX.Element;
+  readonly action?: JSX.Element;
   readonly closable: boolean;
   readonly duration: number;
   readonly onClose?: () => void;

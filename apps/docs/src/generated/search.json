@@ -1450,6 +1450,13 @@
   },
   {
     "type": "api",
+    "title": "NoticeOptions.action",
+    "description": "右侧操作区；仅 `notification` 展示，缺席时不渲染空盒。",
+    "keywords": "app JSX.Element",
+    "href": "/components/app#api-action"
+  },
+  {
+    "type": "api",
     "title": "NoticeOptions.kind",
     "description": "语义类型。",
     "keywords": "app NoticeKind",
@@ -6305,6 +6312,496 @@
     "description": "行内样式。 @default undefined",
     "keywords": "steps string | JSX.CSSProperties",
     "href": "/components/steps#api-style"
+  },
+  {
+    "type": "component",
+    "title": "Dropdown 下拉菜单",
+    "description": "菜单项、分割线与禁用态；浮层、定位与焦点全部由锚定原语承担。",
+    "keywords": "dropdown solid-craft/dropdown",
+    "href": "/components/dropdown"
+  },
+  {
+    "type": "demo",
+    "title": "Dropdown 下拉菜单 · 基础菜单",
+    "description": "点击触发器展开菜单，选中回写当前项并关闭浮层。",
+    "keywords": "dropdown basic",
+    "href": "/components/dropdown/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Dropdown 下拉菜单 · 分割线与禁用项",
+    "description": "分割线按项声明，禁用项保留结构但不参与选中。",
+    "keywords": "dropdown divider",
+    "href": "/components/dropdown/divider"
+  },
+  {
+    "type": "demo",
+    "title": "Dropdown 下拉菜单 · 锚定方向与箭头",
+    "description": "方向交给浮层原语，箭头可关闭；组件层不重复实现定位。",
+    "keywords": "dropdown placement",
+    "href": "/components/dropdown/placement"
+  },
+  {
+    "type": "api",
+    "title": "DropdownItem.key",
+    "description": "唯一标识，选中时原样回传给 `onSelect`。",
+    "keywords": "dropdown string",
+    "href": "/components/dropdown#api-key"
+  },
+  {
+    "type": "api",
+    "title": "DropdownItem.label",
+    "description": "展示文案。",
+    "keywords": "dropdown JSX.Element",
+    "href": "/components/dropdown#api-label"
+  },
+  {
+    "type": "api",
+    "title": "DropdownItem.disabled",
+    "description": "禁用项不可选中，也不参与键盘可达。",
+    "keywords": "dropdown boolean",
+    "href": "/components/dropdown#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "DropdownItem.divided",
+    "description": "该项之前插入一条分割线；首项显式为真时也不渲染。",
+    "keywords": "dropdown boolean",
+    "href": "/components/dropdown#api-divided"
+  },
+  {
+    "type": "api",
+    "title": "DropdownProps.items",
+    "description": "菜单项；分割线用 `divided` 表达，不混进普通项。",
+    "keywords": "dropdown DropdownItem[]",
+    "href": "/components/dropdown#api-items"
+  },
+  {
+    "type": "api",
+    "title": "DropdownProps.children",
+    "description": "触发元素；原语会把它包成按钮语义。",
+    "keywords": "dropdown JSX.Element",
+    "href": "/components/dropdown#api-children"
+  },
+  {
+    "type": "api",
+    "title": "DropdownProps.placement",
+    "description": "锚定方向。 @default 'bottom-start'",
+    "keywords": "dropdown PrimitiveAnchorPlacement",
+    "href": "/components/dropdown#api-placement"
+  },
+  {
+    "type": "api",
+    "title": "DropdownProps.open",
+    "description": "受控打开状态。",
+    "keywords": "dropdown boolean",
+    "href": "/components/dropdown#api-open"
+  },
+  {
+    "type": "api",
+    "title": "DropdownProps.defaultOpen",
+    "description": "非受控初始状态。",
+    "keywords": "dropdown boolean",
+    "href": "/components/dropdown#api-defaultOpen"
+  },
+  {
+    "type": "api",
+    "title": "DropdownProps.onOpenChange",
+    "description": "打开状态变化出口。",
+    "keywords": "dropdown (open: boolean) => void",
+    "href": "/components/dropdown#api-onOpenChange"
+  },
+  {
+    "type": "api",
+    "title": "DropdownProps.onSelect",
+    "description": "选中回写；回调后统一关闭浮层。",
+    "keywords": "dropdown (key: string) => void",
+    "href": "/components/dropdown#api-onSelect"
+  },
+  {
+    "type": "api",
+    "title": "DropdownProps.arrow",
+    "description": "是否渲染箭头。 @default true",
+    "keywords": "dropdown boolean",
+    "href": "/components/dropdown#api-arrow"
+  },
+  {
+    "type": "api",
+    "title": "DropdownProps.disabled",
+    "description": "是否禁用触发。 @default false",
+    "keywords": "dropdown boolean",
+    "href": "/components/dropdown#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "DropdownProps.class",
+    "description": "根节点自定义类名。",
+    "keywords": "dropdown string",
+    "href": "/components/dropdown#api-class"
+  },
+  {
+    "type": "component",
+    "title": "Popover 气泡",
+    "description": "标题、说明与正文分层的富内容气泡，浮层与关闭出口由锚定原语负责。",
+    "keywords": "popover solid-craft/popover",
+    "href": "/components/popover"
+  },
+  {
+    "type": "demo",
+    "title": "Popover 气泡 · 基础气泡",
+    "description": "标题、说明与富内容分层，浮层定位与焦点由原语承担。",
+    "keywords": "popover basic",
+    "href": "/components/popover/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Popover 气泡 · 方向与箭头",
+    "description": "十二向锚定由原语处理，组件只声明方向并决定是否显示箭头。",
+    "keywords": "popover placement",
+    "href": "/components/popover/placement"
+  },
+  {
+    "type": "demo",
+    "title": "Popover 气泡 · 富内容与操作",
+    "description": "气泡里可以放按钮等交互节点，关闭出口仍只有原语一条。",
+    "keywords": "popover rich",
+    "href": "/components/popover/rich"
+  },
+  {
+    "type": "api",
+    "title": "PopoverProps.trigger",
+    "description": "触发器；原语负责包成按钮语义。",
+    "keywords": "popover JSX.Element",
+    "href": "/components/popover#api-trigger"
+  },
+  {
+    "type": "api",
+    "title": "PopoverProps.title",
+    "description": "标题，渲染进浮层标题并成为无障碍名称来源。",
+    "keywords": "popover JSX.Element",
+    "href": "/components/popover#api-title"
+  },
+  {
+    "type": "api",
+    "title": "PopoverProps.description",
+    "description": "描述，渲染进浮层描述并成为无障碍说明来源。",
+    "keywords": "popover JSX.Element",
+    "href": "/components/popover#api-description"
+  },
+  {
+    "type": "api",
+    "title": "PopoverProps.children",
+    "description": "富内容正文。",
+    "keywords": "popover JSX.Element",
+    "href": "/components/popover#api-children"
+  },
+  {
+    "type": "api",
+    "title": "PopoverProps.placement",
+    "description": "锚定方向。 @default 'top'",
+    "keywords": "popover PrimitiveAnchorPlacement",
+    "href": "/components/popover#api-placement"
+  },
+  {
+    "type": "api",
+    "title": "PopoverProps.open",
+    "description": "受控打开状态。",
+    "keywords": "popover boolean",
+    "href": "/components/popover#api-open"
+  },
+  {
+    "type": "api",
+    "title": "PopoverProps.defaultOpen",
+    "description": "非受控初始状态。",
+    "keywords": "popover boolean",
+    "href": "/components/popover#api-defaultOpen"
+  },
+  {
+    "type": "api",
+    "title": "PopoverProps.onOpenChange",
+    "description": "打开状态变化出口。",
+    "keywords": "popover (open: boolean) => void",
+    "href": "/components/popover#api-onOpenChange"
+  },
+  {
+    "type": "api",
+    "title": "PopoverProps.arrow",
+    "description": "是否渲染箭头。 @default true",
+    "keywords": "popover boolean",
+    "href": "/components/popover#api-arrow"
+  },
+  {
+    "type": "api",
+    "title": "PopoverProps.disabled",
+    "description": "是否禁用触发。 @default false",
+    "keywords": "popover boolean",
+    "href": "/components/popover#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "PopoverProps.class",
+    "description": "根节点自定义类名。",
+    "keywords": "popover string",
+    "href": "/components/popover#api-class"
+  },
+  {
+    "type": "component",
+    "title": "Notification 通知",
+    "description": "单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。",
+    "keywords": "notification solid-craft/notification",
+    "href": "/components/notification"
+  },
+  {
+    "type": "demo",
+    "title": "Notification 通知 · 操作区",
+    "description": "通知可带操作按钮，关闭按钮的无障碍文案可以替换。",
+    "keywords": "notification action",
+    "href": "/components/notification/action"
+  },
+  {
+    "type": "demo",
+    "title": "Notification 通知 · 四种语义",
+    "description": "信息、成功、警告与错误各有独立图形，语义不只靠颜色表达。",
+    "keywords": "notification basic",
+    "href": "/components/notification/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Notification 通知 · 持续时间",
+    "description": "传正数到期自动关闭，零表示常驻；卸载时定时器会被清理。",
+    "keywords": "notification duration",
+    "href": "/components/notification/duration"
+  },
+  {
+    "type": "api",
+    "title": "NotificationProps.kind",
+    "description": "语义类型。 @default 'info'",
+    "keywords": "notification NotificationKind",
+    "href": "/components/notification#api-kind"
+  },
+  {
+    "type": "api",
+    "title": "NotificationProps.content",
+    "description": "主文案。",
+    "keywords": "notification JSX.Element",
+    "href": "/components/notification#api-content"
+  },
+  {
+    "type": "api",
+    "title": "NotificationProps.description",
+    "description": "副文案；缺席时不渲染。",
+    "keywords": "notification JSX.Element",
+    "href": "/components/notification#api-description"
+  },
+  {
+    "type": "api",
+    "title": "NotificationProps.action",
+    "description": "右侧操作区；缺席时不渲染空盒。",
+    "keywords": "notification JSX.Element",
+    "href": "/components/notification#api-action"
+  },
+  {
+    "type": "api",
+    "title": "NotificationProps.closable",
+    "description": "是否显示关闭按钮。 @default true",
+    "keywords": "notification boolean",
+    "href": "/components/notification#api-closable"
+  },
+  {
+    "type": "api",
+    "title": "NotificationProps.closeLabel",
+    "description": "关闭按钮的无障碍文案。 @default '关闭通知'",
+    "keywords": "notification string",
+    "href": "/components/notification#api-closeLabel"
+  },
+  {
+    "type": "api",
+    "title": "NotificationProps.duration",
+    "description": "自动关闭毫秒数；`0` 表示交由外部队列管理。 @default 0",
+    "keywords": "notification number",
+    "href": "/components/notification#api-duration"
+  },
+  {
+    "type": "api",
+    "title": "NotificationProps.onClose",
+    "description": "关闭出口（自动到期、手动点击都会触发一次）。",
+    "keywords": "notification () => void",
+    "href": "/components/notification#api-onClose"
+  },
+  {
+    "type": "api",
+    "title": "NotificationProps.class",
+    "description": "根节点自定义类名。",
+    "keywords": "notification string",
+    "href": "/components/notification#api-class"
+  },
+  {
+    "type": "component",
+    "title": "Progress 进度",
+    "description": "线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。",
+    "keywords": "progress solid-craft/progress",
+    "href": "/components/progress"
+  },
+  {
+    "type": "demo",
+    "title": "Progress 进度 · 线条与状态",
+    "description": "线形进度，四种语义状态共用一个数值出口。",
+    "keywords": "progress basic",
+    "href": "/components/progress/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Progress 进度 · 圆形进度",
+    "description": "圆形档用图形路径标记直接使用百分比，描边宽度与外径可调。",
+    "keywords": "progress circle",
+    "href": "/components/progress/circle"
+  },
+  {
+    "type": "demo",
+    "title": "Progress 进度 · 分段进度",
+    "description": "等宽分段填充由样式层计算，每段保留自己的填充比例。",
+    "keywords": "progress steps",
+    "href": "/components/progress/steps"
+  },
+  {
+    "type": "api",
+    "title": "ProgressProps.percent",
+    "description": "当前进度，落在 0~100；不内部改写，交给浏览器与 SVG 输出。",
+    "keywords": "progress number",
+    "href": "/components/progress#api-percent"
+  },
+  {
+    "type": "api",
+    "title": "ProgressProps.variant",
+    "description": "输出形态。 @default 'line'",
+    "keywords": "progress ProgressVariant",
+    "href": "/components/progress#api-variant"
+  },
+  {
+    "type": "api",
+    "title": "ProgressProps.status",
+    "description": "语义状态。 @default 'normal'",
+    "keywords": "progress ProgressStatus",
+    "href": "/components/progress#api-status"
+  },
+  {
+    "type": "api",
+    "title": "ProgressProps.steps",
+    "description": "分段档的段数。 @default 5",
+    "keywords": "progress number",
+    "href": "/components/progress#api-steps"
+  },
+  {
+    "type": "api",
+    "title": "ProgressProps.strokeWidth",
+    "description": "圆形档的描边宽度。 @default 8",
+    "keywords": "progress number",
+    "href": "/components/progress#api-strokeWidth"
+  },
+  {
+    "type": "api",
+    "title": "ProgressProps.size",
+    "description": "圆形档的外径（px）。 @default 120",
+    "keywords": "progress number",
+    "href": "/components/progress#api-size"
+  },
+  {
+    "type": "api",
+    "title": "ProgressProps.showInfo",
+    "description": "是否显示百分比文案。 @default true",
+    "keywords": "progress boolean",
+    "href": "/components/progress#api-showInfo"
+  },
+  {
+    "type": "api",
+    "title": "ProgressProps.format",
+    "description": "自定义文案；不传时输出「百分比%」。",
+    "keywords": "progress (percent: number) => JSX.Element",
+    "href": "/components/progress#api-format"
+  },
+  {
+    "type": "api",
+    "title": "ProgressProps.class",
+    "description": "根节点自定义类名。",
+    "keywords": "progress string",
+    "href": "/components/progress#api-class"
+  },
+  {
+    "type": "component",
+    "title": "Result 结果",
+    "description": "成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。",
+    "keywords": "result solid-craft/result",
+    "href": "/components/result"
+  },
+  {
+    "type": "demo",
+    "title": "Result 结果 · 成功与失败",
+    "description": "预设由组件提供，标题与副标题可在业务侧单点覆盖。",
+    "keywords": "result basic",
+    "href": "/components/result/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Result 结果 · 自定义内容与操作",
+    "description": "图文与底部操作区都由插槽提供，预设文案可被覆盖。",
+    "keywords": "result custom",
+    "href": "/components/result/custom"
+  },
+  {
+    "type": "demo",
+    "title": "Result 结果 · 异常状态",
+    "description": "403、404 与 500 的预设文案按语义给出，无需业务侧再写一份。",
+    "keywords": "result status",
+    "href": "/components/result/status"
+  },
+  {
+    "type": "api",
+    "title": "ResultProps.status",
+    "description": "结果语义；预设文案与图形都由本组件提供，不另设独立组件计数。 @default 'info'",
+    "keywords": "result ResultStatus",
+    "href": "/components/result#api-status"
+  },
+  {
+    "type": "api",
+    "title": "ResultProps.title",
+    "description": "覆盖预设标题。",
+    "keywords": "result JSX.Element",
+    "href": "/components/result#api-title"
+  },
+  {
+    "type": "api",
+    "title": "ResultProps.subtitle",
+    "description": "覆盖预设副标题。",
+    "keywords": "result JSX.Element",
+    "href": "/components/result#api-subtitle"
+  },
+  {
+    "type": "api",
+    "title": "ResultProps.icon",
+    "description": "自定义图形；传 `null` 表示整块不渲染。",
+    "keywords": "result JSX.Element | null",
+    "href": "/components/result#api-icon"
+  },
+  {
+    "type": "api",
+    "title": "ResultProps.extra",
+    "description": "底部操作区；不传时整块缺席。",
+    "keywords": "result JSX.Element",
+    "href": "/components/result#api-extra"
+  },
+  {
+    "type": "api",
+    "title": "ResultProps.children",
+    "description": "补充说明，置于操作区之前。",
+    "keywords": "result JSX.Element",
+    "href": "/components/result#api-children"
+  },
+  {
+    "type": "api",
+    "title": "ResultProps.class",
+    "description": "根节点自定义类名。",
+    "keywords": "result string",
+    "href": "/components/result#api-class"
   },
   {
     "type": "page",

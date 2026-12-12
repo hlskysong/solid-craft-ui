@@ -360,6 +360,46 @@ export const COMPONENTS = [
     exportPath: 'solid-craft/steps',
     hasApi: true,
   },
+  {
+    slug: 'dropdown',
+    title: 'Dropdown 下拉菜单',
+    category: '反馈',
+    description: '菜单项、分割线与禁用态；浮层、定位与焦点全部由锚定原语承担。',
+    exportPath: 'solid-craft/dropdown',
+    hasApi: true,
+  },
+  {
+    slug: 'popover',
+    title: 'Popover 气泡',
+    category: '反馈',
+    description: '标题、说明与正文分层的富内容气泡，浮层与关闭出口由锚定原语负责。',
+    exportPath: 'solid-craft/popover',
+    hasApi: true,
+  },
+  {
+    slug: 'notification',
+    title: 'Notification 通知',
+    category: '反馈',
+    description: '单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。',
+    exportPath: 'solid-craft/notification',
+    hasApi: true,
+  },
+  {
+    slug: 'progress',
+    title: 'Progress 进度',
+    category: '反馈',
+    description: '线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。',
+    exportPath: 'solid-craft/progress',
+    hasApi: true,
+  },
+  {
+    slug: 'result',
+    title: 'Result 结果',
+    category: '反馈',
+    description: '成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。',
+    exportPath: 'solid-craft/result',
+    hasApi: true,
+  },
 ];
 
 /** 非组件页面的补充 API 表（02 §12.3 的手工补充范围之外，仍由 oxc-parser 生成）。 */

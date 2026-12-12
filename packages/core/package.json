@@ -281,7 +281,37 @@
       "default": "./dist/styles/index.css"
     },
     "./styles/*": "./dist/styles/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./dropdown": {
+      "types": "./dist/types/components/dropdown/index.d.ts",
+      "solid": "./dist/source/components/dropdown/index.jsx",
+      "import": "./dist/esm/components/dropdown/index.js",
+      "default": "./dist/esm/components/dropdown/index.js"
+    },
+    "./popover": {
+      "types": "./dist/types/components/popover/index.d.ts",
+      "solid": "./dist/source/components/popover/index.jsx",
+      "import": "./dist/esm/components/popover/index.js",
+      "default": "./dist/esm/components/popover/index.js"
+    },
+    "./notification": {
+      "types": "./dist/types/components/notification/index.d.ts",
+      "solid": "./dist/source/components/notification/index.jsx",
+      "import": "./dist/esm/components/notification/index.js",
+      "default": "./dist/esm/components/notification/index.js"
+    },
+    "./progress": {
+      "types": "./dist/types/components/progress/index.d.ts",
+      "solid": "./dist/source/components/progress/index.jsx",
+      "import": "./dist/esm/components/progress/index.js",
+      "default": "./dist/esm/components/progress/index.js"
+    },
+    "./result": {
+      "types": "./dist/types/components/result/index.d.ts",
+      "solid": "./dist/source/components/result/index.jsx",
+      "import": "./dist/esm/components/result/index.js",
+      "default": "./dist/esm/components/result/index.js"
+    }
   },
   "scripts": {
     "build": "vite build && node ../../scripts/build-source.mjs packages/core && tsc -p tsconfig.build.json && node ../../scripts/fix-dts.mjs packages/core && node ../../scripts/build-css.mjs && node ../../scripts/strip-dist-comments.mjs packages/core && node ../../scripts/check-exports.mjs",

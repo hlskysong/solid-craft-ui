@@ -117,6 +117,7 @@ export function createAppRuntime(
       kind: options.kind ?? 'info',
       content: options.content,
       description: options.description,
+      action: options.action,
       closable: options.closable ?? conf.closable,
       duration: options.duration ?? conf.duration,
       onClose: options.onClose,

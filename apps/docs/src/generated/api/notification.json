@@ -1,0 +1,75 @@
+{
+  "slug": "notification",
+  "source": "packages/core/src/components/notification/types.ts",
+  "interfaces": [
+    {
+      "name": "NotificationProps",
+      "inherits": null,
+      "props": [
+        {
+          "name": "kind",
+          "type": "NotificationKind",
+          "optional": true,
+          "description": "语义类型。 @default 'info'",
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "JSX.Element",
+          "optional": false,
+          "description": "主文案。",
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "副文案；缺席时不渲染。",
+          "default": null
+        },
+        {
+          "name": "action",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "右侧操作区；缺席时不渲染空盒。",
+          "default": null
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "optional": true,
+          "description": "是否显示关闭按钮。 @default true",
+          "default": null
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "optional": true,
+          "description": "关闭按钮的无障碍文案。 @default '关闭通知'",
+          "default": null
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "optional": true,
+          "description": "自动关闭毫秒数；`0` 表示交由外部队列管理。 @default 0",
+          "default": null
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": true,
+          "description": "关闭出口（自动到期、手动点击都会触发一次）。",
+          "default": null
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "description": "根节点自定义类名。",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

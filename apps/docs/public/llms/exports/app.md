@@ -31,6 +31,7 @@ import { /* 导出符号 */ } from 'solid-craft/app';
 | --- | --- | --- | --- | --- |
 | `content` | `JSX.Element` | — | 主文案；允许任意 JSX，便于 Form 把整段校验错误复用到这里。 | 是 |
 | `description` | `JSX.Element` | — | 副文案；仅 `notification` 展示。 | 否 |
+| `action` | `JSX.Element` | — | 右侧操作区；仅 `notification` 展示，缺席时不渲染空盒。 | 否 |
 | `kind` | `NoticeKind` | `'info'` | 语义类型。 | 否 |
 | `duration` | `number` | `3000（message）/ 4500（notification）` | 自动关闭毫秒数；`0` 表示常驻，需手动 `close()`。 | 否 |
 | `closable` | `boolean` | `false（message）/ true（notification）` | 是否显示关闭按钮。 | 否 |
@@ -127,6 +128,8 @@ export interface NoticeOptions {
   content: JSX.Element;
   /** 副文案；仅 `notification` 展示。 */
   description?: JSX.Element;
+  /** 右侧操作区；仅 `notification` 展示，缺席时不渲染空盒。 */
+  action?: JSX.Element;
   /**
    * 语义类型。
    * @default 'info'

@@ -1,0 +1,75 @@
+{
+  "slug": "progress",
+  "source": "packages/core/src/components/progress/types.ts",
+  "interfaces": [
+    {
+      "name": "ProgressProps",
+      "inherits": null,
+      "props": [
+        {
+          "name": "percent",
+          "type": "number",
+          "optional": false,
+          "description": "当前进度，落在 0~100；不内部改写，交给浏览器与 SVG 输出。",
+          "default": null
+        },
+        {
+          "name": "variant",
+          "type": "ProgressVariant",
+          "optional": true,
+          "description": "输出形态。 @default 'line'",
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "ProgressStatus",
+          "optional": true,
+          "description": "语义状态。 @default 'normal'",
+          "default": null
+        },
+        {
+          "name": "steps",
+          "type": "number",
+          "optional": true,
+          "description": "分段档的段数。 @default 5",
+          "default": null
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "optional": true,
+          "description": "圆形档的描边宽度。 @default 8",
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "圆形档的外径（px）。 @default 120",
+          "default": null
+        },
+        {
+          "name": "showInfo",
+          "type": "boolean",
+          "optional": true,
+          "description": "是否显示百分比文案。 @default true",
+          "default": null
+        },
+        {
+          "name": "format",
+          "type": "(percent: number) => JSX.Element",
+          "optional": true,
+          "description": "自定义文案；不传时输出「百分比%」。",
+          "default": null
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "description": "根节点自定义类名。",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

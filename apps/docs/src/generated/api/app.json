@@ -21,6 +21,13 @@
           "default": null
         },
         {
+          "name": "action",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "右侧操作区；仅 `notification` 展示，缺席时不渲染空盒。",
+          "default": null
+        },
+        {
           "name": "kind",
           "type": "NoticeKind",
           "optional": true,

@@ -125,6 +125,11 @@
 | `breadcrumb` / `breadcrumb-list` / `breadcrumb-item` / `breadcrumb-text` / `breadcrumb-link` / `breadcrumb-separator` / `breadcrumb-key` | Breadcrumb | 结构锚点（T5-10）：`breadcrumb` 是 `<nav>` 根、`breadcrumb-list` 是 `<ol>`；分隔符 `breadcrumb-separator` 是 aria-hidden 装饰节点（末项后缺席），`breadcrumb-text` / `breadcrumb-link` 二选一，末项带 `aria-current="page"`；SSR 全量输出层级骨架 |
 | `breadcrumb-trigger` / `breadcrumb-dropdown-trigger` / `breadcrumb-dropdown` / `breadcrumb-dropdown-title` / `breadcrumb-dropdown-arrow` / `breadcrumb-menu` / `breadcrumb-menu-item` | Breadcrumb | 下拉锚点（T5-10）：带 `menu` 的中间项渲染原语触发器，浮层内容 / 菜单 / 选项经 Portal 只在客户端挂载、**SSR 零输出**；`breadcrumb-menu` 是 `role="menu"`、`breadcrumb-menu-item` 是 `role="menuitem"` 且带 `data-scui-key` |
 | `steps-root` / `steps` / `steps-item` / `steps-icon` / `steps-title` / `steps-description` / `steps-button` | Steps | 结构锚点（T5-10）：`steps-root` 承载 `data-scui-variant` / `data-scui-orientation` / `data-scui-clickable`，`steps` 是原生 `<ol>`（隐式 list 角色）、`steps-item` 是 `<li>`；`steps-button` 只在传 `onChange` 时渲染（可聚焦按钮），否则正文是纯展示 `div`；SSR 全量输出推导状态 |
+| `dropdown` / `dropdown-trigger` / `dropdown-menu` / `dropdown-item` / `dropdown-divider` / `dropdown-arrow` | Dropdown | 结构锚点（T5-11）：`dropdown` 复用原语的 `data-scui-anchor`，`dropdown-menu` 是 `role="menu"` 容器，项是真 `<button role="menuitem">`，分割线 `role="separator"`；禁用态复用 `data-scui-disabled` |
+| `popover` / `popover-trigger` / `popover-title` / `popover-description` / `popover-content` / `popover-arrow` | Popover | 结构锚点（T5-11）：富内容槽单独成块，标题 / 描述由原语包成无障碍名称与说明；浮层首帧缺席与 Dropdown 同口径 |
+| `notification` / `notification-close` | Notification | 结构锚点（T5-11）：语义复用 `data-scui-kind`（与 Alert / App 同义），关闭按钮恒带无障碍文案；`duration` 只决定定时器，不产生属性变体 |
+| `progress` / `progress-track` / `progress-fill` / `progress-circle` / `progress-circle-track` / `progress-circle-fill` / `progress-steps` / `progress-step` / `progress-info` | Progress | 结构锚点（T5-11）：`progress` 是 `role="progressbar"` 且三值齐全，变体复用 `data-scui-variant`、语义复用 `data-scui-status`；分段索引与百分比走 CSS 变量，不新造 `data-*` |
+| `result` / `result-icon` / `result-title` / `result-subtitle` / `result-content` / `result-extra` | Result | 结构锚点（T5-11）：七态预设由 `data-scui-status` 单点驱动，传入子节点只覆盖对应区块，不并列渲染两套文案 |
 
 > **`data-scui-checked` 为何不复用 `data-scui-selected`**（T2-05）：前者表达控件自身状态、
 > 有三态且恒输出（SSR 也要出 `'false'`）；后者表达「列表项被选中」、存在即真。

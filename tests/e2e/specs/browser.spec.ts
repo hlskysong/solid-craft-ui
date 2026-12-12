@@ -2435,3 +2435,89 @@ test.describe('导航三件套（T5-10）', () => {
     }
   });
 });
+
+test.describe('反馈五件套（T5-11）', () => {
+  test('Dropdown：点击选中回写当前项并关闭浮层', async ({ page }) => {
+    await page.goto('/components/dropdown/basic?standalone=1');
+    await page.locator('[data-scui-role="dropdown-trigger"]').click();
+    await expect(page.locator('[data-scui-role="dropdown-menu"]')).toHaveCount(1);
+    await page.locator('[data-scui-role="dropdown-item"]').nth(1).click();
+    await expect(page.getByTestId('dropdown-picked')).toContainText('copy');
+    await expect(page.locator('[data-scui-role="dropdown-menu"]')).toHaveCount(0);
+  });
+
+  test('Dropdown：分割线与禁用项结构完整', async ({ page }) => {
+    await page.goto('/components/dropdown/divider?standalone=1');
+    await page.locator('[data-scui-role="dropdown-trigger"]').click();
+    await expect(page.locator('[data-scui-role="dropdown-divider"]')).toHaveCount(1);
+    await expect(
+      page.locator('[data-scui-role="dropdown-item"][data-scui-disabled]'),
+    ).toBeDisabled();
+  });
+
+  test('Popover：标题、说明与富内容分层输出', async ({ page }) => {
+    await page.goto('/components/popover/basic?standalone=1');
+    await page.locator('[data-scui-role="popover-trigger"]').click();
+    await expect(page.locator('[data-scui-role="popover-title"]')).toContainText('项目说明');
+    await expect(page.locator('[data-scui-role="popover-description"]')).toContainText('说明');
+    await expect(page.locator('[data-scui-role="popover-content"]')).toContainText('富内容');
+  });
+
+  test('Notification：操作区可点、关闭后移除', async ({ page }) => {
+    await page.goto('/components/notification/action?standalone=1');
+    await expect(page.locator('[data-scui-role="notification"]')).toHaveCount(1);
+    await page.getByRole('button', { name: '立即查看' }).click();
+    await page.locator('[data-scui-role="notification-close"]').click();
+    await expect(page.locator('[data-scui-role="notification"]')).toHaveCount(0);
+  });
+
+  test('Progress：分段档与数值无障碍语义', async ({ page }) => {
+    await page.goto('/components/progress/steps?standalone=1');
+    const first = page.locator('[data-scui-role="progress"]').first();
+    await expect(first).toHaveAttribute('role', 'progressbar');
+    await expect(first).toHaveAttribute('aria-valuenow', '20');
+    await expect(first.locator('[data-scui-role="progress-step"]')).toHaveCount(5);
+    await page.goto('/components/progress/circle?standalone=1');
+    await expect(page.locator('[data-scui-role="progress-circle-fill"]').first()).toHaveAttribute(
+      'stroke-dasharray',
+      '25 100',
+    );
+  });
+
+  test('Result：异常状态预设单点输出', async ({ page }) => {
+    await page.goto('/components/result/status?standalone=1');
+    const results = page.locator('[data-scui-role="result"]');
+    await expect(results.nth(0)).toHaveAttribute('data-scui-status', '403');
+    await expect(results.nth(1)).toHaveAttribute('data-scui-status', '404');
+    await expect(results.nth(2)).toHaveAttribute('data-scui-status', '500');
+  });
+
+  test('axe 扫描：反馈五件套无 serious / critical 违规', async ({ page }) => {
+    for (const path of [
+      '/components/dropdown/basic?standalone=1',
+      '/components/popover/basic?standalone=1',
+      '/components/notification/basic?standalone=1',
+      '/components/progress/basic?standalone=1',
+      '/components/result/basic?standalone=1',
+    ]) {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+        .analyze();
+      const serious = results.violations.filter(
+        (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+      );
+      for (const violation of serious) {
+        for (const node of violation.nodes.slice(0, 4)) {
+          const reason = (node.failureSummary ?? '').replaceAll('\n', ' ').slice(0, 200);
+          console.log(`[axe] ${path} ${violation.id} ${JSON.stringify(node.target)} :: ${reason}`);
+        }
+      }
+      expect(
+        serious.map(
+          (violation) => `${violation.id}(${violation.impact})×${violation.nodes.length}`,
+        ),
+      ).toEqual([]);
+    }
+  });
+});

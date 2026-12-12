@@ -67,6 +67,11 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/menu` → Menu 导航菜单：垂直 / 水平 / 内嵌三档与折叠态；子菜单就地铺平，方向键、Home / End 与 Enter / Space 键盘可达，不依赖路由。
 - `solid-craft/breadcrumb` → Breadcrumb 面包屑：层级路径与装饰性分隔符；末项标记当前页，中间项的下拉复用锚定浮层原语，组件层零重复实现。
 - `solid-craft/steps` → Steps 流程条：线型 / 内联两档与水平 / 垂直方向；前序完成、当前态、后续等待由当前步单点推导，点击可回写索引。
+- `solid-craft/dropdown` → Dropdown 下拉菜单：菜单项、分割线与禁用态；浮层、定位与焦点全部由锚定原语承担。
+- `solid-craft/popover` → Popover 气泡：标题、说明与正文分层的富内容气泡，浮层与关闭出口由锚定原语负责。
+- `solid-craft/notification` → Notification 通知：单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。
+- `solid-craft/progress` → Progress 进度：线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。
+- `solid-craft/result` → Result 结果：成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。
 
 - `solid-craft/config-provider` → ConfigProvider 全局配置
 

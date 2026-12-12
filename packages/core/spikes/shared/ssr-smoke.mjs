@@ -1289,6 +1289,84 @@ const cases = [
       ['data-scui-role="steps-button"', 0],
     ],
   },
+  {
+    // T5-11：Dropdown 触发器静态骨架。菜单经 Portal 只在客户端挂载，
+    // 两个触发器全量输出，浮层 counts 锁 0。
+    id: 'T5-11-dropdown',
+    file: '/src/components/dropdown/__tests__/ssr-dropdown.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="dropdown-trigger"',
+      'data-testid="dropdown-ssr-basic"',
+      'data-testid="dropdown-ssr-open"',
+    ],
+    counts: [
+      ['data-scui-role="dropdown-trigger"', 2],
+      ['data-scui-role="dropdown-menu"', 0],
+    ],
+  },
+  {
+    // T5-11：Popover 触发器静态骨架。富内容经 Portal 挂载，首帧只出触发器。
+    id: 'T5-11-popover',
+    file: '/src/components/popover/__tests__/ssr-popover.tsx',
+    markers: ['lang="zh-CN"', 'data-scui-role="popover-trigger"', 'data-testid="popover-ssr-open"'],
+    counts: [
+      ['data-scui-role="popover-trigger"', 2],
+      ['data-scui-role="popover-content"', 0],
+    ],
+  },
+  {
+    // T5-11：Notification 静态骨架。四条通知的语义 / 描述 / 操作区全量输出，
+    // onMount 不在服务端执行，定时器不产生节点。
+    id: 'T5-11-notification',
+    file: '/src/components/notification/__tests__/ssr-notification.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="notification"',
+      'data-scui-kind="success"',
+      'data-testid="notification-ssr-action"',
+      'aria-label="关闭通知"',
+    ],
+    counts: [
+      ['data-scui-role="notification"', 3],
+      ['data-scui-role="notification-close"', 3],
+    ],
+  },
+  {
+    // T5-11：Progress 静态骨架。三档同出：线档宽度、圆形 dasharray、
+    // 分段索引变量全部是服务端可确定的字符串。
+    id: 'T5-11-progress',
+    file: '/src/components/progress/__tests__/ssr-progress.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'role="progressbar"',
+      'data-scui-variant="circle"',
+      'data-scui-variant="steps"',
+      'stroke-dasharray="68 100"',
+      'aria-valuenow="42"',
+    ],
+    counts: [
+      ['data-scui-role="progress"', 3],
+      ['data-scui-role="progress-step"', 4],
+    ],
+  },
+  {
+    // T5-11：Result 静态骨架。默认 / 404 / 自定义三张表，
+    // 自定义传 icon=null 时图标整块缺席，counts 钉住 2 而非 3。
+    id: 'T5-11-result',
+    file: '/src/components/result/__tests__/ssr-result.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="result"',
+      'data-scui-status="404"',
+      'data-testid="result-ssr-custom"',
+      '已提交',
+    ],
+    counts: [
+      ['data-scui-role="result"', 3],
+      ['data-scui-role="result-icon"', 2],
+    ],
+  },
 ];
 
 const errors = [];
