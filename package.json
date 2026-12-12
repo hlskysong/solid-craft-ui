@@ -50,7 +50,7 @@
     "check:goals": "node scripts/check-goals.mjs",
     "check:todo": "node scripts/check-todo.mjs",
     "check:decisions": "node scripts/check-decisions.mjs",
-    "size": "size-limit",
+    "size": "node scripts/build-size-bundle.mjs && size-limit",
     "check:exports": "node scripts/check-exports.mjs",
     "check:slice": "node scripts/check-slice.mjs",
     "check:tokens": "pnpm --filter solid-craft-tokens run typecheck",

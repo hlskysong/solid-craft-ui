@@ -7446,5 +7446,5 @@ Valibot 的 `safeParse(schema, value)` 是独立函数，由调用方注入。�
 #### 四、治理回写
 - §4.2 T5-10 行 `[x]`；§30.48 机器锚点组件 / Demo / 基线同步到 41 / 155 / 310；顶部锚点推进到 T5-11。
 - `todo-governance.json` evidence `T5-10 → 30.81`；goals 基线因受保护文件改动重校。
-- **体积预算重校（Aming 2026-12-12 明确授权改冻结面）**：三件套并入后 Core 全量实跑 **183.88 KB / 180 KB** 红灯；`docs/02` §4.6 与 `.size-limit.json` 的上限由 180 KB 改为 **185 KB**，实跑 183.88 KB / 185 KB PASS；其余五条预算数值不变，`check:ci` 判据 2 仍按 docs/02 真源逐字校验，goals 基线同步重校。
+- **体积预算口径修正（Aming 2026-12-12 裁决）**：初版按逐文件 gzip 求和（224 文件各自付 gzip 头与独立字典，无打包 / 摇树 / 压缩）实跑 183.88 KB / 180 KB 红灯，当日曾授权上调到 185 KB；复评确认该口径系统性高估业务侧真实消费。改为同构口径后（esbuild bundle + minify + tree-shaking，external solid-js，JS 110.84 KiB + 全量 CSS 18.13 KiB = 128.97 KiB）实跑 **132.06 kB / 180 KB**（size-limit 按十进制 kB 显示）。新增 `scripts/build-size-bundle.mjs`，`pnpm size` 先构建整包再交给 size-limit；`docs/02` §4.6 与 `.size-limit.json` 上限恢复 **180 KB**（撤销 185 KB 调整），其余五条预算数值与口径不变，`check:ci` 判据 2 仍按 docs/02 真源逐字校验，goals 基线同步重校。
 - §4 简表 M5 保持 `[ ]`（里程碑勾选只发生在 §4.2）。
