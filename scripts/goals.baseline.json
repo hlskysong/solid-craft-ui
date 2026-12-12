@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06",
+  "generatedAt": "2026-12-12",
   "note": "由 pnpm check:goals --update-baseline 生成；受保护文件的任何改动都会让 pnpm verify 失败，改动须人工确认并重跑该命令。",
   "files": {
     "AGENTS.md": "d5659e9afceb3dba57a1f0e35501b74b18c70fccdb6d75d2ef456d19add84185",
     "docs/01-技术选型.md": "18eb895d0c3e4e981fc362f75dc0802d6089a8011eb5a6d4c73faf50612d172a",
-    "docs/02-架构设计.md": "232814136f2559f65ffc3a30ebb129c8d25e31bd06f8901c909d34273cb045c7",
+    "docs/02-架构设计.md": "cd532f7a1247bfa211130bbb8495b4f1056c3ba890c3f3998322b77c3daa3d7f",
     "docs/03-设计系统.md": "208a436221fbeceb51c32af8a14d93dfb97dfdffc0a8607e468cd22e7405b37d",
     "docs/04-组件范围.md": "2bf0fe1e44613ef4366a6794941053db3695ee43193d4463c06b3f355cd5f53d",
     "docs/05-路线图.md": "f18973896ddfa2aa5b2e134b1a427822803413a8102bd1bf023d1e695b6c6a27",
@@ -17,6 +17,6 @@
     "scripts/check-todo.mjs": "c6e3f81ba24903b415244ee0d5fe226f3399892a25e4091e7406742e23cafe9c",
     "scripts/naming-legacy.mjs": "f51a922a1e69577768dc5297b3c8d2e84468a1b74539a5e58cee1dd491a542d9",
     "scripts/scope.mjs": "49cb4a450039f3106632affc532890ddb715567a83ae661484104e691441bafc",
-    "scripts/todo-governance.json": "9871fc7bc2094c5ec018491eb167bebf37471d3830fa33aaf3f745e3fb59c12e"
+    "scripts/todo-governance.json": "f935372fd17eb4f54b5f5940092afddbc08ec3ec869bfeb3a8c77a67a05121a4"
   }
 }

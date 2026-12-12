@@ -1225,6 +1225,70 @@ const cases = [
     ],
     counts: [['xmlns="http://www.w3.org/2000/svg"', 3]],
   },
+  {
+    // T5-10：Menu 静态骨架。服务端输出完整可见菜单树（含默认展开子项），
+    // 折叠态只落 data 属性不删节点；焦点首项 tabIndex=0，键盘处理器不产生节点。
+    id: 'T5-10-menu',
+    file: '/src/components/menu/__tests__/ssr-menu.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="menu-root"',
+      'data-scui-role="menu-item"',
+      'data-scui-mode="horizontal"',
+      'data-scui-collapsed',
+      'data-scui-current',
+      'aria-current="page"',
+      'role="menubar"',
+    ],
+    counts: [
+      ['data-scui-role="menu-root"', 3],
+      ['data-scui-role="menu"', 3],
+      ['data-scui-role="menu-item"', 11],
+    ],
+  },
+  {
+    // T5-10：Breadcrumb 静态骨架。层级 / 分隔符 / 末项当前态全量输出；
+    // 下拉浮层经 Portal 只在客户端挂载，counts 锁 0。
+    id: 'T5-10-breadcrumb',
+    file: '/src/components/breadcrumb/__tests__/ssr-breadcrumb.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="breadcrumb"',
+      'data-scui-role="breadcrumb-separator"',
+      'aria-hidden="true"',
+      'aria-current="page"',
+      'data-scui-role="breadcrumb-dropdown-trigger"',
+      'data-testid="breadcrumb-ssr-custom"',
+    ],
+    counts: [
+      ['data-scui-role="breadcrumb"', 2],
+      ['data-scui-role="breadcrumb-item"', 6],
+      ['data-scui-role="breadcrumb-dropdown"', 0],
+      ['data-scui-role="breadcrumb-menu"', 0],
+    ],
+  },
+  {
+    // T5-10：Steps 静态骨架。三张表覆盖默认 / 错误 / 内联垂直档，
+    // 状态由当前步推导（finish / process / wait / error）全量输出。
+    id: 'T5-10-steps',
+    file: '/src/components/steps/__tests__/ssr-steps.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="steps-root"',
+      'data-scui-step-status="finish"',
+      'data-scui-step-status="process"',
+      'data-scui-step-status="wait"',
+      'data-scui-step-status="error"',
+      'aria-current="step"',
+      'data-scui-variant="inline"',
+      'data-scui-orientation="vertical"',
+    ],
+    counts: [
+      ['data-scui-role="steps-root"', 3],
+      ['data-scui-role="steps-item"', 9],
+      ['data-scui-role="steps-button"', 0],
+    ],
+  },
 ];
 
 const errors = [];

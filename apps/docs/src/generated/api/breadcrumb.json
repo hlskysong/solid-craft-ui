@@ -1,0 +1,115 @@
+{
+  "slug": "breadcrumb",
+  "source": "packages/core/src/components/breadcrumb/types.ts",
+  "interfaces": [
+    {
+      "name": "BreadcrumbMenuItem",
+      "inherits": null,
+      "props": [
+        {
+          "name": "key",
+          "type": "string",
+          "optional": false,
+          "description": "唯一键，作为回调参数。",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "展示文案。",
+          "default": null
+        },
+        {
+          "name": "onSelect",
+          "type": "(key: string) => void",
+          "optional": true,
+          "description": "选中该项时回调。 @default undefined",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "BreadcrumbItem",
+      "inherits": null,
+      "props": [
+        {
+          "name": "key",
+          "type": "string",
+          "optional": true,
+          "description": "唯一键；缺省时按索引兜底，供定位与测试锚点使用。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "展示文案，同时作为可访问名称。",
+          "default": null
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "optional": true,
+          "description": "原生链接地址；给了就渲染成 `<a>`，否则渲染成 `<span>`。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "menu",
+          "type": "BreadcrumbMenuItem[]",
+          "optional": true,
+          "description": "下拉菜单项；非空即该项显示为可展开的下拉触发器。 @default undefined",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "BreadcrumbProps",
+      "inherits": null,
+      "props": [
+        {
+          "name": "items",
+          "type": "BreadcrumbItem[]",
+          "optional": false,
+          "description": "面包屑项，按层级从左到右。",
+          "default": null
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "optional": true,
+          "description": "分隔符文案；对读屏隐藏，纯装饰。 @default '/'",
+          "default": null
+        },
+        {
+          "name": "placement",
+          "type": "'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'",
+          "optional": true,
+          "description": "分隔符浮层方向。 @default 'bottom-start'",
+          "default": null
+        },
+        {
+          "name": "arrow",
+          "type": "boolean",
+          "optional": true,
+          "description": "是否渲染箭头。 @default false",
+          "default": null
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "description": "附加类名。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "string | JSX.CSSProperties",
+          "optional": true,
+          "description": "行内样式。 @default undefined",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

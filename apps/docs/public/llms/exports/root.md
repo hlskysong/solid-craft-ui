@@ -64,6 +64,9 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/tree-select` → TreeSelect 树选择：Tree 与 Select 组合：树面板直接复用 Tree 组件，支持单选回显、多选级联与搜索过滤；浮层由锚定原语承担。
 - `solid-craft/slider` → Slider 选择范围：单值与范围选择，支持刻度、键盘步进与数值输入；端点各自有可访问数值语义，横条指针与输入框共用同一写入出口。
 - `solid-craft/rate` → Rate 星级：星级选择，支持半星、只读与清除；单个数值语义承载键盘与点击，星形用图形路径不占字符。
+- `solid-craft/menu` → Menu 导航菜单：垂直 / 水平 / 内嵌三档与折叠态；子菜单就地铺平，方向键、Home / End 与 Enter / Space 键盘可达，不依赖路由。
+- `solid-craft/breadcrumb` → Breadcrumb 面包屑：层级路径与装饰性分隔符；末项标记当前页，中间项的下拉复用锚定浮层原语，组件层零重复实现。
+- `solid-craft/steps` → Steps 流程条：线型 / 内联两档与水平 / 垂直方向；前序完成、当前态、后续等待由当前步单点推导，点击可回写索引。
 
 - `solid-craft/config-provider` → ConfigProvider 全局配置
 

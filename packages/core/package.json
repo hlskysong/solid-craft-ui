@@ -168,6 +168,24 @@
       "import": "./dist/esm/components/rate/index.js",
       "default": "./dist/esm/components/rate/index.js"
     },
+    "./menu": {
+      "types": "./dist/types/components/menu/index.d.ts",
+      "solid": "./dist/source/components/menu/index.jsx",
+      "import": "./dist/esm/components/menu/index.js",
+      "default": "./dist/esm/components/menu/index.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/types/components/breadcrumb/index.d.ts",
+      "solid": "./dist/source/components/breadcrumb/index.jsx",
+      "import": "./dist/esm/components/breadcrumb/index.js",
+      "default": "./dist/esm/components/breadcrumb/index.js"
+    },
+    "./steps": {
+      "types": "./dist/types/components/steps/index.d.ts",
+      "solid": "./dist/source/components/steps/index.jsx",
+      "import": "./dist/esm/components/steps/index.js",
+      "default": "./dist/esm/components/steps/index.js"
+    },
     "./pagination": {
       "types": "./dist/types/components/pagination/index.d.ts",
       "solid": "./dist/source/components/pagination/index.jsx",

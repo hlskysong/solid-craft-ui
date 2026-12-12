@@ -3,7 +3,7 @@
   "package": "solid-craft",
   "index": "llms.txt",
   "full": "llms-full.txt",
-  "pageCount": 200,
+  "pageCount": 212,
   "packageDocs": [
     "llms.txt",
     "llms-full.txt",
@@ -133,6 +133,21 @@
     {
       "path": "llms/exports/rate.md",
       "title": "# Rate 星级（`solid-craft/rate`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/menu.md",
+      "title": "# Menu 导航菜单（`solid-craft/menu`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/breadcrumb.md",
+      "title": "# Breadcrumb 面包屑（`solid-craft/breadcrumb`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/steps.md",
+      "title": "# Steps 流程条（`solid-craft/steps`）",
       "kind": "exports"
     },
     {
@@ -1009,6 +1024,51 @@
       "path": "llms/demos/rate-half.md",
       "title": "# Rate 星级 · 半星与只读（源码）",
       "kind": "demos"
+    },
+    {
+      "path": "llms/demos/menu-basic.md",
+      "title": "# Menu 导航菜单 · 垂直与展开（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/menu-collapsed.md",
+      "title": "# Menu 导航菜单 · 水平与折叠（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/menu-inline.md",
+      "title": "# Menu 导航菜单 · 内嵌与默认展开（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/breadcrumb-basic.md",
+      "title": "# Breadcrumb 面包屑 · 基础层级（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/breadcrumb-dropdown.md",
+      "title": "# Breadcrumb 面包屑 · 下拉切换（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/breadcrumb-separator.md",
+      "title": "# Breadcrumb 面包屑 · 自定义分隔符（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/steps-basic.md",
+      "title": "# Steps 流程条 · 线型流程（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/steps-clickable.md",
+      "title": "# Steps 流程条 · 可点击与错误态（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/steps-inline.md",
+      "title": "# Steps 流程条 · 内联与垂直（源码）",
+      "kind": "demos"
     }
   ],
   "exports": {
@@ -1036,6 +1096,9 @@
     "./tree-select": "llms/exports/tree-select.md",
     "./slider": "llms/exports/slider.md",
     "./rate": "llms/exports/rate.md",
+    "./menu": "llms/exports/menu.md",
+    "./breadcrumb": "llms/exports/breadcrumb.md",
+    "./steps": "llms/exports/steps.md",
     "./pagination": "llms/exports/pagination.md",
     "./empty": "llms/exports/empty.md",
     "./skeleton": "llms/exports/skeleton.md",
@@ -1081,6 +1144,9 @@
     "llms/exports/tree-select.md",
     "llms/exports/slider.md",
     "llms/exports/rate.md",
+    "llms/exports/menu.md",
+    "llms/exports/breadcrumb.md",
+    "llms/exports/steps.md",
     "llms/exports/pagination.md",
     "llms/exports/empty.md",
     "llms/exports/skeleton.md",
@@ -1256,7 +1322,16 @@
     "llms/demos/slider-range.md",
     "llms/demos/rate-basic.md",
     "llms/demos/rate-clear.md",
-    "llms/demos/rate-half.md"
+    "llms/demos/rate-half.md",
+    "llms/demos/menu-basic.md",
+    "llms/demos/menu-collapsed.md",
+    "llms/demos/menu-inline.md",
+    "llms/demos/breadcrumb-basic.md",
+    "llms/demos/breadcrumb-dropdown.md",
+    "llms/demos/breadcrumb-separator.md",
+    "llms/demos/steps-basic.md",
+    "llms/demos/steps-clickable.md",
+    "llms/demos/steps-inline.md"
   ],
   "requiredSections": [
     "SSR 与 Hydration",

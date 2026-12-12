@@ -1,6 +1,6 @@
 # solid-craft-ui · 完整文档（llms-full.txt）
 
-> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 200 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
+> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 212 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
 
 ---
 
@@ -12,7 +12,7 @@
 
 ## 概要
 
-SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 42 个 exports 子路径、37 个组件页、146 个 Demo。
+SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 45 个 exports 子路径、40 个组件页、155 个 Demo。
 
 ## 关键约定
 
@@ -84,6 +84,9 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [TreeSelect 树选择](llms/exports/tree-select.md) | `solid-craft/tree-select` | Tree 与 Select 组合：树面板直接复用 Tree 组件，支持单选回显、多选级联与搜索过滤；浮层由锚定原语承担。 |
 | [Slider 选择范围](llms/exports/slider.md) | `solid-craft/slider` | 单值与范围选择，支持刻度、键盘步进与数值输入；端点各自有可访问数值语义，横条指针与输入框共用同一写入出口。 |
 | [Rate 星级](llms/exports/rate.md) | `solid-craft/rate` | 星级选择，支持半星、只读与清除；单个数值语义承载键盘与点击，星形用图形路径不占字符。 |
+| [Menu 导航菜单](llms/exports/menu.md) | `solid-craft/menu` | 垂直 / 水平 / 内嵌三档与折叠态；子菜单就地铺平，方向键、Home / End 与 Enter / Space 键盘可达，不依赖路由。 |
+| [Breadcrumb 面包屑](llms/exports/breadcrumb.md) | `solid-craft/breadcrumb` | 层级路径与装饰性分隔符；末项标记当前页，中间项的下拉复用锚定浮层原语，组件层零重复实现。 |
+| [Steps 流程条](llms/exports/steps.md) | `solid-craft/steps` | 线型 / 内联两档与水平 / 垂直方向；前序完成、当前态、后续等待由当前步单点推导，点击可回写索引。 |
 
 - [ConfigProvider 全局配置](llms/exports/config-provider.md) · [样式](llms/exports/styles-css.md) · [按组件样式通配](llms/exports/styles.md) · [package.json](llms/exports/package-json.md)
 
@@ -191,6 +194,9 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/tree-select` → TreeSelect 树选择：Tree 与 Select 组合：树面板直接复用 Tree 组件，支持单选回显、多选级联与搜索过滤；浮层由锚定原语承担。
 - `solid-craft/slider` → Slider 选择范围：单值与范围选择，支持刻度、键盘步进与数值输入；端点各自有可访问数值语义，横条指针与输入框共用同一写入出口。
 - `solid-craft/rate` → Rate 星级：星级选择，支持半星、只读与清除；单个数值语义承载键盘与点击，星形用图形路径不占字符。
+- `solid-craft/menu` → Menu 导航菜单：垂直 / 水平 / 内嵌三档与折叠态；子菜单就地铺平，方向键、Home / End 与 Enter / Space 键盘可达，不依赖路由。
+- `solid-craft/breadcrumb` → Breadcrumb 面包屑：层级路径与装饰性分隔符；末项标记当前页，中间项的下拉复用锚定浮层原语，组件层零重复实现。
+- `solid-craft/steps` → Steps 流程条：线型 / 内联两档与水平 / 垂直方向；前序完成、当前态、后续等待由当前步单点推导，点击可回写索引。
 
 - `solid-craft/config-provider` → ConfigProvider 全局配置
 
@@ -5768,6 +5774,472 @@ export interface ButtonProps
 
 ---
 
+<!-- source: llms/exports/menu.md -->
+
+# Menu 导航菜单（`solid-craft/menu`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+垂直 / 水平 / 内嵌三档与折叠态；子菜单就地铺平，方向键、Home / End 与 Enter / Space 键盘可达，不依赖路由。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/menu/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/menu/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/menu/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/menu/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/menu';
+```
+
+## API
+
+### MenuItem
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `key` | `string` | — | 唯一键；受控 `selectedKey` 与 `openKeys` 均以它定位，同一树内不得重复。 | 是 |
+| `label` | `string` | — | 展示文案，同时作为可访问名称。 | 是 |
+| `icon` | `JSX.Element` | — | 前置图标（装饰性，自动对读屏隐藏）。 @default undefined | 否 |
+| `disabled` | `boolean` | — | 禁用：不可选中、不可展开、不参与键盘移动。 @default false | 否 |
+| `children` | `MenuItem[]` | — | 子菜单项；空数组等同末端节点。 @default undefined | 否 |
+
+### MenuProps
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `items` | `MenuItem[]` | — | 菜单项树。 | 是 |
+| `mode` | `MenuMode` | — | 排列与展开模式。 @default 'vertical' | 否 |
+| `collapsed` | `boolean` | — | 折叠态：隐藏文案与展开标记，仅留图标（图标缺省时留首字）。 @default false | 否 |
+| `selectedKey` | `string` | — | 受控选中键；传了即由外部驱动。 @default undefined | 否 |
+| `defaultSelectedKey` | `string` | — | 非受控初始选中键。 @default undefined | 否 |
+| `openKeys` | `string[]` | — | 受控展开键集合。 @default undefined | 否 |
+| `defaultOpenKeys` | `string[]` | — | 非受控初始展开键集合。 @default [] | 否 |
+| `onSelect` | `(key: string) => void` | — | 选中项变化回调。 @default undefined | 否 |
+| `onOpenChange` | `(keys: string[]) => void` | — | 展开集合变化回调。 @default undefined | 否 |
+| `class` | `string` | — | 附加类名。 @default undefined | 否 |
+| `style` | `string \| JSX.CSSProperties` | — | 行内样式。 @default undefined | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/menu/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Menu` 的对外类型（T5-10，导航三件套之一）。
+ *
+ * 约束：
+ * - **不依赖路由**：菜单项只有 `key` 与展示信息，选中 / 展开都走回调，消费方自行把 key 映射到路由，
+ *   组件不 import 任何路由库（docs/08 T5-10「不新增路由硬依赖」）。
+ * - **单一状态真源**：展开 / 选中 / 键盘焦点收在 `createMenuEngine`。
+ * - **SSR-safe**：服务端首帧输出完整菜单树与展开态，键盘焦点取首项，无 `window` 读取。
+ */
+import type { JSX } from 'solid-js';
+
+/** 菜单排列与展开模式：垂直 / 水平 / 内嵌。 @default 'vertical' */
+export type MenuMode = 'vertical' | 'horizontal' | 'inline';
+
+/** 一个菜单项；`children` 非空即表现为可展开的子菜单。 */
+export interface MenuItem {
+  /** 唯一键；受控 `selectedKey` 与 `openKeys` 均以它定位，同一树内不得重复。 */
+  key: string;
+  /** 展示文案，同时作为可访问名称。 */
+  label: string;
+  /** 前置图标（装饰性，自动对读屏隐藏）。 @default undefined */
+  icon?: JSX.Element;
+  /** 禁用：不可选中、不可展开、不参与键盘移动。 @default false */
+  disabled?: boolean;
+  /** 子菜单项；空数组等同末端节点。 @default undefined */
+  children?: MenuItem[];
+}
+
+export interface MenuProps {
+  /** 菜单项树。 */
+  items: MenuItem[];
+  /** 排列与展开模式。 @default 'vertical' */
+  mode?: MenuMode;
+  /** 折叠态：隐藏文案与展开标记，仅留图标（图标缺省时留首字）。 @default false */
+  collapsed?: boolean;
+  /** 受控选中键；传了即由外部驱动。 @default undefined */
+  selectedKey?: string;
+  /** 非受控初始选中键。 @default undefined */
+  defaultSelectedKey?: string;
+  /** 受控展开键集合。 @default undefined */
+  openKeys?: string[];
+  /** 非受控初始展开键集合。 @default [] */
+  defaultOpenKeys?: string[];
+  /** 选中项变化回调。 @default undefined */
+  onSelect?: (key: string) => void;
+  /** 展开集合变化回调。 @default undefined */
+  onOpenChange?: (keys: string[]) => void;
+  /** 可访问名称。 @default '导航菜单' */
+  'aria-label'?: string;
+  /** 附加类名。 @default undefined */
+  class?: string;
+  /** 行内样式。 @default undefined */
+  style?: string | JSX.CSSProperties;
+  /** 透传到根节点的 data-* 属性。 */
+  [key: `data-${string}`]: string | undefined;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [垂直与展开](llms/demos/menu-basic.md)：垂直与展开：点击父项铺平子菜单，选中项高亮并同步无障碍当前态。（源文件 `packages/core/src/components/menu/demos/basic.tsx`）
+- [水平与折叠](llms/demos/menu-collapsed.md)：水平与折叠：水平排列走左右键导航，折叠态收窄文案仅留首字。（源文件 `packages/core/src/components/menu/demos/collapsed.tsx`）
+- [内嵌与默认展开](llms/demos/menu-inline.md)：内嵌与默认展开：子项就地铺平到菜单树，初始展开的键由外部给定。（源文件 `packages/core/src/components/menu/demos/inline.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/breadcrumb.md -->
+
+# Breadcrumb 面包屑（`solid-craft/breadcrumb`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+层级路径与装饰性分隔符；末项标记当前页，中间项的下拉复用锚定浮层原语，组件层零重复实现。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/breadcrumb/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/breadcrumb/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/breadcrumb/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/breadcrumb/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/breadcrumb';
+```
+
+## API
+
+### BreadcrumbMenuItem
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `key` | `string` | — | 唯一键，作为回调参数。 | 是 |
+| `label` | `string` | — | 展示文案。 | 是 |
+| `onSelect` | `(key: string) => void` | — | 选中该项时回调。 @default undefined | 否 |
+
+### BreadcrumbItem
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `key` | `string` | — | 唯一键；缺省时按索引兜底，供定位与测试锚点使用。 @default undefined | 否 |
+| `label` | `string` | — | 展示文案，同时作为可访问名称。 | 是 |
+| `href` | `string` | — | 原生链接地址；给了就渲染成 `<a>`，否则渲染成 `<span>`。 @default undefined | 否 |
+| `menu` | `BreadcrumbMenuItem[]` | — | 下拉菜单项；非空即该项显示为可展开的下拉触发器。 @default undefined | 否 |
+
+### BreadcrumbProps
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `items` | `BreadcrumbItem[]` | — | 面包屑项，按层级从左到右。 | 是 |
+| `separator` | `string` | — | 分隔符文案；对读屏隐藏，纯装饰。 @default '/' | 否 |
+| `placement` | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | — | 分隔符浮层方向。 @default 'bottom-start' | 否 |
+| `arrow` | `boolean` | — | 是否渲染箭头。 @default false | 否 |
+| `class` | `string` | — | 附加类名。 @default undefined | 否 |
+| `style` | `string \| JSX.CSSProperties` | — | 行内样式。 @default undefined | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/breadcrumb/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Breadcrumb` 的对外类型（T5-10，导航三件套之一）。
+ *
+ * 约束：
+ * - **分隔符与下拉分离**：`separator` 是纯装饰（对读屏隐藏），下拉项是带 `menu` 的面包屑项；
+ * - **下拉复用浮层原语**：组件层不写 Portal / 定位 / ESC / 焦点归还；
+ * - **不依赖路由**：项只带 `label` 与可选 `href`，渲染成原生 `<a>` 或 `<span>`，组件不 import 路由库；
+ * - **SSR-safe**：服务端输出完整层级骨架与触发器，浮层内容只在客户端 Portal 挂载。
+ */
+import type { JSX } from 'solid-js';
+
+/** 下拉菜单中的一个可选项。 */
+export interface BreadcrumbMenuItem {
+  /** 唯一键，作为回调参数。 */
+  key: string;
+  /** 展示文案。 */
+  label: string;
+  /** 选中该项时回调。 @default undefined */
+  onSelect?: (key: string) => void;
+}
+
+/** 一个面包屑项。 */
+export interface BreadcrumbItem {
+  /** 唯一键；缺省时按索引兜底，供定位与测试锚点使用。 @default undefined */
+  key?: string;
+  /** 展示文案，同时作为可访问名称。 */
+  label: string;
+  /** 原生链接地址；给了就渲染成 `<a>`，否则渲染成 `<span>`。 @default undefined */
+  href?: string;
+  /** 下拉菜单项；非空即该项显示为可展开的下拉触发器。 @default undefined */
+  menu?: BreadcrumbMenuItem[];
+}
+
+export interface BreadcrumbProps {
+  /** 面包屑项，按层级从左到右。 */
+  items: BreadcrumbItem[];
+  /** 分隔符文案；对读屏隐藏，纯装饰。 @default '/' */
+  separator?: string;
+  /** 分隔符浮层方向。 @default 'bottom-start' */
+  placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+  /** 是否渲染箭头。 @default false */
+  arrow?: boolean;
+  /** 可访问名称。 @default '面包屑' */
+  'aria-label'?: string;
+  /** 附加类名。 @default undefined */
+  class?: string;
+  /** 行内样式。 @default undefined */
+  style?: string | JSX.CSSProperties;
+  /** 透传到根节点的 data-* 属性。 */
+  [key: `data-${string}`]: string | undefined;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [基础层级](llms/demos/breadcrumb-basic.md)：基础层级：链接项与末项按序排列，末项标记当前页，分隔符对读屏隐藏。（源文件 `packages/core/src/components/breadcrumb/demos/basic.tsx`）
+- [下拉切换](llms/demos/breadcrumb-dropdown.md)：下拉切换：中间项点击展开同级选项，选中后回写文案与当前层级。（源文件 `packages/core/src/components/breadcrumb/demos/dropdown.tsx`）
+- [自定义分隔符](llms/demos/breadcrumb-separator.md)：自定义分隔符：分隔符只做装饰，可换成箭头或斜线，不影响层级语义。（源文件 `packages/core/src/components/breadcrumb/demos/separator.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/steps.md -->
+
+# Steps 流程条（`solid-craft/steps`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+线型 / 内联两档与水平 / 垂直方向；前序完成、当前态、后续等待由当前步单点推导，点击可回写索引。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/steps/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/steps/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/steps/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/steps/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/steps';
+```
+
+## API
+
+### StepItem
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `key` | `string` | — | 唯一键；缺省时按索引兜底。 @default undefined | 否 |
+| `title` | `string` | — | 标题。 | 是 |
+| `description` | `string` | — | 描述文案；按内容缺席不渲染空块。 @default undefined | 否 |
+
+### StepsProps
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `items` | `StepItem[]` | — | 流程项。 | 是 |
+| `current` | `number` | — | 当前步索引（从 0 起）。 @default 0 | 否 |
+| `status` | `Exclude<StepStatus, 'wait' \| 'finish'>` | — | 当前节点状态。 @default 'process' | 否 |
+| `variant` | `StepsVariant` | — | 视觉变体。 @default 'line' | 否 |
+| `direction` | `'horizontal' \| 'vertical'` | — | 排列方向。 @default 'horizontal' | 否 |
+| `onChange` | `(index: number) => void` | — | 点击流程回调；传了才渲染可聚焦按钮。 @default undefined | 否 |
+| `class` | `string` | — | 附加类名。 @default undefined | 否 |
+| `style` | `string \| JSX.CSSProperties` | — | 行内样式。 @default undefined | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/steps/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Steps` 的对外类型（T5-10，导航三件套之一）。
+ *
+ * 约束：
+ * - **状态由当前步推导**：`current` 之前的节点恒为 `finish`、之后恒为 `wait`，
+ *   当前节点取 `status`（默认 `process`），视图层不自行拼装每段状态；
+ * - **线型 / 内联两档**：`variant='line'` 是带连接线的经典流程条，`variant='inline'`
+ *   是紧凑内联排版；`direction` 控制水平 / 垂直；
+ * - **点击可选**：传 `onChange` 才渲染可聚焦按钮，否则是纯展示；
+ * - **SSR-safe**：服务端输出完整流程树与推导状态，无 `window` 读取。
+ */
+import type { JSX } from 'solid-js';
+
+/** 流程节点状态；当前步之前为 `finish`、之后为 `wait`。 */
+export type StepStatus = 'wait' | 'process' | 'finish' | 'error';
+
+/** 流程条的视觉变体。 @default 'line' */
+export type StepsVariant = 'line' | 'inline';
+
+/** 一个流程节点。 */
+export interface StepItem {
+  /** 唯一键；缺省时按索引兜底。 @default undefined */
+  key?: string;
+  /** 标题。 */
+  title: string;
+  /** 描述文案；按内容缺席不渲染空块。 @default undefined */
+  description?: string;
+}
+
+export interface StepsProps {
+  /** 流程项。 */
+  items: StepItem[];
+  /** 当前步索引（从 0 起）。 @default 0 */
+  current?: number;
+  /** 当前节点状态。 @default 'process' */
+  status?: Exclude<StepStatus, 'wait' | 'finish'>;
+  /** 视觉变体。 @default 'line' */
+  variant?: StepsVariant;
+  /** 排列方向。 @default 'horizontal' */
+  direction?: 'horizontal' | 'vertical';
+  /** 点击流程回调；传了才渲染可聚焦按钮。 @default undefined */
+  onChange?: (index: number) => void;
+  /** 可访问名称。 @default '流程条' */
+  'aria-label'?: string;
+  /** 附加类名。 @default undefined */
+  class?: string;
+  /** 行内样式。 @default undefined */
+  style?: string | JSX.CSSProperties;
+  /** 透传到根节点的 data-* 属性。 */
+  [key: `data-${string}`]: string | undefined;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [线型流程](llms/demos/steps-basic.md)：线型流程：前序完成、当前进行、后序等待，节点状态由当前步单点推导。（源文件 `packages/core/src/components/steps/demos/basic.tsx`）
+- [可点击与错误态](llms/demos/steps-clickable.md)：可点击与错误态：点击节点切换当前步，当前节点可标记为失败并高亮。（源文件 `packages/core/src/components/steps/demos/clickable.tsx`）
+- [内联与垂直](llms/demos/steps-inline.md)：内联与垂直：紧凑内联排版省去描述与连接线，垂直方向逐行展示流程。（源文件 `packages/core/src/components/steps/demos/inline.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
 <!-- source: llms/exports/pagination.md -->
 
 # Pagination 分页（`solid-craft/pagination`）
@@ -8371,6 +8843,9 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./tree-select` → [solid-craft/tree-select](llms/exports/tree-select.md)
 - `./slider` → [solid-craft/slider](llms/exports/slider.md)
 - `./rate` → [solid-craft/rate](llms/exports/rate.md)
+- `./menu` → [solid-craft/menu](llms/exports/menu.md)
+- `./breadcrumb` → [solid-craft/breadcrumb](llms/exports/breadcrumb.md)
+- `./steps` → [solid-craft/steps](llms/exports/steps.md)
 - `./pagination` → [solid-craft/pagination](llms/exports/pagination.md)
 - `./empty` → [solid-craft/empty](llms/exports/empty.md)
 - `./skeleton` → [solid-craft/skeleton](llms/exports/skeleton.md)
@@ -19684,6 +20159,430 @@ export default function HalfDemo() {
 ## 相关页面
 
 - [Rate 星级 API](llms/exports/rate.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/menu-basic.md -->
+
+# Menu 导航菜单 · 垂直与展开（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/menu/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+垂直与展开：点击父项铺平子菜单，选中项高亮并同步无障碍当前态。
+
+## 完整源码
+
+```tsx
+import { Menu } from 'solid-craft';
+import type { MenuItem } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '垂直与展开',
+  description: '垂直与展开：点击父项铺平子菜单，选中项高亮并同步无障碍当前态。',
+};
+
+const items: MenuItem[] = [
+  { key: 'home', label: '首页' },
+  {
+    key: 'system',
+    label: '系统',
+    children: [
+      { key: 'users', label: '用户' },
+      { key: 'roles', label: '角色' },
+    ],
+  },
+  { key: 'report', label: '报表' },
+];
+
+export default function BasicDemo() {
+  const [selected, setSelected] = createSignal('home');
+  return (
+    <DemoSection title="垂直菜单">
+      <Menu items={items} selectedKey={selected()} onSelect={setSelected} aria-label="主菜单" />
+      <p data-testid="menu-selected">当前项：{selected()}</p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Menu 导航菜单 API](llms/exports/menu.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/menu-collapsed.md -->
+
+# Menu 导航菜单 · 水平与折叠（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/menu/demos/collapsed.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+水平与折叠：水平排列走左右键导航，折叠态收窄文案仅留首字。
+
+## 完整源码
+
+```tsx
+import { Menu } from 'solid-craft';
+import type { MenuItem } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '水平与折叠',
+  description: '水平与折叠：水平排列走左右键导航，折叠态收窄文案仅留首字。',
+};
+
+const items: MenuItem[] = [
+  { key: 'home', label: '首页' },
+  { key: 'order', label: '订单' },
+  { key: 'report', label: '报表' },
+  { key: 'setting', label: '设置' },
+];
+
+export default function CollapsedDemo() {
+  return (
+    <DemoSection title="水平菜单">
+      <Menu items={items} mode="horizontal" aria-label="水平菜单" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Menu 导航菜单 API](llms/exports/menu.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/menu-inline.md -->
+
+# Menu 导航菜单 · 内嵌与默认展开（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/menu/demos/inline.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+内嵌与默认展开：子项就地铺平到菜单树，初始展开的键由外部给定。
+
+## 完整源码
+
+```tsx
+import { Menu } from 'solid-craft';
+import type { MenuItem } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '内嵌与默认展开',
+  description: '内嵌与默认展开：子项就地铺平到菜单树，初始展开的键由外部给定。',
+};
+
+const items: MenuItem[] = [
+  {
+    key: 'order',
+    label: '订单',
+    children: [
+      { key: 'list', label: '列表' },
+      { key: 'detail', label: '详情' },
+    ],
+  },
+  { key: 'setting', label: '设置' },
+];
+
+export default function InlineDemo() {
+  return (
+    <DemoSection title="内嵌菜单">
+      <Menu items={items} mode="inline" defaultOpenKeys={['order']} aria-label="内嵌菜单" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Menu 导航菜单 API](llms/exports/menu.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/breadcrumb-basic.md -->
+
+# Breadcrumb 面包屑 · 基础层级（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/breadcrumb/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+基础层级：链接项与末项按序排列，末项标记当前页，分隔符对读屏隐藏。
+
+## 完整源码
+
+```tsx
+import { Breadcrumb } from 'solid-craft';
+import type { BreadcrumbItem } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '基础层级',
+  description: '基础层级：链接项与末项按序排列，末项标记当前页，分隔符对读屏隐藏。',
+};
+
+const items: BreadcrumbItem[] = [
+  { key: 'home', label: '首页', href: '/home' },
+  { key: 'order', label: '订单', href: '/order' },
+  { key: 'detail', label: '详情' },
+];
+
+export default function BasicDemo() {
+  return (
+    <DemoSection title="基础面包屑">
+      <Breadcrumb items={items} />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Breadcrumb 面包屑 API](llms/exports/breadcrumb.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/breadcrumb-dropdown.md -->
+
+# Breadcrumb 面包屑 · 下拉切换（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/breadcrumb/demos/dropdown.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+下拉切换：中间项点击展开同级选项，选中后回写文案与当前层级。
+
+## 完整源码
+
+```tsx
+import { Breadcrumb } from 'solid-craft';
+import type { BreadcrumbItem } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '下拉切换',
+  description: '下拉切换：中间项点击展开同级选项，选中后回写文案与当前层级。',
+};
+
+export default function DropdownDemo() {
+  const [level, setLevel] = createSignal('列表');
+  const items: () => BreadcrumbItem[] = () => [
+    { key: 'home', label: '首页' },
+    {
+      key: 'order',
+      label: level(),
+      menu: [
+        { key: 'list', label: '列表', onSelect: () => setLevel('列表') },
+        { key: 'detail', label: '详情', onSelect: () => setLevel('详情') },
+      ],
+    },
+    { key: 'current', label: '当前页' },
+  ];
+  return (
+    <DemoSection title="带下拉的面包屑">
+      <Breadcrumb items={items()} />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Breadcrumb 面包屑 API](llms/exports/breadcrumb.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/breadcrumb-separator.md -->
+
+# Breadcrumb 面包屑 · 自定义分隔符（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/breadcrumb/demos/separator.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+自定义分隔符：分隔符只做装饰，可换成箭头或斜线，不影响层级语义。
+
+## 完整源码
+
+```tsx
+import { Breadcrumb } from 'solid-craft';
+import type { BreadcrumbItem } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '自定义分隔符',
+  description: '自定义分隔符：分隔符只做装饰，可换成箭头或斜线，不影响层级语义。',
+};
+
+const items: BreadcrumbItem[] = [
+  { key: 'home', label: '首页' },
+  { key: 'report', label: '报表' },
+  { key: 'detail', label: '详情' },
+];
+
+export default function SeparatorDemo() {
+  return (
+    <DemoSection title="自定义分隔符">
+      <Breadcrumb items={items} separator=">" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Breadcrumb 面包屑 API](llms/exports/breadcrumb.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/steps-basic.md -->
+
+# Steps 流程条 · 线型流程（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/steps/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+线型流程：前序完成、当前进行、后序等待，节点状态由当前步单点推导。
+
+## 完整源码
+
+```tsx
+import { Steps } from 'solid-craft';
+import type { StepItem } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '线型流程',
+  description: '线型流程：前序完成、当前进行、后序等待，节点状态由当前步单点推导。',
+};
+
+const items: StepItem[] = [
+  { key: 'a', title: '填写', description: '填写表单' },
+  { key: 'b', title: '确认', description: '确认信息' },
+  { key: 'c', title: '完成', description: '提交结果' },
+];
+
+export default function BasicDemo() {
+  return (
+    <DemoSection title="线型流程条">
+      <Steps items={items} current={1} />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Steps 流程条 API](llms/exports/steps.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/steps-clickable.md -->
+
+# Steps 流程条 · 可点击与错误态（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/steps/demos/clickable.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+可点击与错误态：点击节点切换当前步，当前节点可标记为失败并高亮。
+
+## 完整源码
+
+```tsx
+import { Steps } from 'solid-craft';
+import type { StepItem } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '可点击与错误态',
+  description: '可点击与错误态：点击节点切换当前步，当前节点可标记为失败并高亮。',
+};
+
+const items: StepItem[] = [
+  { key: 'a', title: '填写', description: '填写表单' },
+  { key: 'b', title: '确认', description: '确认信息' },
+  { key: 'c', title: '完成' },
+];
+
+export default function ClickableDemo() {
+  const [current, setCurrent] = createSignal(1);
+  return (
+    <DemoSection title="可点击流程条">
+      <Steps items={items} current={current()} status="error" onChange={setCurrent} />
+      <p data-testid="steps-current">当前步：{current() + 1}</p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Steps 流程条 API](llms/exports/steps.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/steps-inline.md -->
+
+# Steps 流程条 · 内联与垂直（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/steps/demos/inline.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+内联与垂直：紧凑内联排版省去描述与连接线，垂直方向逐行展示流程。
+
+## 完整源码
+
+```tsx
+import { Steps } from 'solid-craft';
+import type { StepItem } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '内联与垂直',
+  description: '内联与垂直：紧凑内联排版省去描述与连接线，垂直方向逐行展示流程。',
+};
+
+const items: StepItem[] = [
+  { key: 'a', title: '填写', description: '填写表单' },
+  { key: 'b', title: '确认', description: '确认信息' },
+  { key: 'c', title: '完成', description: '提交结果' },
+];
+
+export default function InlineDemo() {
+  return (
+    <DemoSection title="内联流程条">
+      <Steps items={items} current={2} variant="inline" direction="vertical" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Steps 流程条 API](llms/exports/steps.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---

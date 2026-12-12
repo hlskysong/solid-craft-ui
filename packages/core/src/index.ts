@@ -250,6 +250,12 @@ export type {
 } from './components/slider';
 export { Rate } from './components/rate';
 export type { RateChangeHandler, RateProps } from './components/rate';
+export { Menu } from './components/menu';
+export type { MenuItem, MenuMode, MenuProps } from './components/menu';
+export { Breadcrumb } from './components/breadcrumb';
+export type { BreadcrumbItem, BreadcrumbMenuItem, BreadcrumbProps } from './components/breadcrumb';
+export { Steps } from './components/steps';
+export type { StepItem, StepStatus, StepsProps, StepsVariant } from './components/steps';
 export { resolveValue } from './utils/resolve-value';
 export type { MaybeAccessor } from './utils/resolve-value';
 export { ConfigProvider, useConfig, ConfigProviderContext } from './config-provider';

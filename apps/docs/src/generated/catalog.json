@@ -38,7 +38,10 @@
     "cascader",
     "tree-select",
     "slider",
-    "rate"
+    "rate",
+    "menu",
+    "breadcrumb",
+    "steps"
   ],
   "components": [
     {
@@ -1294,6 +1297,90 @@
           "path": "packages/core/src/components/rate/demos/half.tsx",
           "title": "半星与只读",
           "description": "半星与只读：允许半星时按星的左半边取半档，只读态只展示不提交。"
+        }
+      ]
+    },
+    {
+      "slug": "menu",
+      "title": "Menu 导航菜单",
+      "category": "导航",
+      "description": "垂直 / 水平 / 内嵌三档与折叠态；子菜单就地铺平，方向键、Home / End 与 Enter / Space 键盘可达，不依赖路由。",
+      "exportPath": "solid-craft/menu",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/menu/demos/basic.tsx",
+          "title": "垂直与展开",
+          "description": "垂直与展开：点击父项铺平子菜单，选中项高亮并同步无障碍当前态。"
+        },
+        {
+          "name": "collapsed",
+          "path": "packages/core/src/components/menu/demos/collapsed.tsx",
+          "title": "水平与折叠",
+          "description": "水平与折叠：水平排列走左右键导航，折叠态收窄文案仅留首字。"
+        },
+        {
+          "name": "inline",
+          "path": "packages/core/src/components/menu/demos/inline.tsx",
+          "title": "内嵌与默认展开",
+          "description": "内嵌与默认展开：子项就地铺平到菜单树，初始展开的键由外部给定。"
+        }
+      ]
+    },
+    {
+      "slug": "breadcrumb",
+      "title": "Breadcrumb 面包屑",
+      "category": "导航",
+      "description": "层级路径与装饰性分隔符；末项标记当前页，中间项的下拉复用锚定浮层原语，组件层零重复实现。",
+      "exportPath": "solid-craft/breadcrumb",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/breadcrumb/demos/basic.tsx",
+          "title": "基础层级",
+          "description": "基础层级：链接项与末项按序排列，末项标记当前页，分隔符对读屏隐藏。"
+        },
+        {
+          "name": "dropdown",
+          "path": "packages/core/src/components/breadcrumb/demos/dropdown.tsx",
+          "title": "下拉切换",
+          "description": "下拉切换：中间项点击展开同级选项，选中后回写文案与当前层级。"
+        },
+        {
+          "name": "separator",
+          "path": "packages/core/src/components/breadcrumb/demos/separator.tsx",
+          "title": "自定义分隔符",
+          "description": "自定义分隔符：分隔符只做装饰，可换成箭头或斜线，不影响层级语义。"
+        }
+      ]
+    },
+    {
+      "slug": "steps",
+      "title": "Steps 流程条",
+      "category": "导航",
+      "description": "线型 / 内联两档与水平 / 垂直方向；前序完成、当前态、后续等待由当前步单点推导，点击可回写索引。",
+      "exportPath": "solid-craft/steps",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/steps/demos/basic.tsx",
+          "title": "线型流程",
+          "description": "线型流程：前序完成、当前进行、后序等待，节点状态由当前步单点推导。"
+        },
+        {
+          "name": "clickable",
+          "path": "packages/core/src/components/steps/demos/clickable.tsx",
+          "title": "可点击与错误态",
+          "description": "可点击与错误态：点击节点切换当前步，当前节点可标记为失败并高亮。"
+        },
+        {
+          "name": "inline",
+          "path": "packages/core/src/components/steps/demos/inline.tsx",
+          "title": "内联与垂直",
+          "description": "内联与垂直：紧凑内联排版省去描述与连接线，垂直方向逐行展示流程。"
         }
       ]
     }

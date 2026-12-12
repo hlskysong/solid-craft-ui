@@ -1,0 +1,130 @@
+{
+  "slug": "menu",
+  "source": "packages/core/src/components/menu/types.ts",
+  "interfaces": [
+    {
+      "name": "MenuItem",
+      "inherits": null,
+      "props": [
+        {
+          "name": "key",
+          "type": "string",
+          "optional": false,
+          "description": "唯一键；受控 `selectedKey` 与 `openKeys` 均以它定位，同一树内不得重复。",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "展示文案，同时作为可访问名称。",
+          "default": null
+        },
+        {
+          "name": "icon",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "前置图标（装饰性，自动对读屏隐藏）。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "禁用：不可选中、不可展开、不参与键盘移动。 @default false",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "MenuItem[]",
+          "optional": true,
+          "description": "子菜单项；空数组等同末端节点。 @default undefined",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "MenuProps",
+      "inherits": null,
+      "props": [
+        {
+          "name": "items",
+          "type": "MenuItem[]",
+          "optional": false,
+          "description": "菜单项树。",
+          "default": null
+        },
+        {
+          "name": "mode",
+          "type": "MenuMode",
+          "optional": true,
+          "description": "排列与展开模式。 @default 'vertical'",
+          "default": null
+        },
+        {
+          "name": "collapsed",
+          "type": "boolean",
+          "optional": true,
+          "description": "折叠态：隐藏文案与展开标记，仅留图标（图标缺省时留首字）。 @default false",
+          "default": null
+        },
+        {
+          "name": "selectedKey",
+          "type": "string",
+          "optional": true,
+          "description": "受控选中键；传了即由外部驱动。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "defaultSelectedKey",
+          "type": "string",
+          "optional": true,
+          "description": "非受控初始选中键。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "openKeys",
+          "type": "string[]",
+          "optional": true,
+          "description": "受控展开键集合。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "defaultOpenKeys",
+          "type": "string[]",
+          "optional": true,
+          "description": "非受控初始展开键集合。 @default []",
+          "default": null
+        },
+        {
+          "name": "onSelect",
+          "type": "(key: string) => void",
+          "optional": true,
+          "description": "选中项变化回调。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(keys: string[]) => void",
+          "optional": true,
+          "description": "展开集合变化回调。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "description": "附加类名。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "string | JSX.CSSProperties",
+          "optional": true,
+          "description": "行内样式。 @default undefined",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

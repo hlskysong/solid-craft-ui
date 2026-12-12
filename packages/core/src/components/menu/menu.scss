@@ -1,0 +1,89 @@
+.scui-menu {
+  box-sizing: border-box;
+  inline-size: 100%;
+  font-family: var(--scui-font-family);
+  color: var(--scui-color-text-primary);
+}
+
+.scui-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scui-space-1);
+  min-inline-size: 0;
+}
+
+.scui-menu[data-scui-mode='horizontal'] .scui-menu__list {
+  flex-flow: row wrap;
+}
+
+.scui-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--scui-space-2);
+  box-sizing: border-box;
+  min-block-size: var(--scui-space-8);
+  padding-block: var(--scui-space-2);
+  padding-inline-end: var(--scui-space-3);
+  border-radius: var(--scui-radius-1);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--scui-motion-duration-fast) var(--scui-motion-ease);
+
+  &:hover,
+  &[data-scui-focused] {
+    background: var(--scui-color-bg-subtle);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--scui-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  // 选中态只换底色，文字沿用 text-primary：primary(#2d66f5) 叠在
+  // palette-blue-1(#cde3ff) 上只有 3.7:1，axe color-contrast(serious) 会红灯。
+  &[data-scui-current] {
+    background: var(--scui-color-palette-blue-1);
+  }
+
+  &[data-scui-disabled] {
+    color: var(--scui-color-text-disabled);
+    cursor: not-allowed;
+    background: transparent;
+  }
+}
+
+.scui-menu__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: var(--scui-space-4);
+  color: inherit;
+}
+
+.scui-menu__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: var(--scui-line-height-md);
+}
+
+.scui-menu__expand {
+  margin-inline-start: auto;
+  color: var(--scui-color-text-tertiary);
+  font-size: var(--scui-font-size-xs);
+}
+
+.scui-menu[data-scui-collapsed] .scui-menu__label {
+  text-align: center;
+}
+
+.scui-menu[data-scui-collapsed] .scui-menu__expand {
+  display: none;
+}
+
+.scui-menu[data-scui-collapsed] .scui-menu__item {
+  justify-content: center;
+  padding-inline: var(--scui-space-2);
+}

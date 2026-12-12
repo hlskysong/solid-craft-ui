@@ -5943,6 +5943,370 @@
     "href": "/components/rate#api-style"
   },
   {
+    "type": "component",
+    "title": "Menu 导航菜单",
+    "description": "垂直 / 水平 / 内嵌三档与折叠态；子菜单就地铺平，方向键、Home / End 与 Enter / Space 键盘可达，不依赖路由。",
+    "keywords": "menu solid-craft/menu",
+    "href": "/components/menu"
+  },
+  {
+    "type": "demo",
+    "title": "Menu 导航菜单 · 垂直与展开",
+    "description": "垂直与展开：点击父项铺平子菜单，选中项高亮并同步无障碍当前态。",
+    "keywords": "menu basic",
+    "href": "/components/menu/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Menu 导航菜单 · 水平与折叠",
+    "description": "水平与折叠：水平排列走左右键导航，折叠态收窄文案仅留首字。",
+    "keywords": "menu collapsed",
+    "href": "/components/menu/collapsed"
+  },
+  {
+    "type": "demo",
+    "title": "Menu 导航菜单 · 内嵌与默认展开",
+    "description": "内嵌与默认展开：子项就地铺平到菜单树，初始展开的键由外部给定。",
+    "keywords": "menu inline",
+    "href": "/components/menu/inline"
+  },
+  {
+    "type": "api",
+    "title": "MenuItem.key",
+    "description": "唯一键；受控 `selectedKey` 与 `openKeys` 均以它定位，同一树内不得重复。",
+    "keywords": "menu string",
+    "href": "/components/menu#api-key"
+  },
+  {
+    "type": "api",
+    "title": "MenuItem.label",
+    "description": "展示文案，同时作为可访问名称。",
+    "keywords": "menu string",
+    "href": "/components/menu#api-label"
+  },
+  {
+    "type": "api",
+    "title": "MenuItem.icon",
+    "description": "前置图标（装饰性，自动对读屏隐藏）。 @default undefined",
+    "keywords": "menu JSX.Element",
+    "href": "/components/menu#api-icon"
+  },
+  {
+    "type": "api",
+    "title": "MenuItem.disabled",
+    "description": "禁用：不可选中、不可展开、不参与键盘移动。 @default false",
+    "keywords": "menu boolean",
+    "href": "/components/menu#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "MenuItem.children",
+    "description": "子菜单项；空数组等同末端节点。 @default undefined",
+    "keywords": "menu MenuItem[]",
+    "href": "/components/menu#api-children"
+  },
+  {
+    "type": "api",
+    "title": "MenuProps.items",
+    "description": "菜单项树。",
+    "keywords": "menu MenuItem[]",
+    "href": "/components/menu#api-items"
+  },
+  {
+    "type": "api",
+    "title": "MenuProps.mode",
+    "description": "排列与展开模式。 @default 'vertical'",
+    "keywords": "menu MenuMode",
+    "href": "/components/menu#api-mode"
+  },
+  {
+    "type": "api",
+    "title": "MenuProps.collapsed",
+    "description": "折叠态：隐藏文案与展开标记，仅留图标（图标缺省时留首字）。 @default false",
+    "keywords": "menu boolean",
+    "href": "/components/menu#api-collapsed"
+  },
+  {
+    "type": "api",
+    "title": "MenuProps.selectedKey",
+    "description": "受控选中键；传了即由外部驱动。 @default undefined",
+    "keywords": "menu string",
+    "href": "/components/menu#api-selectedKey"
+  },
+  {
+    "type": "api",
+    "title": "MenuProps.defaultSelectedKey",
+    "description": "非受控初始选中键。 @default undefined",
+    "keywords": "menu string",
+    "href": "/components/menu#api-defaultSelectedKey"
+  },
+  {
+    "type": "api",
+    "title": "MenuProps.openKeys",
+    "description": "受控展开键集合。 @default undefined",
+    "keywords": "menu string[]",
+    "href": "/components/menu#api-openKeys"
+  },
+  {
+    "type": "api",
+    "title": "MenuProps.defaultOpenKeys",
+    "description": "非受控初始展开键集合。 @default []",
+    "keywords": "menu string[]",
+    "href": "/components/menu#api-defaultOpenKeys"
+  },
+  {
+    "type": "api",
+    "title": "MenuProps.onSelect",
+    "description": "选中项变化回调。 @default undefined",
+    "keywords": "menu (key: string) => void",
+    "href": "/components/menu#api-onSelect"
+  },
+  {
+    "type": "api",
+    "title": "MenuProps.onOpenChange",
+    "description": "展开集合变化回调。 @default undefined",
+    "keywords": "menu (keys: string[]) => void",
+    "href": "/components/menu#api-onOpenChange"
+  },
+  {
+    "type": "api",
+    "title": "MenuProps.class",
+    "description": "附加类名。 @default undefined",
+    "keywords": "menu string",
+    "href": "/components/menu#api-class"
+  },
+  {
+    "type": "api",
+    "title": "MenuProps.style",
+    "description": "行内样式。 @default undefined",
+    "keywords": "menu string | JSX.CSSProperties",
+    "href": "/components/menu#api-style"
+  },
+  {
+    "type": "component",
+    "title": "Breadcrumb 面包屑",
+    "description": "层级路径与装饰性分隔符；末项标记当前页，中间项的下拉复用锚定浮层原语，组件层零重复实现。",
+    "keywords": "breadcrumb solid-craft/breadcrumb",
+    "href": "/components/breadcrumb"
+  },
+  {
+    "type": "demo",
+    "title": "Breadcrumb 面包屑 · 基础层级",
+    "description": "基础层级：链接项与末项按序排列，末项标记当前页，分隔符对读屏隐藏。",
+    "keywords": "breadcrumb basic",
+    "href": "/components/breadcrumb/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Breadcrumb 面包屑 · 下拉切换",
+    "description": "下拉切换：中间项点击展开同级选项，选中后回写文案与当前层级。",
+    "keywords": "breadcrumb dropdown",
+    "href": "/components/breadcrumb/dropdown"
+  },
+  {
+    "type": "demo",
+    "title": "Breadcrumb 面包屑 · 自定义分隔符",
+    "description": "自定义分隔符：分隔符只做装饰，可换成箭头或斜线，不影响层级语义。",
+    "keywords": "breadcrumb separator",
+    "href": "/components/breadcrumb/separator"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbMenuItem.key",
+    "description": "唯一键，作为回调参数。",
+    "keywords": "breadcrumb string",
+    "href": "/components/breadcrumb#api-key"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbMenuItem.label",
+    "description": "展示文案。",
+    "keywords": "breadcrumb string",
+    "href": "/components/breadcrumb#api-label"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbMenuItem.onSelect",
+    "description": "选中该项时回调。 @default undefined",
+    "keywords": "breadcrumb (key: string) => void",
+    "href": "/components/breadcrumb#api-onSelect"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbItem.key",
+    "description": "唯一键；缺省时按索引兜底，供定位与测试锚点使用。 @default undefined",
+    "keywords": "breadcrumb string",
+    "href": "/components/breadcrumb#api-key"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbItem.label",
+    "description": "展示文案，同时作为可访问名称。",
+    "keywords": "breadcrumb string",
+    "href": "/components/breadcrumb#api-label"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbItem.href",
+    "description": "原生链接地址；给了就渲染成 `<a>`，否则渲染成 `<span>`。 @default undefined",
+    "keywords": "breadcrumb string",
+    "href": "/components/breadcrumb#api-href"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbItem.menu",
+    "description": "下拉菜单项；非空即该项显示为可展开的下拉触发器。 @default undefined",
+    "keywords": "breadcrumb BreadcrumbMenuItem[]",
+    "href": "/components/breadcrumb#api-menu"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbProps.items",
+    "description": "面包屑项，按层级从左到右。",
+    "keywords": "breadcrumb BreadcrumbItem[]",
+    "href": "/components/breadcrumb#api-items"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbProps.separator",
+    "description": "分隔符文案；对读屏隐藏，纯装饰。 @default '/'",
+    "keywords": "breadcrumb string",
+    "href": "/components/breadcrumb#api-separator"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbProps.placement",
+    "description": "分隔符浮层方向。 @default 'bottom-start'",
+    "keywords": "breadcrumb 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'",
+    "href": "/components/breadcrumb#api-placement"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbProps.arrow",
+    "description": "是否渲染箭头。 @default false",
+    "keywords": "breadcrumb boolean",
+    "href": "/components/breadcrumb#api-arrow"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbProps.class",
+    "description": "附加类名。 @default undefined",
+    "keywords": "breadcrumb string",
+    "href": "/components/breadcrumb#api-class"
+  },
+  {
+    "type": "api",
+    "title": "BreadcrumbProps.style",
+    "description": "行内样式。 @default undefined",
+    "keywords": "breadcrumb string | JSX.CSSProperties",
+    "href": "/components/breadcrumb#api-style"
+  },
+  {
+    "type": "component",
+    "title": "Steps 流程条",
+    "description": "线型 / 内联两档与水平 / 垂直方向；前序完成、当前态、后续等待由当前步单点推导，点击可回写索引。",
+    "keywords": "steps solid-craft/steps",
+    "href": "/components/steps"
+  },
+  {
+    "type": "demo",
+    "title": "Steps 流程条 · 线型流程",
+    "description": "线型流程：前序完成、当前进行、后序等待，节点状态由当前步单点推导。",
+    "keywords": "steps basic",
+    "href": "/components/steps/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Steps 流程条 · 可点击与错误态",
+    "description": "可点击与错误态：点击节点切换当前步，当前节点可标记为失败并高亮。",
+    "keywords": "steps clickable",
+    "href": "/components/steps/clickable"
+  },
+  {
+    "type": "demo",
+    "title": "Steps 流程条 · 内联与垂直",
+    "description": "内联与垂直：紧凑内联排版省去描述与连接线，垂直方向逐行展示流程。",
+    "keywords": "steps inline",
+    "href": "/components/steps/inline"
+  },
+  {
+    "type": "api",
+    "title": "StepItem.key",
+    "description": "唯一键；缺省时按索引兜底。 @default undefined",
+    "keywords": "steps string",
+    "href": "/components/steps#api-key"
+  },
+  {
+    "type": "api",
+    "title": "StepItem.title",
+    "description": "标题。",
+    "keywords": "steps string",
+    "href": "/components/steps#api-title"
+  },
+  {
+    "type": "api",
+    "title": "StepItem.description",
+    "description": "描述文案；按内容缺席不渲染空块。 @default undefined",
+    "keywords": "steps string",
+    "href": "/components/steps#api-description"
+  },
+  {
+    "type": "api",
+    "title": "StepsProps.items",
+    "description": "流程项。",
+    "keywords": "steps StepItem[]",
+    "href": "/components/steps#api-items"
+  },
+  {
+    "type": "api",
+    "title": "StepsProps.current",
+    "description": "当前步索引（从 0 起）。 @default 0",
+    "keywords": "steps number",
+    "href": "/components/steps#api-current"
+  },
+  {
+    "type": "api",
+    "title": "StepsProps.status",
+    "description": "当前节点状态。 @default 'process'",
+    "keywords": "steps Exclude<StepStatus, 'wait' | 'finish'>",
+    "href": "/components/steps#api-status"
+  },
+  {
+    "type": "api",
+    "title": "StepsProps.variant",
+    "description": "视觉变体。 @default 'line'",
+    "keywords": "steps StepsVariant",
+    "href": "/components/steps#api-variant"
+  },
+  {
+    "type": "api",
+    "title": "StepsProps.direction",
+    "description": "排列方向。 @default 'horizontal'",
+    "keywords": "steps 'horizontal' | 'vertical'",
+    "href": "/components/steps#api-direction"
+  },
+  {
+    "type": "api",
+    "title": "StepsProps.onChange",
+    "description": "点击流程回调；传了才渲染可聚焦按钮。 @default undefined",
+    "keywords": "steps (index: number) => void",
+    "href": "/components/steps#api-onChange"
+  },
+  {
+    "type": "api",
+    "title": "StepsProps.class",
+    "description": "附加类名。 @default undefined",
+    "keywords": "steps string",
+    "href": "/components/steps#api-class"
+  },
+  {
+    "type": "api",
+    "title": "StepsProps.style",
+    "description": "行内样式。 @default undefined",
+    "keywords": "steps string | JSX.CSSProperties",
+    "href": "/components/steps#api-style"
+  },
+  {
     "type": "page",
     "title": "更新记录",
     "description": "Changesets 版本记录",

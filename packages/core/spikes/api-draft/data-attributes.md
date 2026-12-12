@@ -65,6 +65,9 @@
 | `data-scui-key` | 节点键字符串 | Tree 节点键定位锚点（T5-06），与 `data-scui-row-key`（Table 行键）语义相同但宿主不同，各自独立 | Tree |
 | `data-scui-expandable` / `data-scui-expanded` | `''` / `'true' \| 'false'` | Tree 展开态双通道（T5-06）：`-expandable` 存在即真，`-expanded` 恒输出两态给可展开节点，叶子两者皆缺席；与 `aria-expanded` 同源 | Tree |
 | `data-scui-focused` / `data-scui-drop` | `''` / 位置枚举 | Tree 键盘焦点与拖拽落点（T5-06），焦点与 `tabindex` 同源同步，样式与测试只认属性，不按 DOM 顺序抓节点 | Tree |
+| `data-scui-mode` | `vertical \| horizontal \| inline` | 菜单排列与展开模式（T5-10），恒输出（默认 `vertical`）。刻意新增而不复用 `data-scui-orientation`（那是 Divider / Space / Steps 的纯排列方向，取值无 `inline`）或 `data-scui-layout`（那是 Form 的字段布局）：菜单的 `inline` 含「子菜单就地铺平」语义，三者不同义 | Menu |
+| `data-scui-clickable` | `''`（存在即真） | 步骤节点可点击（T5-10）：传 `onChange` 时根节点输出，正文渲染成真 `<button>`；未传时整块缺席，正文是纯展示 `div`，不制造无行为的焦点点。不用 `-disabled` / `-interactive`（前者已被全局占用，后者无先例） | Steps |
+| `data-scui-step-status` | `wait \| process \| finish \| error` | 流程节点状态（T5-10），落在每个步骤项上且恒输出；前序恒 `finish`、后序恒 `wait`、当前取 `status`（默认 `process`），单点从当前步推导。刻意新增而不复用 `data-scui-status`：后者是 Upload 的「单个文件传输状态」（`ready` / `uploading` / `done` / `error`），宿主与取值域都不同，同名不同义违反 R1 | Steps |
 
 ## `data-scui-role` 取值清单
 
@@ -118,6 +121,10 @@
 | `tree-select` / `tree-select-trigger` / `tree-select-value` / `tree-select-content` / `tree-select-panel` / `tree-select-search` / `tree-select-empty` / `tree-select-clear` | TreeSelect | 结构锚点（T5-07）：`tree-select` 是内联根节点，树面板经 Portal 只在客户端出现，SSR 不输出；面板内的 `tree` / `tree-item` 沿用 Tree 的结构锚点，不另立一套 |
 | `slider` / `slider-rail` / `slider-fill` / `slider-handle` / `slider-marks` / `slider-mark` / `slider-inputs` | Slider | 结构锚点（T5-08）：内联渲染、SSR 全量输出；`slider-handle` 是真 `role="slider"`，单值 1 个 / 范围 2 个，各自带 `aria-valuenow`；`slider-mark` / `slider-inputs` 按配置缺席。轨道只做指针代理，不新造可聚焦语义 |
 | `rate` / `rate-star` / `rate-fill` / `rate-clear` | Rate | 结构锚点（T5-08）：内联渲染、SSR 全量输出；单个 `role="slider"` 容器承载键盘与可访问数值，星形 `rate-star` 是纯展示子项、`rate-fill` 用等宽裁切表达半星；`rate-clear` 只在 `clearable` 且有值时出现 |
+| `menu-root` / `menu` / `menu-item` / `menu-icon` / `menu-label` / `menu-expand` | Menu | 结构锚点（T5-10）：`menu-root` 是承载 `data-scui-mode` / `data-scui-collapsed` 的最外层，`menu` 是 `role="menu"`（水平档 `menubar`）容器，`menu-item` 是 `role="menuitem"` 行（roving tabindex）；服务端全量输出可见树，`menu-icon` / `menu-expand` 按内容与展开能力缺席 |
+| `breadcrumb` / `breadcrumb-list` / `breadcrumb-item` / `breadcrumb-text` / `breadcrumb-link` / `breadcrumb-separator` / `breadcrumb-key` | Breadcrumb | 结构锚点（T5-10）：`breadcrumb` 是 `<nav>` 根、`breadcrumb-list` 是 `<ol>`；分隔符 `breadcrumb-separator` 是 aria-hidden 装饰节点（末项后缺席），`breadcrumb-text` / `breadcrumb-link` 二选一，末项带 `aria-current="page"`；SSR 全量输出层级骨架 |
+| `breadcrumb-trigger` / `breadcrumb-dropdown-trigger` / `breadcrumb-dropdown` / `breadcrumb-dropdown-title` / `breadcrumb-dropdown-arrow` / `breadcrumb-menu` / `breadcrumb-menu-item` | Breadcrumb | 下拉锚点（T5-10）：带 `menu` 的中间项渲染原语触发器，浮层内容 / 菜单 / 选项经 Portal 只在客户端挂载、**SSR 零输出**；`breadcrumb-menu` 是 `role="menu"`、`breadcrumb-menu-item` 是 `role="menuitem"` 且带 `data-scui-key` |
+| `steps-root` / `steps` / `steps-item` / `steps-icon` / `steps-title` / `steps-description` / `steps-button` | Steps | 结构锚点（T5-10）：`steps-root` 承载 `data-scui-variant` / `data-scui-orientation` / `data-scui-clickable`，`steps` 是原生 `<ol>`（隐式 list 角色）、`steps-item` 是 `<li>`；`steps-button` 只在传 `onChange` 时渲染（可聚焦按钮），否则正文是纯展示 `div`；SSR 全量输出推导状态 |
 
 > **`data-scui-checked` 为何不复用 `data-scui-selected`**（T2-05）：前者表达控件自身状态、
 > 有三态且恒输出（SSR 也要出 `'false'`）；后者表达「列表项被选中」、存在即真。

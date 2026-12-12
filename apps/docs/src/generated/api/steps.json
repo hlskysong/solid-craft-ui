@@ -1,0 +1,95 @@
+{
+  "slug": "steps",
+  "source": "packages/core/src/components/steps/types.ts",
+  "interfaces": [
+    {
+      "name": "StepItem",
+      "inherits": null,
+      "props": [
+        {
+          "name": "key",
+          "type": "string",
+          "optional": true,
+          "description": "唯一键；缺省时按索引兜底。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": "标题。",
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": "描述文案；按内容缺席不渲染空块。 @default undefined",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "StepsProps",
+      "inherits": null,
+      "props": [
+        {
+          "name": "items",
+          "type": "StepItem[]",
+          "optional": false,
+          "description": "流程项。",
+          "default": null
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "optional": true,
+          "description": "当前步索引（从 0 起）。 @default 0",
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "Exclude<StepStatus, 'wait' | 'finish'>",
+          "optional": true,
+          "description": "当前节点状态。 @default 'process'",
+          "default": null
+        },
+        {
+          "name": "variant",
+          "type": "StepsVariant",
+          "optional": true,
+          "description": "视觉变体。 @default 'line'",
+          "default": null
+        },
+        {
+          "name": "direction",
+          "type": "'horizontal' | 'vertical'",
+          "optional": true,
+          "description": "排列方向。 @default 'horizontal'",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(index: number) => void",
+          "optional": true,
+          "description": "点击流程回调；传了才渲染可聚焦按钮。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "description": "附加类名。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "string | JSX.CSSProperties",
+          "optional": true,
+          "description": "行内样式。 @default undefined",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

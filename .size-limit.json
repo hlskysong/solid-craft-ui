@@ -48,7 +48,7 @@
   {
     "name": "Core 全量（不含图标）",
     "path": ["packages/core/dist/esm/**/*.js", "packages/core/dist/styles/**/*.css"],
-    "limit": "180 KB",
+    "limit": "185 KB",
     "gzip": true
   },
   {

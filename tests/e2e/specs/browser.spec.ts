@@ -2356,3 +2356,82 @@ test.describe('时区与范围增强（T5-09）', () => {
     }
   });
 });
+
+test.describe('导航三件套（T5-10）', () => {
+  test('Menu：方向键移动与展开进入子项保持焦点', async ({ page }) => {
+    await page.goto('/components/menu/basic?standalone=1');
+    const first = page.locator('[data-scui-role="menu-item"]').first();
+    await first.focus();
+    await first.press('ArrowDown');
+    const system = page.locator('[data-scui-key="system"]');
+    await expect(system).toBeFocused();
+    await system.press('ArrowRight');
+    await expect(page.locator('[data-scui-key="users"]')).toBeFocused();
+    await expect(system).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  test('Menu：点击选中回写当前态', async ({ page }) => {
+    await page.goto('/components/menu/basic?standalone=1');
+    await page.locator('[data-scui-key="home"]').click();
+    await expect(page.getByTestId('menu-selected')).toContainText('home');
+    await expect(page.locator('[data-scui-key="home"]')).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('Breadcrumb：层级、分隔符与末项当前页', async ({ page }) => {
+    await page.goto('/components/breadcrumb/basic?standalone=1');
+    await expect(page.locator('[data-scui-role="breadcrumb-item"]')).toHaveCount(3);
+    await expect(page.locator('[data-scui-role="breadcrumb-separator"]')).toHaveCount(2);
+    await expect(page.locator('[data-scui-role="breadcrumb-item"]').last()).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  test('Breadcrumb：下拉切换回写层级文案', async ({ page }) => {
+    await page.goto('/components/breadcrumb/dropdown?standalone=1');
+    await page.locator('[data-scui-role="breadcrumb-dropdown-trigger"]').click();
+    await page.locator('[data-scui-role="breadcrumb-menu-item"][data-scui-key="detail"]').click();
+    await expect(page.locator('[data-scui-key="order"]')).toContainText('详情');
+  });
+
+  test('Steps：状态推导、当前步与点击回写', async ({ page }) => {
+    await page.goto('/components/steps/clickable?standalone=1');
+    const nodes = page.locator('[data-scui-role="steps-item"]');
+    await expect(nodes.nth(0)).toHaveAttribute('data-scui-step-status', 'finish');
+    await expect(nodes.nth(1)).toHaveAttribute('data-scui-step-status', 'error');
+    await expect(nodes.nth(1)).toHaveAttribute('aria-current', 'step');
+    await nodes.nth(2).locator('button').click();
+    await expect(page.getByTestId('steps-current')).toContainText('3');
+    await expect(nodes.nth(2)).toHaveAttribute('aria-current', 'step');
+  });
+
+  test('axe 扫描：导航三件套无 serious / critical 违规', async ({ page }) => {
+    for (const path of [
+      '/components/menu/basic?standalone=1',
+      '/components/menu/inline?standalone=1',
+      '/components/breadcrumb/basic?standalone=1',
+      '/components/breadcrumb/dropdown?standalone=1',
+      '/components/steps/basic?standalone=1',
+      '/components/steps/clickable?standalone=1',
+    ]) {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+        .analyze();
+      const serious = results.violations.filter(
+        (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+      );
+      for (const violation of serious) {
+        for (const node of violation.nodes.slice(0, 4)) {
+          const reason = (node.failureSummary ?? '').replaceAll('\n', ' ').slice(0, 200);
+          console.log(`[axe] ${path} ${violation.id} ${JSON.stringify(node.target)} :: ${reason}`);
+        }
+      }
+      expect(
+        serious.map(
+          (violation) => `${violation.id}(${violation.impact})×${violation.nodes.length}`,
+        ),
+      ).toEqual([]);
+    }
+  });
+});
