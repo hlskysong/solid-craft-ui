@@ -17,6 +17,9 @@
  *      每次 push 真正运行的 job 数 ≤ 1、跨架构矩阵必须被 workflow_dispatch gate 住、
  *      不接 pull_request、必须有 concurrency cancel-in-progress 与 per-job timeout-minutes。
  *      计数式判据（数 job）而不是白名单式判据（只认 job 名），新增 job 必须显式 gate。
+ *      2026-12-12 起触发面收窄（§30.83，Aming 裁决）：push 只监听 main，
+ *      dev 与其他开发分支的 push 不触发 CI；判据同时拦住「把 refs/heads/dev
+ *      或增量门（verify:main / affected.mjs）重新接进 ci.yml」的回归。
  *   5. 工具链单点：size 脚本必须走 size-limit，且 @size-limit/file 插件已声明。
  *   6. T1-11 受控发布通道：扫描 .github/workflows/ 下全部 yml（只扫 ci.yml 会留绕过盲区），
  *      凭据字面量与直发命令零容忍；release.yml 必须手动触发 + environment 审批 +
@@ -288,47 +291,34 @@ if (workflow.length === 0) {
     );
   }
 
-  // 4c. 全量 / 增量分流契约（§30.33 落地、§30.34 改为 dev/main 双分支）：
-  // dev 日常增量；push main（发版合并）/ tag / 手动 / 夜间一律全量。
-  const verifyMain = rootPkg.scripts?.['verify:main'] ?? '';
-  if (verifyMain.length === 0) {
-    fail('package.json 缺少 verify:main（§30.33 的增量门禁入口）');
-  } else {
-    // 阶段对齐：除 test:e2e 换成 test:e2e:affected，其余必须逐项一致。
-    // 两个脚本各写一遍是刻意的（新增阶段时人必须看见两处），漂移就靠这条抓。
-    const mainStages = [...verifyMain.matchAll(/pnpm\s+([\w:.-]+)/g)].map(
-      (match) => match[1] ?? '',
-    );
-    const expected = stages.map((stage) => (stage === 'test:e2e' ? 'test:e2e:affected' : stage));
-    if (mainStages.join(' && ') !== expected.join(' && ')) {
-      fail(
-        `verify:main 的阶段与 verify 不一致（只允许 test:e2e → test:e2e:affected）：${mainStages.join(' / ')}`,
-      );
-    }
-  }
-  if (!(rootPkg.scripts?.['test:e2e:affected'] ?? '').includes('scripts/e2e-affected.mjs')) {
-    fail(
-      'package.json 的 test:e2e:affected 未走 scripts/e2e-affected.mjs（作用域为空时必须能整链跳过）',
-    );
-  }
-  if (!existsSync(join(repoRoot, 'scripts/affected.mjs'))) {
-    fail('缺少 scripts/affected.mjs（§30.33 的作用域判定，含「默认全量」fail-safe）');
-  }
-
-  // ci.yml 侧的触发面：两条分支都必须监听，漏掉 main 等于发版合并完全不受门禁约束。
+  // 4c. 触发面契约（2026-12-12 §30.83，取代 §30.33 / §30.34 的「dev 增量 + main 全量」双层门禁）：
+  // dev 与其他开发分支的 push 不触发 CI，开发分支的验证由提交前的本地 pnpm verify 承担；
+  // 只有 push main（发版合并）/ tag / 手动 / 夜间走全量 26 阶段。
+  // 增量门脚本（affected.mjs / e2e-affected.mjs / verify:main）保留在仓库供本地按需调用，
+  // 但不得重新接进 CI —— 判据要能拦住「把开发分支重新变成触发面」的回归。
   for (const [pattern, message] of [
     [
-      /^ {4}branches:\s*\[dev,\s*main\]/m,
-      'ci.yml 的 push.branches 未同时监听 dev 与 main（§30.34 双分支策略）',
+      /^ {4}branches:\s*\[main\]/m,
+      'ci.yml 的 push.branches 不是 [main]：dev 与开发分支的 push 不应触发 CI（§30.83）',
     ],
-    [/^ {2}schedule:/m, 'ci.yml 缺少 schedule 触发：dev 只剩增量就失去全量兜底'],
+    [/^ {2}schedule:/m, 'ci.yml 缺少 schedule 触发：不发版时失去夜间全量兜底'],
     [/^ {4}tags:\s*\[/m, 'ci.yml 的 push 未挂 tags 触发：打 tag 发布时不会跑全量'],
-    [/node scripts\/affected\.mjs --base/, 'ci.yml 未调用 scripts/affected.mjs 推断作用域'],
   ]) {
     if (!pattern.test(workflow)) fail(message);
   }
 
-  // 两个门必须严格互补：只按 step 名取各自的 if 行，避免注释里的示例文字冒充判据。
+  // 注释里可以解释「增量门保留在本地」这件事，所以判据只看生效行（非 `#` 开头）。
+  const activeLines = workflow
+    .split('\n')
+    .filter((line) => !/^\s*#/.test(line))
+    .join('\n');
+  if (/refs\/heads\/dev|Incremental gate|pnpm verify:main|affected\.mjs/.test(activeLines)) {
+    fail(
+      'ci.yml 仍把 dev / 增量门接进触发面：开发分支 push 不应触发 CI，CI 只保留全量一个门（§30.83）',
+    );
+  }
+
+  // 只按 step 名取块，避免注释里的示例文字冒充判据（N15 同型盲区）。
   const stepChunk = (name) => {
     const marker = `      - name: ${name}`;
     const start = workflow.indexOf(marker);
@@ -338,30 +328,16 @@ if (workflow.length === 0) {
   };
   // step 内的 if 与 `- name:` 的内容列对齐（8 空格）；job 级 if 才是 4 空格。
   const stepIf = (name) => stepChunk(name).match(/^ {8}if: (.+)$/m)?.[1] ?? '';
-  const scopeIf = stepIf('推断增量 e2e 作用域');
-  const incIf = stepIf('Incremental gate (pnpm verify:main)');
   const fullIf = stepIf('Full gate (pnpm verify)');
-  if (incIf.length === 0 || fullIf.length === 0) {
-    fail('ci.yml 缺少增量门 / 全量门的 if 条件（两个门必须显式写明）');
-  } else {
-    if (
-      !incIf.includes("github.event_name == 'push'") ||
-      !incIf.includes("github.ref == 'refs/heads/dev'")
-    ) {
-      fail('ci.yml 的增量门不是「push && refs/heads/dev」：不能把 main 合并也判成增量');
-    }
-    if (
-      !fullIf.includes("github.event_name != 'push'") ||
-      !fullIf.includes("github.ref != 'refs/heads/dev'")
-    ) {
-      fail('ci.yml 的全量门不是增量门的补集：会留下「两个门都不跑」的静默空窗');
-    }
-    if (scopeIf.length === 0 || scopeIf !== incIf) {
-      fail('ci.yml 的作用域推断 step 与增量门条件不一致（算了不用 / 用了没算）');
-    }
-  }
-  if (!stepChunk('Incremental gate (pnpm verify:main)').includes('run: pnpm verify:main')) {
-    fail('ci.yml 的增量门未接 pnpm verify:main');
+  if (fullIf.length === 0) {
+    fail('ci.yml 缺少全量门的 if 条件（触发面必须显式写明，才能机器校验）');
+  } else if (
+    !fullIf.includes("github.event_name != 'push'") ||
+    !fullIf.includes("github.ref == 'refs/heads/main'")
+  ) {
+    fail(
+      'ci.yml 的全量门条件不是「非 push 事件 或 refs/heads/main」：会让 tag / 手动 / 夜间或 main 合并漏跑',
+    );
   }
   if (!stepChunk('Full gate (pnpm verify)').includes('run: pnpm verify')) {
     fail('ci.yml 的全量门未接 pnpm verify');
@@ -2951,5 +2927,5 @@ if (errors.length > 0) {
 }
 const pending = [...budgets.keys()].filter((name) => !covered.has(name));
 console.log(
-  `[check:ci] verify ${requiredStages.length} 个阶段齐全且 build 优先 · 体积预算 ${checks.length}/${budgets.size} 条与 02 §4.6 一致（未实现：${pending.join(' / ') || '无'}）· path 全部命中 dist · ci.yml 契约齐全且无发布凭据 · 用量红线（push 时运行 ${ciUsage.pushJobs}/${ciUsage.totalJobs} 个 job、跨架构矩阵按需派发、cancel-in-progress 在位、每 job 有 timeout）· 门禁分流（dev 增量 verify:main / main·tag·手动·夜间全量 verify，两门互补、作用域判定默认全量）· 全 ${workflowFiles.length} 个 workflow 扫描 · release.yml stage-only 通道在位 · 视觉基线 bundled chromium 契约在位（全局 maxDiffPixelRatio 0.002 未放宽，浮层 open-state ${t401OpenStateSlugs.length} 条走有界容差 4000 px）· 固定字体契约在位（SHA256 锁定 / ${renderedChars.size} 字集 / 无系统回退 / OFL-1.1）· Phase 0 Spike 契约在位（${spikeCases.length} 个 Spike / ${spikeCases.reduce((sum, item) => sum + item.tests.length, 0)} 组客户端实证 / SSR 冒烟真实跑绿 / 7 份评审材料 / 不进 npm 包）· 产物零源码注释（${distArtifacts.length} 个文件）· Demo 覆盖（${demoCoverage.components} 组件 / ${demoCoverage.demos} Demo / 每组件 ≥${MIN_DEMOS}）· 视觉基线全覆盖（${demoCoverage.baselines} 张 = 组件×Demo×${SCREENSHOT_WIDTHS.length} 视口，用例按 DEMO_CASES 循环）· Table 引擎契约（单一状态真源 / 表头正文同字号 / SSR 入口在册）· Table 排序筛选契约（onChange 三参 / 状态收在引擎 / server 只出参数 / 列引用稳定 / SSR 入口在册）· Table 行选择契约（aria-checked mixed 三态 / 禁用行不进全选 / 选择控件不复用 Checkbox·Radio / SSR 入口在册）· Pagination 契约（页码收敛在引擎 / 当前页 aria-current + data-scui-current 双通道 / option selected 而非 select value / 窄屏换行 / SSR 入口在册）· 空 / 加载三件套契约（Empty 的 image=null 语义 / 骨架行块高引用正文行高 token 且间隙靠 flex 居中画出 / 形状分派必须是响应式表达式 / Spin 定时器清理与同步初值 / 转圈恒带可读文案 / 三个 SSR 入口在册）· Table 分页接入契约（组合 Pagination·Empty·Spin 且样式随 Table 样式表聚合 / footer 在滚动容器外 / 分页状态归引擎且 server 不切数据 / onChange 三参不再恒 undefined / 筛选页码归一 / 空与加载态互斥 / SSR 入口在册）· Modal 契约（复用共享浮层原语 / 焦点归还自己接管 / 异步 pending 拦截全部关闭入口 / 受控优先级 / footer 样式随 modal.css 聚合 / SSR 入口在册）· Drawer 契约（组件层零浮层实现且全部走共享原语 / 四方向在类型·运行时·贴边样式三层齐全 / width·height 按方向归一 / 受控优先级 / 逻辑属性贴边与窄屏收窄 / footer 样式随 drawer.css 聚合 / SSR 入口在册）· T3-09 反馈与锚定浮层契约（组件层零浮层实现且全部走 primitives/anchored / 锚定原语不重复实现焦点归还 / 十二向 data-scui-anchor 三层齐全 / 延迟两层透传 / Popconfirm 异步 pending 与 Modal 同形 / Alert 四种 kind 与可关闭·操作区 / 三个 SSR 入口在册且真实调用静态 message·useApp）· Card / Tag 展示契约（Card 四块按内容缺席且加载复用 Skeleton / Tag 五档 data-scui-color 与四形态 data-scui-variant 三层齐全 / bordered 存在即真且边框恒 1px / 可关闭非受控且恒带 aria-label / 属性与 role 登记补齐 / 两个 SSR 入口在册）· Tabs / Descriptions 契约（组件层零键盘·焦点·ARIA 实现且全走 Kobalte Tabs 原语 / 受控优先级 / 线型·卡片三层 / content 惰性工厂让懒加载真的推迟节点创建 / 激活态复用 data-scui-current / Descriptions 用 dl·dt·dd 且 column·span·bordered 三层齐全 / 新增 column 与补登记 span / 两个 SSR 入口在册）· CRUD 列表页组合契约（挂 table/demos 复用页面级 Demo 先例 / Form 查询·Modal 新增编辑·Popconfirm 删除·全局 message 四链接线 / onChange 三参真被消费 / SSR 独立静态骨架且弹层 counts 锁 0 / 四条手写 E2E 与 axe 组合用例在册 / 页面级 Demo 不新造 data-scui-*）· Upload 上传契约（customRequest 单点注入传输且组件内零 fetch·XHR / 进度·成功·失败·取消·删除·重试六链 / 受控值桥 Form 字段 > fileList > 内部副本 / 新增 status·dragging 两属性并登记 / Form.Item 用 ids.control 与字段 aria / SSR 静态三态骨架且 counts 钉死 / 3 Demo + 5 手写 E2E + axe / 零新增依赖 / 行渲染走 Index 且节点不随进度重建）· size-limit@${sizeLimit} + file 插件 · M3 Exit 检查（Table 链路实跑 ${tableChainKb} kB / 35 KB，${t51Closed ? 'Virtual 已交付（T5-01）' : 'Virtual pending（Phase 5）'}/ 单图标实算 ${maxIconKb.toFixed(2)} kB（${maxIconName}）≤ 1 KB 已兑现；${demoCoverage.components} 组件 / ${demoCoverage.demos} Demo / ${demoCoverage.baselines} 基线；里程碑散文记录）· docs 路由拆批契约在位（单页 10000 ms / 组件 12 页 / Demo 12 页）· Token 变量有源（tokens.css ${tokenDefinedVars.size} 个定义 / 组件 ${varRefSites.size} 个引用 / 无源 0 个，T4-02 六变量在册）`,
+  `[check:ci] verify ${requiredStages.length} 个阶段齐全且 build 优先 · 体积预算 ${checks.length}/${budgets.size} 条与 02 §4.6 一致（未实现：${pending.join(' / ') || '无'}）· path 全部命中 dist · ci.yml 契约齐全且无发布凭据 · 用量红线（push 时运行 ${ciUsage.pushJobs}/${ciUsage.totalJobs} 个 job、跨架构矩阵按需派发、cancel-in-progress 在位、每 job 有 timeout）· 触发面只有 main（push main / tag / 手动 / 夜间全量 verify，dev 与开发分支不触发、增量门不接 CI）· 全 ${workflowFiles.length} 个 workflow 扫描 · release.yml stage-only 通道在位 · 视觉基线 bundled chromium 契约在位（全局 maxDiffPixelRatio 0.002 未放宽，浮层 open-state ${t401OpenStateSlugs.length} 条走有界容差 4000 px）· 固定字体契约在位（SHA256 锁定 / ${renderedChars.size} 字集 / 无系统回退 / OFL-1.1）· Phase 0 Spike 契约在位（${spikeCases.length} 个 Spike / ${spikeCases.reduce((sum, item) => sum + item.tests.length, 0)} 组客户端实证 / SSR 冒烟真实跑绿 / 7 份评审材料 / 不进 npm 包）· 产物零源码注释（${distArtifacts.length} 个文件）· Demo 覆盖（${demoCoverage.components} 组件 / ${demoCoverage.demos} Demo / 每组件 ≥${MIN_DEMOS}）· 视觉基线全覆盖（${demoCoverage.baselines} 张 = 组件×Demo×${SCREENSHOT_WIDTHS.length} 视口，用例按 DEMO_CASES 循环）· Table 引擎契约（单一状态真源 / 表头正文同字号 / SSR 入口在册）· Table 排序筛选契约（onChange 三参 / 状态收在引擎 / server 只出参数 / 列引用稳定 / SSR 入口在册）· Table 行选择契约（aria-checked mixed 三态 / 禁用行不进全选 / 选择控件不复用 Checkbox·Radio / SSR 入口在册）· Pagination 契约（页码收敛在引擎 / 当前页 aria-current + data-scui-current 双通道 / option selected 而非 select value / 窄屏换行 / SSR 入口在册）· 空 / 加载三件套契约（Empty 的 image=null 语义 / 骨架行块高引用正文行高 token 且间隙靠 flex 居中画出 / 形状分派必须是响应式表达式 / Spin 定时器清理与同步初值 / 转圈恒带可读文案 / 三个 SSR 入口在册）· Table 分页接入契约（组合 Pagination·Empty·Spin 且样式随 Table 样式表聚合 / footer 在滚动容器外 / 分页状态归引擎且 server 不切数据 / onChange 三参不再恒 undefined / 筛选页码归一 / 空与加载态互斥 / SSR 入口在册）· Modal 契约（复用共享浮层原语 / 焦点归还自己接管 / 异步 pending 拦截全部关闭入口 / 受控优先级 / footer 样式随 modal.css 聚合 / SSR 入口在册）· Drawer 契约（组件层零浮层实现且全部走共享原语 / 四方向在类型·运行时·贴边样式三层齐全 / width·height 按方向归一 / 受控优先级 / 逻辑属性贴边与窄屏收窄 / footer 样式随 drawer.css 聚合 / SSR 入口在册）· T3-09 反馈与锚定浮层契约（组件层零浮层实现且全部走 primitives/anchored / 锚定原语不重复实现焦点归还 / 十二向 data-scui-anchor 三层齐全 / 延迟两层透传 / Popconfirm 异步 pending 与 Modal 同形 / Alert 四种 kind 与可关闭·操作区 / 三个 SSR 入口在册且真实调用静态 message·useApp）· Card / Tag 展示契约（Card 四块按内容缺席且加载复用 Skeleton / Tag 五档 data-scui-color 与四形态 data-scui-variant 三层齐全 / bordered 存在即真且边框恒 1px / 可关闭非受控且恒带 aria-label / 属性与 role 登记补齐 / 两个 SSR 入口在册）· Tabs / Descriptions 契约（组件层零键盘·焦点·ARIA 实现且全走 Kobalte Tabs 原语 / 受控优先级 / 线型·卡片三层 / content 惰性工厂让懒加载真的推迟节点创建 / 激活态复用 data-scui-current / Descriptions 用 dl·dt·dd 且 column·span·bordered 三层齐全 / 新增 column 与补登记 span / 两个 SSR 入口在册）· CRUD 列表页组合契约（挂 table/demos 复用页面级 Demo 先例 / Form 查询·Modal 新增编辑·Popconfirm 删除·全局 message 四链接线 / onChange 三参真被消费 / SSR 独立静态骨架且弹层 counts 锁 0 / 四条手写 E2E 与 axe 组合用例在册 / 页面级 Demo 不新造 data-scui-*）· Upload 上传契约（customRequest 单点注入传输且组件内零 fetch·XHR / 进度·成功·失败·取消·删除·重试六链 / 受控值桥 Form 字段 > fileList > 内部副本 / 新增 status·dragging 两属性并登记 / Form.Item 用 ids.control 与字段 aria / SSR 静态三态骨架且 counts 钉死 / 3 Demo + 5 手写 E2E + axe / 零新增依赖 / 行渲染走 Index 且节点不随进度重建）· size-limit@${sizeLimit} + file 插件 · M3 Exit 检查（Table 链路实跑 ${tableChainKb} kB / 35 KB，${t51Closed ? 'Virtual 已交付（T5-01）' : 'Virtual pending（Phase 5）'}/ 单图标实算 ${maxIconKb.toFixed(2)} kB（${maxIconName}）≤ 1 KB 已兑现；${demoCoverage.components} 组件 / ${demoCoverage.demos} Demo / ${demoCoverage.baselines} 基线；里程碑散文记录）· docs 路由拆批契约在位（单页 10000 ms / 组件 12 页 / Demo 12 页）· Token 变量有源（tokens.css ${tokenDefinedVars.size} 个定义 / 组件 ${varRefSites.size} 个引用 / 无源 0 个，T4-02 六变量在册）`,
 );

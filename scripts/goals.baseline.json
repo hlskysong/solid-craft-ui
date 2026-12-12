@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-12",
   "note": "由 pnpm check:goals --update-baseline 生成；受保护文件的任何改动都会让 pnpm verify 失败，改动须人工确认并重跑该命令。",
   "files": {
-    "AGENTS.md": "d5659e9afceb3dba57a1f0e35501b74b18c70fccdb6d75d2ef456d19add84185",
+    "AGENTS.md": "46d4bd5f790ec501709a6bd4bbc9bbe40b0d4b4363ca46f3e1fae9e10b9750fc",
     "docs/01-技术选型.md": "18eb895d0c3e4e981fc362f75dc0802d6089a8011eb5a6d4c73faf50612d172a",
     "docs/02-架构设计.md": "77a9d959117bdfae74b66951358b5770d660864326ce8029d4fa7210c0c9181a",
     "docs/03-设计系统.md": "208a436221fbeceb51c32af8a14d93dfb97dfdffc0a8607e468cd22e7405b37d",
