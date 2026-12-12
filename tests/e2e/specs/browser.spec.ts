@@ -2521,3 +2521,142 @@ test.describe('反馈五件套（T5-11）', () => {
     }
   });
 });
+
+test.describe('展示十件套（T5-12）', () => {
+  test('Badge：计数上限截断与圆点形态', async ({ page }) => {
+    await page.goto('/components/badge/overflow?standalone=1');
+    const badges = page.locator('[data-scui-role="badge"]');
+    await expect(badges.nth(0).locator('[data-scui-role="badge-count"]')).toHaveText('99+');
+    await expect(badges.nth(1).locator('[data-scui-role="badge-count"]')).toHaveText('999+');
+    await expect(badges.nth(2).locator('[data-scui-role="badge-count"]')).toHaveText('9+');
+    await page.goto('/components/badge/dot?standalone=1');
+    await expect(
+      page.locator('[data-scui-role="badge"][data-scui-variant="dot"]').first(),
+    ).toHaveAttribute('data-scui-variant', 'dot');
+    // dot 页面里三个 count 形态（两个 showZero 是 0，一个不渲染计数）。
+    await expect(page.locator('[data-scui-role="badge"][data-scui-variant="count"]')).toHaveCount(
+      3,
+    );
+  });
+
+  test('Avatar：坏图回退到 alt 首字且 img 离开 DOM', async ({ page }) => {
+    await page.goto('/components/avatar/fallback?standalone=1');
+    const first = page.locator('[data-scui-role="avatar"]').first();
+    await expect(first.locator('[data-scui-role="avatar-image"]')).toHaveCount(0);
+    await expect(first).toContainText('王');
+  });
+
+  test('Statistic：0.145 保留两位得到 0.15 且带千分位', async ({ page }) => {
+    await page.goto('/components/statistic/precision?standalone=1');
+    const numbers = page.locator('[data-scui-role="statistic-number"]');
+    await expect(numbers.nth(0)).toHaveText('0.15');
+    await expect(numbers.nth(1)).toHaveText('1.01');
+    await expect(numbers.nth(3)).toHaveText('9,876,543.21');
+  });
+
+  test('Collapse：点击展开双通道同步，手风琴单开', async ({ page }) => {
+    await page.goto('/components/collapse/accordion?standalone=1');
+    const items = page.locator('[data-scui-role="collapse-item"]');
+    const triggers = page.locator('[data-scui-role="collapse-trigger"]');
+    await triggers.nth(0).click();
+    await expect(items.nth(0)).toHaveAttribute('data-scui-expanded', 'true');
+    await expect(triggers.nth(0)).toHaveAttribute('aria-expanded', 'true');
+    await triggers.nth(1).click();
+    await expect(items.nth(0)).toHaveAttribute('data-scui-expanded', 'false');
+    await expect(items.nth(1)).toHaveAttribute('data-scui-expanded', 'true');
+    // 禁用面板标题按钮原生 disabled。
+    await expect(triggers.nth(3)).toBeDisabled();
+  });
+
+  test('Segmented：点击切换选中项并同步原生 radio', async ({ page }) => {
+    await page.goto('/components/segmented/controlled?standalone=1');
+    // controlled 页里有两组 Segmented（第二组整组禁用），只操作第一组。
+    const group = page.locator('[data-scui-role="segmented"]').first();
+    const labels = group.locator('[data-scui-role="segmented-label"]');
+    const items = group.locator('[data-scui-role="segmented-item"]');
+    await labels.nth(2).click();
+    await expect(items.nth(2)).toHaveAttribute('data-scui-current', '');
+    await expect(group.locator('[data-scui-role="segmented-input"]').nth(2)).toBeChecked();
+    // 禁用项：原生 radio disabled，且当前项仍是「已归档」。
+    // 不再点它 —— Playwright 的 actionability 会认定不可点击并等到超时。
+    await expect(items.nth(1)).toHaveAttribute('data-scui-disabled', '');
+    await expect(group.locator('[data-scui-role="segmented-input"]').nth(1)).toBeDisabled();
+    await expect(items.nth(2)).toHaveAttribute('data-scui-current', '');
+  });
+
+  test('Carousel：下一张切换 current 并同步 aria-hidden', async ({ page }) => {
+    await page.goto('/components/carousel/basic?standalone=1');
+    const slides = page.locator('[data-scui-role="carousel-slide"]');
+    await expect(slides.nth(0)).toHaveAttribute('data-scui-current', '');
+    await expect(slides.nth(1)).toHaveAttribute('aria-hidden', 'true');
+    await page.locator('[data-scui-role="carousel-next"]').click();
+    await expect(slides.nth(1)).toHaveAttribute('data-scui-current', '');
+    await expect(slides.nth(1)).not.toHaveAttribute('aria-hidden', 'true');
+    // 圆点直达第三张。
+    await page.locator('[data-scui-role="carousel-dot"]').nth(2).click();
+    await expect(slides.nth(2)).toHaveAttribute('data-scui-current', '');
+  });
+
+  test('Splitter：键盘调整比例并夹在 min / max 之间', async ({ page }) => {
+    await page.goto('/components/splitter/constrained?standalone=1');
+    const bar = page.locator('[data-scui-role="splitter-bar"]');
+    await expect(bar).toHaveAttribute('aria-valuenow', '30');
+    await bar.focus();
+    await page.keyboard.press('End');
+    await expect(bar).toHaveAttribute('aria-valuenow', '70');
+    await page.keyboard.press('Home');
+    await expect(bar).toHaveAttribute('aria-valuenow', '20');
+    await page.keyboard.press('ArrowRight');
+    await expect(bar).toHaveAttribute('aria-valuenow', '22');
+  });
+
+  test('Image：点击预览打开浮层，Esc 关闭并归还焦点', async ({ page }) => {
+    await page.goto('/components/image/preview?standalone=1');
+    await page.locator('[data-scui-role="image-trigger"]').click();
+    await expect(page.locator('[data-scui-role="image-preview"]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-scui-role="image-preview"]')).toHaveCount(0);
+    await expect(page.locator('[data-scui-role="image-trigger"]')).toBeFocused();
+  });
+
+  test('List：空态与加载态互斥', async ({ page }) => {
+    await page.goto('/components/list/state?standalone=1');
+    await expect(page.locator('[data-scui-role="list-empty"]')).toHaveCount(1);
+    await expect(page.locator('[data-scui-role="spin"]')).toHaveCount(1);
+    await expect(page.locator('[data-scui-role="list-item"]')).toHaveCount(0);
+  });
+
+  test('axe 扫描：展示十件套无 serious / critical 违规', async ({ page }) => {
+    for (const path of [
+      '/components/badge/basic?standalone=1',
+      '/components/avatar/shape?standalone=1',
+      '/components/timeline/basic?standalone=1',
+      '/components/statistic/basic?standalone=1',
+      '/components/list/basic?standalone=1',
+      '/components/collapse/basic?standalone=1',
+      '/components/segmented/basic?standalone=1',
+      '/components/carousel/basic?standalone=1',
+      '/components/splitter/basic?standalone=1',
+      '/components/image/basic?standalone=1',
+    ]) {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+        .analyze();
+      const serious = results.violations.filter(
+        (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+      );
+      for (const violation of serious) {
+        for (const node of violation.nodes.slice(0, 4)) {
+          const reason = (node.failureSummary ?? '').replaceAll('\n', ' ').slice(0, 200);
+          console.log(`[axe] ${path} ${violation.id} ${JSON.stringify(node.target)} :: ${reason}`);
+        }
+      }
+      expect(
+        serious.map(
+          (violation) => `${violation.id}(${violation.impact})×${violation.nodes.length}`,
+        ),
+      ).toEqual([]);
+    }
+  });
+});

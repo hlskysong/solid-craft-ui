@@ -311,6 +311,66 @@
       "solid": "./dist/source/components/result/index.jsx",
       "import": "./dist/esm/components/result/index.js",
       "default": "./dist/esm/components/result/index.js"
+    },
+    "./badge": {
+      "types": "./dist/types/components/badge/index.d.ts",
+      "solid": "./dist/source/components/badge/index.jsx",
+      "import": "./dist/esm/components/badge/index.js",
+      "default": "./dist/esm/components/badge/index.js"
+    },
+    "./avatar": {
+      "types": "./dist/types/components/avatar/index.d.ts",
+      "solid": "./dist/source/components/avatar/index.jsx",
+      "import": "./dist/esm/components/avatar/index.js",
+      "default": "./dist/esm/components/avatar/index.js"
+    },
+    "./timeline": {
+      "types": "./dist/types/components/timeline/index.d.ts",
+      "solid": "./dist/source/components/timeline/index.jsx",
+      "import": "./dist/esm/components/timeline/index.js",
+      "default": "./dist/esm/components/timeline/index.js"
+    },
+    "./statistic": {
+      "types": "./dist/types/components/statistic/index.d.ts",
+      "solid": "./dist/source/components/statistic/index.jsx",
+      "import": "./dist/esm/components/statistic/index.js",
+      "default": "./dist/esm/components/statistic/index.js"
+    },
+    "./list": {
+      "types": "./dist/types/components/list/index.d.ts",
+      "solid": "./dist/source/components/list/index.jsx",
+      "import": "./dist/esm/components/list/index.js",
+      "default": "./dist/esm/components/list/index.js"
+    },
+    "./collapse": {
+      "types": "./dist/types/components/collapse/index.d.ts",
+      "solid": "./dist/source/components/collapse/index.jsx",
+      "import": "./dist/esm/components/collapse/index.js",
+      "default": "./dist/esm/components/collapse/index.js"
+    },
+    "./segmented": {
+      "types": "./dist/types/components/segmented/index.d.ts",
+      "solid": "./dist/source/components/segmented/index.jsx",
+      "import": "./dist/esm/components/segmented/index.js",
+      "default": "./dist/esm/components/segmented/index.js"
+    },
+    "./carousel": {
+      "types": "./dist/types/components/carousel/index.d.ts",
+      "solid": "./dist/source/components/carousel/index.jsx",
+      "import": "./dist/esm/components/carousel/index.js",
+      "default": "./dist/esm/components/carousel/index.js"
+    },
+    "./splitter": {
+      "types": "./dist/types/components/splitter/index.d.ts",
+      "solid": "./dist/source/components/splitter/index.jsx",
+      "import": "./dist/esm/components/splitter/index.js",
+      "default": "./dist/esm/components/splitter/index.js"
+    },
+    "./image": {
+      "types": "./dist/types/components/image/index.d.ts",
+      "solid": "./dist/source/components/image/index.jsx",
+      "import": "./dist/esm/components/image/index.js",
+      "default": "./dist/esm/components/image/index.js"
     }
   },
   "scripts": {
@@ -337,10 +397,12 @@
     "@kobalte/core": "^0.13.14",
     "@tanstack/solid-table": "^9.3.1",
     "@tanstack/solid-virtual": "^3.13.55",
+    "big.js": "5.2.2",
     "solid-craft-icons": "workspace:^",
     "solid-craft-tokens": "workspace:^"
   },
   "devDependencies": {
+    "@types/big.js": "^7.0.0",
     "solid-js": "1.9.18"
   }
 }

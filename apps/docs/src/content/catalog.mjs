@@ -400,6 +400,96 @@ export const COMPONENTS = [
     exportPath: 'solid-craft/result',
     hasApi: true,
   },
+  {
+    slug: 'badge',
+    title: 'Badge 徽标',
+    category: '数据',
+    description:
+      '计数与圆点两档走 data-scui-variant，配色沿用 data-scui-color；超过上限显示「上限+」，计数为 0 时默认整块缺席，圆点恒带无障碍文案。',
+    exportPath: 'solid-craft/badge',
+    hasApi: true,
+  },
+  {
+    slug: 'avatar',
+    title: 'Avatar 头像',
+    category: '数据',
+    description:
+      '图片 / 文字 / 图标三态共用一层根节点，加载失败时失败的 img 直接离开 DOM 并逐级回退；尺寸走 data-scui-size，形状走 data-scui-variant。',
+    exportPath: 'solid-craft/avatar',
+    hasApi: true,
+  },
+  {
+    slug: 'timeline',
+    title: 'Timeline 时间轴',
+    category: '数据',
+    description:
+      '原生 ul / li 语义，单列与左右交替两档；节点配色复用 data-scui-color，末项用 data-scui-last 收掉连接线，pending 追加一个空心节点。',
+    exportPath: 'solid-craft/timeline',
+    hasApi: true,
+  },
+  {
+    slug: 'statistic',
+    title: 'Statistic 数值统计',
+    category: '数据',
+    description:
+      '标题 / 前缀 / 数字 / 后缀四块按内容缺席；千分位与精度走 big.js 十进制通道，0.145 保留两位得到 0.15，不受二进制浮点影响。',
+    exportPath: 'solid-craft/statistic',
+    hasApi: true,
+  },
+  {
+    slug: 'list',
+    title: 'List 列表',
+    category: '数据',
+    description:
+      '数据驱动的基础列表：条目渲染走 Index，数据换引用不重建整行；空态复用 Empty、加载态复用 Spin，两者互斥。',
+    exportPath: 'solid-craft/list',
+    hasApi: true,
+  },
+  {
+    slug: 'collapse',
+    title: 'Collapse 折叠面板',
+    category: '数据',
+    description:
+      '键盘与 ARIA 由 Kobalte Accordion 承担，多开与手风琴两档；展开态落 data-scui-expanded 恒输出两态，禁用项标题按钮原生 disabled。',
+    exportPath: 'solid-craft/collapse',
+    hasApi: true,
+  },
+  {
+    slug: 'segmented',
+    title: 'Segmented 分段控制器',
+    category: '导航',
+    description:
+      '单选语义：根是 radiogroup、每项一个原生 radio，键盘由原语提供；选中态落 data-scui-current，与 :checked 双通道。',
+    exportPath: 'solid-craft/segmented',
+    hasApi: true,
+  },
+  {
+    slug: 'carousel',
+    title: 'Carousel 轮播',
+    category: '数据',
+    description:
+      '位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。',
+    exportPath: 'solid-craft/carousel',
+    hasApi: true,
+  },
+  {
+    slug: 'splitter',
+    title: 'Splitter 分栏',
+    category: '布局',
+    description:
+      '两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。',
+    exportPath: 'solid-craft/splitter',
+    hasApi: true,
+  },
+  {
+    slug: 'image',
+    title: 'Image 图片',
+    category: '数据',
+    description:
+      'object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。',
+    exportPath: 'solid-craft/image',
+    hasApi: true,
+  },
 ];
 
 /** 非组件页面的补充 API 表（02 §12.3 的手工补充范围之外，仍由 oxc-parser 生成）。 */

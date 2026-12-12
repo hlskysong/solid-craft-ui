@@ -3,7 +3,7 @@
   "package": "solid-craft",
   "index": "llms.txt",
   "full": "llms-full.txt",
-  "pageCount": 232,
+  "pageCount": 272,
   "packageDocs": [
     "llms.txt",
     "llms-full.txt",
@@ -263,6 +263,56 @@
     {
       "path": "llms/exports/result.md",
       "title": "# Result 结果（`solid-craft/result`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/badge.md",
+      "title": "# Badge 徽标（`solid-craft/badge`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/avatar.md",
+      "title": "# Avatar 头像（`solid-craft/avatar`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/timeline.md",
+      "title": "# Timeline 时间轴（`solid-craft/timeline`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/statistic.md",
+      "title": "# Statistic 数值统计（`solid-craft/statistic`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/list.md",
+      "title": "# List 列表（`solid-craft/list`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/collapse.md",
+      "title": "# Collapse 折叠面板（`solid-craft/collapse`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/segmented.md",
+      "title": "# Segmented 分段控制器（`solid-craft/segmented`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/carousel.md",
+      "title": "# Carousel 轮播（`solid-craft/carousel`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/splitter.md",
+      "title": "# Splitter 分栏（`solid-craft/splitter`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/image.md",
+      "title": "# Image 图片（`solid-craft/image`）",
       "kind": "exports"
     },
     {
@@ -1169,6 +1219,156 @@
       "path": "llms/demos/result-status.md",
       "title": "# Result 结果 · 异常状态（源码）",
       "kind": "demos"
+    },
+    {
+      "path": "llms/demos/badge-basic.md",
+      "title": "# Badge 徽标 · 包裹与独立两种用法（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/badge-dot.md",
+      "title": "# Badge 徽标 · 圆点与零值（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/badge-overflow.md",
+      "title": "# Badge 徽标 · 上限与配色（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/avatar-basic.md",
+      "title": "# Avatar 头像 · 三档尺寸（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/avatar-fallback.md",
+      "title": "# Avatar 头像 · 加载失败回退（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/avatar-shape.md",
+      "title": "# Avatar 头像 · 形状与文字头像（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/timeline-alternate.md",
+      "title": "# Timeline 时间轴 · 左右交替与自定义节点（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/timeline-basic.md",
+      "title": "# Timeline 时间轴 · 单列时间轴（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/timeline-pending.md",
+      "title": "# Timeline 时间轴 · 进行中节点与五档配色（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/statistic-basic.md",
+      "title": "# Statistic 数值统计 · 标题、前缀与后缀（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/statistic-format.md",
+      "title": "# Statistic 数值统计 · 自定义格式化与空值（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/statistic-precision.md",
+      "title": "# Statistic 数值统计 · 精度与千分位（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/list-basic.md",
+      "title": "# List 列表 · 数据驱动的基础列表（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/list-bordered.md",
+      "title": "# List 列表 · 尺寸与边框（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/list-state.md",
+      "title": "# List 列表 · 空态与加载态（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/collapse-accordion.md",
+      "title": "# Collapse 折叠面板 · 手风琴、附加区与禁用（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/collapse-basic.md",
+      "title": "# Collapse 折叠面板 · 多开与默认展开（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/collapse-controlled.md",
+      "title": "# Collapse 折叠面板 · 受控展开（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/segmented-basic.md",
+      "title": "# Segmented 分段控制器 · 三档尺寸（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/segmented-block.md",
+      "title": "# Segmented 分段控制器 · 撑满与图标（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/segmented-controlled.md",
+      "title": "# Segmented 分段控制器 · 受控与禁用项（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/carousel-autoplay.md",
+      "title": "# Carousel 轮播 · 自动播放与隐藏控件（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/carousel-basic.md",
+      "title": "# Carousel 轮播 · 三页轮播（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/carousel-loop.md",
+      "title": "# Carousel 轮播 · 不循环与受控（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/splitter-basic.md",
+      "title": "# Splitter 分栏 · 左右分栏（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/splitter-constrained.md",
+      "title": "# Splitter 分栏 · 最小最大与受控（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/splitter-vertical.md",
+      "title": "# Splitter 分栏 · 上下分栏（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/image-basic.md",
+      "title": "# Image 图片 · 四种填充方式（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/image-fallback.md",
+      "title": "# Image 图片 · 加载失败回退（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/image-preview.md",
+      "title": "# Image 图片 · 点击预览（源码）",
+      "kind": "demos"
     }
   ],
   "exports": {
@@ -1221,7 +1421,17 @@
     "./popover": "llms/exports/popover.md",
     "./notification": "llms/exports/notification.md",
     "./progress": "llms/exports/progress.md",
-    "./result": "llms/exports/result.md"
+    "./result": "llms/exports/result.md",
+    "./badge": "llms/exports/badge.md",
+    "./avatar": "llms/exports/avatar.md",
+    "./timeline": "llms/exports/timeline.md",
+    "./statistic": "llms/exports/statistic.md",
+    "./list": "llms/exports/list.md",
+    "./collapse": "llms/exports/collapse.md",
+    "./segmented": "llms/exports/segmented.md",
+    "./carousel": "llms/exports/carousel.md",
+    "./splitter": "llms/exports/splitter.md",
+    "./image": "llms/exports/image.md"
   },
   "links": [
     "llms/index.md",
@@ -1275,6 +1485,16 @@
     "llms/exports/notification.md",
     "llms/exports/progress.md",
     "llms/exports/result.md",
+    "llms/exports/badge.md",
+    "llms/exports/avatar.md",
+    "llms/exports/timeline.md",
+    "llms/exports/statistic.md",
+    "llms/exports/list.md",
+    "llms/exports/collapse.md",
+    "llms/exports/segmented.md",
+    "llms/exports/carousel.md",
+    "llms/exports/splitter.md",
+    "llms/exports/image.md",
     "llms/design/tokens.md",
     "llms/design/color.md",
     "llms/design/layout.md",
@@ -1456,7 +1676,37 @@
     "llms/demos/progress-steps.md",
     "llms/demos/result-basic.md",
     "llms/demos/result-custom.md",
-    "llms/demos/result-status.md"
+    "llms/demos/result-status.md",
+    "llms/demos/badge-basic.md",
+    "llms/demos/badge-dot.md",
+    "llms/demos/badge-overflow.md",
+    "llms/demos/avatar-basic.md",
+    "llms/demos/avatar-fallback.md",
+    "llms/demos/avatar-shape.md",
+    "llms/demos/timeline-alternate.md",
+    "llms/demos/timeline-basic.md",
+    "llms/demos/timeline-pending.md",
+    "llms/demos/statistic-basic.md",
+    "llms/demos/statistic-format.md",
+    "llms/demos/statistic-precision.md",
+    "llms/demos/list-basic.md",
+    "llms/demos/list-bordered.md",
+    "llms/demos/list-state.md",
+    "llms/demos/collapse-accordion.md",
+    "llms/demos/collapse-basic.md",
+    "llms/demos/collapse-controlled.md",
+    "llms/demos/segmented-basic.md",
+    "llms/demos/segmented-block.md",
+    "llms/demos/segmented-controlled.md",
+    "llms/demos/carousel-autoplay.md",
+    "llms/demos/carousel-basic.md",
+    "llms/demos/carousel-loop.md",
+    "llms/demos/splitter-basic.md",
+    "llms/demos/splitter-constrained.md",
+    "llms/demos/splitter-vertical.md",
+    "llms/demos/image-basic.md",
+    "llms/demos/image-fallback.md",
+    "llms/demos/image-preview.md"
   ],
   "requiredSections": [
     "SSR 与 Hydration",

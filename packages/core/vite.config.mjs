@@ -29,6 +29,10 @@ export default defineConfig({
       external: (id) =>
         /^solid-js(\/|$)/.test(id) ||
         workspacePackageRe.test(id) ||
+        // big.js 只在 Statistic 的十进制格式化里用到（T5-12）。它是运行时依赖、
+        // 不是需要打进本包的内部实现：保持 external 才能让消费方按自己的依赖树
+        // 解析，避免同一份 big.js 在产物里复制一份（也会带出 CJS 互操作 helper）。
+        id === 'big.js' ||
         id.startsWith('@kobalte/') ||
         id.startsWith('@tanstack/') ||
         id.startsWith('@internationalized/') ||

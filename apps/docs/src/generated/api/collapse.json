@@ -1,0 +1,95 @@
+{
+  "slug": "collapse",
+  "source": "packages/core/src/components/collapse/types.ts",
+  "interfaces": [
+    {
+      "name": "CollapseItem",
+      "inherits": null,
+      "props": [
+        {
+          "name": "key",
+          "type": "string",
+          "optional": false,
+          "description": "面板键，受控值以它为准。",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "optional": false,
+          "description": "面板头标题。",
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "面板正文。",
+          "default": null
+        },
+        {
+          "name": "extra",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "面板头右侧的附加内容（徽标、开关等）；注意不能是按钮，会与标题按钮嵌套。",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "该面板禁用（标题按钮原生 disabled，不进键盘 roving）。",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "CollapseProps",
+      "inherits": "Omit<\n  JSX.HTMLAttributes<HTMLDivElement>,\n  'children' | 'onChange'\n>",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly CollapseItem[]",
+          "optional": false,
+          "description": "面板列表。",
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "受控展开的键集合；传入即受控（非受控时用 `defaultValue`）。 集合本身的顺序不影响渲染顺序，渲染顺序恒按 `items`。",
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "非受控初值。",
+          "default": "[]"
+        },
+        {
+          "name": "onChange",
+          "type": "(keys: string[]) => void",
+          "optional": true,
+          "description": "展开集合变化时触发（受控时只通知、不改内部状态）。",
+          "default": null
+        },
+        {
+          "name": "accordion",
+          "type": "boolean",
+          "optional": true,
+          "description": "手风琴模式：同时只允许展开一个面板（展开新面板会收起旧的）。",
+          "default": "false"
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "optional": true,
+          "description": "外边框；为真时输出存在即真的 `data-scui-bordered`。",
+          "default": "true"
+        }
+      ]
+    }
+  ]
+}

@@ -266,6 +266,31 @@ export { Progress } from './components/progress';
 export type { ProgressProps, ProgressStatus, ProgressVariant } from './components/progress';
 export { Result } from './components/result';
 export type { ResultProps, ResultStatus } from './components/result';
+export { Badge } from './components/badge';
+export type { BadgeColor, BadgeProps } from './components/badge';
+export { Avatar } from './components/avatar';
+export type { AvatarProps, AvatarShape, AvatarSize } from './components/avatar';
+export { Timeline } from './components/timeline';
+export type {
+  TimelineColor,
+  TimelineItem,
+  TimelineMode,
+  TimelineProps,
+} from './components/timeline';
+export { Statistic, formatStatisticValue, STATISTIC_EMPTY } from './components/statistic';
+export type { StatisticFormatOptions, StatisticProps } from './components/statistic';
+export { List } from './components/list';
+export type { ListProps, ListSize } from './components/list';
+export { Collapse } from './components/collapse';
+export type { CollapseItem, CollapseProps } from './components/collapse';
+export { Segmented } from './components/segmented';
+export type { SegmentedOption, SegmentedProps, SegmentedSize } from './components/segmented';
+export { Carousel } from './components/carousel';
+export type { CarouselItem, CarouselProps } from './components/carousel';
+export { Splitter } from './components/splitter';
+export type { SplitterDirection, SplitterPanel, SplitterProps } from './components/splitter';
+export { Image } from './components/image';
+export type { ImageFit, ImageProps } from './components/image';
 export { resolveValue } from './utils/resolve-value';
 export type { MaybeAccessor } from './utils/resolve-value';
 export { ConfigProvider, useConfig, ConfigProviderContext } from './config-provider';

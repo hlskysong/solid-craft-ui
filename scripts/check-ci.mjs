@@ -2142,7 +2142,7 @@ if (releaseWorkflow.length === 0) {
 }
 
 // 8. 视觉基线字体契约（docs/08 §30.9 方案 B）：Demo 宿主固定仓库内 Web 字体
-const FONT_SHA256 = '1a94864159c910daedf1c91309a768f97ee922aa685276067cd738c5bd56564f';
+const FONT_SHA256 = 'aa07df351b0791924b8d06baf2b26e74e5e3818e513e32b30eab022a8f87e269';
 const fontsDir = join(repoRoot, 'apps', 'docs', 'public', 'fonts');
 const fontFile = join(fontsDir, 'scui-visual.woff2');
 const charsetFile = join(fontsDir, 'charset.txt');

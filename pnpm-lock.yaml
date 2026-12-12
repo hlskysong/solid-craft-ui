@@ -451,6 +451,9 @@ importers:
       '@tanstack/solid-virtual':
         specifier: ^3.13.55
         version: 3.13.55(solid-js@1.9.18)
+      big.js:
+        specifier: 5.2.2
+        version: 5.2.2
       solid-craft-icons:
         specifier: workspace:^
         version: link:../icons
@@ -464,6 +467,9 @@ importers:
         specifier: ^4.0.0
         version: 4.6.7
     devDependencies:
+      '@types/big.js':
+        specifier: ^7.0.0
+        version: 7.0.0
       solid-js:
         specifier: 1.9.18
         version: 1.9.18
@@ -2533,6 +2539,9 @@ packages:
   '@types/babel__traverse@7.28.0':
     resolution: {integrity: sha512-8PvcXf70gTDZBgt9ptxJ8elBeBjcLOAcOtoO/mPJjtji1+CdGbHgm77om1GrsPxsiE+uXIpNSK64UYaIwQXd4Q==}
 
+  '@types/big.js@7.0.0':
+    resolution: {integrity: sha512-WfAGp7IbJvyB8EmWK4tJD24rJRAL6uVbw3LV/hJntFNam+os9KWKj0PzXo8rRRpjupYK8U0M8FoBB8dBhWF2dg==}
+
   '@types/braces@3.0.5':
     resolution: {integrity: sha512-SQFof9H+LXeWNz8wDe7oN5zu7ket0qwMu5vZubW4GCJ8Kkeh6nBWUz87+KTz/G3Kqsrp0j/W253XJb3KMEeg3w==}
 
@@ -2876,6 +2885,9 @@ packages:
 
   bidi-js@1.1.0:
     resolution: {integrity: sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==}
+
+  big.js@5.2.2:
+    resolution: {integrity: sha512-vyL2OymJxmarO8gxMr0mhChsO9QGwhynfuu4+MHTAW6czfq9humCB7rKpUjDd9YUiDPU4mzpyupFSvOClAwbmQ==}
 
   brace-expansion@5.0.12:
     resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
@@ -6740,6 +6752,8 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.11
 
+  '@types/big.js@7.0.0': {}
+
   '@types/braces@3.0.5': {}
 
   '@types/chai@5.2.3':
@@ -7028,6 +7042,8 @@ snapshots:
   bidi-js@1.1.0:
     dependencies:
       require-from-string: 2.0.2
+
+  big.js@5.2.2: {}
 
   brace-expansion@5.0.12:
     dependencies:

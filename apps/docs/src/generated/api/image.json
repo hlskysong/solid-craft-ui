@@ -1,0 +1,68 @@
+{
+  "slug": "image",
+  "source": "packages/core/src/components/image/types.ts",
+  "interfaces": [
+    {
+      "name": "ImageProps",
+      "inherits": "Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'>",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "optional": false,
+          "description": "图片地址。",
+          "default": null
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "optional": true,
+          "description": "替代文本。空串表示装饰性图片；点击预览的按钮会用它作无障碍名称， 因此启用 `preview` 时建议提供。",
+          "default": null
+        },
+        {
+          "name": "width",
+          "type": "number | string",
+          "optional": true,
+          "description": "宽度（数字按 px，字符串原样）。",
+          "default": null
+        },
+        {
+          "name": "height",
+          "type": "number | string",
+          "optional": true,
+          "description": "高度（数字按 px，字符串原样）。",
+          "default": null
+        },
+        {
+          "name": "fit",
+          "type": "ImageFit",
+          "optional": true,
+          "description": "填充方式，默认 `cover`（容器内裁切铺满）。",
+          "default": "'cover'"
+        },
+        {
+          "name": "preview",
+          "type": "boolean",
+          "optional": true,
+          "description": "点击放大预览；为真时外层是可聚焦按钮，浮层由共享浮层原语挂载。",
+          "default": "false"
+        },
+        {
+          "name": "fallback",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "加载失败时显示的内容；缺省显示 `alt` 文案（没有则留一个占位框）。",
+          "default": null
+        },
+        {
+          "name": "onError",
+          "type": "(event: Event) => void",
+          "optional": true,
+          "description": "图片加载失败时触发。",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

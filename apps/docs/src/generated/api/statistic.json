@@ -1,0 +1,68 @@
+{
+  "slug": "statistic",
+  "source": "packages/core/src/components/statistic/types.ts",
+  "interfaces": [
+    {
+      "name": "StatisticProps",
+      "inherits": "Omit<\n  JSX.HTMLAttributes<HTMLDivElement>,\n  'children' | 'title' | 'prefix'\n>",
+      "props": [
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "指标名称（小字标题）。",
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "number | string",
+          "optional": true,
+          "description": "指标值。数字与数字串都接受（数字串按十进制文本精确解析，不经过二进制浮点）； 缺省或空串显示 `--`。",
+          "default": null
+        },
+        {
+          "name": "precision",
+          "type": "number",
+          "optional": true,
+          "description": "小数位数，按四舍五入（ROUND_HALF_UP）截断；缺省保留原值的小数部分。 负数按 0 处理，非整数向下取整。",
+          "default": null
+        },
+        {
+          "name": "prefix",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "前缀（单位符号、货币符号等）。",
+          "default": null
+        },
+        {
+          "name": "suffix",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "后缀（单位、百分比等）。",
+          "default": null
+        },
+        {
+          "name": "formatter",
+          "type": "(value: number | string) => string",
+          "optional": true,
+          "description": "自定义格式化：给定时完全接管数字文本（不再走 big.js）， 前缀 / 后缀 / 标题仍由组件渲染。",
+          "default": null
+        },
+        {
+          "name": "groupSeparator",
+          "type": "string",
+          "optional": true,
+          "description": "千分位分隔符。",
+          "default": "','"
+        },
+        {
+          "name": "decimalSeparator",
+          "type": "string",
+          "optional": true,
+          "description": "小数点符号。",
+          "default": "'.'"
+        }
+      ]
+    }
+  ]
+}

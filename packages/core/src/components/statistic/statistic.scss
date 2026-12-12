@@ -1,0 +1,37 @@
+/* Statistic（T5-12）
+   标题 → 前缀 → 数字 → 后缀，四块按内容缺席。数字等宽对齐，
+   指标卡并排时不因位数变化而左右跳。 */
+
+:where(.scui-statistic) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scui-space-1, 4px);
+  color: var(--scui-color-text-primary);
+}
+
+:where(.scui-statistic__title) {
+  color: var(--scui-color-text-secondary);
+  font-size: var(--scui-font-size-sm, 13px);
+  line-height: var(--scui-line-height-sm, 20px);
+}
+
+:where(.scui-statistic__value[data-scui-role='statistic-value']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--scui-space-1, 4px);
+}
+
+:where(.scui-statistic__number) {
+  color: var(--scui-color-text-primary);
+  font-size: var(--scui-font-size-3xl, 24px);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--scui-font-weight-semibold, 600);
+  line-height: var(--scui-line-height-3xl, 32px);
+}
+
+:where(.scui-statistic__prefix),
+:where(.scui-statistic__suffix) {
+  color: var(--scui-color-text-secondary);
+  font-size: var(--scui-font-size-md, 14px);
+}

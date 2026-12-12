@@ -1,0 +1,101 @@
+/* Collapse（T5-12）
+   标题按钮与面板头由 Kobalte 输出（button + h3 + aria-expanded），这里只上外观。
+   箭头旋转读 data-scui-expanded（恒输出两态），不读原语的无前缀属性。 */
+
+:where(.scui-collapse) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--scui-radius-2, 6px);
+  background: var(--scui-color-bg-surface);
+
+  &[data-scui-bordered] {
+    border-color: var(--scui-color-border-default);
+  }
+}
+
+:where(.scui-collapse__item + .scui-collapse__item) {
+  border-block-start: 1px solid var(--scui-color-border-default);
+}
+
+:where(.scui-collapse__header) {
+  display: flex;
+  align-items: center;
+  gap: var(--scui-space-2, 8px);
+  margin: 0;
+  font-size: var(--scui-font-size-md, 14px);
+  font-weight: inherit;
+}
+
+:where(.scui-collapse__trigger) {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--scui-space-3, 12px);
+  padding-block: var(--scui-space-3, 12px);
+  padding-inline: var(--scui-space-4, 16px);
+  border: 0;
+  background: transparent;
+  color: var(--scui-color-text-primary);
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+
+  &:hover {
+    background: var(--scui-color-bg-subtle);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--scui-color-focus-ring);
+    outline-offset: -2px;
+  }
+}
+
+:where(.scui-collapse__item[data-scui-disabled]) :where(.scui-collapse__trigger) {
+  background: transparent;
+  color: var(--scui-color-text-disabled);
+  cursor: not-allowed;
+}
+
+:where(.scui-collapse__title) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 箭头用 CSS 三角，零图标依赖；展开时旋转 90°。 */
+:where(.scui-collapse__arrow) {
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  border-block-start: 2px solid currentcolor;
+  border-inline-end: 2px solid currentcolor;
+  transform: rotate(45deg);
+  transition: transform var(--scui-motion-duration-base, 150ms) var(--scui-motion-ease, ease);
+}
+
+:where(.scui-collapse__item[data-scui-expanded='true']) :where(.scui-collapse__arrow) {
+  transform: rotate(135deg);
+}
+
+:where(.scui-collapse__extra) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding-inline-end: var(--scui-space-4, 16px);
+  color: var(--scui-color-text-secondary);
+  font-size: var(--scui-font-size-sm, 13px);
+}
+
+:where(.scui-collapse__content) {
+  padding-block: var(--scui-space-3, 12px);
+  padding-inline: var(--scui-space-4, 16px);
+  color: var(--scui-color-text-primary);
+  font-size: var(--scui-font-size-md, 14px);
+  line-height: var(--scui-line-height-md, 22px);
+
+  &[hidden] {
+    display: none;
+  }
+}

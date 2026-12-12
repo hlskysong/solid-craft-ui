@@ -1,6 +1,6 @@
 # solid-craft-ui · 完整文档（llms-full.txt）
 
-> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 232 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
+> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 272 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
 
 ---
 
@@ -12,7 +12,7 @@
 
 ## 概要
 
-SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 50 个 exports 子路径、45 个组件页、170 个 Demo。
+SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 60 个 exports 子路径、55 个组件页、200 个 Demo。
 
 ## 关键约定
 
@@ -92,6 +92,16 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [Notification 通知](llms/exports/notification.md) | `solid-craft/notification` | 单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。 |
 | [Progress 进度](llms/exports/progress.md) | `solid-craft/progress` | 线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。 |
 | [Result 结果](llms/exports/result.md) | `solid-craft/result` | 成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。 |
+| [Badge 徽标](llms/exports/badge.md) | `solid-craft/badge` | 计数与圆点两档走 data-scui-variant，配色沿用 data-scui-color；超过上限显示「上限+」，计数为 0 时默认整块缺席，圆点恒带无障碍文案。 |
+| [Avatar 头像](llms/exports/avatar.md) | `solid-craft/avatar` | 图片 / 文字 / 图标三态共用一层根节点，加载失败时失败的 img 直接离开 DOM 并逐级回退；尺寸走 data-scui-size，形状走 data-scui-variant。 |
+| [Timeline 时间轴](llms/exports/timeline.md) | `solid-craft/timeline` | 原生 ul / li 语义，单列与左右交替两档；节点配色复用 data-scui-color，末项用 data-scui-last 收掉连接线，pending 追加一个空心节点。 |
+| [Statistic 数值统计](llms/exports/statistic.md) | `solid-craft/statistic` | 标题 / 前缀 / 数字 / 后缀四块按内容缺席；千分位与精度走 big.js 十进制通道，0.145 保留两位得到 0.15，不受二进制浮点影响。 |
+| [List 列表](llms/exports/list.md) | `solid-craft/list` | 数据驱动的基础列表：条目渲染走 Index，数据换引用不重建整行；空态复用 Empty、加载态复用 Spin，两者互斥。 |
+| [Collapse 折叠面板](llms/exports/collapse.md) | `solid-craft/collapse` | 键盘与 ARIA 由 Kobalte Accordion 承担，多开与手风琴两档；展开态落 data-scui-expanded 恒输出两态，禁用项标题按钮原生 disabled。 |
+| [Segmented 分段控制器](llms/exports/segmented.md) | `solid-craft/segmented` | 单选语义：根是 radiogroup、每项一个原生 radio，键盘由原语提供；选中态落 data-scui-current，与 :checked 双通道。 |
+| [Carousel 轮播](llms/exports/carousel.md) | `solid-craft/carousel` | 位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。 |
+| [Splitter 分栏](llms/exports/splitter.md) | `solid-craft/splitter` | 两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。 |
+| [Image 图片](llms/exports/image.md) | `solid-craft/image` | object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。 |
 
 - [ConfigProvider 全局配置](llms/exports/config-provider.md) · [样式](llms/exports/styles-css.md) · [按组件样式通配](llms/exports/styles.md) · [package.json](llms/exports/package-json.md)
 
@@ -207,6 +217,16 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/notification` → Notification 通知：单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。
 - `solid-craft/progress` → Progress 进度：线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。
 - `solid-craft/result` → Result 结果：成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。
+- `solid-craft/badge` → Badge 徽标：计数与圆点两档走 data-scui-variant，配色沿用 data-scui-color；超过上限显示「上限+」，计数为 0 时默认整块缺席，圆点恒带无障碍文案。
+- `solid-craft/avatar` → Avatar 头像：图片 / 文字 / 图标三态共用一层根节点，加载失败时失败的 img 直接离开 DOM 并逐级回退；尺寸走 data-scui-size，形状走 data-scui-variant。
+- `solid-craft/timeline` → Timeline 时间轴：原生 ul / li 语义，单列与左右交替两档；节点配色复用 data-scui-color，末项用 data-scui-last 收掉连接线，pending 追加一个空心节点。
+- `solid-craft/statistic` → Statistic 数值统计：标题 / 前缀 / 数字 / 后缀四块按内容缺席；千分位与精度走 big.js 十进制通道，0.145 保留两位得到 0.15，不受二进制浮点影响。
+- `solid-craft/list` → List 列表：数据驱动的基础列表：条目渲染走 Index，数据换引用不重建整行；空态复用 Empty、加载态复用 Spin，两者互斥。
+- `solid-craft/collapse` → Collapse 折叠面板：键盘与 ARIA 由 Kobalte Accordion 承担，多开与手风琴两档；展开态落 data-scui-expanded 恒输出两态，禁用项标题按钮原生 disabled。
+- `solid-craft/segmented` → Segmented 分段控制器：单选语义：根是 radiogroup、每项一个原生 radio，键盘由原语提供；选中态落 data-scui-current，与 :checked 双通道。
+- `solid-craft/carousel` → Carousel 轮播：位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。
+- `solid-craft/splitter` → Splitter 分栏：两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。
+- `solid-craft/image` → Image 图片：object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。
 
 - `solid-craft/config-provider` → ConfigProvider 全局配置
 
@@ -8827,7 +8847,7 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 | `type` | `module` |
 | `license` | `MIT` |
 | `sideEffects` | `["**/*.css"]` |
-| `dependencies` | `{"@floating-ui/dom":"^1.8.0","@internationalized/date":"^3.12.4","@kobalte/core":"^0.13.14","@tanstack/solid-table":"^9.3.1","@tanstack/solid-virtual":"^3.13.55","solid-craft-icons":"workspace:^","solid-craft-tokens":"workspace:^"}` |
+| `dependencies` | `{"@floating-ui/dom":"^1.8.0","@internationalized/date":"^3.12.4","@kobalte/core":"^0.13.14","@tanstack/solid-table":"^9.3.1","@tanstack/solid-virtual":"^3.13.55","big.js":"5.2.2","solid-craft-icons":"workspace:^","solid-craft-tokens":"workspace:^"}` |
 | `peerDependencies` | `{"solid-js":"^1.9.0","valibot":"^1.0.0","zod":"^4.0.0"}` |
 
 ## 全部 exports 子路径
@@ -8882,6 +8902,16 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./notification` → [solid-craft/notification](llms/exports/notification.md)
 - `./progress` → [solid-craft/progress](llms/exports/progress.md)
 - `./result` → [solid-craft/result](llms/exports/result.md)
+- `./badge` → [solid-craft/badge](llms/exports/badge.md)
+- `./avatar` → [solid-craft/avatar](llms/exports/avatar.md)
+- `./timeline` → [solid-craft/timeline](llms/exports/timeline.md)
+- `./statistic` → [solid-craft/statistic](llms/exports/statistic.md)
+- `./list` → [solid-craft/list](llms/exports/list.md)
+- `./collapse` → [solid-craft/collapse](llms/exports/collapse.md)
+- `./segmented` → [solid-craft/segmented](llms/exports/segmented.md)
+- `./carousel` → [solid-craft/carousel](llms/exports/carousel.md)
+- `./splitter` → [solid-craft/splitter](llms/exports/splitter.md)
+- `./image` → [solid-craft/image](llms/exports/image.md)
 
 ---
 
@@ -9484,6 +9514,1452 @@ export interface ResultProps {
 - [成功与失败](llms/demos/result-basic.md)：预设由组件提供，标题与副标题可在业务侧单点覆盖。（源文件 `packages/core/src/components/result/demos/basic.tsx`）
 - [自定义内容与操作](llms/demos/result-custom.md)：图文与底部操作区都由插槽提供，预设文案可被覆盖。（源文件 `packages/core/src/components/result/demos/custom.tsx`）
 - [异常状态](llms/demos/result-status.md)：403、404 与 500 的预设文案按语义给出，无需业务侧再写一份。（源文件 `packages/core/src/components/result/demos/status.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/badge.md -->
+
+# Badge 徽标（`solid-craft/badge`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+计数与圆点两档走 data-scui-variant，配色沿用 data-scui-color；超过上限显示「上限+」，计数为 0 时默认整块缺席，圆点恒带无障碍文案。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/badge/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/badge/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/badge/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/badge/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/badge';
+```
+
+## API
+
+### BadgeProps
+
+继承：`Omit<   JSX.HTMLAttributes<HTMLSpanElement>,   'children' \| 'color' >`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `count` | `number` | — | 计数；负数与 0 同属「无计数」，是否显示由 `showZero` 决定。 非整数 / 非有限值一律按 0 处理（不做隐式取整，避免展示与数据不一致）。 | 否 |
+| `dot` | `boolean` | `false` | 圆点形态：不显示数字，只表示「有新内容」。 为真时无视 `count` / `showZero`（圆点本身就是状态，没有「0 条」这回事）。 | 否 |
+| `maxCount` | `number` | `99` | 计数上限，超过时显示 `${maxCount}+`。 计数是整数，整数比较不涉浮点尾差；需要小数精度 / 大数格式化请用 `Statistic`（big.js）。 | 否 |
+| `showZero` | `boolean` | `false` | 计数为 0 时是否仍显示 `0`。 | 否 |
+| `color` | `BadgeColor` | `'danger'` | 配色，恒输出为 `data-scui-color`。 | 否 |
+| `label` | `string` | `'未读'` | 计数节点的无障碍文案前缀；最终读作「`label` + 计数」。 | 否 |
+| `children` | `JSX.Element` | — | 被包裹的内容；有内容时徽标浮在右上角，无内容时是独立徽标。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/badge/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Badge` 的公共类型（T5-12）。
+ *
+ * 形态只有两档：**计数**与**圆点**，走 `data-scui-variant`（dot / count）——
+ * AGENTS 硬约束 3 把「变体」指派给 `-variant`，Skeleton / Tabs / Tag 已各自枚举，
+ * 这里不新开属性。配色复用 `data-scui-color`（与 Button / Tag 同口径）。
+ *
+ * 徽标「该不该显示」是**结构缺席**，不是状态属性：为 0 且 `showZero` 为假时
+ * 计数节点整块不进 DOM（与 Tag 关闭后移除自身同口径）。
+ */
+import type { JSX } from 'solid-js';
+
+/** 徽标配色，默认 `danger`（未读提示的通用语义）；与 Button 的 `data-scui-color` 同一套取值。 */
+export type BadgeColor = 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+
+/** `<Badge>` 入参。原生属性照常透传到根节点。 */
+export interface BadgeProps extends Omit<
+  JSX.HTMLAttributes<HTMLSpanElement>,
+  'children' | 'color'
+> {
+  /**
+   * 计数；负数与 0 同属「无计数」，是否显示由 `showZero` 决定。
+   * 非整数 / 非有限值一律按 0 处理（不做隐式取整，避免展示与数据不一致）。
+   */
+  count?: number;
+  /**
+   * 圆点形态：不显示数字，只表示「有新内容」。
+   * 为真时无视 `count` / `showZero`（圆点本身就是状态，没有「0 条」这回事）。
+   * @default false
+   */
+  dot?: boolean;
+  /**
+   * 计数上限，超过时显示 `${maxCount}+`。
+   * 计数是整数，整数比较不涉浮点尾差；需要小数精度 / 大数格式化请用 `Statistic`（big.js）。
+   * @default 99
+   */
+  maxCount?: number;
+  /**
+   * 计数为 0 时是否仍显示 `0`。
+   * @default false
+   */
+  showZero?: boolean;
+  /**
+   * 配色，恒输出为 `data-scui-color`。
+   * @default 'danger'
+   */
+  color?: BadgeColor;
+  /**
+   * 计数节点的无障碍文案前缀；最终读作「`label` + 计数」。
+   * @default '未读'
+   */
+  label?: string;
+  /** 被包裹的内容；有内容时徽标浮在右上角，无内容时是独立徽标。 */
+  children?: JSX.Element;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [包裹与独立两种用法](llms/demos/badge-basic.md)：有 children 时徽标浮在内容右上角，没有 children 时是独立徽标；计数节点的无障碍文案是「未读 计数」，圆点形态是「有新内容」。（源文件 `packages/core/src/components/badge/demos/basic.tsx`）
+- [圆点与零值](llms/demos/badge-dot.md)：dot 只表达「有新内容」，不看 count；showZero 决定计数为 0 时是否还留一个 0 —— 默认不留，因为没有未读就是没有。（源文件 `packages/core/src/components/badge/demos/dot.tsx`）
+- [上限与配色](llms/demos/badge-overflow.md)：count 超过 maxCount 时显示「上限+」，默认上限 99；配色沿用 data-scui-color 的五档取值，与 Button / Tag 同口径。（源文件 `packages/core/src/components/badge/demos/overflow.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/avatar.md -->
+
+# Avatar 头像（`solid-craft/avatar`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+图片 / 文字 / 图标三态共用一层根节点，加载失败时失败的 img 直接离开 DOM 并逐级回退；尺寸走 data-scui-size，形状走 data-scui-variant。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/avatar/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/avatar/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/avatar/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/avatar/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/avatar';
+```
+
+## API
+
+### AvatarProps
+
+继承：`Omit<JSX.HTMLAttributes<HTMLSpanElement>, 'children'>`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `src` | `string` | — | 图片地址；为空或缺省时直接渲染回退内容。 | 否 |
+| `alt` | `string` | — | 图片替代文本。空串表示装饰性图片（默认）， 头像若承载身份信息应显式传入（例如员工姓名）。 | 否 |
+| `fallback` | `JSX.Element` | — | 图片加载失败 / `src` 缺省时显示的内容优先级： `fallback` → `children` → `icon` → `alt` 首字。 | 否 |
+| `icon` | `JSX.Element` | — | 图标形态的回退内容（常用 `Icon`）。 | 否 |
+| `size` | `AvatarSize` | `'medium'` | 尺寸，恒输出为 `data-scui-size`。 | 否 |
+| `shape` | `AvatarShape` | `'circle'` | 形状，恒输出为 `data-scui-variant`。 | 否 |
+| `onError` | `(event: Event) => void` | — | 图片加载失败时触发；组件内部同时切到回退内容（不可撤销，换 `src` 请换组件实例）。 | 否 |
+| `children` | `JSX.Element` | — | 文字头像内容（通常是姓名首字或缩写）。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/avatar/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Avatar` 的公共类型（T5-12）。
+ *
+ * 尺寸走 `data-scui-size`（small / medium / large，与 Select / Table 同一套取值），
+ * 形状走 `data-scui-variant`（circle / square）—— Skeleton 的 avatar 骨架与本组件
+ * 共用同一形状词汇。图片加载失败**不新造状态属性**：失败的 `<img>` 直接不进 DOM，
+ * 换成回退内容，结构本身就是状态。
+ */
+import type { JSX } from 'solid-js';
+
+/** 头像尺寸，默认 `medium`；与 Button / Tag 的 24 / 32 / 40 三档对齐。 */
+export type AvatarSize = 'small' | 'medium' | 'large';
+
+/** 头像形状，默认 `circle`。 */
+export type AvatarShape = 'circle' | 'square';
+
+/** `<Avatar>` 入参。原生属性照常透传到根节点。 */
+export interface AvatarProps extends Omit<JSX.HTMLAttributes<HTMLSpanElement>, 'children'> {
+  /** 图片地址；为空或缺省时直接渲染回退内容。 */
+  src?: string;
+  /**
+   * 图片替代文本。空串表示装饰性图片（默认），
+   * 头像若承载身份信息应显式传入（例如员工姓名）。
+   */
+  alt?: string;
+  /**
+   * 图片加载失败 / `src` 缺省时显示的内容优先级：
+   * `fallback` → `children` → `icon` → `alt` 首字。
+   */
+  fallback?: JSX.Element;
+  /** 图标形态的回退内容（常用 `Icon`）。 */
+  icon?: JSX.Element;
+  /**
+   * 尺寸，恒输出为 `data-scui-size`。
+   * @default 'medium'
+   */
+  size?: AvatarSize;
+  /**
+   * 形状，恒输出为 `data-scui-variant`。
+   * @default 'circle'
+   */
+  shape?: AvatarShape;
+  /**
+   * 图片加载失败时触发；组件内部同时切到回退内容（不可撤销，换 `src` 请换组件实例）。
+   */
+  onError?: (event: Event) => void;
+  /** 文字头像内容（通常是姓名首字或缩写）。 */
+  children?: JSX.Element;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [三档尺寸](llms/demos/avatar-basic.md)：尺寸走 data-scui-size（small 24 / medium 32 / large 40），与 Button / Tag 同一条尺寸刻度，混排时基线对齐。（源文件 `packages/core/src/components/avatar/demos/basic.tsx`）
+- [加载失败回退](llms/demos/avatar-fallback.md)：图片加载失败后失败的 img 直接离开 DOM，按 fallback → children → icon → alt 首字回退；失败态不会自动重试，换图请换组件实例。（源文件 `packages/core/src/components/avatar/demos/fallback.tsx`）
+- [形状与文字头像](llms/demos/avatar-shape.md)：形状走 data-scui-variant（circle / square）；没有图片时按 children → icon → alt 首字逐级回退，文字头像常用于人名缩写。（源文件 `packages/core/src/components/avatar/demos/shape.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/timeline.md -->
+
+# Timeline 时间轴（`solid-craft/timeline`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+原生 ul / li 语义，单列与左右交替两档；节点配色复用 data-scui-color，末项用 data-scui-last 收掉连接线，pending 追加一个空心节点。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/timeline/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/timeline/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/timeline/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/timeline/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/timeline';
+```
+
+## API
+
+### TimelineItem
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `key` | `string \| number` | — | 节点键；缺省按数组下标兜底，仅用于内部 diff。 | 否 |
+| `color` | `TimelineColor` | — | 节点配色，恒输出为 `data-scui-color`。 @default 'primary' | 否 |
+| `dot` | `JSX.Element` | — | 自定义节点内容（覆盖默认圆点）；视觉上仍在轨道轴上。 | 否 |
+| `label` | `JSX.Element` | — | 左侧（或交替模式下外侧）标签，常用于时间戳。 | 否 |
+| `content` | `JSX.Element` | — | 节点正文。 | 否 |
+
+### TimelineProps
+
+继承：`Omit<JSX.HTMLAttributes<HTMLUListElement>, 'children'>`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `items` | `readonly TimelineItem[]` | — | 节点列表，按数组顺序自上而下（交替模式下左右交替）。 | 是 |
+| `mode` | `TimelineMode` | `'left'` | 排列方式，恒输出为 `data-scui-variant`。 | 否 |
+| `pending` | `JSX.Element` | — | 末尾追加一个「进行中」节点；不传则不渲染。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/timeline/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Timeline` 的公共类型（T5-12）。
+ *
+ * 节点配色复用 `data-scui-color`（与 Button / Tag / Badge 同口径）；
+ * 「末项」用存在即真的 `data-scui-last`（Skeleton 先例），不靠 `:last-child` ——
+ * Solid 复用节点时位置语义不可靠。
+ *
+ * 排列只有两档，走 `data-scui-variant`：`left` 单列（默认）与 `alternate` 左右交替。
+ */
+import type { JSX } from 'solid-js';
+
+/** 节点配色，默认 `primary`。 */
+export type TimelineColor = 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+
+/** 排列方式：单列 / 左右交替。 */
+export type TimelineMode = 'left' | 'alternate';
+
+/** 一个时间轴节点。 */
+export interface TimelineItem {
+  /** 节点键；缺省按数组下标兜底，仅用于内部 diff。 */
+  key?: string | number;
+  /** 节点配色，恒输出为 `data-scui-color`。 @default 'primary' */
+  color?: TimelineColor;
+  /** 自定义节点内容（覆盖默认圆点）；视觉上仍在轨道轴上。 */
+  dot?: JSX.Element;
+  /** 左侧（或交替模式下外侧）标签，常用于时间戳。 */
+  label?: JSX.Element;
+  /** 节点正文。 */
+  content?: JSX.Element;
+}
+
+/** `<Timeline>` 入参。 */
+export interface TimelineProps extends Omit<JSX.HTMLAttributes<HTMLUListElement>, 'children'> {
+  /** 节点列表，按数组顺序自上而下（交替模式下左右交替）。 */
+  items: readonly TimelineItem[];
+  /**
+   * 排列方式，恒输出为 `data-scui-variant`。
+   * @default 'left'
+   */
+  mode?: TimelineMode;
+  /** 末尾追加一个「进行中」节点；不传则不渲染。 */
+  pending?: JSX.Element;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [左右交替与自定义节点](llms/demos/timeline-alternate.md)：mode 为 alternate 时奇数节点镜像到另一侧；dot 传自定义节点，视觉上仍落在轨道轴上，读屏会把它当装饰忽略。（源文件 `packages/core/src/components/timeline/demos/alternate.tsx`）
+- [单列时间轴](llms/demos/timeline-basic.md)：语义是原生 ul / li；label 放时间戳，content 放正文，节点配色走 data-scui-color，末项自动收掉连接线。（源文件 `packages/core/src/components/timeline/demos/basic.tsx`）
+- [进行中节点与五档配色](llms/demos/timeline-pending.md)：pending 在末尾追加一个空心节点表示「还在进行」；五档配色与 Button / Tag 的 data-scui-color 同一套取值。（源文件 `packages/core/src/components/timeline/demos/pending.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/statistic.md -->
+
+# Statistic 数值统计（`solid-craft/statistic`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+标题 / 前缀 / 数字 / 后缀四块按内容缺席；千分位与精度走 big.js 十进制通道，0.145 保留两位得到 0.15，不受二进制浮点影响。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/statistic/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/statistic/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/statistic/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/statistic/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/statistic';
+```
+
+## API
+
+### StatisticProps
+
+继承：`Omit<   JSX.HTMLAttributes<HTMLDivElement>,   'children' \| 'title' \| 'prefix' >`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `title` | `JSX.Element` | — | 指标名称（小字标题）。 | 否 |
+| `value` | `number \| string` | — | 指标值。数字与数字串都接受（数字串按十进制文本精确解析，不经过二进制浮点）； 缺省或空串显示 `--`。 | 否 |
+| `precision` | `number` | — | 小数位数，按四舍五入（ROUND_HALF_UP）截断；缺省保留原值的小数部分。 负数按 0 处理，非整数向下取整。 | 否 |
+| `prefix` | `JSX.Element` | — | 前缀（单位符号、货币符号等）。 | 否 |
+| `suffix` | `JSX.Element` | — | 后缀（单位、百分比等）。 | 否 |
+| `formatter` | `(value: number \| string) => string` | — | 自定义格式化：给定时完全接管数字文本（不再走 big.js）， 前缀 / 后缀 / 标题仍由组件渲染。 | 否 |
+| `groupSeparator` | `string` | `','` | 千分位分隔符。 | 否 |
+| `decimalSeparator` | `string` | `'.'` | 小数点符号。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/statistic/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Statistic` 的公共类型（T5-12）。
+ *
+ * 数值格式化是**唯一需要十进制精确计算**的地方：千分位、精度四舍五入、
+ * 负数与超大数都不能靠二进制浮点（`0.145.toFixed(2)` 会给出 `0.14`）。
+ * 实现统一走 `format.ts` 里的 big.js 通道（Aming 用户级规则），
+ * 组件层只做「用哪个分隔符 / 要不要自定义 formatter」的编排。
+ */
+import type { JSX } from 'solid-js';
+
+/** `<Statistic>` 入参。原生属性照常透传到根节点。 */
+export interface StatisticProps extends Omit<
+  JSX.HTMLAttributes<HTMLDivElement>,
+  'children' | 'title' | 'prefix'
+> {
+  /** 指标名称（小字标题）。 */
+  title?: JSX.Element;
+  /**
+   * 指标值。数字与数字串都接受（数字串按十进制文本精确解析，不经过二进制浮点）；
+   * 缺省或空串显示 `--`。
+   */
+  value?: number | string;
+  /**
+   * 小数位数，按四舍五入（ROUND_HALF_UP）截断；缺省保留原值的小数部分。
+   * 负数按 0 处理，非整数向下取整。
+   */
+  precision?: number;
+  /** 前缀（单位符号、货币符号等）。 */
+  prefix?: JSX.Element;
+  /** 后缀（单位、百分比等）。 */
+  suffix?: JSX.Element;
+  /**
+   * 自定义格式化：给定时完全接管数字文本（不再走 big.js），
+   * 前缀 / 后缀 / 标题仍由组件渲染。
+   */
+  formatter?: (value: number | string) => string;
+  /**
+   * 千分位分隔符。
+   * @default ','
+   */
+  groupSeparator?: string;
+  /**
+   * 小数点符号。
+   * @default '.'
+   */
+  decimalSeparator?: string;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [标题、前缀与后缀](llms/demos/statistic-basic.md)：四块按内容缺席：标题、前缀、数字、后缀。千分位与精度都走 big.js 十进制通道，不受二进制浮点影响。（源文件 `packages/core/src/components/statistic/demos/basic.tsx`）
+- [自定义格式化与空值](llms/demos/statistic-format.md)：formatter 给定时完全接管数字文本（只保留前后缀与标题）；没有值时显示两个短横，而不是用 0 冒充「没有数据」。（源文件 `packages/core/src/components/statistic/demos/format.tsx`）
+- [精度与千分位](llms/demos/statistic-precision.md)：0.145 保留两位是 0.15 而不是 0.14（二进制浮点会给出 0.14）；分隔符可换，数字串按十进制文本精确解析。（源文件 `packages/core/src/components/statistic/demos/precision.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/list.md -->
+
+# List 列表（`solid-craft/list`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+数据驱动的基础列表：条目渲染走 Index，数据换引用不重建整行；空态复用 Empty、加载态复用 Spin，两者互斥。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/list/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/list/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/list/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/list/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/list';
+```
+
+## API
+
+### ListProps
+
+继承：`Omit<   JSX.HTMLAttributes<HTMLDivElement>,   'children' >`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `dataSource` | `readonly T[]` | — | 数据源；缺省视为空列表。 | 否 |
+| `renderItem` | `(item: T, index: number) => JSX.Element` | — | 单条渲染函数，拿到数据与下标。 | 否 |
+| `header` | `JSX.Element` | — | 列表头部（标题、筛选器等）。 | 否 |
+| `footer` | `JSX.Element` | — | 列表尾部（分页、汇总等）。 | 否 |
+| `loading` | `boolean` | `false` | 加载态：条目区换成 `Spin`。 复用存在即真的 `data-scui-loading`（Table / Card 同口径）。 | 否 |
+| `bordered` | `boolean` | `false` | 外边框；为真时输出存在即真的 `data-scui-bordered`。 | 否 |
+| `size` | `ListSize` | `'medium'` | 尺寸，恒输出为 `data-scui-size`。 | 否 |
+| `emptyText` | `JSX.Element` | — | 空态文案；缺省沿用 `Empty` 的默认文案。 | 否 |
+| `empty` | `JSX.Element` | — | 空态自定义内容（整块接管 `Empty` 之上的占位）。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/list/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `List` 的公共类型（T5-12）。
+ *
+ * 列表是**数据驱动**的基础容器：给定 `dataSource` 与 `renderItem`，负责
+ * 头部 / 条目 / 空态 / 加载态 / 尾部五段的稳定结构。外观开关只留
+ * `bordered`（复用存在即真的 `data-scui-bordered`）与 `size`（`data-scui-size`）。
+ *
+ * 空态与加载态**复用** `Empty` / `Spin`，不自建第二套骨架（与 Table 同口径）。
+ */
+import type { JSX } from 'solid-js';
+
+/** 列表尺寸，默认 `medium`；只影响条目内距与字号。 */
+export type ListSize = 'small' | 'medium' | 'large';
+
+/** `<List>` 入参。原生属性照常透传到根节点。 */
+export interface ListProps<T = unknown> extends Omit<
+  JSX.HTMLAttributes<HTMLDivElement>,
+  'children'
+> {
+  /** 数据源；缺省视为空列表。 */
+  dataSource?: readonly T[];
+  /** 单条渲染函数，拿到数据与下标。 */
+  renderItem?: (item: T, index: number) => JSX.Element;
+  /** 列表头部（标题、筛选器等）。 */
+  header?: JSX.Element;
+  /** 列表尾部（分页、汇总等）。 */
+  footer?: JSX.Element;
+  /**
+   * 加载态：条目区换成 `Spin`。
+   * 复用存在即真的 `data-scui-loading`（Table / Card 同口径）。
+   * @default false
+   */
+  loading?: boolean;
+  /**
+   * 外边框；为真时输出存在即真的 `data-scui-bordered`。
+   * @default false
+   */
+  bordered?: boolean;
+  /**
+   * 尺寸，恒输出为 `data-scui-size`。
+   * @default 'medium'
+   */
+  size?: ListSize;
+  /** 空态文案；缺省沿用 `Empty` 的默认文案。 */
+  emptyText?: JSX.Element;
+  /** 空态自定义内容（整块接管 `Empty` 之上的占位）。 */
+  empty?: JSX.Element;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [数据驱动的基础列表](llms/demos/list-basic.md)：给定 dataSource 与 renderItem 即可；头部与尾部按内容缺席，条目渲染走 Index，数据换引用不会重建整行节点。（源文件 `packages/core/src/components/list/demos/basic.tsx`）
+- [尺寸与边框](llms/demos/list-bordered.md)：尺寸走 data-scui-size 只改内距与字号；bordered 输出存在即真的 data-scui-bordered，切换前后尺寸不抖。（源文件 `packages/core/src/components/list/demos/bordered.tsx`）
+- [空态与加载态](llms/demos/list-state.md)：空态复用 Empty、加载态复用 Spin，两者互斥：加载中不显示空态，空列表不显示转圈。（源文件 `packages/core/src/components/list/demos/state.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/collapse.md -->
+
+# Collapse 折叠面板（`solid-craft/collapse`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+键盘与 ARIA 由 Kobalte Accordion 承担，多开与手风琴两档；展开态落 data-scui-expanded 恒输出两态，禁用项标题按钮原生 disabled。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/collapse/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/collapse/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/collapse/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/collapse/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/collapse';
+```
+
+## API
+
+### CollapseItem
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `key` | `string` | — | 面板键，受控值以它为准。 | 是 |
+| `title` | `JSX.Element` | — | 面板头标题。 | 是 |
+| `content` | `JSX.Element` | — | 面板正文。 | 否 |
+| `extra` | `JSX.Element` | — | 面板头右侧的附加内容（徽标、开关等）；注意不能是按钮，会与标题按钮嵌套。 | 否 |
+| `disabled` | `boolean` | — | 该面板禁用（标题按钮原生 disabled，不进键盘 roving）。 | 否 |
+
+### CollapseProps
+
+继承：`Omit<   JSX.HTMLAttributes<HTMLDivElement>,   'children' \| 'onChange' >`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `items` | `readonly CollapseItem[]` | — | 面板列表。 | 是 |
+| `value` | `readonly string[]` | — | 受控展开的键集合；传入即受控（非受控时用 `defaultValue`）。 集合本身的顺序不影响渲染顺序，渲染顺序恒按 `items`。 | 否 |
+| `defaultValue` | `readonly string[]` | `[]` | 非受控初值。 | 否 |
+| `onChange` | `(keys: string[]) => void` | — | 展开集合变化时触发（受控时只通知、不改内部状态）。 | 否 |
+| `accordion` | `boolean` | `false` | 手风琴模式：同时只允许展开一个面板（展开新面板会收起旧的）。 | 否 |
+| `bordered` | `boolean` | `true` | 外边框；为真时输出存在即真的 `data-scui-bordered`。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/collapse/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Collapse` 的公共类型（T5-12）。
+ *
+ * 折叠面板的键盘与 ARIA（`button` + `aria-expanded` + `aria-controls` +
+ * `region` 关联、↑↓/Home/End 在面板头之间移动）全部由 Kobalte Accordion 输出，
+ * 组件层只负责受控值优先级、外观与 `data-*`。
+ *
+ * 展开态复用 Tree 的 `data-scui-expanded`（`'true' | 'false'`，恒输出），
+ * 与原生 `aria-expanded` 双通道；禁用复用 `data-scui-disabled`。
+ */
+import type { JSX } from 'solid-js';
+
+/** 一个可折叠面板。 */
+export interface CollapseItem {
+  /** 面板键，受控值以它为准。 */
+  key: string;
+  /** 面板头标题。 */
+  title: JSX.Element;
+  /** 面板正文。 */
+  content?: JSX.Element;
+  /** 面板头右侧的附加内容（徽标、开关等）；注意不能是按钮，会与标题按钮嵌套。 */
+  extra?: JSX.Element;
+  /** 该面板禁用（标题按钮原生 disabled，不进键盘 roving）。 */
+  disabled?: boolean;
+}
+
+/** `<Collapse>` 入参。 */
+export interface CollapseProps extends Omit<
+  JSX.HTMLAttributes<HTMLDivElement>,
+  'children' | 'onChange'
+> {
+  /** 面板列表。 */
+  items: readonly CollapseItem[];
+  /**
+   * 受控展开的键集合；传入即受控（非受控时用 `defaultValue`）。
+   * 集合本身的顺序不影响渲染顺序，渲染顺序恒按 `items`。
+   */
+  value?: readonly string[];
+  /**
+   * 非受控初值。
+   * @default []
+   */
+  defaultValue?: readonly string[];
+  /** 展开集合变化时触发（受控时只通知、不改内部状态）。 */
+  onChange?: (keys: string[]) => void;
+  /**
+   * 手风琴模式：同时只允许展开一个面板（展开新面板会收起旧的）。
+   * @default false
+   */
+  accordion?: boolean;
+  /**
+   * 外边框；为真时输出存在即真的 `data-scui-bordered`。
+   * @default true
+   */
+  bordered?: boolean;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [手风琴、附加区与禁用](llms/demos/collapse-accordion.md)：accordion 为真时同时只展开一个面板；extra 放计数或状态标记（不能是按钮，会与标题按钮嵌套）；禁用面板的标题按钮原生 disabled。（源文件 `packages/core/src/components/collapse/demos/accordion.tsx`）
+- [多开与默认展开](llms/demos/collapse-basic.md)：默认允许同时展开多个面板；标题是原生 button，aria-expanded 与 data-scui-expanded 双通道，面板头之间可用方向键移动。（源文件 `packages/core/src/components/collapse/demos/basic.tsx`）
+- [受控展开](llms/demos/collapse-controlled.md)：传入 value 即受控：组件只发 onChange、不自己改状态，DOM 跟随调用方回灌的新值。（源文件 `packages/core/src/components/collapse/demos/controlled.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/segmented.md -->
+
+# Segmented 分段控制器（`solid-craft/segmented`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+单选语义：根是 radiogroup、每项一个原生 radio，键盘由原语提供；选中态落 data-scui-current，与 :checked 双通道。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/segmented/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/segmented/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/segmented/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/segmented/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/segmented';
+```
+
+## API
+
+### SegmentedOption
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `value` | `string` | — | 选项值，单选结果以它为准。 | 是 |
+| `label` | `JSX.Element` | — | 选项文案。 | 是 |
+| `icon` | `JSX.Element` | — | 选项前的图标。 | 否 |
+| `disabled` | `boolean` | — | 该选项禁用（原生 disabled，不进键盘 roving）。 | 否 |
+
+### SegmentedProps
+
+继承：`Omit<   JSX.HTMLAttributes<HTMLDivElement>,   'children' \| 'onChange' >`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `options` | `readonly SegmentedOption[]` | — | 选项列表。 | 是 |
+| `value` | `string` | — | 受控值；传入即受控。 | 否 |
+| `defaultValue` | `string` | — | 非受控初值；缺省时没有任何选项被选中。 | 否 |
+| `onChange` | `(value: string) => void` | — | 选中项变化时触发（受控时只通知、不改内部状态）。 | 否 |
+| `size` | `SegmentedSize` | `'medium'` | 尺寸，恒输出为 `data-scui-size`。 | 否 |
+| `block` | `boolean` | `false` | 整块撑满父容器（每段等分）；为真时输出存在即真的 `data-scui-block`。 | 否 |
+| `disabled` | `boolean` | — | 整组禁用。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/segmented/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Segmented` 的公共类型（T5-12）。
+ *
+ * 分段控制器在语义上是**单选**：读屏要念出「3 个选项中的第 2 个，已选中」，
+ * 所以根节点是 `radiogroup`、每项是原生 `radio`，键盘（←→/↑↓/Home/End）
+ * 由 Kobalte RadioGroup 提供，组件层不写一行键盘逻辑。
+ *
+ * 选中态复用 `data-scui-current`（「当前位于」，与 Pagination / Tabs 同义），
+ * 不复用 `data-scui-selected`（列表项被选中）。
+ */
+import type { JSX } from 'solid-js';
+
+/** 分段尺寸，默认 `medium`。 */
+export type SegmentedSize = 'small' | 'medium' | 'large';
+
+/** 一个分段选项。 */
+export interface SegmentedOption {
+  /** 选项值，单选结果以它为准。 */
+  value: string;
+  /** 选项文案。 */
+  label: JSX.Element;
+  /** 选项前的图标。 */
+  icon?: JSX.Element;
+  /** 该选项禁用（原生 disabled，不进键盘 roving）。 */
+  disabled?: boolean;
+}
+
+/** `<Segmented>` 入参。 */
+export interface SegmentedProps extends Omit<
+  JSX.HTMLAttributes<HTMLDivElement>,
+  'children' | 'onChange'
+> {
+  /** 选项列表。 */
+  options: readonly SegmentedOption[];
+  /** 受控值；传入即受控。 */
+  value?: string;
+  /** 非受控初值；缺省时没有任何选项被选中。 */
+  defaultValue?: string;
+  /** 选中项变化时触发（受控时只通知、不改内部状态）。 */
+  onChange?: (value: string) => void;
+  /**
+   * 尺寸，恒输出为 `data-scui-size`。
+   * @default 'medium'
+   */
+  size?: SegmentedSize;
+  /**
+   * 整块撑满父容器（每段等分）；为真时输出存在即真的 `data-scui-block`。
+   * @default false
+   */
+  block?: boolean;
+  /** 整组禁用。 */
+  disabled?: boolean;
+  /** 无障碍名称（分组没有可见标题时必须给）。 */
+  'aria-label'?: string;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [三档尺寸](llms/demos/segmented-basic.md)：语义是单选：根节点 role=radiogroup、每项一个原生 radio，方向键与 Home / End 由原语提供，选中态落 data-scui-current。（源文件 `packages/core/src/components/segmented/demos/basic.tsx`）
+- [撑满与图标](llms/demos/segmented-block.md)：block 让每段等分父容器宽度；选项可以带图标，图标对读屏隐藏，文本仍是唯一名称。（源文件 `packages/core/src/components/segmented/demos/block.tsx`）
+- [受控与禁用项](llms/demos/segmented-controlled.md)：传入 value 即受控；单项 disabled 后不可选、也不进键盘 roving，整组 disabled 时 aria-disabled 落在 radiogroup 上。（源文件 `packages/core/src/components/segmented/demos/controlled.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/carousel.md -->
+
+# Carousel 轮播（`solid-craft/carousel`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/carousel/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/carousel/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/carousel/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/carousel/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/carousel';
+```
+
+## API
+
+### CarouselItem
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `key` | `string \| number` | — | 页键；缺省按数组下标兜底。 | 否 |
+| `content` | `JSX.Element` | — | 页内容。 | 是 |
+| `label` | `string` | — | 该页的无障碍名称后缀（例如图片说明）；缺省只用「第 n / N」。 | 否 |
+
+### CarouselProps
+
+继承：`Omit<   JSX.HTMLAttributes<HTMLElement>,   'children' \| 'onChange' >`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `items` | `readonly CarouselItem[]` | — | 页列表。 | 是 |
+| `current` | `number` | — | 受控当前页下标；传入即受控。 | 否 |
+| `defaultCurrent` | `number` | `0` | 非受控初值。 | 否 |
+| `onChange` | `(index: number) => void` | — | 当前页变化时触发（受控时只通知、不改内部状态）。 | 否 |
+| `autoplay` | `boolean` | `false` | 自动播放；`prefers-reduced-motion: reduce` 时自动停用（用户偏好优先）。 | 否 |
+| `interval` | `number` | `4000` | 自动播放间隔（毫秒）。 | 否 |
+| `dots` | `boolean` | `true` | 显示圆点指示器。 | 否 |
+| `arrows` | `boolean` | `true` | 显示左右箭头。 | 否 |
+| `loop` | `boolean` | `true` | 首尾循环；为假时第一页禁用「上一页」、末页禁用「下一页」。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/carousel/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Carousel` 的公共类型（T5-12）。
+ *
+ * 键盘可达的落点：左右箭头与圆点都是真 `<button>`（Tab 可达、Enter / Space 激活），
+ * 容器额外接受 ← / → 切换。非当前页用 `aria-hidden` 摘出可访问性树，
+ * 配合 CSS 的 `visibility: hidden` 让其中的链接 / 按钮不可聚焦 ——
+ * 只靠 `translate` 把内容移出视口是不够的，读屏与 Tab 仍会走进去。
+ */
+import type { JSX } from 'solid-js';
+
+/** 一页轮播内容。 */
+export interface CarouselItem {
+  /** 页键；缺省按数组下标兜底。 */
+  key?: string | number;
+  /** 页内容。 */
+  content: JSX.Element;
+  /** 该页的无障碍名称后缀（例如图片说明）；缺省只用「第 n / N」。 */
+  label?: string;
+}
+
+/** `<Carousel>` 入参。 */
+export interface CarouselProps extends Omit<
+  JSX.HTMLAttributes<HTMLElement>,
+  'children' | 'onChange'
+> {
+  /** 页列表。 */
+  items: readonly CarouselItem[];
+  /** 受控当前页下标；传入即受控。 */
+  current?: number;
+  /**
+   * 非受控初值。
+   * @default 0
+   */
+  defaultCurrent?: number;
+  /** 当前页变化时触发（受控时只通知、不改内部状态）。 */
+  onChange?: (index: number) => void;
+  /**
+   * 自动播放；`prefers-reduced-motion: reduce` 时自动停用（用户偏好优先）。
+   * @default false
+   */
+  autoplay?: boolean;
+  /**
+   * 自动播放间隔（毫秒）。
+   * @default 4000
+   */
+  interval?: number;
+  /**
+   * 显示圆点指示器。
+   * @default true
+   */
+  dots?: boolean;
+  /**
+   * 显示左右箭头。
+   * @default true
+   */
+  arrows?: boolean;
+  /**
+   * 首尾循环；为假时第一页禁用「上一页」、末页禁用「下一页」。
+   * @default true
+   */
+  loop?: boolean;
+  /** 无障碍名称；轮播区域必须有可读名称。 @default '图片轮播' */
+  'aria-label'?: string;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [自动播放与隐藏控件](llms/demos/carousel-autoplay.md)：autoplay 每 4 秒推进一页，鼠标悬停或焦点进入时暂停；系统开启「减少动态效果」时不自动播放。dots / arrows 可单独关闭。（源文件 `packages/core/src/components/carousel/demos/autoplay.tsx`）
+- [三页轮播](llms/demos/carousel-basic.md)：左右箭头与圆点都是真按钮，容器还接受左右方向键；非当前页 aria-hidden + visibility: hidden，Tab 不会走进被藏起来的页。（源文件 `packages/core/src/components/carousel/demos/basic.tsx`）
+- [不循环与受控](llms/demos/carousel-loop.md)：loop 为假时首尾不再绕回，第一页禁用「上一张」、末页禁用「下一张」；传入 current 即受控。（源文件 `packages/core/src/components/carousel/demos/loop.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/splitter.md -->
+
+# Splitter 分栏（`solid-craft/splitter`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/splitter/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/splitter/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/splitter/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/splitter/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/splitter';
+```
+
+## API
+
+### SplitterPanel
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `key` | `string \| number` | — | 栏键；缺省按数组下标兜底。 | 否 |
+| `content` | `JSX.Element` | — | 栏内容。 | 是 |
+
+### SplitterProps
+
+继承：`Omit<   JSX.HTMLAttributes<HTMLDivElement>,   'children' \| 'onChange' >`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `panels` | `readonly [SplitterPanel, SplitterPanel] \| readonly SplitterPanel[]` | — | 两栏内容；多于两项时只取前两项（类型上不阻止，但语义只定义两栏）。 | 是 |
+| `direction` | `SplitterDirection` | `'horizontal'` | 分栏方向，恒输出为 `data-scui-orientation`。 | 否 |
+| `value` | `number` | — | 受控比例（第一栏占容器的百分比，0–100）；传入即受控。 | 否 |
+| `defaultValue` | `number` | `50` | 非受控初值（百分比）。 | 否 |
+| `onChange` | `(ratio: number) => void` | — | 比例变化时触发；受控时只通知、不改内部状态。 | 否 |
+| `min` | `number` | `10` | 第一栏最小比例（百分比）。 | 否 |
+| `max` | `number` | `90` | 第一栏最大比例（百分比）。 | 否 |
+| `disabled` | `boolean` | — | 禁用拖拽与键盘调整（分隔条 `aria-disabled`，不再可聚焦）。 | 否 |
+| `separatorLabel` | `string` | — | 分隔条的无障碍名称。 @default '调整面板大小' | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/splitter/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Splitter` 的公共类型（T5-12）。
+ *
+ * 只做**两栏**分栏：三栏以上需要「每个分隔条约束两端」的成对状态机，
+ * 属于另一档复杂度，冻结面（docs/04 §2.3）也只要求分栏容器。
+ *
+ * 分隔条是 `role="separator"` 的可聚焦控件：方向键 ± 小步、PageUp/PageDown 大步、
+ * Home / End 直达两端；`aria-valuenow` / `aria-valuemin` / `aria-valuemax`
+ * 与视觉比例同源，读屏能念出「60%，最小 10%，最大 90%」。
+ */
+import type { JSX } from 'solid-js';
+
+/** 分栏方向：`horizontal` 左右分栏（默认），`vertical` 上下分栏。 */
+export type SplitterDirection = 'horizontal' | 'vertical';
+
+/** 一栏内容。 */
+export interface SplitterPanel {
+  /** 栏键；缺省按数组下标兜底。 */
+  key?: string | number;
+  /** 栏内容。 */
+  content: JSX.Element;
+}
+
+/** `<Splitter>` 入参。 */
+export interface SplitterProps extends Omit<
+  JSX.HTMLAttributes<HTMLDivElement>,
+  'children' | 'onChange'
+> {
+  /** 两栏内容；多于两项时只取前两项（类型上不阻止，但语义只定义两栏）。 */
+  panels: readonly [SplitterPanel, SplitterPanel] | readonly SplitterPanel[];
+  /**
+   * 分栏方向，恒输出为 `data-scui-orientation`。
+   * @default 'horizontal'
+   */
+  direction?: SplitterDirection;
+  /** 受控比例（第一栏占容器的百分比，0–100）；传入即受控。 */
+  value?: number;
+  /**
+   * 非受控初值（百分比）。
+   * @default 50
+   */
+  defaultValue?: number;
+  /** 比例变化时触发；受控时只通知、不改内部状态。 */
+  onChange?: (ratio: number) => void;
+  /**
+   * 第一栏最小比例（百分比）。
+   * @default 10
+   */
+  min?: number;
+  /**
+   * 第一栏最大比例（百分比）。
+   * @default 90
+   */
+  max?: number;
+  /** 禁用拖拽与键盘调整（分隔条 `aria-disabled`，不再可聚焦）。 */
+  disabled?: boolean;
+  /** 分隔条的无障碍名称。 @default '调整面板大小' */
+  separatorLabel?: string;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [左右分栏](llms/demos/splitter-basic.md)：分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。（源文件 `packages/core/src/components/splitter/demos/basic.tsx`）
+- [最小最大与受控](llms/demos/splitter-constrained.md)：min / max 同时约束拖拽与键盘：到头后继续按方向键不会越界；传入 value 即受控，组件只发 onChange。（源文件 `packages/core/src/components/splitter/demos/constrained.tsx`）
+- [上下分栏](llms/demos/splitter-vertical.md)：direction 为 vertical 时改为上下分栏，分隔条的 aria-orientation 随之变成 horizontal，方向键也跟着换成上下。（源文件 `packages/core/src/components/splitter/demos/vertical.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/image.md -->
+
+# Image 图片（`solid-craft/image`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/image/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/image/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/image/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/image/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/image';
+```
+
+## API
+
+### ImageProps
+
+继承：`Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'>`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `src` | `string` | — | 图片地址。 | 是 |
+| `alt` | `string` | — | 替代文本。空串表示装饰性图片；点击预览的按钮会用它作无障碍名称， 因此启用 `preview` 时建议提供。 | 否 |
+| `width` | `number \| string` | — | 宽度（数字按 px，字符串原样）。 | 否 |
+| `height` | `number \| string` | — | 高度（数字按 px，字符串原样）。 | 否 |
+| `fit` | `ImageFit` | `'cover'` | 填充方式，默认 `cover`（容器内裁切铺满）。 | 否 |
+| `preview` | `boolean` | `false` | 点击放大预览；为真时外层是可聚焦按钮，浮层由共享浮层原语挂载。 | 否 |
+| `fallback` | `JSX.Element` | — | 加载失败时显示的内容；缺省显示 `alt` 文案（没有则留一个占位框）。 | 否 |
+| `onError` | `(event: Event) => void` | — | 图片加载失败时触发。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/image/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Image` 的公共类型（T5-12）。
+ *
+ * 对象适配方式（`fit`）是纯 CSS 参数而非状态，直接写进 `object-fit` 内联样式，
+ * 不为它新造 `data-*`；预览层复用 `primitives/overlay`（Portal / 焦点陷阱 /
+ * ESC / 遮罩点击 / 焦点归还全归原语），组件层不写第二套浮层。
+ *
+ * 加载失败与 Avatar 同口径：失败的 `<img>` 不进 DOM，改渲染 `fallback`。
+ */
+import type { JSX } from 'solid-js';
+
+/** 图片填充方式，对应 CSS `object-fit`。 */
+export type ImageFit = 'fill' | 'contain' | 'cover' | 'none' | 'scale-down';
+
+/** `<Image>` 入参。原生属性照常透传到根节点。 */
+export interface ImageProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** 图片地址。 */
+  src: string;
+  /**
+   * 替代文本。空串表示装饰性图片；点击预览的按钮会用它作无障碍名称，
+   * 因此启用 `preview` 时建议提供。
+   */
+  alt?: string;
+  /** 宽度（数字按 px，字符串原样）。 */
+  width?: number | string;
+  /** 高度（数字按 px，字符串原样）。 */
+  height?: number | string;
+  /**
+   * 填充方式，默认 `cover`（容器内裁切铺满）。
+   * @default 'cover'
+   */
+  fit?: ImageFit;
+  /**
+   * 点击放大预览；为真时外层是可聚焦按钮，浮层由共享浮层原语挂载。
+   * @default false
+   */
+  preview?: boolean;
+  /** 加载失败时显示的内容；缺省显示 `alt` 文案（没有则留一个占位框）。 */
+  fallback?: JSX.Element;
+  /** 图片加载失败时触发。 */
+  onError?: (event: Event) => void;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [四种填充方式](llms/demos/image-basic.md)：fit 直接写进 object-fit（它是参数不是状态，所以不新造 data-*）：cover 裁切铺满、contain 完整留白、fill 拉伸、none 原尺寸。（源文件 `packages/core/src/components/image/demos/basic.tsx`）
+- [加载失败回退](llms/demos/image-fallback.md)：加载失败后失败的 img 不进 DOM，改渲染 fallback：没有 fallback 时用 alt 文案，再没有就是一个虚线占位框。（源文件 `packages/core/src/components/image/demos/fallback.tsx`）
+- [点击预览](llms/demos/image-preview.md)：preview 为真时外层换成可聚焦按钮，点击后由共享浮层原语挂载预览层：ESC、遮罩点击、焦点归还都不重复实现。（源文件 `packages/core/src/components/image/demos/preview.tsx`）
 
 ## 相关规范
 
@@ -21874,6 +23350,1600 @@ export default function StatusDemo() {
 ## 相关页面
 
 - [Result 结果 API](llms/exports/result.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/badge-basic.md -->
+
+# Badge 徽标 · 包裹与独立两种用法（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/badge/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+有 children 时徽标浮在内容右上角，没有 children 时是独立徽标；计数节点的无障碍文案是「未读 计数」，圆点形态是「有新内容」。
+
+## 完整源码
+
+```tsx
+import { Badge } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '包裹与独立两种用法',
+  description:
+    '有 children 时徽标浮在内容右上角，没有 children 时是独立徽标；计数节点的无障碍文案是「未读 计数」，圆点形态是「有新内容」。',
+};
+
+export default function BadgeBasicDemo() {
+  return (
+    <>
+      <DemoSection title="包裹内容">
+        <Badge count={5}>
+          <span>消息</span>
+        </Badge>
+        <Badge count={12} color="primary">
+          <span>待办</span>
+        </Badge>
+        <Badge dot color="success">
+          <span>在线</span>
+        </Badge>
+      </DemoSection>
+      <DemoSection title="独立徽标">
+        <Badge count={8} />
+        <Badge count={99} color="warning" />
+        <Badge dot color="danger" />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Badge 徽标 API](llms/exports/badge.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/badge-dot.md -->
+
+# Badge 徽标 · 圆点与零值（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/badge/demos/dot.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+dot 只表达「有新内容」，不看 count；showZero 决定计数为 0 时是否还留一个 0 —— 默认不留，因为没有未读就是没有。
+
+## 完整源码
+
+```tsx
+import { Badge } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '圆点与零值',
+  description:
+    'dot 只表达「有新内容」，不看 count；showZero 决定计数为 0 时是否还留一个 0 —— 默认不留，因为没有未读就是没有。',
+};
+
+export default function BadgeDotDemo() {
+  return (
+    <>
+      <DemoSection title="圆点形态显示计数">
+        <Badge count={3} dot />
+        <Badge count={0} dot />
+        <Badge dot label="更新" />
+      </DemoSection>
+      <DemoSection title="计数为 0">
+        <Badge count={0} />
+        <Badge count={0} showZero />
+        <Badge count={0} showZero color="neutral" />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Badge 徽标 API](llms/exports/badge.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/badge-overflow.md -->
+
+# Badge 徽标 · 上限与配色（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/badge/demos/overflow.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+count 超过 maxCount 时显示「上限+」，默认上限 99；配色沿用 data-scui-color 的五档取值，与 Button / Tag 同口径。
+
+## 完整源码
+
+```tsx
+import { Badge } from 'solid-craft';
+
+import { COLORS, DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '上限与配色',
+  description:
+    'count 超过 maxCount 时显示「上限+」，默认上限 99；配色沿用 data-scui-color 的五档取值，与 Button / Tag 同口径。',
+};
+
+export default function BadgeOverflowDemo() {
+  return (
+    <>
+      <DemoSection title="超过上限">
+        <Badge count={100} />
+        <Badge count={1000} maxCount={999} />
+        <Badge count={120} maxCount={9} color="primary" />
+      </DemoSection>
+      <DemoSection title="五档配色">
+        {COLORS.map((color) => (
+          <Badge count={6} color={color} data-testid={`badge-color-${color}`} />
+        ))}
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Badge 徽标 API](llms/exports/badge.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/avatar-basic.md -->
+
+# Avatar 头像 · 三档尺寸（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/avatar/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+尺寸走 data-scui-size（small 24 / medium 32 / large 40），与 Button / Tag 同一条尺寸刻度，混排时基线对齐。
+
+## 完整源码
+
+```tsx
+import { Avatar } from 'solid-craft';
+
+import { DemoSection, SIZES } from '../../demos/shared';
+
+export const demo = {
+  title: '三档尺寸',
+  description:
+    '尺寸走 data-scui-size（small 24 / medium 32 / large 40），与 Button / Tag 同一条尺寸刻度，混排时基线对齐。',
+};
+
+const SRC =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='#dbe7ff'/><circle cx='40' cy='32' r='14' fill='#7aa2f7'/><rect x='18' y='52' width='44' height='20' rx='10' fill='#7aa2f7'/></svg>",
+  );
+
+export default function AvatarBasicDemo() {
+  return (
+    <DemoSection title="头像图片">
+      {SIZES.map((size) => (
+        <Avatar src={SRC} alt="部门负责人" size={size} data-testid={`avatar-image-${size}`} />
+      ))}
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Avatar 头像 API](llms/exports/avatar.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/avatar-fallback.md -->
+
+# Avatar 头像 · 加载失败回退（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/avatar/demos/fallback.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+图片加载失败后失败的 img 直接离开 DOM，按 fallback → children → icon → alt 首字回退；失败态不会自动重试，换图请换组件实例。
+
+## 完整源码
+
+```tsx
+import { Avatar } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '加载失败回退',
+  description:
+    '图片加载失败后失败的 img 直接离开 DOM，按 fallback → children → icon → alt 首字回退；失败态不会自动重试，换图请换组件实例。',
+};
+
+export default function AvatarFallbackDemo() {
+  return (
+    <>
+      <DemoSection title="坏图回退到文字">
+        <Avatar src="/scui-not-exist.png" alt="王芳" />
+        <Avatar src="/scui-not-exist.png" alt="王芳" fallback="王" size="large" />
+      </DemoSection>
+      <DemoSection title="坏图回退到图标">
+        <Avatar
+          src="/scui-not-exist.png"
+          alt="未知用户"
+          shape="square"
+          fallback={
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none">
+              <circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.4" />
+              <path
+                d="M2.5 14c0-2.5 2.5-4 5.5-4s5.5 1.5 5.5 4"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          }
+        />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Avatar 头像 API](llms/exports/avatar.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/avatar-shape.md -->
+
+# Avatar 头像 · 形状与文字头像（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/avatar/demos/shape.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+形状走 data-scui-variant（circle / square）；没有图片时按 children → icon → alt 首字逐级回退，文字头像常用于人名缩写。
+
+## 完整源码
+
+```tsx
+import { Avatar } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '形状与文字头像',
+  description:
+    '形状走 data-scui-variant（circle / square）；没有图片时按 children → icon → alt 首字逐级回退，文字头像常用于人名缩写。',
+};
+
+export default function AvatarShapeDemo() {
+  return (
+    <>
+      <DemoSection title="圆形">
+        <Avatar>宋</Avatar>
+        <Avatar size="large">桂明</Avatar>
+        <Avatar src="" alt="李四" />
+      </DemoSection>
+      <DemoSection title="方形">
+        <Avatar shape="square">SC</Avatar>
+        <Avatar shape="square" size="large">
+          文档
+        </Avatar>
+        <Avatar
+          shape="square"
+          size="small"
+          icon={
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none">
+              <circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.4" />
+              <path
+                d="M2.5 14c0-2.5 2.5-4 5.5-4s5.5 1.5 5.5 4"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          }
+        />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Avatar 头像 API](llms/exports/avatar.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/timeline-alternate.md -->
+
+# Timeline 时间轴 · 左右交替与自定义节点（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/timeline/demos/alternate.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+mode 为 alternate 时奇数节点镜像到另一侧；dot 传自定义节点，视觉上仍落在轨道轴上，读屏会把它当装饰忽略。
+
+## 完整源码
+
+```tsx
+import { Timeline } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '左右交替与自定义节点',
+  description:
+    'mode 为 alternate 时奇数节点镜像到另一侧；dot 传自定义节点，视觉上仍落在轨道轴上，读屏会把它当装饰忽略。',
+};
+
+const DOT = (
+  <svg viewBox="0 0 16 16" width="8" height="8" aria-hidden="true">
+    <circle cx="8" cy="8" r="6" fill="currentColor" />
+  </svg>
+);
+
+const ITEMS = [
+  { key: 'a', label: '第 1 天', content: '需求评审', dot: DOT },
+  { key: 'b', label: '第 3 天', content: '接口联调', color: 'success' as const },
+  { key: 'c', label: '第 5 天', content: '灰度发布', color: 'warning' as const, dot: DOT },
+  { key: 'd', label: '第 8 天', content: '全量上线', color: 'primary' as const },
+];
+
+export default function TimelineAlternateDemo() {
+  return (
+    <DemoSection title="交替排列">
+      <Timeline items={ITEMS} mode="alternate" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Timeline 时间轴 API](llms/exports/timeline.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/timeline-basic.md -->
+
+# Timeline 时间轴 · 单列时间轴（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/timeline/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+语义是原生 ul / li；label 放时间戳，content 放正文，节点配色走 data-scui-color，末项自动收掉连接线。
+
+## 完整源码
+
+```tsx
+import { Timeline } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '单列时间轴',
+  description:
+    '语义是原生 ul / li；label 放时间戳，content 放正文，节点配色走 data-scui-color，末项自动收掉连接线。',
+};
+
+const ITEMS = [
+  { key: 'submit', label: '09:12', content: '提交立项申请' },
+  { key: 'review', label: '11:40', content: '部门负责人初审通过', color: 'success' as const },
+  {
+    key: 'finance',
+    label: '14:05',
+    content: '财务复核，退回补充预算说明',
+    color: 'warning' as const,
+  },
+];
+
+export default function TimelineBasicDemo() {
+  return (
+    <DemoSection title="三步审批">
+      <Timeline items={ITEMS} />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Timeline 时间轴 API](llms/exports/timeline.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/timeline-pending.md -->
+
+# Timeline 时间轴 · 进行中节点与五档配色（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/timeline/demos/pending.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+pending 在末尾追加一个空心节点表示「还在进行」；五档配色与 Button / Tag 的 data-scui-color 同一套取值。
+
+## 完整源码
+
+```tsx
+import { Timeline } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '进行中节点与五档配色',
+  description:
+    'pending 在末尾追加一个空心节点表示「还在进行」；五档配色与 Button / Tag 的 data-scui-color 同一套取值。',
+};
+
+const ITEMS = [
+  { key: 'p1', label: '10:00', content: '收到工单', color: 'neutral' as const },
+  { key: 'p2', label: '10:20', content: '派单给值班工程师', color: 'primary' as const },
+  { key: 'p3', label: '10:45', content: '现场确认，等待配件', color: 'danger' as const },
+  { key: 'p4', label: '13:30', content: '配件到货，开始更换', color: 'success' as const },
+];
+
+export default function TimelinePendingDemo() {
+  return (
+    <DemoSection title="处理中">
+      <Timeline items={ITEMS} pending="等待验收确认" />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Timeline 时间轴 API](llms/exports/timeline.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/statistic-basic.md -->
+
+# Statistic 数值统计 · 标题、前缀与后缀（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/statistic/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+四块按内容缺席：标题、前缀、数字、后缀。千分位与精度都走 big.js 十进制通道，不受二进制浮点影响。
+
+## 完整源码
+
+```tsx
+import { Statistic } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '标题、前缀与后缀',
+  description:
+    '四块按内容缺席：标题、前缀、数字、后缀。千分位与精度都走 big.js 十进制通道，不受二进制浮点影响。',
+};
+
+export default function StatisticBasicDemo() {
+  return (
+    <>
+      <DemoSection title="基础">
+        <Statistic title="累计投资额（万元）" value={128456.78} precision={2} />
+        <Statistic title="项目数" value={46} suffix="个" />
+      </DemoSection>
+      <DemoSection title="带前后缀">
+        <Statistic title="年度完成率" value={92.5} precision={1} suffix="%" />
+        <Statistic title="合同金额" value="1234567.891" precision={2} prefix="¥" />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Statistic 数值统计 API](llms/exports/statistic.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/statistic-format.md -->
+
+# Statistic 数值统计 · 自定义格式化与空值（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/statistic/demos/format.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+formatter 给定时完全接管数字文本（只保留前后缀与标题）；没有值时显示两个短横，而不是用 0 冒充「没有数据」。
+
+## 完整源码
+
+```tsx
+import { Statistic } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '自定义格式化与空值',
+  description:
+    'formatter 给定时完全接管数字文本（只保留前后缀与标题）；没有值时显示两个短横，而不是用 0 冒充「没有数据」。',
+};
+
+export default function StatisticFormatDemo() {
+  return (
+    <>
+      <DemoSection title="自定义 formatter">
+        <Statistic
+          title="工期"
+          value={36}
+          formatter={(value) => `${value} 小时 ${Number(value) % 24} 分`}
+        />
+        <Statistic title="档位" value={3} formatter={(value) => `第 ${value} 档`} />
+      </DemoSection>
+      <DemoSection title="空值">
+        <Statistic title="未填报" />
+        <Statistic title="空串" value="" suffix="万元" />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Statistic 数值统计 API](llms/exports/statistic.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/statistic-precision.md -->
+
+# Statistic 数值统计 · 精度与千分位（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/statistic/demos/precision.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+0.145 保留两位是 0.15 而不是 0.14（二进制浮点会给出 0.14）；分隔符可换，数字串按十进制文本精确解析。
+
+## 完整源码
+
+```tsx
+import { Statistic } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '精度与千分位',
+  description:
+    '0.145 保留两位是 0.15 而不是 0.14（二进制浮点会给出 0.14）；分隔符可换，数字串按十进制文本精确解析。',
+};
+
+export default function StatisticPrecisionDemo() {
+  return (
+    <>
+      <DemoSection title="四舍五入（half up）">
+        <Statistic title="0.145 → 2 位" value={0.145} precision={2} />
+        <Statistic title="1.005 → 2 位" value="1.005" precision={2} />
+        <Statistic title="2.675 → 2 位" value="2.675" precision={2} />
+      </DemoSection>
+      <DemoSection title="分隔符">
+        <Statistic title="默认" value={9876543.21} precision={2} />
+        <Statistic
+          title="空格 + 逗号小数"
+          value={9876543.21}
+          precision={2}
+          groupSeparator=" "
+          decimalSeparator=","
+        />
+        <Statistic title="无分隔符" value={9876543} groupSeparator="" />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Statistic 数值统计 API](llms/exports/statistic.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/list-basic.md -->
+
+# List 列表 · 数据驱动的基础列表（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/list/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+给定 dataSource 与 renderItem 即可；头部与尾部按内容缺席，条目渲染走 Index，数据换引用不会重建整行节点。
+
+## 完整源码
+
+```tsx
+import { List } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '数据驱动的基础列表',
+  description:
+    '给定 dataSource 与 renderItem 即可；头部与尾部按内容缺席，条目渲染走 Index，数据换引用不会重建整行节点。',
+};
+
+const DATA = [
+  { id: 'a', name: '维简设备采购计划', owner: '宋桂明', status: '评审中' },
+  { id: 'b', name: '年度检修计划', owner: '李凯', status: '已通过' },
+  { id: 'c', name: '安全费提取台账', owner: '王芳', status: '草稿' },
+];
+
+export default function ListBasicDemo() {
+  return (
+    <DemoSection title="带头部与尾部">
+      <List
+        dataSource={DATA}
+        header="最近更新的计划"
+        footer="共 3 条"
+        renderItem={(item) => (
+          <>
+            <span>{item.name}</span>
+            <span>{item.owner}</span>
+            <span>{item.status}</span>
+          </>
+        )}
+      />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [List 列表 API](llms/exports/list.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/list-bordered.md -->
+
+# List 列表 · 尺寸与边框（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/list/demos/bordered.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+尺寸走 data-scui-size 只改内距与字号；bordered 输出存在即真的 data-scui-bordered，切换前后尺寸不抖。
+
+## 完整源码
+
+```tsx
+import { List } from 'solid-craft';
+
+import { DemoSection, SIZES } from '../../demos/shared';
+
+export const demo = {
+  title: '尺寸与边框',
+  description:
+    '尺寸走 data-scui-size 只改内距与字号；bordered 输出存在即真的 data-scui-bordered，切换前后尺寸不抖。',
+};
+
+const DATA = ['资产编号 A-1024', '资产编号 A-1025', '资产编号 A-1026'];
+
+export default function ListBorderedDemo() {
+  return (
+    <>
+      {SIZES.map((size) => (
+        <DemoSection title={`${size} + 边框`}>
+          <List
+            dataSource={DATA}
+            size={size}
+            bordered
+            renderItem={(item) => <span>{item}</span>}
+            data-testid={`list-size-${size}`}
+          />
+        </DemoSection>
+      ))}
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [List 列表 API](llms/exports/list.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/list-state.md -->
+
+# List 列表 · 空态与加载态（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/list/demos/state.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+空态复用 Empty、加载态复用 Spin，两者互斥：加载中不显示空态，空列表不显示转圈。
+
+## 完整源码
+
+```tsx
+import { List } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '空态与加载态',
+  description: '空态复用 Empty、加载态复用 Spin，两者互斥：加载中不显示空态，空列表不显示转圈。',
+};
+
+export default function ListStateDemo() {
+  return (
+    <>
+      <DemoSection title="空列表">
+        <List dataSource={[]} header="审批记录" emptyText="还没有审批记录" />
+      </DemoSection>
+      <DemoSection title="加载中">
+        <List dataSource={[]} header="审批记录" loading />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [List 列表 API](llms/exports/list.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/collapse-accordion.md -->
+
+# Collapse 折叠面板 · 手风琴、附加区与禁用（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/collapse/demos/accordion.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+accordion 为真时同时只展开一个面板；extra 放计数或状态标记（不能是按钮，会与标题按钮嵌套）；禁用面板的标题按钮原生 disabled。
+
+## 完整源码
+
+```tsx
+import { Collapse } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '手风琴、附加区与禁用',
+  description:
+    'accordion 为真时同时只展开一个面板；extra 放计数或状态标记（不能是按钮，会与标题按钮嵌套）；禁用面板的标题按钮原生 disabled。',
+};
+
+const ITEMS = [
+  { key: 'a', title: '待审批', extra: '3 条', content: '已提交待部门负责人审批的项目。' },
+  { key: 'b', title: '已通过', extra: '12 条', content: '审批通过并锁定清单的项目。' },
+  { key: 'c', title: '已归档', extra: '28 条', content: '归档满两年的项目，只能查看。' },
+  { key: 'd', title: '系统维护中', content: '维护期间不可展开。', disabled: true },
+];
+
+export default function CollapseAccordionDemo() {
+  return (
+    <DemoSection title="手风琴模式">
+      <Collapse items={ITEMS} accordion />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Collapse 折叠面板 API](llms/exports/collapse.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/collapse-basic.md -->
+
+# Collapse 折叠面板 · 多开与默认展开（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/collapse/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+默认允许同时展开多个面板；标题是原生 button，aria-expanded 与 data-scui-expanded 双通道，面板头之间可用方向键移动。
+
+## 完整源码
+
+```tsx
+import { Collapse } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '多开与默认展开',
+  description:
+    '默认允许同时展开多个面板；标题是原生 button，aria-expanded 与 data-scui-expanded 双通道，面板头之间可用方向键移动。',
+};
+
+const ITEMS = [
+  {
+    key: 'profile',
+    title: '基本信息',
+    content: '项目名称、建设单位、所属矿区分公司与责任人。',
+  },
+  {
+    key: 'budget',
+    title: '投资构成',
+    content: '设备购置费、安装工程费与其他费用三部分，含本次采购单价与数量。',
+  },
+  {
+    key: 'risk',
+    title: '风险提示',
+    content: '采购周期与检修窗口存在交叉，需在月度计划里错峰安排。',
+  },
+];
+
+export default function CollapseBasicDemo() {
+  return (
+    <DemoSection title="三个面板">
+      <Collapse items={ITEMS} defaultValue={['profile']} />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Collapse 折叠面板 API](llms/exports/collapse.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/collapse-controlled.md -->
+
+# Collapse 折叠面板 · 受控展开（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/collapse/demos/controlled.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+传入 value 即受控：组件只发 onChange、不自己改状态，DOM 跟随调用方回灌的新值。
+
+## 完整源码
+
+```tsx
+import { Collapse } from 'solid-craft';
+import { createSignal } from 'solid-js';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '受控展开',
+  description: '传入 value 即受控：组件只发 onChange、不自己改状态，DOM 跟随调用方回灌的新值。',
+};
+
+const ITEMS = [
+  { key: 'one', title: '第一段', content: '受控模式下展开哪几段完全由调用方决定。' },
+  { key: 'two', title: '第二段', content: '组件内部不会偷偷记住上一次的展开集合。' },
+];
+
+export default function CollapseControlledDemo() {
+  const [value, setValue] = createSignal<string[]>(['one']);
+
+  return (
+    <DemoSection title={`当前展开：${value().join(' / ') || '无'}`}>
+      <Collapse
+        items={ITEMS}
+        value={value()}
+        onChange={(keys) => setValue(keys)}
+        bordered={false}
+      />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Collapse 折叠面板 API](llms/exports/collapse.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/segmented-basic.md -->
+
+# Segmented 分段控制器 · 三档尺寸（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/segmented/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+语义是单选：根节点 role=radiogroup、每项一个原生 radio，方向键与 Home / End 由原语提供，选中态落 data-scui-current。
+
+## 完整源码
+
+```tsx
+import { Segmented } from 'solid-craft';
+
+import { DemoSection, SIZES } from '../../demos/shared';
+
+export const demo = {
+  title: '三档尺寸',
+  description:
+    '语义是单选：根节点 role=radiogroup、每项一个原生 radio，方向键与 Home / End 由原语提供，选中态落 data-scui-current。',
+};
+
+const OPTIONS = [
+  { value: 'day', label: '日' },
+  { value: 'week', label: '周' },
+  { value: 'month', label: '月' },
+];
+
+export default function SegmentedBasicDemo() {
+  return (
+    <>
+      {SIZES.map((size) => (
+        <DemoSection title={size}>
+          <Segmented
+            options={OPTIONS}
+            size={size}
+            defaultValue="week"
+            aria-label={`统计周期（${size}）`}
+            data-testid={`segmented-size-${size}`}
+          />
+        </DemoSection>
+      ))}
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Segmented 分段控制器 API](llms/exports/segmented.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/segmented-block.md -->
+
+# Segmented 分段控制器 · 撑满与图标（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/segmented/demos/block.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+block 让每段等分父容器宽度；选项可以带图标，图标对读屏隐藏，文本仍是唯一名称。
+
+## 完整源码
+
+```tsx
+import { Segmented } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '撑满与图标',
+  description: 'block 让每段等分父容器宽度；选项可以带图标，图标对读屏隐藏，文本仍是唯一名称。',
+};
+
+const ICON = (
+  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+    <rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.4" />
+    <path d="M2 7h12" stroke="currentColor" stroke-width="1.4" />
+  </svg>
+);
+
+const OPTIONS = [
+  { value: 'table', label: '表格', icon: ICON },
+  { value: 'chart', label: '图表', icon: ICON },
+  { value: 'card', label: '卡片', icon: ICON },
+];
+
+export default function SegmentedBlockDemo() {
+  return (
+    <DemoSection title="等分整行">
+      <div style={{ width: '100%' }}>
+        <Segmented options={OPTIONS} block defaultValue="table" aria-label="视图切换" />
+      </div>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Segmented 分段控制器 API](llms/exports/segmented.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/segmented-controlled.md -->
+
+# Segmented 分段控制器 · 受控与禁用项（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/segmented/demos/controlled.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+传入 value 即受控；单项 disabled 后不可选、也不进键盘 roving，整组 disabled 时 aria-disabled 落在 radiogroup 上。
+
+## 完整源码
+
+```tsx
+import { Segmented } from 'solid-craft';
+import { createSignal } from 'solid-js';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '受控与禁用项',
+  description:
+    '传入 value 即受控；单项 disabled 后不可选、也不进键盘 roving，整组 disabled 时 aria-disabled 落在 radiogroup 上。',
+};
+
+const OPTIONS = [
+  { value: 'draft', label: '草稿' },
+  { value: 'review', label: '评审中', disabled: true },
+  { value: 'done', label: '已归档' },
+];
+
+export default function SegmentedControlledDemo() {
+  const [value, setValue] = createSignal('draft');
+
+  return (
+    <>
+      <DemoSection title={`当前：${value()}`}>
+        <Segmented
+          options={OPTIONS}
+          value={value()}
+          onChange={(next) => setValue(next)}
+          aria-label="单据状态"
+        />
+      </DemoSection>
+      <DemoSection title="整组禁用">
+        <Segmented options={OPTIONS} defaultValue="draft" disabled aria-label="单据状态（禁用）" />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Segmented 分段控制器 API](llms/exports/segmented.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/carousel-autoplay.md -->
+
+# Carousel 轮播 · 自动播放与隐藏控件（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/carousel/demos/autoplay.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+autoplay 每 4 秒推进一页，鼠标悬停或焦点进入时暂停；系统开启「减少动态效果」时不自动播放。dots / arrows 可单独关闭。
+
+## 完整源码
+
+```tsx
+import { Carousel } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '自动播放与隐藏控件',
+  description:
+    'autoplay 每 4 秒推进一页，鼠标悬停或焦点进入时暂停；系统开启「减少动态效果」时不自动播放。dots / arrows 可单独关闭。',
+};
+
+const PAGE = (text: string, background: string) => (
+  <div
+    style={{
+      display: 'flex',
+      'align-items': 'center',
+      'justify-content': 'center',
+      height: '140px',
+      background,
+      color: '#fff',
+    }}
+  >
+    {text}
+  </div>
+);
+
+const ITEMS = [
+  { key: 'a', content: PAGE('设备台账', '#1c4fd8') },
+  { key: 'b', content: PAGE('检修记录', '#0a7a52') },
+  { key: 'c', content: PAGE('费用明细', '#0a6b7a') },
+];
+
+export default function CarouselAutoplayDemo() {
+  return (
+    <>
+      <DemoSection title="自动播放">
+        <div style={{ width: '420px' }}>
+          <Carousel items={ITEMS} autoplay interval={2400} aria-label="自动播放示例" />
+        </div>
+      </DemoSection>
+      <DemoSection title="只要箭头">
+        <div style={{ width: '420px' }}>
+          <Carousel items={ITEMS} dots={false} aria-label="只要箭头的示例" />
+        </div>
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Carousel 轮播 API](llms/exports/carousel.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/carousel-basic.md -->
+
+# Carousel 轮播 · 三页轮播（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/carousel/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+左右箭头与圆点都是真按钮，容器还接受左右方向键；非当前页 aria-hidden + visibility: hidden，Tab 不会走进被藏起来的页。
+
+## 完整源码
+
+```tsx
+import { Carousel } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '三页轮播',
+  description:
+    '左右箭头与圆点都是真按钮，容器还接受左右方向键；非当前页 aria-hidden + visibility: hidden，Tab 不会走进被藏起来的页。',
+};
+
+const PAGE = (text: string, background: string) => (
+  <div
+    style={{
+      display: 'flex',
+      'align-items': 'center',
+      'justify-content': 'center',
+      height: '180px',
+      background,
+      color: '#fff',
+      'font-size': '18px',
+    }}
+  >
+    {text}
+  </div>
+);
+
+const ITEMS = [
+  { key: 'p1', content: PAGE('第一步：立项', '#1c4fd8'), label: '立项' },
+  { key: 'p2', content: PAGE('第二步：评审', '#0a7a52'), label: '评审' },
+  { key: 'p3', content: PAGE('第三步：归档', '#b92d25'), label: '归档' },
+];
+
+export default function CarouselBasicDemo() {
+  return (
+    <DemoSection title="基础轮播">
+      <div style={{ width: '480px' }}>
+        <Carousel items={ITEMS} aria-label="流程介绍" />
+      </div>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Carousel 轮播 API](llms/exports/carousel.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/carousel-loop.md -->
+
+# Carousel 轮播 · 不循环与受控（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/carousel/demos/loop.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+loop 为假时首尾不再绕回，第一页禁用「上一张」、末页禁用「下一张」；传入 current 即受控。
+
+## 完整源码
+
+```tsx
+import { Carousel } from 'solid-craft';
+import { createSignal } from 'solid-js';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '不循环与受控',
+  description:
+    'loop 为假时首尾不再绕回，第一页禁用「上一张」、末页禁用「下一张」；传入 current 即受控。',
+};
+
+const PAGE = (text: string, background: string) => (
+  <div
+    style={{
+      display: 'flex',
+      'align-items': 'center',
+      'justify-content': 'center',
+      height: '140px',
+      background,
+      color: '#fff',
+    }}
+  >
+    {text}
+  </div>
+);
+
+const ITEMS = [
+  { key: 'x', content: PAGE('第 1 页', '#1c4fd8') },
+  { key: 'y', content: PAGE('第 2 页', '#0a7a52') },
+];
+
+export default function CarouselLoopDemo() {
+  const [current, setCurrent] = createSignal(0);
+
+  return (
+    <>
+      <DemoSection title="不循环">
+        <div style={{ width: '400px' }}>
+          <Carousel items={ITEMS} loop={false} aria-label="不循环示例" />
+        </div>
+      </DemoSection>
+      <DemoSection title={`受控：第 ${current() + 1} 页`}>
+        <div style={{ width: '400px' }}>
+          <Carousel
+            items={ITEMS}
+            current={current()}
+            onChange={(index) => setCurrent(index)}
+            loop={false}
+            aria-label="受控示例"
+          />
+        </div>
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Carousel 轮播 API](llms/exports/carousel.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/splitter-basic.md -->
+
+# Splitter 分栏 · 左右分栏（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/splitter/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。
+
+## 完整源码
+
+```tsx
+import { Splitter } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+const PANE = (text: string) => <div style={{ padding: '16px', 'font-size': '14px' }}>{text}</div>;
+
+export const demo = {
+  title: '左右分栏',
+  description:
+    '分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。',
+};
+
+const PANELS = [{ content: PANE('左侧：目录树') }, { content: PANE('右侧：详情内容') }];
+
+export default function SplitterBasicDemo() {
+  return (
+    <DemoSection title="拖拽中间的分隔条">
+      <div style={{ width: '560px', height: '200px', border: '1px solid #d9d9d9' }}>
+        <Splitter panels={PANELS} />
+      </div>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Splitter 分栏 API](llms/exports/splitter.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/splitter-constrained.md -->
+
+# Splitter 分栏 · 最小最大与受控（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/splitter/demos/constrained.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+min / max 同时约束拖拽与键盘：到头后继续按方向键不会越界；传入 value 即受控，组件只发 onChange。
+
+## 完整源码
+
+```tsx
+import { Splitter } from 'solid-craft';
+import { createSignal } from 'solid-js';
+
+import { DemoSection } from '../../demos/shared';
+
+const PANE = (text: string) => <div style={{ padding: '16px', 'font-size': '14px' }}>{text}</div>;
+
+export const demo = {
+  title: '最小最大与受控',
+  description:
+    'min / max 同时约束拖拽与键盘：到头后继续按方向键不会越界；传入 value 即受控，组件只发 onChange。',
+};
+
+const PANELS = [{ content: PANE('侧栏') }, { content: PANE('主区域') }];
+
+export default function SplitterConstrainedDemo() {
+  const [ratio, setRatio] = createSignal(30);
+
+  return (
+    <DemoSection title={`第一栏 ${ratio()}%（最小 20 / 最大 70）`}>
+      <div style={{ width: '520px', height: '180px', border: '1px solid #d9d9d9' }}>
+        <Splitter
+          panels={PANELS}
+          value={ratio()}
+          min={20}
+          max={70}
+          onChange={(next) => setRatio(next)}
+        />
+      </div>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Splitter 分栏 API](llms/exports/splitter.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/splitter-vertical.md -->
+
+# Splitter 分栏 · 上下分栏（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/splitter/demos/vertical.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+direction 为 vertical 时改为上下分栏，分隔条的 aria-orientation 随之变成 horizontal，方向键也跟着换成上下。
+
+## 完整源码
+
+```tsx
+import { Splitter } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+const PANE = (text: string) => <div style={{ padding: '16px', 'font-size': '14px' }}>{text}</div>;
+
+export const demo = {
+  title: '上下分栏',
+  description:
+    'direction 为 vertical 时改为上下分栏，分隔条的 aria-orientation 随之变成 horizontal，方向键也跟着换成上下。',
+};
+
+const PANELS = [{ content: PANE('上：查询条件') }, { content: PANE('下：结果列表') }];
+
+export default function SplitterVerticalDemo() {
+  return (
+    <DemoSection title="上下拖拽">
+      <div style={{ width: '480px', height: '240px', border: '1px solid #d9d9d9' }}>
+        <Splitter panels={PANELS} direction="vertical" defaultValue={35} />
+      </div>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Splitter 分栏 API](llms/exports/splitter.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/image-basic.md -->
+
+# Image 图片 · 四种填充方式（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/image/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+fit 直接写进 object-fit（它是参数不是状态，所以不新造 data-*）：cover 裁切铺满、contain 完整留白、fill 拉伸、none 原尺寸。
+
+## 完整源码
+
+```tsx
+import type { ImageFit } from 'solid-craft';
+import { Image } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '四种填充方式',
+  description:
+    'fit 直接写进 object-fit（它是参数不是状态，所以不新造 data-*）：cover 裁切铺满、contain 完整留白、fill 拉伸、none 原尺寸。',
+};
+
+const SRC =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180'><rect width='320' height='180' fill='#dbe7ff'/><rect x='20' y='20' width='120' height='140' rx='12' fill='#7aa2f7'/><circle cx='230' cy='90' r='50' fill='#1c4fd8'/></svg>",
+  );
+
+const FITS: ImageFit[] = ['cover', 'contain', 'fill', 'none'];
+
+export default function ImageBasicDemo() {
+  return (
+    <DemoSection title="160 × 100 容器">
+      {FITS.map((fit) => (
+        <Image
+          src={SRC}
+          alt={`填充方式 ${fit}`}
+          width={160}
+          height={100}
+          fit={fit}
+          data-testid={`image-fit-${fit}`}
+        />
+      ))}
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Image 图片 API](llms/exports/image.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/image-fallback.md -->
+
+# Image 图片 · 加载失败回退（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/image/demos/fallback.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+加载失败后失败的 img 不进 DOM，改渲染 fallback：没有 fallback 时用 alt 文案，再没有就是一个虚线占位框。
+
+## 完整源码
+
+```tsx
+import { Image } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '加载失败回退',
+  description:
+    '加载失败后失败的 img 不进 DOM，改渲染 fallback：没有 fallback 时用 alt 文案，再没有就是一个虚线占位框。',
+};
+
+export default function ImageFallbackDemo() {
+  return (
+    <>
+      <DemoSection title="回退到 alt 文案">
+        <Image src="/scui-image-not-exist.png" alt="设备铭牌照片" width={160} height={100} />
+      </DemoSection>
+      <DemoSection title="回退到自定义内容">
+        <Image
+          src="/scui-image-not-exist.png"
+          alt="图纸"
+          width={160}
+          height={100}
+          fallback="图纸缺失"
+        />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Image 图片 API](llms/exports/image.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/image-preview.md -->
+
+# Image 图片 · 点击预览（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/image/demos/preview.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+preview 为真时外层换成可聚焦按钮，点击后由共享浮层原语挂载预览层：ESC、遮罩点击、焦点归还都不重复实现。
+
+## 完整源码
+
+```tsx
+import { Image } from 'solid-craft';
+
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '点击预览',
+  description:
+    'preview 为真时外层换成可聚焦按钮，点击后由共享浮层原语挂载预览层：ESC、遮罩点击、焦点归还都不重复实现。',
+};
+
+const SRC =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='480' height='270'><rect width='480' height='270' fill='#e8f6ef'/><circle cx='140' cy='130' r='70' fill='#0a7a52'/><rect x='260' y='60' width='160' height='140' rx='16' fill='#0f9d6b'/></svg>",
+  );
+
+export default function ImagePreviewDemo() {
+  return (
+    <DemoSection title="点击图片放大">
+      <Image src={SRC} alt="矿区平面示意图" width={240} height={135} preview />
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Image 图片 API](llms/exports/image.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---

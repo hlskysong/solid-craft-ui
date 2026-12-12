@@ -1,0 +1,83 @@
+/* Badge（T5-12）
+   计数 / 圆点两档走 data-scui-variant，配色走 data-scui-color。
+   浮起定位不靠额外属性：`badge__content + badge__count` 这个相邻兄弟选择器
+   就足以表达「徽标挂在被包裹内容的右上角」。 */
+
+:where(.scui-badge) {
+  --scui-badge-bg: var(--scui-color-danger);
+  --scui-badge-fg: var(--scui-color-text-inverse);
+
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  color: var(--scui-color-text-primary);
+  font-size: var(--scui-font-size-sm, 13px);
+  line-height: var(--scui-line-height-md, 22px);
+  vertical-align: middle;
+
+  &[data-scui-color='primary'] {
+    --scui-badge-bg: var(--scui-color-primary);
+  }
+
+  &[data-scui-color='neutral'] {
+    --scui-badge-bg: var(--scui-color-palette-neutral-7);
+  }
+
+  &[data-scui-color='success'] {
+    --scui-badge-bg: var(--scui-color-success);
+  }
+
+  &[data-scui-color='warning'] {
+    --scui-badge-bg: var(--scui-color-warning);
+  }
+
+  &[data-scui-color='danger'] {
+    --scui-badge-bg: var(--scui-color-danger);
+  }
+
+  &:has(> .scui-badge__content) {
+    position: relative;
+    display: inline-flex;
+  }
+}
+
+:where(.scui-badge__content) {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+:where(.scui-badge__count) {
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 20px;
+  block-size: 20px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: var(--scui-badge-bg);
+  color: var(--scui-badge-fg);
+  font-size: var(--scui-font-size-xs, 12px);
+  font-weight: var(--scui-font-weight-medium, 500);
+  line-height: 1;
+
+  /* 一圈背景色描边让徽标压在内容上也不糊，切换主题仍贴合卡片底色。 */
+  box-shadow: 0 0 0 1px var(--scui-color-bg-surface);
+  white-space: nowrap;
+}
+
+:where(.scui-badge[data-scui-variant='dot']) :where(.scui-badge__count) {
+  min-inline-size: 0;
+  inline-size: 8px;
+  block-size: 8px;
+  padding-inline: 0;
+}
+
+:where(.scui-badge__content + .scui-badge__count) {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  transform: translate(50%, -50%);
+}

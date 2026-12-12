@@ -31,7 +31,7 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 | `type` | `module` |
 | `license` | `MIT` |
 | `sideEffects` | `["**/*.css"]` |
-| `dependencies` | `{"@floating-ui/dom":"^1.8.0","@internationalized/date":"^3.12.4","@kobalte/core":"^0.13.14","@tanstack/solid-table":"^9.3.1","@tanstack/solid-virtual":"^3.13.55","solid-craft-icons":"workspace:^","solid-craft-tokens":"workspace:^"}` |
+| `dependencies` | `{"@floating-ui/dom":"^1.8.0","@internationalized/date":"^3.12.4","@kobalte/core":"^0.13.14","@tanstack/solid-table":"^9.3.1","@tanstack/solid-virtual":"^3.13.55","big.js":"5.2.2","solid-craft-icons":"workspace:^","solid-craft-tokens":"workspace:^"}` |
 | `peerDependencies` | `{"solid-js":"^1.9.0","valibot":"^1.0.0","zod":"^4.0.0"}` |
 
 ## 全部 exports 子路径
@@ -86,3 +86,13 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./notification` → [solid-craft/notification](../exports/notification.md)
 - `./progress` → [solid-craft/progress](../exports/progress.md)
 - `./result` → [solid-craft/result](../exports/result.md)
+- `./badge` → [solid-craft/badge](../exports/badge.md)
+- `./avatar` → [solid-craft/avatar](../exports/avatar.md)
+- `./timeline` → [solid-craft/timeline](../exports/timeline.md)
+- `./statistic` → [solid-craft/statistic](../exports/statistic.md)
+- `./list` → [solid-craft/list](../exports/list.md)
+- `./collapse` → [solid-craft/collapse](../exports/collapse.md)
+- `./segmented` → [solid-craft/segmented](../exports/segmented.md)
+- `./carousel` → [solid-craft/carousel](../exports/carousel.md)
+- `./splitter` → [solid-craft/splitter](../exports/splitter.md)
+- `./image` → [solid-craft/image](../exports/image.md)

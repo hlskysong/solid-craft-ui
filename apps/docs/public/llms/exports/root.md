@@ -72,6 +72,16 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/notification` → Notification 通知：单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。
 - `solid-craft/progress` → Progress 进度：线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。
 - `solid-craft/result` → Result 结果：成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。
+- `solid-craft/badge` → Badge 徽标：计数与圆点两档走 data-scui-variant，配色沿用 data-scui-color；超过上限显示「上限+」，计数为 0 时默认整块缺席，圆点恒带无障碍文案。
+- `solid-craft/avatar` → Avatar 头像：图片 / 文字 / 图标三态共用一层根节点，加载失败时失败的 img 直接离开 DOM 并逐级回退；尺寸走 data-scui-size，形状走 data-scui-variant。
+- `solid-craft/timeline` → Timeline 时间轴：原生 ul / li 语义，单列与左右交替两档；节点配色复用 data-scui-color，末项用 data-scui-last 收掉连接线，pending 追加一个空心节点。
+- `solid-craft/statistic` → Statistic 数值统计：标题 / 前缀 / 数字 / 后缀四块按内容缺席；千分位与精度走 big.js 十进制通道，0.145 保留两位得到 0.15，不受二进制浮点影响。
+- `solid-craft/list` → List 列表：数据驱动的基础列表：条目渲染走 Index，数据换引用不重建整行；空态复用 Empty、加载态复用 Spin，两者互斥。
+- `solid-craft/collapse` → Collapse 折叠面板：键盘与 ARIA 由 Kobalte Accordion 承担，多开与手风琴两档；展开态落 data-scui-expanded 恒输出两态，禁用项标题按钮原生 disabled。
+- `solid-craft/segmented` → Segmented 分段控制器：单选语义：根是 radiogroup、每项一个原生 radio，键盘由原语提供；选中态落 data-scui-current，与 :checked 双通道。
+- `solid-craft/carousel` → Carousel 轮播：位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。
+- `solid-craft/splitter` → Splitter 分栏：两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。
+- `solid-craft/image` → Image 图片：object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。
 
 - `solid-craft/config-provider` → ConfigProvider 全局配置
 

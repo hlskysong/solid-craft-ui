@@ -1367,6 +1367,147 @@ const cases = [
       ['data-scui-role="result-icon"', 2],
     ],
   },
+  {
+    // T5-12：Badge 静态骨架。五个徽标里 count={0} 的那个不渲染计数节点，
+    // 所以计数是 4 而不是 5；圆点形态额外输出 data-scui-variant="dot"。
+    id: 'T5-12-badge',
+    file: '/src/components/badge/__tests__/ssr-badge.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-variant="dot"',
+      'data-scui-role="badge-content"',
+      'aria-label="未读 5"',
+      'aria-label="未读 99+"',
+      'aria-label="有新内容"',
+    ],
+    counts: [
+      ['data-scui-role="badge"', 5],
+      ['data-scui-role="badge-count"', 4],
+    ],
+  },
+  {
+    // T5-12：Avatar 静态骨架。两张图片头像是 img，文字头像没有 img。
+    id: 'T5-12-avatar',
+    file: '/src/components/avatar/__tests__/ssr-avatar.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-variant="square"',
+      'data-scui-size="large"',
+      'data-scui-size="small"',
+    ],
+    counts: [
+      ['data-scui-role="avatar"', 4],
+      ['data-scui-role="avatar-image"', 2],
+    ],
+  },
+  {
+    // T5-12：Timeline 静态骨架。三项 + 一个 pending 节点，末项由 data-scui-last 收线。
+    id: 'T5-12-timeline',
+    file: '/src/components/timeline/__tests__/ssr-timeline.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="timeline"',
+      'data-scui-role="timeline-pending"',
+      'data-scui-color="success"',
+    ],
+    counts: [
+      ['data-scui-role="timeline-item"', 3],
+      ['data-scui-role="timeline-label"', 3],
+      ['data-scui-last', 1],
+    ],
+  },
+  {
+    // T5-12：Statistic 静态骨架。千分位与服务端一致，空值是占位符而不是 0。
+    id: 'T5-12-statistic',
+    file: '/src/components/statistic/__tests__/ssr-statistic.tsx',
+    markers: ['lang="zh-CN"', '1,234,567.89', 'data-scui-role="statistic-prefix"', '--'],
+    counts: [
+      ['data-scui-role="statistic"', 3],
+      ['data-scui-role="statistic-title"', 3],
+    ],
+  },
+  {
+    // T5-12：List 三态互斥。有数据 / 空 / 加载中，空态复用 Empty、加载态复用 Spin。
+    id: 'T5-12-list',
+    file: '/src/components/list/__tests__/ssr-list.tsx',
+    markers: ['lang="zh-CN"', 'data-scui-role="list-empty"', 'data-scui-loading'],
+    counts: [
+      ['data-scui-role="list"', 3],
+      ['data-scui-role="list-item"', 2],
+      ['data-scui-role="spin"', 1],
+    ],
+  },
+  {
+    // T5-12：Collapse 静态骨架。aria-expanded 与 data-scui-expanded 双通道同时输出。
+    id: 'T5-12-collapse',
+    file: '/src/components/collapse/__tests__/ssr-collapse.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'aria-expanded="true"',
+      'data-scui-expanded="true"',
+      'data-scui-disabled',
+      'data-scui-role="collapse-extra"',
+    ],
+    counts: [
+      ['data-scui-role="collapse-item"', 3],
+      ['data-scui-role="collapse-trigger"', 3],
+    ],
+  },
+  {
+    // T5-12：Segmented 静态骨架。radiogroup + 三个原生 radio，选中项与 data-scui-current 同源。
+    id: 'T5-12-segmented',
+    file: '/src/components/segmented/__tests__/ssr-segmented.tsx',
+    markers: ['lang="zh-CN"', 'role="radiogroup"', 'data-scui-current'],
+    counts: [
+      ['data-scui-role="segmented-item"', 3],
+      ['data-scui-role="segmented-input"', 3],
+      ['data-scui-current', 1],
+    ],
+  },
+  {
+    // T5-12：Carousel 静态骨架。首帧只有第一页可见，其余 aria-hidden。
+    id: 'T5-12-carousel',
+    file: '/src/components/carousel/__tests__/ssr-carousel.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'aria-roledescription="轮播"',
+      'style="--scui-carousel-index:0"',
+      'aria-label="第 1 / 3：立项"',
+    ],
+    counts: [
+      ['data-scui-role="carousel-slide"', 3],
+      ['data-scui-role="carousel-dot"', 3],
+      ['aria-roledescription="幻灯片"', 3],
+    ],
+  },
+  {
+    // T5-12：Splitter 静态骨架。分隔条三值与方向在服务端就齐。
+    id: 'T5-12-splitter',
+    file: '/src/components/splitter/__tests__/ssr-splitter.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'tabindex="0"',
+      'aria-valuenow="50"',
+      'aria-valuenow="35"',
+      'aria-orientation="horizontal"',
+    ],
+    counts: [
+      ['data-scui-role="splitter"', 2],
+      ['data-scui-role="splitter-bar"', 2],
+      ['data-scui-role="splitter-panel"', 4],
+    ],
+  },
+  {
+    // T5-12：Image 静态骨架。预览浮层由 Portal 在客户端挂载，SSR 零输出，
+    // 因此 image-preview 计数为 0（不写 forbid 判据，只钉有把握的正向骨架）。
+    id: 'T5-12-image',
+    file: '/src/components/image/__tests__/ssr-image.tsx',
+    markers: ['lang="zh-CN"', 'data-scui-role="image-trigger"', 'object-fit:cover'],
+    counts: [
+      ['data-scui-role="image"', 2],
+      ['data-scui-role="image-img"', 2],
+    ],
+  },
 ];
 
 const errors = [];

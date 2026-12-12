@@ -6804,6 +6804,937 @@
     "href": "/components/result#api-class"
   },
   {
+    "type": "component",
+    "title": "Badge 徽标",
+    "description": "计数与圆点两档走 data-scui-variant，配色沿用 data-scui-color；超过上限显示「上限+」，计数为 0 时默认整块缺席，圆点恒带无障碍文案。",
+    "keywords": "badge solid-craft/badge",
+    "href": "/components/badge"
+  },
+  {
+    "type": "demo",
+    "title": "Badge 徽标 · 包裹与独立两种用法",
+    "description": "有 children 时徽标浮在内容右上角，没有 children 时是独立徽标；计数节点的无障碍文案是「未读 计数」，圆点形态是「有新内容」。",
+    "keywords": "badge basic",
+    "href": "/components/badge/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Badge 徽标 · 圆点与零值",
+    "description": "dot 只表达「有新内容」，不看 count；showZero 决定计数为 0 时是否还留一个 0 —— 默认不留，因为没有未读就是没有。",
+    "keywords": "badge dot",
+    "href": "/components/badge/dot"
+  },
+  {
+    "type": "demo",
+    "title": "Badge 徽标 · 上限与配色",
+    "description": "count 超过 maxCount 时显示「上限+」，默认上限 99；配色沿用 data-scui-color 的五档取值，与 Button / Tag 同口径。",
+    "keywords": "badge overflow",
+    "href": "/components/badge/overflow"
+  },
+  {
+    "type": "api",
+    "title": "BadgeProps.count",
+    "description": "计数；负数与 0 同属「无计数」，是否显示由 `showZero` 决定。 非整数 / 非有限值一律按 0 处理（不做隐式取整，避免展示与数据不一致）。",
+    "keywords": "badge number",
+    "href": "/components/badge#api-count"
+  },
+  {
+    "type": "api",
+    "title": "BadgeProps.dot",
+    "description": "圆点形态：不显示数字，只表示「有新内容」。 为真时无视 `count` / `showZero`（圆点本身就是状态，没有「0 条」这回事）。",
+    "keywords": "badge boolean",
+    "href": "/components/badge#api-dot"
+  },
+  {
+    "type": "api",
+    "title": "BadgeProps.maxCount",
+    "description": "计数上限，超过时显示 `${maxCount}+`。 计数是整数，整数比较不涉浮点尾差；需要小数精度 / 大数格式化请用 `Statistic`（big.js）。",
+    "keywords": "badge number",
+    "href": "/components/badge#api-maxCount"
+  },
+  {
+    "type": "api",
+    "title": "BadgeProps.showZero",
+    "description": "计数为 0 时是否仍显示 `0`。",
+    "keywords": "badge boolean",
+    "href": "/components/badge#api-showZero"
+  },
+  {
+    "type": "api",
+    "title": "BadgeProps.color",
+    "description": "配色，恒输出为 `data-scui-color`。",
+    "keywords": "badge BadgeColor",
+    "href": "/components/badge#api-color"
+  },
+  {
+    "type": "api",
+    "title": "BadgeProps.label",
+    "description": "计数节点的无障碍文案前缀；最终读作「`label` + 计数」。",
+    "keywords": "badge string",
+    "href": "/components/badge#api-label"
+  },
+  {
+    "type": "api",
+    "title": "BadgeProps.children",
+    "description": "被包裹的内容；有内容时徽标浮在右上角，无内容时是独立徽标。",
+    "keywords": "badge JSX.Element",
+    "href": "/components/badge#api-children"
+  },
+  {
+    "type": "component",
+    "title": "Avatar 头像",
+    "description": "图片 / 文字 / 图标三态共用一层根节点，加载失败时失败的 img 直接离开 DOM 并逐级回退；尺寸走 data-scui-size，形状走 data-scui-variant。",
+    "keywords": "avatar solid-craft/avatar",
+    "href": "/components/avatar"
+  },
+  {
+    "type": "demo",
+    "title": "Avatar 头像 · 三档尺寸",
+    "description": "尺寸走 data-scui-size（small 24 / medium 32 / large 40），与 Button / Tag 同一条尺寸刻度，混排时基线对齐。",
+    "keywords": "avatar basic",
+    "href": "/components/avatar/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Avatar 头像 · 加载失败回退",
+    "description": "图片加载失败后失败的 img 直接离开 DOM，按 fallback → children → icon → alt 首字回退；失败态不会自动重试，换图请换组件实例。",
+    "keywords": "avatar fallback",
+    "href": "/components/avatar/fallback"
+  },
+  {
+    "type": "demo",
+    "title": "Avatar 头像 · 形状与文字头像",
+    "description": "形状走 data-scui-variant（circle / square）；没有图片时按 children → icon → alt 首字逐级回退，文字头像常用于人名缩写。",
+    "keywords": "avatar shape",
+    "href": "/components/avatar/shape"
+  },
+  {
+    "type": "api",
+    "title": "AvatarProps.src",
+    "description": "图片地址；为空或缺省时直接渲染回退内容。",
+    "keywords": "avatar string",
+    "href": "/components/avatar#api-src"
+  },
+  {
+    "type": "api",
+    "title": "AvatarProps.alt",
+    "description": "图片替代文本。空串表示装饰性图片（默认）， 头像若承载身份信息应显式传入（例如员工姓名）。",
+    "keywords": "avatar string",
+    "href": "/components/avatar#api-alt"
+  },
+  {
+    "type": "api",
+    "title": "AvatarProps.fallback",
+    "description": "图片加载失败 / `src` 缺省时显示的内容优先级： `fallback` → `children` → `icon` → `alt` 首字。",
+    "keywords": "avatar JSX.Element",
+    "href": "/components/avatar#api-fallback"
+  },
+  {
+    "type": "api",
+    "title": "AvatarProps.icon",
+    "description": "图标形态的回退内容（常用 `Icon`）。",
+    "keywords": "avatar JSX.Element",
+    "href": "/components/avatar#api-icon"
+  },
+  {
+    "type": "api",
+    "title": "AvatarProps.size",
+    "description": "尺寸，恒输出为 `data-scui-size`。",
+    "keywords": "avatar AvatarSize",
+    "href": "/components/avatar#api-size"
+  },
+  {
+    "type": "api",
+    "title": "AvatarProps.shape",
+    "description": "形状，恒输出为 `data-scui-variant`。",
+    "keywords": "avatar AvatarShape",
+    "href": "/components/avatar#api-shape"
+  },
+  {
+    "type": "api",
+    "title": "AvatarProps.onError",
+    "description": "图片加载失败时触发；组件内部同时切到回退内容（不可撤销，换 `src` 请换组件实例）。",
+    "keywords": "avatar (event: Event) => void",
+    "href": "/components/avatar#api-onError"
+  },
+  {
+    "type": "api",
+    "title": "AvatarProps.children",
+    "description": "文字头像内容（通常是姓名首字或缩写）。",
+    "keywords": "avatar JSX.Element",
+    "href": "/components/avatar#api-children"
+  },
+  {
+    "type": "component",
+    "title": "Timeline 时间轴",
+    "description": "原生 ul / li 语义，单列与左右交替两档；节点配色复用 data-scui-color，末项用 data-scui-last 收掉连接线，pending 追加一个空心节点。",
+    "keywords": "timeline solid-craft/timeline",
+    "href": "/components/timeline"
+  },
+  {
+    "type": "demo",
+    "title": "Timeline 时间轴 · 左右交替与自定义节点",
+    "description": "mode 为 alternate 时奇数节点镜像到另一侧；dot 传自定义节点，视觉上仍落在轨道轴上，读屏会把它当装饰忽略。",
+    "keywords": "timeline alternate",
+    "href": "/components/timeline/alternate"
+  },
+  {
+    "type": "demo",
+    "title": "Timeline 时间轴 · 单列时间轴",
+    "description": "语义是原生 ul / li；label 放时间戳，content 放正文，节点配色走 data-scui-color，末项自动收掉连接线。",
+    "keywords": "timeline basic",
+    "href": "/components/timeline/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Timeline 时间轴 · 进行中节点与五档配色",
+    "description": "pending 在末尾追加一个空心节点表示「还在进行」；五档配色与 Button / Tag 的 data-scui-color 同一套取值。",
+    "keywords": "timeline pending",
+    "href": "/components/timeline/pending"
+  },
+  {
+    "type": "api",
+    "title": "TimelineItem.key",
+    "description": "节点键；缺省按数组下标兜底，仅用于内部 diff。",
+    "keywords": "timeline string | number",
+    "href": "/components/timeline#api-key"
+  },
+  {
+    "type": "api",
+    "title": "TimelineItem.color",
+    "description": "节点配色，恒输出为 `data-scui-color`。 @default 'primary'",
+    "keywords": "timeline TimelineColor",
+    "href": "/components/timeline#api-color"
+  },
+  {
+    "type": "api",
+    "title": "TimelineItem.dot",
+    "description": "自定义节点内容（覆盖默认圆点）；视觉上仍在轨道轴上。",
+    "keywords": "timeline JSX.Element",
+    "href": "/components/timeline#api-dot"
+  },
+  {
+    "type": "api",
+    "title": "TimelineItem.label",
+    "description": "左侧（或交替模式下外侧）标签，常用于时间戳。",
+    "keywords": "timeline JSX.Element",
+    "href": "/components/timeline#api-label"
+  },
+  {
+    "type": "api",
+    "title": "TimelineItem.content",
+    "description": "节点正文。",
+    "keywords": "timeline JSX.Element",
+    "href": "/components/timeline#api-content"
+  },
+  {
+    "type": "api",
+    "title": "TimelineProps.items",
+    "description": "节点列表，按数组顺序自上而下（交替模式下左右交替）。",
+    "keywords": "timeline readonly TimelineItem[]",
+    "href": "/components/timeline#api-items"
+  },
+  {
+    "type": "api",
+    "title": "TimelineProps.mode",
+    "description": "排列方式，恒输出为 `data-scui-variant`。",
+    "keywords": "timeline TimelineMode",
+    "href": "/components/timeline#api-mode"
+  },
+  {
+    "type": "api",
+    "title": "TimelineProps.pending",
+    "description": "末尾追加一个「进行中」节点；不传则不渲染。",
+    "keywords": "timeline JSX.Element",
+    "href": "/components/timeline#api-pending"
+  },
+  {
+    "type": "component",
+    "title": "Statistic 数值统计",
+    "description": "标题 / 前缀 / 数字 / 后缀四块按内容缺席；千分位与精度走 big.js 十进制通道，0.145 保留两位得到 0.15，不受二进制浮点影响。",
+    "keywords": "statistic solid-craft/statistic",
+    "href": "/components/statistic"
+  },
+  {
+    "type": "demo",
+    "title": "Statistic 数值统计 · 标题、前缀与后缀",
+    "description": "四块按内容缺席：标题、前缀、数字、后缀。千分位与精度都走 big.js 十进制通道，不受二进制浮点影响。",
+    "keywords": "statistic basic",
+    "href": "/components/statistic/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Statistic 数值统计 · 自定义格式化与空值",
+    "description": "formatter 给定时完全接管数字文本（只保留前后缀与标题）；没有值时显示两个短横，而不是用 0 冒充「没有数据」。",
+    "keywords": "statistic format",
+    "href": "/components/statistic/format"
+  },
+  {
+    "type": "demo",
+    "title": "Statistic 数值统计 · 精度与千分位",
+    "description": "0.145 保留两位是 0.15 而不是 0.14（二进制浮点会给出 0.14）；分隔符可换，数字串按十进制文本精确解析。",
+    "keywords": "statistic precision",
+    "href": "/components/statistic/precision"
+  },
+  {
+    "type": "api",
+    "title": "StatisticProps.title",
+    "description": "指标名称（小字标题）。",
+    "keywords": "statistic JSX.Element",
+    "href": "/components/statistic#api-title"
+  },
+  {
+    "type": "api",
+    "title": "StatisticProps.value",
+    "description": "指标值。数字与数字串都接受（数字串按十进制文本精确解析，不经过二进制浮点）； 缺省或空串显示 `--`。",
+    "keywords": "statistic number | string",
+    "href": "/components/statistic#api-value"
+  },
+  {
+    "type": "api",
+    "title": "StatisticProps.precision",
+    "description": "小数位数，按四舍五入（ROUND_HALF_UP）截断；缺省保留原值的小数部分。 负数按 0 处理，非整数向下取整。",
+    "keywords": "statistic number",
+    "href": "/components/statistic#api-precision"
+  },
+  {
+    "type": "api",
+    "title": "StatisticProps.prefix",
+    "description": "前缀（单位符号、货币符号等）。",
+    "keywords": "statistic JSX.Element",
+    "href": "/components/statistic#api-prefix"
+  },
+  {
+    "type": "api",
+    "title": "StatisticProps.suffix",
+    "description": "后缀（单位、百分比等）。",
+    "keywords": "statistic JSX.Element",
+    "href": "/components/statistic#api-suffix"
+  },
+  {
+    "type": "api",
+    "title": "StatisticProps.formatter",
+    "description": "自定义格式化：给定时完全接管数字文本（不再走 big.js）， 前缀 / 后缀 / 标题仍由组件渲染。",
+    "keywords": "statistic (value: number | string) => string",
+    "href": "/components/statistic#api-formatter"
+  },
+  {
+    "type": "api",
+    "title": "StatisticProps.groupSeparator",
+    "description": "千分位分隔符。",
+    "keywords": "statistic string",
+    "href": "/components/statistic#api-groupSeparator"
+  },
+  {
+    "type": "api",
+    "title": "StatisticProps.decimalSeparator",
+    "description": "小数点符号。",
+    "keywords": "statistic string",
+    "href": "/components/statistic#api-decimalSeparator"
+  },
+  {
+    "type": "component",
+    "title": "List 列表",
+    "description": "数据驱动的基础列表：条目渲染走 Index，数据换引用不重建整行；空态复用 Empty、加载态复用 Spin，两者互斥。",
+    "keywords": "list solid-craft/list",
+    "href": "/components/list"
+  },
+  {
+    "type": "demo",
+    "title": "List 列表 · 数据驱动的基础列表",
+    "description": "给定 dataSource 与 renderItem 即可；头部与尾部按内容缺席，条目渲染走 Index，数据换引用不会重建整行节点。",
+    "keywords": "list basic",
+    "href": "/components/list/basic"
+  },
+  {
+    "type": "demo",
+    "title": "List 列表 · 尺寸与边框",
+    "description": "尺寸走 data-scui-size 只改内距与字号；bordered 输出存在即真的 data-scui-bordered，切换前后尺寸不抖。",
+    "keywords": "list bordered",
+    "href": "/components/list/bordered"
+  },
+  {
+    "type": "demo",
+    "title": "List 列表 · 空态与加载态",
+    "description": "空态复用 Empty、加载态复用 Spin，两者互斥：加载中不显示空态，空列表不显示转圈。",
+    "keywords": "list state",
+    "href": "/components/list/state"
+  },
+  {
+    "type": "api",
+    "title": "ListProps.dataSource",
+    "description": "数据源；缺省视为空列表。",
+    "keywords": "list readonly T[]",
+    "href": "/components/list#api-dataSource"
+  },
+  {
+    "type": "api",
+    "title": "ListProps.renderItem",
+    "description": "单条渲染函数，拿到数据与下标。",
+    "keywords": "list (item: T, index: number) => JSX.Element",
+    "href": "/components/list#api-renderItem"
+  },
+  {
+    "type": "api",
+    "title": "ListProps.header",
+    "description": "列表头部（标题、筛选器等）。",
+    "keywords": "list JSX.Element",
+    "href": "/components/list#api-header"
+  },
+  {
+    "type": "api",
+    "title": "ListProps.footer",
+    "description": "列表尾部（分页、汇总等）。",
+    "keywords": "list JSX.Element",
+    "href": "/components/list#api-footer"
+  },
+  {
+    "type": "api",
+    "title": "ListProps.loading",
+    "description": "加载态：条目区换成 `Spin`。 复用存在即真的 `data-scui-loading`（Table / Card 同口径）。",
+    "keywords": "list boolean",
+    "href": "/components/list#api-loading"
+  },
+  {
+    "type": "api",
+    "title": "ListProps.bordered",
+    "description": "外边框；为真时输出存在即真的 `data-scui-bordered`。",
+    "keywords": "list boolean",
+    "href": "/components/list#api-bordered"
+  },
+  {
+    "type": "api",
+    "title": "ListProps.size",
+    "description": "尺寸，恒输出为 `data-scui-size`。",
+    "keywords": "list ListSize",
+    "href": "/components/list#api-size"
+  },
+  {
+    "type": "api",
+    "title": "ListProps.emptyText",
+    "description": "空态文案；缺省沿用 `Empty` 的默认文案。",
+    "keywords": "list JSX.Element",
+    "href": "/components/list#api-emptyText"
+  },
+  {
+    "type": "api",
+    "title": "ListProps.empty",
+    "description": "空态自定义内容（整块接管 `Empty` 之上的占位）。",
+    "keywords": "list JSX.Element",
+    "href": "/components/list#api-empty"
+  },
+  {
+    "type": "component",
+    "title": "Collapse 折叠面板",
+    "description": "键盘与 ARIA 由 Kobalte Accordion 承担，多开与手风琴两档；展开态落 data-scui-expanded 恒输出两态，禁用项标题按钮原生 disabled。",
+    "keywords": "collapse solid-craft/collapse",
+    "href": "/components/collapse"
+  },
+  {
+    "type": "demo",
+    "title": "Collapse 折叠面板 · 手风琴、附加区与禁用",
+    "description": "accordion 为真时同时只展开一个面板；extra 放计数或状态标记（不能是按钮，会与标题按钮嵌套）；禁用面板的标题按钮原生 disabled。",
+    "keywords": "collapse accordion",
+    "href": "/components/collapse/accordion"
+  },
+  {
+    "type": "demo",
+    "title": "Collapse 折叠面板 · 多开与默认展开",
+    "description": "默认允许同时展开多个面板；标题是原生 button，aria-expanded 与 data-scui-expanded 双通道，面板头之间可用方向键移动。",
+    "keywords": "collapse basic",
+    "href": "/components/collapse/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Collapse 折叠面板 · 受控展开",
+    "description": "传入 value 即受控：组件只发 onChange、不自己改状态，DOM 跟随调用方回灌的新值。",
+    "keywords": "collapse controlled",
+    "href": "/components/collapse/controlled"
+  },
+  {
+    "type": "api",
+    "title": "CollapseItem.key",
+    "description": "面板键，受控值以它为准。",
+    "keywords": "collapse string",
+    "href": "/components/collapse#api-key"
+  },
+  {
+    "type": "api",
+    "title": "CollapseItem.title",
+    "description": "面板头标题。",
+    "keywords": "collapse JSX.Element",
+    "href": "/components/collapse#api-title"
+  },
+  {
+    "type": "api",
+    "title": "CollapseItem.content",
+    "description": "面板正文。",
+    "keywords": "collapse JSX.Element",
+    "href": "/components/collapse#api-content"
+  },
+  {
+    "type": "api",
+    "title": "CollapseItem.extra",
+    "description": "面板头右侧的附加内容（徽标、开关等）；注意不能是按钮，会与标题按钮嵌套。",
+    "keywords": "collapse JSX.Element",
+    "href": "/components/collapse#api-extra"
+  },
+  {
+    "type": "api",
+    "title": "CollapseItem.disabled",
+    "description": "该面板禁用（标题按钮原生 disabled，不进键盘 roving）。",
+    "keywords": "collapse boolean",
+    "href": "/components/collapse#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "CollapseProps.items",
+    "description": "面板列表。",
+    "keywords": "collapse readonly CollapseItem[]",
+    "href": "/components/collapse#api-items"
+  },
+  {
+    "type": "api",
+    "title": "CollapseProps.value",
+    "description": "受控展开的键集合；传入即受控（非受控时用 `defaultValue`）。 集合本身的顺序不影响渲染顺序，渲染顺序恒按 `items`。",
+    "keywords": "collapse readonly string[]",
+    "href": "/components/collapse#api-value"
+  },
+  {
+    "type": "api",
+    "title": "CollapseProps.defaultValue",
+    "description": "非受控初值。",
+    "keywords": "collapse readonly string[]",
+    "href": "/components/collapse#api-defaultValue"
+  },
+  {
+    "type": "api",
+    "title": "CollapseProps.onChange",
+    "description": "展开集合变化时触发（受控时只通知、不改内部状态）。",
+    "keywords": "collapse (keys: string[]) => void",
+    "href": "/components/collapse#api-onChange"
+  },
+  {
+    "type": "api",
+    "title": "CollapseProps.accordion",
+    "description": "手风琴模式：同时只允许展开一个面板（展开新面板会收起旧的）。",
+    "keywords": "collapse boolean",
+    "href": "/components/collapse#api-accordion"
+  },
+  {
+    "type": "api",
+    "title": "CollapseProps.bordered",
+    "description": "外边框；为真时输出存在即真的 `data-scui-bordered`。",
+    "keywords": "collapse boolean",
+    "href": "/components/collapse#api-bordered"
+  },
+  {
+    "type": "component",
+    "title": "Segmented 分段控制器",
+    "description": "单选语义：根是 radiogroup、每项一个原生 radio，键盘由原语提供；选中态落 data-scui-current，与 :checked 双通道。",
+    "keywords": "segmented solid-craft/segmented",
+    "href": "/components/segmented"
+  },
+  {
+    "type": "demo",
+    "title": "Segmented 分段控制器 · 三档尺寸",
+    "description": "语义是单选：根节点 role=radiogroup、每项一个原生 radio，方向键与 Home / End 由原语提供，选中态落 data-scui-current。",
+    "keywords": "segmented basic",
+    "href": "/components/segmented/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Segmented 分段控制器 · 撑满与图标",
+    "description": "block 让每段等分父容器宽度；选项可以带图标，图标对读屏隐藏，文本仍是唯一名称。",
+    "keywords": "segmented block",
+    "href": "/components/segmented/block"
+  },
+  {
+    "type": "demo",
+    "title": "Segmented 分段控制器 · 受控与禁用项",
+    "description": "传入 value 即受控；单项 disabled 后不可选、也不进键盘 roving，整组 disabled 时 aria-disabled 落在 radiogroup 上。",
+    "keywords": "segmented controlled",
+    "href": "/components/segmented/controlled"
+  },
+  {
+    "type": "api",
+    "title": "SegmentedOption.value",
+    "description": "选项值，单选结果以它为准。",
+    "keywords": "segmented string",
+    "href": "/components/segmented#api-value"
+  },
+  {
+    "type": "api",
+    "title": "SegmentedOption.label",
+    "description": "选项文案。",
+    "keywords": "segmented JSX.Element",
+    "href": "/components/segmented#api-label"
+  },
+  {
+    "type": "api",
+    "title": "SegmentedOption.icon",
+    "description": "选项前的图标。",
+    "keywords": "segmented JSX.Element",
+    "href": "/components/segmented#api-icon"
+  },
+  {
+    "type": "api",
+    "title": "SegmentedOption.disabled",
+    "description": "该选项禁用（原生 disabled，不进键盘 roving）。",
+    "keywords": "segmented boolean",
+    "href": "/components/segmented#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "SegmentedProps.options",
+    "description": "选项列表。",
+    "keywords": "segmented readonly SegmentedOption[]",
+    "href": "/components/segmented#api-options"
+  },
+  {
+    "type": "api",
+    "title": "SegmentedProps.value",
+    "description": "受控值；传入即受控。",
+    "keywords": "segmented string",
+    "href": "/components/segmented#api-value"
+  },
+  {
+    "type": "api",
+    "title": "SegmentedProps.defaultValue",
+    "description": "非受控初值；缺省时没有任何选项被选中。",
+    "keywords": "segmented string",
+    "href": "/components/segmented#api-defaultValue"
+  },
+  {
+    "type": "api",
+    "title": "SegmentedProps.onChange",
+    "description": "选中项变化时触发（受控时只通知、不改内部状态）。",
+    "keywords": "segmented (value: string) => void",
+    "href": "/components/segmented#api-onChange"
+  },
+  {
+    "type": "api",
+    "title": "SegmentedProps.size",
+    "description": "尺寸，恒输出为 `data-scui-size`。",
+    "keywords": "segmented SegmentedSize",
+    "href": "/components/segmented#api-size"
+  },
+  {
+    "type": "api",
+    "title": "SegmentedProps.block",
+    "description": "整块撑满父容器（每段等分）；为真时输出存在即真的 `data-scui-block`。",
+    "keywords": "segmented boolean",
+    "href": "/components/segmented#api-block"
+  },
+  {
+    "type": "api",
+    "title": "SegmentedProps.disabled",
+    "description": "整组禁用。",
+    "keywords": "segmented boolean",
+    "href": "/components/segmented#api-disabled"
+  },
+  {
+    "type": "component",
+    "title": "Carousel 轮播",
+    "description": "位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。",
+    "keywords": "carousel solid-craft/carousel",
+    "href": "/components/carousel"
+  },
+  {
+    "type": "demo",
+    "title": "Carousel 轮播 · 自动播放与隐藏控件",
+    "description": "autoplay 每 4 秒推进一页，鼠标悬停或焦点进入时暂停；系统开启「减少动态效果」时不自动播放。dots / arrows 可单独关闭。",
+    "keywords": "carousel autoplay",
+    "href": "/components/carousel/autoplay"
+  },
+  {
+    "type": "demo",
+    "title": "Carousel 轮播 · 三页轮播",
+    "description": "左右箭头与圆点都是真按钮，容器还接受左右方向键；非当前页 aria-hidden + visibility: hidden，Tab 不会走进被藏起来的页。",
+    "keywords": "carousel basic",
+    "href": "/components/carousel/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Carousel 轮播 · 不循环与受控",
+    "description": "loop 为假时首尾不再绕回，第一页禁用「上一张」、末页禁用「下一张」；传入 current 即受控。",
+    "keywords": "carousel loop",
+    "href": "/components/carousel/loop"
+  },
+  {
+    "type": "api",
+    "title": "CarouselItem.key",
+    "description": "页键；缺省按数组下标兜底。",
+    "keywords": "carousel string | number",
+    "href": "/components/carousel#api-key"
+  },
+  {
+    "type": "api",
+    "title": "CarouselItem.content",
+    "description": "页内容。",
+    "keywords": "carousel JSX.Element",
+    "href": "/components/carousel#api-content"
+  },
+  {
+    "type": "api",
+    "title": "CarouselItem.label",
+    "description": "该页的无障碍名称后缀（例如图片说明）；缺省只用「第 n / N」。",
+    "keywords": "carousel string",
+    "href": "/components/carousel#api-label"
+  },
+  {
+    "type": "api",
+    "title": "CarouselProps.items",
+    "description": "页列表。",
+    "keywords": "carousel readonly CarouselItem[]",
+    "href": "/components/carousel#api-items"
+  },
+  {
+    "type": "api",
+    "title": "CarouselProps.current",
+    "description": "受控当前页下标；传入即受控。",
+    "keywords": "carousel number",
+    "href": "/components/carousel#api-current"
+  },
+  {
+    "type": "api",
+    "title": "CarouselProps.defaultCurrent",
+    "description": "非受控初值。",
+    "keywords": "carousel number",
+    "href": "/components/carousel#api-defaultCurrent"
+  },
+  {
+    "type": "api",
+    "title": "CarouselProps.onChange",
+    "description": "当前页变化时触发（受控时只通知、不改内部状态）。",
+    "keywords": "carousel (index: number) => void",
+    "href": "/components/carousel#api-onChange"
+  },
+  {
+    "type": "api",
+    "title": "CarouselProps.autoplay",
+    "description": "自动播放；`prefers-reduced-motion: reduce` 时自动停用（用户偏好优先）。",
+    "keywords": "carousel boolean",
+    "href": "/components/carousel#api-autoplay"
+  },
+  {
+    "type": "api",
+    "title": "CarouselProps.interval",
+    "description": "自动播放间隔（毫秒）。",
+    "keywords": "carousel number",
+    "href": "/components/carousel#api-interval"
+  },
+  {
+    "type": "api",
+    "title": "CarouselProps.dots",
+    "description": "显示圆点指示器。",
+    "keywords": "carousel boolean",
+    "href": "/components/carousel#api-dots"
+  },
+  {
+    "type": "api",
+    "title": "CarouselProps.arrows",
+    "description": "显示左右箭头。",
+    "keywords": "carousel boolean",
+    "href": "/components/carousel#api-arrows"
+  },
+  {
+    "type": "api",
+    "title": "CarouselProps.loop",
+    "description": "首尾循环；为假时第一页禁用「上一页」、末页禁用「下一页」。",
+    "keywords": "carousel boolean",
+    "href": "/components/carousel#api-loop"
+  },
+  {
+    "type": "component",
+    "title": "Splitter 分栏",
+    "description": "两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。",
+    "keywords": "splitter solid-craft/splitter",
+    "href": "/components/splitter"
+  },
+  {
+    "type": "demo",
+    "title": "Splitter 分栏 · 左右分栏",
+    "description": "分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。",
+    "keywords": "splitter basic",
+    "href": "/components/splitter/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Splitter 分栏 · 最小最大与受控",
+    "description": "min / max 同时约束拖拽与键盘：到头后继续按方向键不会越界；传入 value 即受控，组件只发 onChange。",
+    "keywords": "splitter constrained",
+    "href": "/components/splitter/constrained"
+  },
+  {
+    "type": "demo",
+    "title": "Splitter 分栏 · 上下分栏",
+    "description": "direction 为 vertical 时改为上下分栏，分隔条的 aria-orientation 随之变成 horizontal，方向键也跟着换成上下。",
+    "keywords": "splitter vertical",
+    "href": "/components/splitter/vertical"
+  },
+  {
+    "type": "api",
+    "title": "SplitterPanel.key",
+    "description": "栏键；缺省按数组下标兜底。",
+    "keywords": "splitter string | number",
+    "href": "/components/splitter#api-key"
+  },
+  {
+    "type": "api",
+    "title": "SplitterPanel.content",
+    "description": "栏内容。",
+    "keywords": "splitter JSX.Element",
+    "href": "/components/splitter#api-content"
+  },
+  {
+    "type": "api",
+    "title": "SplitterProps.panels",
+    "description": "两栏内容；多于两项时只取前两项（类型上不阻止，但语义只定义两栏）。",
+    "keywords": "splitter readonly [SplitterPanel, SplitterPanel] | readonly SplitterPanel[]",
+    "href": "/components/splitter#api-panels"
+  },
+  {
+    "type": "api",
+    "title": "SplitterProps.direction",
+    "description": "分栏方向，恒输出为 `data-scui-orientation`。",
+    "keywords": "splitter SplitterDirection",
+    "href": "/components/splitter#api-direction"
+  },
+  {
+    "type": "api",
+    "title": "SplitterProps.value",
+    "description": "受控比例（第一栏占容器的百分比，0–100）；传入即受控。",
+    "keywords": "splitter number",
+    "href": "/components/splitter#api-value"
+  },
+  {
+    "type": "api",
+    "title": "SplitterProps.defaultValue",
+    "description": "非受控初值（百分比）。",
+    "keywords": "splitter number",
+    "href": "/components/splitter#api-defaultValue"
+  },
+  {
+    "type": "api",
+    "title": "SplitterProps.onChange",
+    "description": "比例变化时触发；受控时只通知、不改内部状态。",
+    "keywords": "splitter (ratio: number) => void",
+    "href": "/components/splitter#api-onChange"
+  },
+  {
+    "type": "api",
+    "title": "SplitterProps.min",
+    "description": "第一栏最小比例（百分比）。",
+    "keywords": "splitter number",
+    "href": "/components/splitter#api-min"
+  },
+  {
+    "type": "api",
+    "title": "SplitterProps.max",
+    "description": "第一栏最大比例（百分比）。",
+    "keywords": "splitter number",
+    "href": "/components/splitter#api-max"
+  },
+  {
+    "type": "api",
+    "title": "SplitterProps.disabled",
+    "description": "禁用拖拽与键盘调整（分隔条 `aria-disabled`，不再可聚焦）。",
+    "keywords": "splitter boolean",
+    "href": "/components/splitter#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "SplitterProps.separatorLabel",
+    "description": "分隔条的无障碍名称。 @default '调整面板大小'",
+    "keywords": "splitter string",
+    "href": "/components/splitter#api-separatorLabel"
+  },
+  {
+    "type": "component",
+    "title": "Image 图片",
+    "description": "object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。",
+    "keywords": "image solid-craft/image",
+    "href": "/components/image"
+  },
+  {
+    "type": "demo",
+    "title": "Image 图片 · 四种填充方式",
+    "description": "fit 直接写进 object-fit（它是参数不是状态，所以不新造 data-*）：cover 裁切铺满、contain 完整留白、fill 拉伸、none 原尺寸。",
+    "keywords": "image basic",
+    "href": "/components/image/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Image 图片 · 加载失败回退",
+    "description": "加载失败后失败的 img 不进 DOM，改渲染 fallback：没有 fallback 时用 alt 文案，再没有就是一个虚线占位框。",
+    "keywords": "image fallback",
+    "href": "/components/image/fallback"
+  },
+  {
+    "type": "demo",
+    "title": "Image 图片 · 点击预览",
+    "description": "preview 为真时外层换成可聚焦按钮，点击后由共享浮层原语挂载预览层：ESC、遮罩点击、焦点归还都不重复实现。",
+    "keywords": "image preview",
+    "href": "/components/image/preview"
+  },
+  {
+    "type": "api",
+    "title": "ImageProps.src",
+    "description": "图片地址。",
+    "keywords": "image string",
+    "href": "/components/image#api-src"
+  },
+  {
+    "type": "api",
+    "title": "ImageProps.alt",
+    "description": "替代文本。空串表示装饰性图片；点击预览的按钮会用它作无障碍名称， 因此启用 `preview` 时建议提供。",
+    "keywords": "image string",
+    "href": "/components/image#api-alt"
+  },
+  {
+    "type": "api",
+    "title": "ImageProps.width",
+    "description": "宽度（数字按 px，字符串原样）。",
+    "keywords": "image number | string",
+    "href": "/components/image#api-width"
+  },
+  {
+    "type": "api",
+    "title": "ImageProps.height",
+    "description": "高度（数字按 px，字符串原样）。",
+    "keywords": "image number | string",
+    "href": "/components/image#api-height"
+  },
+  {
+    "type": "api",
+    "title": "ImageProps.fit",
+    "description": "填充方式，默认 `cover`（容器内裁切铺满）。",
+    "keywords": "image ImageFit",
+    "href": "/components/image#api-fit"
+  },
+  {
+    "type": "api",
+    "title": "ImageProps.preview",
+    "description": "点击放大预览；为真时外层是可聚焦按钮，浮层由共享浮层原语挂载。",
+    "keywords": "image boolean",
+    "href": "/components/image#api-preview"
+  },
+  {
+    "type": "api",
+    "title": "ImageProps.fallback",
+    "description": "加载失败时显示的内容；缺省显示 `alt` 文案（没有则留一个占位框）。",
+    "keywords": "image JSX.Element",
+    "href": "/components/image#api-fallback"
+  },
+  {
+    "type": "api",
+    "title": "ImageProps.onError",
+    "description": "图片加载失败时触发。",
+    "keywords": "image (event: Event) => void",
+    "href": "/components/image#api-onError"
+  },
+  {
     "type": "page",
     "title": "更新记录",
     "description": "Changesets 版本记录",

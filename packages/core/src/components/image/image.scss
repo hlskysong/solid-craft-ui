@@ -1,0 +1,113 @@
+/* Image（T5-12）
+   容器只管尺寸与裁切，object-fit 由内联样式给（它是参数不是状态）。
+   预览层的遮罩 / 层级 / pointer-events 与 Modal 同一套口径。 */
+
+:where(.scui-image) {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: var(--scui-radius-2, 6px);
+  background: var(--scui-color-bg-subtle);
+  line-height: 0;
+  vertical-align: middle;
+}
+
+:where(.scui-image__img) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+:where(.scui-image[data-scui-open]) :where(.scui-image__trigger) {
+  cursor: zoom-out;
+}
+
+:where(.scui-image__trigger) {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  line-height: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--scui-color-focus-ring);
+    outline-offset: -2px;
+  }
+}
+
+:where(.scui-image:has(> .scui-image__fallback)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 64px;
+  min-block-size: 64px;
+  border: 1px dashed var(--scui-color-border-default);
+  color: var(--scui-color-text-tertiary);
+  font-size: var(--scui-font-size-sm, 13px);
+  line-height: var(--scui-line-height-sm, 20px);
+}
+
+:where(.scui-image__fallback) {
+  padding-inline: var(--scui-space-2, 8px);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+:where(.scui-image__preview-overlay) {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--scui-z-index-base, 0) + 1000);
+  background-color: rgb(0 0 0 / 75%);
+}
+
+:where(.scui-image__preview) {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--scui-space-3, 12px);
+  padding: var(--scui-space-6, 24px);
+  pointer-events: auto;
+  color: rgb(255 255 255);
+}
+
+:where(.scui-image__preview-title) {
+  font-size: var(--scui-font-size-md, 14px);
+  font-weight: var(--scui-font-weight-medium, 500);
+}
+
+:where(.scui-image__preview-body) {
+  display: flex;
+  max-inline-size: 90vw;
+  max-block-size: 80vh;
+  align-items: center;
+  justify-content: center;
+}
+
+:where(.scui-image__preview-img) {
+  max-inline-size: 90vw;
+  max-block-size: 80vh;
+  border-radius: var(--scui-radius-1, 4px);
+  object-fit: contain;
+}
+
+:where(.scui-image__preview-close) {
+  position: absolute;
+  inset-block-start: var(--scui-space-4, 16px);
+  inset-inline-end: var(--scui-space-4, 16px);
+  inline-size: 32px;
+  block-size: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 16%);
+  color: rgb(255 255 255);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--scui-color-focus-ring);
+    outline-offset: 2px;
+  }
+}

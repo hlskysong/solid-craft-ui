@@ -1,0 +1,58 @@
+/* Avatar（T5-12）
+   三档尺寸走 data-scui-size，两档形状走 data-scui-variant。
+   边框恒占 1px（无边框时透明），图片与文字头像切换时尺寸不抖。 */
+
+:where(.scui-avatar) {
+  --scui-avatar-size: 32px;
+
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--scui-avatar-size);
+  block-size: var(--scui-avatar-size);
+  overflow: hidden;
+  border: 1px solid transparent;
+  background: var(--scui-color-bg-subtle);
+  color: var(--scui-color-text-primary);
+  font-size: var(--scui-font-size-sm, 13px);
+  font-weight: var(--scui-font-weight-medium, 500);
+  line-height: 1;
+  user-select: none;
+
+  &[data-scui-size='small'] {
+    --scui-avatar-size: 24px;
+
+    font-size: var(--scui-font-size-xs, 12px);
+  }
+
+  &[data-scui-size='medium'] {
+    --scui-avatar-size: 32px;
+  }
+
+  &[data-scui-size='large'] {
+    --scui-avatar-size: 40px;
+
+    font-size: var(--scui-font-size-md, 14px);
+  }
+
+  &[data-scui-variant='circle'] {
+    border-radius: 50%;
+  }
+
+  &[data-scui-variant='square'] {
+    border-radius: var(--scui-radius-2, 6px);
+  }
+
+  &[data-scui-role='avatar'] > svg {
+    inline-size: 60%;
+    block-size: 60%;
+  }
+}
+
+:where(.scui-avatar__image) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

@@ -12,6 +12,7 @@
 | `data-scui-index` | `0..n` | 选项在其列中的序号，供方向键定位（T4-13） | TimePicker |
 | `data-scui-hour12` / `data-scui-seconds` | `''`（存在即真） | 时间面板使用 12 小时制 / 带秒列（T4-13） | TimePicker / DatePicker（showTime） |
 | `data-scui-color` | `primary \| neutral \| success \| warning \| danger` | **控件的配色语义**，恒输出（Button 默认 `primary`、Tag 默认 `neutral`）；与 `demos/shared.tsx` 的 `COLORS` 同口径。AGENTS.md 硬约束 3 早就把「颜色」指派给 `-color`，Button 自 T1 起一直在输出，本行是 T3-10 补齐的**登记表缺漏**（此前只写在代码里）。刻意不复用 `data-scui-kind`（反馈语义类型，取值含 `info` / `loading`）或 `data-scui-variant`（Skeleton 骨架形状）——同名不同义违反 R1（T3-10） | Button / Tag |
+| `data-scui-block` | `''`（存在即真） | 整块撑满父容器（每段等分宽度）；只是布局开关，不表达状态（T5-12） | Segmented |
 | `data-scui-disabled` | `''`（存在即真） | 禁用态，配合原生 `disabled` / `aria-disabled` | 全部 |
 | `data-scui-invalid` | `'true' \| 'false'` | 校验失败；SSR 也输出，避免 hydration 属性差 | Form |
 | `data-scui-open` | `''` | 弹层展开 | Select / DatePicker / TimePicker |
@@ -47,8 +48,8 @@
 | `data-scui-server` | `''`（存在即真） | 服务端模式：只把排序 / 筛选参数交给 `onChange`，不本地改数据顺序与行数（T3-02） | Table |
 | `data-scui-row-disabled` | `''`（存在即真） | 行选择被禁用：该行控件原生 `disabled`、且不进全选集合；**不改整行文字颜色**（禁用不靠降对比度表达，避免 axe `color-contrast`） | Table（T3-03） |
 | `data-scui-page` | 页码字符串 | 页码按钮定位；值与 `aria-current` 同源，测试与样式只认它，避免按文本抓节点（T3-04） | Pagination |
-| `data-scui-current` | `''`（存在即真） | 「当前位于」：落在页码按钮 / 激活标签上，与 `aria-current="page"`（Pagination）或 `aria-selected="true"`（Tabs，由 Kobalte 输出）**双通道**。不复用 `data-scui-selected`：那表达「列表项被选中」而非「当前位于」，一个属性名只表达一个语义（T3-04）。Tabs 复用同一语义而不另起 `-active`：后者已被 Skeleton 的微光动画占用（T3-11） | Pagination / Tabs |
-| `data-scui-variant` | Skeleton：`text \| card \| table \| button \| avatar`；Tabs：`line \| card`；Tag：`dark \| light \| outline \| light-outline` | **组件的视觉变体**；AGENTS 硬约束 3 把「变体」明文指派给 `-variant`，三个组件只是各自枚举不同，语义仍是同一个。形状用枚举而不是 `title` / `avatar` 三个布尔，避免拼出头像 + 表格这类不存在的组合（T3-05）；Tabs 的线型 / 卡片同理（T3-11）；Tag 的形态对齐 TDesign 四档（T4-16）。注意 Tag 的**颜色**不能用本属性（那是 `-color`，同名不同义），见 `-color` 行 | Skeleton / Tabs / Tag |
+| `data-scui-current` | `''`（存在即真） | 「当前位于」：落在页码按钮 / 激活标签上，与 `aria-current="page"`（Pagination）或 `aria-selected="true"`（Tabs，由 Kobalte 输出）**双通道**。不复用 `data-scui-selected`：那表达「列表项被选中」而非「当前位于」，一个属性名只表达一个语义（T3-04）。Tabs 复用同一语义而不另起 `-active`：后者已被 Skeleton 的微光动画占用（T3-11）；T5-12 起 Segmented 的选中段与 Carousel 的当前页 / 当前圆点复用同一属性 | Pagination / Tabs / Segmented / Carousel |
+| `data-scui-variant` | Skeleton：`text \| card \| table \| button \| avatar`；Tabs：`line \| card`；Tag：`dark \| light \| outline \| light-outline` | **组件的视觉变体**；AGENTS 硬约束 3 把「变体」明文指派给 `-variant`，三个组件只是各自枚举不同，语义仍是同一个。形状用枚举而不是 `title` / `avatar` 三个布尔，避免拼出头像 + 表格这类不存在的组合（T3-05）；Tabs 的线型 / 卡片同理（T3-11）；Tag 的形态对齐 TDesign 四档（T4-16）；Badge 的 `dot` / `count`（计数还是圆点）、Avatar 的 `circle` / `square`（形状）、Timeline 的 `left` / `alternate`（单列还是左右交替）同属「视觉变体」，只是各自枚举（T5-12）。注意 Tag 的**颜色**不能用本属性（那是 `-color`，同名不同义），见 `-color` 行 | Skeleton / Tabs / Tag |
 | `data-scui-active` | `''`（存在即真） | 骨架微光动画开启；`prefers-reduced-motion: reduce` 时动画由 CSS 静止，属性本身仍输出（T3-05） | Skeleton |
 | `data-scui-last` | `''`（存在即真） | 骨架段落 / 卡片正文的**末行**，用于收窄到 60%。不用 `:last-child`：Solid 复用节点时位置语义不可靠（T3-05） | Skeleton |
 | `data-scui-spinning` | `''`（存在即真） | 包裹模式当前处于加载中，与容器 `aria-busy="true"` 同时出现；延迟未到时两者都不输出（T3-05） | Spin |
@@ -98,6 +99,16 @@
 | `card-page` / `card-trigger` / `tag-page` / `tag-trigger` | Card / Tag（SSR 入口专用） | T3-10 两个 `ssr-entry.tsx` 的页面容器与静态触发按钮锚点，不是组件输出。验三张卡片（含加载态）与五个标签（含边框 / 可关闭）在服务端渲染期不访问 DOM、不抛错。同样不写 forbid 假判据 |
 | `tabs` / `tabs-list` / `tabs-tab` / `tabs-panel` | Tabs | 结构锚点（T3-11）：`tabs-list` 由 Kobalte 输出 `role="tablist"`、`tabs-tab` 输出 `role="tab"`、`tabs-panel` 输出 `role="tabpanel"`，组件层只挂 `data-scui-role` 与 `data-scui-current`，不重复实现 ARIA。`tabs-panel` 在 `lazy` 为 true 时只挂载激活项 |
 | `descriptions` / `descriptions-header` / `descriptions-title` / `descriptions-extra` / `descriptions-list` / `descriptions-item` / `descriptions-label` / `descriptions-content` | Descriptions | 结构锚点（T3-11）：内联渲染、**SSR 全量输出**；`descriptions-list` 是 `<dl>`、`-label` 是 `<dt>`、`-content` 是 `<dd>`，不复用表格语义。`descriptions-header` 按 `title` / `extra` 是否传入整块缺席 |
+| `badge` / `badge-content` / `badge-count` | Badge | 结构锚点（T5-12）：`badge-count` 在计数为 0 且未开 `showZero` 时整块缺席（结构即状态），圆点形态同样有节点但内容为空且带 `aria-label="有新内容"`；`badge-content` 只在传 children 时出现 |
+| `avatar` / `avatar-image` | Avatar | 结构锚点（T5-12）：加载失败后 `avatar-image` 直接离开 DOM、改由回退内容占位，不新造状态属性；尺寸走 `data-scui-size`，形状走 `data-scui-variant` |
+| `timeline` / `timeline-item` / `timeline-dot` / `timeline-label` / `timeline-content` / `timeline-pending` | Timeline | 结构锚点（T5-12）：根是原生 `<ul>`（隐式 list 角色）、条目是 `<li>`；`timeline-pending` 是末尾追加的进行中节点（空心由 CSS 按 role 画，不新增状态属性）；末项用存在即真的 `data-scui-last` 收掉连接线 |
+| `statistic` / `statistic-title` / `statistic-value` / `statistic-prefix` / `statistic-number` / `statistic-suffix` | Statistic | 结构锚点（T5-12）：四块按内容缺席；数字文本由 big.js 十进制通道格式化，属性不表达精度（精度是格式化参数，不是状态） |
+| `list` / `list-header` / `list-items` / `list-item` / `list-empty` / `list-footer` | List | 结构锚点（T5-12）：条目区在「有数据 / 空 / 加载中」三态互斥，空态内含 `empty`、加载态内含 `spin`（沿用既有角色值，不另起）；`list-empty` 与 `data-scui-loading` 不会同时出现 |
+| `collapse` / `collapse-item` / `collapse-header` / `collapse-trigger` / `collapse-title` / `collapse-arrow` / `collapse-extra` / `collapse-content` | Collapse | 结构锚点（T5-12）：`collapse-header` 是 `<h3>`、`collapse-trigger` 是原生 `<button>`，`aria-expanded` 由原语输出，`data-scui-expanded` 恒输出两态与之双通道；`collapse-extra` 按内容缺席，禁用项复用 `data-scui-disabled` |
+| `segmented` / `segmented-item` / `segmented-input` / `segmented-label` | Segmented | 结构锚点（T5-12）：根内是 `role="radiogroup"`，每项一个原生 radio（`segmented-input` 视觉隐藏但保留焦点语义）；选中项落 `data-scui-current`，与 `:checked` 双通道 |
+| `carousel` / `carousel-viewport` / `carousel-slide` / `carousel-prev` / `carousel-next` / `carousel-dots` / `carousel-dot` | Carousel | 结构锚点（T5-12）：根是带 `aria-roledescription="轮播"` 的 `<section>`、每页是 `<section aria-roledescription="幻灯片">`；非当前页 `aria-hidden="true"` 且 CSS `visibility: hidden`；箭头与圆点都是原生 `<button>` |
+| `splitter` / `splitter-panel` / `splitter-bar` | Splitter | 结构锚点（T5-12）：分隔条是原生 `<hr>`（隐式 `separator` 角色，不重复声明 `role`），可聚焦且带 `aria-valuenow` / `-valuemin` / `-valuemax` / `aria-orientation`；拖拽中复用 `data-scui-dragging` |
+| `image` / `image-img` / `image-trigger` / `image-fallback` / `image-preview` / `image-preview-title` / `image-preview-body` / `image-preview-close` | Image | 结构锚点（T5-12）：不开预览时根节点是纯展示 `<span>`/`<div>`（不制造无行为的焦点点），开预览时换真 `<button>`；预览层由共享浮层原语挂载，**SSR 零输出**；失败态用结构判据（`image-fallback` 存在）而不是状态属性 |
 | `tabs-page` / `tabs-trigger` / `descriptions-page` / `descriptions-trigger` | Tabs / Descriptions（SSR 入口专用） | T3-11 两个 `ssr-entry.tsx` 的页面容器与静态触发按钮锚点，不是组件输出。验线型 / 卡片 / 全量挂载与三档列数 / 跨列 / 边框在服务端渲染期不访问 DOM、不抛错。同样不写 forbid 假判据 |
 | `date-picker` / `date-input` / `calendar` / `month-label` / `weekdays` | DatePicker | 结构锚点 |
 | `calendar-popup` / `month-prev` / `month-next` / `date-clear` / `date-today` | DatePicker | 结构锚点（T2-10）：全部只在客户端弹层 / 有值时出现，SSR 只输出 `date-picker` 与 `date-input` |

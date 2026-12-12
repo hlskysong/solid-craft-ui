@@ -1,0 +1,114 @@
+/* Carousel（T5-12）
+   位移完全交给 CSS 变量 --scui-carousel-index：组件层不按像素算位置。
+   非当前页 visibility: hidden —— 只 translate 出视口的话，Tab 仍能走进去。 */
+
+:where(.scui-carousel) {
+  --scui-carousel-index: 0;
+
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--scui-radius-2, 6px);
+  background: var(--scui-color-bg-subtle);
+}
+
+:where(.scui-carousel__viewport) {
+  display: flex;
+  transition: transform var(--scui-motion-duration-slow, 200ms) var(--scui-motion-ease, ease);
+  transform: translate3d(calc(var(--scui-carousel-index) * -100%), 0, 0);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+:where(.scui-carousel__slide) {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  inline-size: 100%;
+  visibility: hidden;
+
+  &[data-scui-current] {
+    visibility: visible;
+  }
+}
+
+:where(.scui-carousel__slide) > img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+:where(.scui-carousel__arrow) {
+  position: absolute;
+  inset-block-start: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 35%);
+  color: rgb(255 255 255);
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  transform: translateY(-50%);
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--scui-color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+:where(.scui-carousel__arrow[data-scui-role='carousel-prev']) {
+  inset-inline-start: var(--scui-space-2, 8px);
+}
+
+:where(.scui-carousel__arrow[data-scui-role='carousel-next']) {
+  inset-inline-end: var(--scui-space-2, 8px);
+}
+
+:where(.scui-carousel__dots) {
+  position: absolute;
+  inset-block-end: var(--scui-space-2, 8px);
+  inset-inline: 0;
+  display: flex;
+  gap: var(--scui-space-1, 4px);
+  justify-content: center;
+}
+
+:where(.scui-carousel__dot) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 16px;
+  block-size: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--scui-color-focus-ring);
+    outline-offset: 1px;
+  }
+}
+
+:where(.scui-carousel__dot-inner) {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 60%);
+}
+
+:where(.scui-carousel__dot[data-scui-current]) :where(.scui-carousel__dot-inner) {
+  inline-size: 8px;
+  background: rgb(255 255 255);
+}

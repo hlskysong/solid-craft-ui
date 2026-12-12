@@ -1,0 +1,125 @@
+/* Timeline（T5-12）
+   轨道 = 竖线 + 节点；节点颜色走 data-scui-color。
+   末项不画连接线：用存在即真的 data-scui-last，而不是 :last-child
+   （Solid 复用节点时位置语义不可靠，且底部还有 pending 节点）。 */
+
+:where(.scui-timeline) {
+  --scui-timeline-rail: 2px;
+  --scui-timeline-dot: 10px;
+
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.scui-timeline__item) {
+  --scui-timeline-accent: var(--scui-color-primary);
+
+  display: flex;
+  gap: var(--scui-space-3, 12px);
+  min-block-size: 40px;
+
+  &[data-scui-color='primary'] {
+    --scui-timeline-accent: var(--scui-color-primary);
+  }
+
+  &[data-scui-color='neutral'] {
+    --scui-timeline-accent: var(--scui-color-palette-neutral-7);
+  }
+
+  &[data-scui-color='success'] {
+    --scui-timeline-accent: var(--scui-color-success);
+  }
+
+  &[data-scui-color='warning'] {
+    --scui-timeline-accent: var(--scui-color-warning);
+  }
+
+  &[data-scui-color='danger'] {
+    --scui-timeline-accent: var(--scui-color-danger);
+  }
+}
+
+:where(.scui-timeline__rail) {
+  position: relative;
+  display: flex;
+  flex: none;
+  justify-content: center;
+  inline-size: var(--scui-timeline-dot);
+
+  /* 连接线：从节点下沿画到下一个节点，末项由 data-scui-last 收掉。 */
+  &::after {
+    position: absolute;
+    inset-block: calc(var(--scui-timeline-dot) + var(--scui-space-1, 4px)) 0;
+    inset-inline-start: 50%;
+    inline-size: var(--scui-timeline-rail);
+    margin-inline-start: calc(var(--scui-timeline-rail) / -2);
+    background: var(--scui-color-border-default);
+    content: '';
+  }
+}
+
+:where(.scui-timeline__item[data-scui-last]) :where(.scui-timeline__rail)::after {
+  display: none;
+}
+
+:where(.scui-timeline__dot) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--scui-timeline-dot);
+  block-size: var(--scui-timeline-dot);
+  margin-block-start: 7px;
+  border-radius: 50%;
+  background: var(--scui-timeline-accent);
+  color: var(--scui-color-text-inverse);
+
+  & > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+:where(.scui-timeline__item[data-scui-role='timeline-pending']) :where(.scui-timeline__dot) {
+  background: var(--scui-color-bg-surface);
+  box-shadow: inset 0 0 0 2px var(--scui-timeline-accent);
+}
+
+:where(.scui-timeline__body) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--scui-space-1, 4px);
+  min-inline-size: 0;
+  padding-block-end: var(--scui-space-4, 16px);
+}
+
+:where(.scui-timeline__label) {
+  color: var(--scui-color-text-secondary);
+  font-size: var(--scui-font-size-sm, 13px);
+}
+
+:where(.scui-timeline__content) {
+  color: var(--scui-color-text-primary);
+  font-size: var(--scui-font-size-md, 14px);
+  line-height: var(--scui-line-height-md, 22px);
+  overflow-wrap: anywhere;
+}
+
+/* 交替模式：奇数节点镜像到右侧，标签与正文同侧，轨道仍在中间。 */
+:where(.scui-timeline[data-scui-variant='alternate']) :where(.scui-timeline__item) {
+  inline-size: 50%;
+  margin-inline-start: auto;
+
+  &:nth-child(odd) {
+    margin-inline-start: 0;
+
+    .scui-timeline__body {
+      align-items: flex-end;
+      text-align: end;
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "badge",
+  "source": "packages/core/src/components/badge/types.ts",
+  "interfaces": [
+    {
+      "name": "BadgeProps",
+      "inherits": "Omit<\n  JSX.HTMLAttributes<HTMLSpanElement>,\n  'children' | 'color'\n>",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true,
+          "description": "计数；负数与 0 同属「无计数」，是否显示由 `showZero` 决定。 非整数 / 非有限值一律按 0 处理（不做隐式取整，避免展示与数据不一致）。",
+          "default": null
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "optional": true,
+          "description": "圆点形态：不显示数字，只表示「有新内容」。 为真时无视 `count` / `showZero`（圆点本身就是状态，没有「0 条」这回事）。",
+          "default": "false"
+        },
+        {
+          "name": "maxCount",
+          "type": "number",
+          "optional": true,
+          "description": "计数上限，超过时显示 `${maxCount}+`。 计数是整数，整数比较不涉浮点尾差；需要小数精度 / 大数格式化请用 `Statistic`（big.js）。",
+          "default": "99"
+        },
+        {
+          "name": "showZero",
+          "type": "boolean",
+          "optional": true,
+          "description": "计数为 0 时是否仍显示 `0`。",
+          "default": "false"
+        },
+        {
+          "name": "color",
+          "type": "BadgeColor",
+          "optional": true,
+          "description": "配色，恒输出为 `data-scui-color`。",
+          "default": "'danger'"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "计数节点的无障碍文案前缀；最终读作「`label` + 计数」。",
+          "default": "'未读'"
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "被包裹的内容；有内容时徽标浮在右上角，无内容时是独立徽标。",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

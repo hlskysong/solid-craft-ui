@@ -1,0 +1,75 @@
+{
+  "slug": "list",
+  "source": "packages/core/src/components/list/types.ts",
+  "interfaces": [
+    {
+      "name": "ListProps",
+      "inherits": "Omit<\n  JSX.HTMLAttributes<HTMLDivElement>,\n  'children'\n>",
+      "props": [
+        {
+          "name": "dataSource",
+          "type": "readonly T[]",
+          "optional": true,
+          "description": "数据源；缺省视为空列表。",
+          "default": null
+        },
+        {
+          "name": "renderItem",
+          "type": "(item: T, index: number) => JSX.Element",
+          "optional": true,
+          "description": "单条渲染函数，拿到数据与下标。",
+          "default": null
+        },
+        {
+          "name": "header",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "列表头部（标题、筛选器等）。",
+          "default": null
+        },
+        {
+          "name": "footer",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "列表尾部（分页、汇总等）。",
+          "default": null
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": "加载态：条目区换成 `Spin`。 复用存在即真的 `data-scui-loading`（Table / Card 同口径）。",
+          "default": "false"
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "optional": true,
+          "description": "外边框；为真时输出存在即真的 `data-scui-bordered`。",
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "ListSize",
+          "optional": true,
+          "description": "尺寸，恒输出为 `data-scui-size`。",
+          "default": "'medium'"
+        },
+        {
+          "name": "emptyText",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "空态文案；缺省沿用 `Empty` 的默认文案。",
+          "default": null
+        },
+        {
+          "name": "empty",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "空态自定义内容（整块接管 `Empty` 之上的占位）。",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

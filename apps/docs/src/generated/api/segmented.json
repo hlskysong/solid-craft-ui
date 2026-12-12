@@ -1,0 +1,95 @@
+{
+  "slug": "segmented",
+  "source": "packages/core/src/components/segmented/types.ts",
+  "interfaces": [
+    {
+      "name": "SegmentedOption",
+      "inherits": null,
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": "选项值，单选结果以它为准。",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "JSX.Element",
+          "optional": false,
+          "description": "选项文案。",
+          "default": null
+        },
+        {
+          "name": "icon",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "选项前的图标。",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "该选项禁用（原生 disabled，不进键盘 roving）。",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "SegmentedProps",
+      "inherits": "Omit<\n  JSX.HTMLAttributes<HTMLDivElement>,\n  'children' | 'onChange'\n>",
+      "props": [
+        {
+          "name": "options",
+          "type": "readonly SegmentedOption[]",
+          "optional": false,
+          "description": "选项列表。",
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "受控值；传入即受控。",
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": "非受控初值；缺省时没有任何选项被选中。",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": "选中项变化时触发（受控时只通知、不改内部状态）。",
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "SegmentedSize",
+          "optional": true,
+          "description": "尺寸，恒输出为 `data-scui-size`。",
+          "default": "'medium'"
+        },
+        {
+          "name": "block",
+          "type": "boolean",
+          "optional": true,
+          "description": "整块撑满父容器（每段等分）；为真时输出存在即真的 `data-scui-block`。",
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "整组禁用。",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

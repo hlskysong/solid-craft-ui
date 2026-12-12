@@ -1,0 +1,63 @@
+/* Splitter（T5-12）
+   比例只存在一个地方：--scui-splitter-ratio。两栏的尺寸都由它派生，
+   所以拖拽 / 键盘 / 窗口缩放都不会出现「两栏加起来不等于 100%」。 */
+
+:where(.scui-splitter) {
+  display: flex;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 160px;
+  overflow: hidden;
+
+  &[data-scui-orientation='vertical'] {
+    flex-direction: column;
+  }
+}
+
+:where(.scui-splitter__panel) {
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+/* 第一栏吃比例，第二栏吃剩余空间。 */
+:where(.scui-splitter__panel:first-of-type) {
+  flex: 0 0 calc(var(--scui-splitter-ratio) * 1%);
+}
+
+:where(.scui-splitter__panel:last-of-type) {
+  flex: 1 1 0;
+}
+
+:where(.scui-splitter__bar) {
+  flex: none;
+  box-sizing: border-box;
+  border: 0;
+  background: var(--scui-color-border-default);
+  cursor: col-resize;
+  touch-action: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--scui-color-focus-ring);
+    outline-offset: -2px;
+  }
+
+  &[data-scui-dragging] {
+    background: var(--scui-color-primary);
+  }
+
+  &[data-scui-disabled] {
+    cursor: not-allowed;
+  }
+
+  :where(.scui-splitter[data-scui-orientation='horizontal']) > & {
+    inline-size: 6px;
+    block-size: auto;
+  }
+
+  :where(.scui-splitter[data-scui-orientation='vertical']) > & {
+    inline-size: auto;
+    block-size: 6px;
+    cursor: row-resize;
+  }
+}

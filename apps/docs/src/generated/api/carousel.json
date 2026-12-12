@@ -1,0 +1,102 @@
+{
+  "slug": "carousel",
+  "source": "packages/core/src/components/carousel/types.ts",
+  "interfaces": [
+    {
+      "name": "CarouselItem",
+      "inherits": null,
+      "props": [
+        {
+          "name": "key",
+          "type": "string | number",
+          "optional": true,
+          "description": "页键；缺省按数组下标兜底。",
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "JSX.Element",
+          "optional": false,
+          "description": "页内容。",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "该页的无障碍名称后缀（例如图片说明）；缺省只用「第 n / N」。",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "CarouselProps",
+      "inherits": "Omit<\n  JSX.HTMLAttributes<HTMLElement>,\n  'children' | 'onChange'\n>",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly CarouselItem[]",
+          "optional": false,
+          "description": "页列表。",
+          "default": null
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "optional": true,
+          "description": "受控当前页下标；传入即受控。",
+          "default": null
+        },
+        {
+          "name": "defaultCurrent",
+          "type": "number",
+          "optional": true,
+          "description": "非受控初值。",
+          "default": "0"
+        },
+        {
+          "name": "onChange",
+          "type": "(index: number) => void",
+          "optional": true,
+          "description": "当前页变化时触发（受控时只通知、不改内部状态）。",
+          "default": null
+        },
+        {
+          "name": "autoplay",
+          "type": "boolean",
+          "optional": true,
+          "description": "自动播放；`prefers-reduced-motion: reduce` 时自动停用（用户偏好优先）。",
+          "default": "false"
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "optional": true,
+          "description": "自动播放间隔（毫秒）。",
+          "default": "4000"
+        },
+        {
+          "name": "dots",
+          "type": "boolean",
+          "optional": true,
+          "description": "显示圆点指示器。",
+          "default": "true"
+        },
+        {
+          "name": "arrows",
+          "type": "boolean",
+          "optional": true,
+          "description": "显示左右箭头。",
+          "default": "true"
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true,
+          "description": "首尾循环；为假时第一页禁用「上一页」、末页禁用「下一页」。",
+          "default": "true"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "splitter",
+  "source": "packages/core/src/components/splitter/types.ts",
+  "interfaces": [
+    {
+      "name": "SplitterPanel",
+      "inherits": null,
+      "props": [
+        {
+          "name": "key",
+          "type": "string | number",
+          "optional": true,
+          "description": "栏键；缺省按数组下标兜底。",
+          "default": null
+        },
+        {
+          "name": "content",
+          "type": "JSX.Element",
+          "optional": false,
+          "description": "栏内容。",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "SplitterProps",
+      "inherits": "Omit<\n  JSX.HTMLAttributes<HTMLDivElement>,\n  'children' | 'onChange'\n>",
+      "props": [
+        {
+          "name": "panels",
+          "type": "readonly [SplitterPanel, SplitterPanel] | readonly SplitterPanel[]",
+          "optional": false,
+          "description": "两栏内容；多于两项时只取前两项（类型上不阻止，但语义只定义两栏）。",
+          "default": null
+        },
+        {
+          "name": "direction",
+          "type": "SplitterDirection",
+          "optional": true,
+          "description": "分栏方向，恒输出为 `data-scui-orientation`。",
+          "default": "'horizontal'"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": true,
+          "description": "受控比例（第一栏占容器的百分比，0–100）；传入即受控。",
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "optional": true,
+          "description": "非受控初值（百分比）。",
+          "default": "50"
+        },
+        {
+          "name": "onChange",
+          "type": "(ratio: number) => void",
+          "optional": true,
+          "description": "比例变化时触发；受控时只通知、不改内部状态。",
+          "default": null
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": "第一栏最小比例（百分比）。",
+          "default": "10"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "第一栏最大比例（百分比）。",
+          "default": "90"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "禁用拖拽与键盘调整（分隔条 `aria-disabled`，不再可聚焦）。",
+          "default": null
+        },
+        {
+          "name": "separatorLabel",
+          "type": "string",
+          "optional": true,
+          "description": "分隔条的无障碍名称。 @default '调整面板大小'",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

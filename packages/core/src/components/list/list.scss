@@ -1,0 +1,83 @@
+/* List（T5-12）
+   五段结构里头部 / 尾部按内容缺席；条目区内距由 data-scui-size 三档控制，
+   边框走存在即真的 data-scui-bordered（与 Table / Tag / Descriptions 同义）。 */
+
+:where(.scui-list) {
+  --scui-list-padding-block: var(--scui-space-3, 12px);
+  --scui-list-padding-inline: var(--scui-space-4, 16px);
+  --scui-list-gap: var(--scui-space-3, 12px);
+
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent;
+  border-radius: var(--scui-radius-2, 6px);
+  background: var(--scui-color-bg-surface);
+
+  &[data-scui-bordered] {
+    border-color: var(--scui-color-border-default);
+  }
+
+  &[data-scui-size='small'] {
+    --scui-list-padding-block: var(--scui-space-2, 8px);
+    --scui-list-padding-inline: var(--scui-space-3, 12px);
+    --scui-list-gap: var(--scui-space-2, 8px);
+  }
+
+  &[data-scui-size='large'] {
+    --scui-list-padding-block: var(--scui-space-4, 16px);
+    --scui-list-padding-inline: var(--scui-space-6, 24px);
+    --scui-list-gap: var(--scui-space-4, 16px);
+  }
+}
+
+:where(.scui-list__header),
+:where(.scui-list__footer) {
+  padding-block: var(--scui-list-padding-block);
+  padding-inline: var(--scui-list-padding-inline);
+  color: var(--scui-color-text-primary);
+  font-size: var(--scui-font-size-md, 14px);
+  font-weight: var(--scui-font-weight-medium, 500);
+}
+
+:where(.scui-list__header) {
+  border-block-end: 1px solid var(--scui-color-border-default);
+}
+
+:where(.scui-list__footer) {
+  border-block-start: 1px solid var(--scui-color-border-default);
+}
+
+:where(.scui-list__items) {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.scui-list__item) {
+  display: flex;
+  align-items: center;
+  gap: var(--scui-list-gap);
+  padding-block: var(--scui-list-padding-block);
+  padding-inline: var(--scui-list-padding-inline);
+  color: var(--scui-color-text-primary);
+  font-size: var(--scui-font-size-md, 14px);
+  line-height: var(--scui-line-height-md, 22px);
+}
+
+/* 条目之间的分隔线用相邻兄弟，末条自然没有下边线。 */
+:where(.scui-list__item + .scui-list__item) {
+  border-block-start: 1px solid var(--scui-color-border-default);
+}
+
+:where(.scui-list__empty) {
+  padding-block: var(--scui-space-6, 24px);
+  padding-inline: var(--scui-list-padding-inline);
+}
+
+:where(.scui-list__spin) {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--scui-space-8, 32px);
+}

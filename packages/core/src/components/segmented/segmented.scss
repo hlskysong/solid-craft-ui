@@ -1,0 +1,103 @@
+/* Segmented（T5-12）
+   单选语义由原语的 radio 承担，样式只认 data-scui-current 与 :checked。
+   原生 input 视觉隐藏但不脱离可访问性树（保留 focus 位置，焦点环画在 label 上）。 */
+
+:where(.scui-segmented) {
+  --scui-segmented-height: 32px;
+  --scui-segmented-padding: 2px;
+
+  display: inline-flex;
+  max-inline-size: 100%;
+
+  &[data-scui-size='small'] {
+    --scui-segmented-height: 24px;
+  }
+
+  &[data-scui-size='large'] {
+    --scui-segmented-height: 40px;
+    --scui-segmented-padding: 3px;
+  }
+
+  &[data-scui-block] {
+    display: flex;
+  }
+}
+
+:where(.scui-segmented__group) {
+  display: inline-flex;
+  gap: 2px;
+  max-inline-size: 100%;
+  min-block-size: var(--scui-segmented-height);
+  padding: var(--scui-segmented-padding);
+  border-radius: var(--scui-radius-2, 6px);
+  background: var(--scui-color-bg-subtle);
+
+  &[aria-disabled='true'] {
+    opacity: 0.6;
+  }
+
+  :where(.scui-segmented[data-scui-block]) & {
+    flex: 1 1 auto;
+  }
+}
+
+:where(.scui-segmented__item) {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-inline-size: 0;
+
+  :where(.scui-segmented[data-scui-block]) & {
+    flex: 1 1 0;
+  }
+}
+
+/* 原生 radio 视觉隐藏但保留焦点语义：不 display:none，也不脱离文档流定位到父级外。 */
+:where(.scui-segmented__input) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:where(.scui-segmented__label) {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--scui-space-1, 4px);
+  box-sizing: border-box;
+  block-size: 100%;
+  padding-inline: var(--scui-space-3, 12px);
+  border-radius: var(--scui-radius-1, 4px);
+  color: var(--scui-color-text-secondary);
+  cursor: pointer;
+  font-size: var(--scui-font-size-md, 14px);
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--scui-motion-duration-fast, 100ms) var(--scui-motion-ease, ease);
+
+  &:hover {
+    color: var(--scui-color-text-primary);
+  }
+}
+
+:where(.scui-segmented__item[data-scui-current]) :where(.scui-segmented__label) {
+  background: var(--scui-color-bg-surface);
+  color: var(--scui-color-text-primary);
+  font-weight: var(--scui-font-weight-medium, 500);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+:where(.scui-segmented__item[data-scui-disabled]) :where(.scui-segmented__label) {
+  color: var(--scui-color-text-disabled);
+  cursor: not-allowed;
+}
+
+:where(.scui-segmented__input):focus-visible + :where(.scui-segmented__label) {
+  outline: 2px solid var(--scui-color-focus-ring);
+  outline-offset: -2px;
+}

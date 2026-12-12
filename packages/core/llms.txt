@@ -3,7 +3,7 @@
 > SolidJS 企业级中后台组件库 `solid-craft-ui`（npm 包 `solid-craft` v0.1.0，MIT，CSS 前缀 `scui-`）。面向企业内部业务系统，状态由 `data-*` 驱动，样式需显式引入，语义色在构建期按 WCAG21 分档校验。
 > 同时提供编译后 ESM 与保留 JSX 的 `"solid"` 条件产物，SSR 可 renderToString + hydrate。本文件遵循 llmstxt.org；链接相对站点根，逐页为 LLM 友好的 Markdown，完整合并版见 llms-full.txt。
 > Package: `solid-craft@0.1.0` · 本文件随 NPM 包发布，版本与所安装版本一致；Agent 可用 `import.meta.resolve('solid-craft/package.json')` 定位同目录副本。
-> 包内仅发布索引 / 全量合并正文 / manifest 三个文件；`## Docs` 的逐页链接为文档站相对路径，离线请直接读同目录 `llms-full.txt`（含全部 232 页正文、API 表、Demo 源码、Token 与三端消费指南）。
+> 包内仅发布索引 / 全量合并正文 / manifest 三个文件；`## Docs` 的逐页链接为文档站相对路径，离线请直接读同目录 `llms-full.txt`（含全部 272 页正文、API 表、Demo 源码、Token 与三端消费指南）。
 
 ## Docs
 
@@ -58,6 +58,16 @@
 - [Notification 通知（solid-craft/notification）](llms/exports/notification.md): 单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。
 - [Progress 进度（solid-craft/progress）](llms/exports/progress.md): 线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。
 - [Result 结果（solid-craft/result）](llms/exports/result.md): 成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。
+- [Badge 徽标（solid-craft/badge）](llms/exports/badge.md): 计数与圆点两档走 data-scui-variant，配色沿用 data-scui-color；超过上限显示「上限+」，计数为 0 时默认整块缺席，圆点恒带无障碍文案。
+- [Avatar 头像（solid-craft/avatar）](llms/exports/avatar.md): 图片 / 文字 / 图标三态共用一层根节点，加载失败时失败的 img 直接离开 DOM 并逐级回退；尺寸走 data-scui-size，形状走 data-scui-variant。
+- [Timeline 时间轴（solid-craft/timeline）](llms/exports/timeline.md): 原生 ul / li 语义，单列与左右交替两档；节点配色复用 data-scui-color，末项用 data-scui-last 收掉连接线，pending 追加一个空心节点。
+- [Statistic 数值统计（solid-craft/statistic）](llms/exports/statistic.md): 标题 / 前缀 / 数字 / 后缀四块按内容缺席；千分位与精度走 big.js 十进制通道，0.145 保留两位得到 0.15，不受二进制浮点影响。
+- [List 列表（solid-craft/list）](llms/exports/list.md): 数据驱动的基础列表：条目渲染走 Index，数据换引用不重建整行；空态复用 Empty、加载态复用 Spin，两者互斥。
+- [Collapse 折叠面板（solid-craft/collapse）](llms/exports/collapse.md): 键盘与 ARIA 由 Kobalte Accordion 承担，多开与手风琴两档；展开态落 data-scui-expanded 恒输出两态，禁用项标题按钮原生 disabled。
+- [Segmented 分段控制器（solid-craft/segmented）](llms/exports/segmented.md): 单选语义：根是 radiogroup、每项一个原生 radio，键盘由原语提供；选中态落 data-scui-current，与 :checked 双通道。
+- [Carousel 轮播（solid-craft/carousel）](llms/exports/carousel.md): 位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。
+- [Splitter 分栏（solid-craft/splitter）](llms/exports/splitter.md): 两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。
+- [Image 图片（solid-craft/image）](llms/exports/image.md): object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。
 - [设计 Token](llms/design/tokens.md): DTCG 三层结构、分档对比度校验与 CSS 变量命名。
 - [色彩](llms/design/color.md): OKLCH 生成的 6 色相 × 10 级色阶与语义色引用。
 - [布局与间距](llms/design/layout.md): 8px 基准间距、24 栅格与响应式断点。
@@ -243,3 +253,33 @@
 - [Result 结果 · 成功与失败（源码）](llms/demos/result-basic.md): 预设由组件提供，标题与副标题可在业务侧单点覆盖。
 - [Result 结果 · 自定义内容与操作（源码）](llms/demos/result-custom.md): 图文与底部操作区都由插槽提供，预设文案可被覆盖。
 - [Result 结果 · 异常状态（源码）](llms/demos/result-status.md): 403、404 与 500 的预设文案按语义给出，无需业务侧再写一份。
+- [Badge 徽标 · 包裹与独立两种用法（源码）](llms/demos/badge-basic.md): 有 children 时徽标浮在内容右上角，没有 children 时是独立徽标；计数节点的无障碍文案是「未读 计数」，圆点形态是「有新内容」。
+- [Badge 徽标 · 圆点与零值（源码）](llms/demos/badge-dot.md): dot 只表达「有新内容」，不看 count；showZero 决定计数为 0 时是否还留一个 0 —— 默认不留，因为没有未读就是没有。
+- [Badge 徽标 · 上限与配色（源码）](llms/demos/badge-overflow.md): count 超过 maxCount 时显示「上限+」，默认上限 99；配色沿用 data-scui-color 的五档取值，与 Button / Tag 同口径。
+- [Avatar 头像 · 三档尺寸（源码）](llms/demos/avatar-basic.md): 尺寸走 data-scui-size（small 24 / medium 32 / large 40），与 Button / Tag 同一条尺寸刻度，混排时基线对齐。
+- [Avatar 头像 · 加载失败回退（源码）](llms/demos/avatar-fallback.md): 图片加载失败后失败的 img 直接离开 DOM，按 fallback → children → icon → alt 首字回退；失败态不会自动重试，换图请换组件实例。
+- [Avatar 头像 · 形状与文字头像（源码）](llms/demos/avatar-shape.md): 形状走 data-scui-variant（circle / square）；没有图片时按 children → icon → alt 首字逐级回退，文字头像常用于人名缩写。
+- [Timeline 时间轴 · 左右交替与自定义节点（源码）](llms/demos/timeline-alternate.md): mode 为 alternate 时奇数节点镜像到另一侧；dot 传自定义节点，视觉上仍落在轨道轴上，读屏会把它当装饰忽略。
+- [Timeline 时间轴 · 单列时间轴（源码）](llms/demos/timeline-basic.md): 语义是原生 ul / li；label 放时间戳，content 放正文，节点配色走 data-scui-color，末项自动收掉连接线。
+- [Timeline 时间轴 · 进行中节点与五档配色（源码）](llms/demos/timeline-pending.md): pending 在末尾追加一个空心节点表示「还在进行」；五档配色与 Button / Tag 的 data-scui-color 同一套取值。
+- [Statistic 数值统计 · 标题、前缀与后缀（源码）](llms/demos/statistic-basic.md): 四块按内容缺席：标题、前缀、数字、后缀。千分位与精度都走 big.js 十进制通道，不受二进制浮点影响。
+- [Statistic 数值统计 · 自定义格式化与空值（源码）](llms/demos/statistic-format.md): formatter 给定时完全接管数字文本（只保留前后缀与标题）；没有值时显示两个短横，而不是用 0 冒充「没有数据」。
+- [Statistic 数值统计 · 精度与千分位（源码）](llms/demos/statistic-precision.md): 0.145 保留两位是 0.15 而不是 0.14（二进制浮点会给出 0.14）；分隔符可换，数字串按十进制文本精确解析。
+- [List 列表 · 数据驱动的基础列表（源码）](llms/demos/list-basic.md): 给定 dataSource 与 renderItem 即可；头部与尾部按内容缺席，条目渲染走 Index，数据换引用不会重建整行节点。
+- [List 列表 · 尺寸与边框（源码）](llms/demos/list-bordered.md): 尺寸走 data-scui-size 只改内距与字号；bordered 输出存在即真的 data-scui-bordered，切换前后尺寸不抖。
+- [List 列表 · 空态与加载态（源码）](llms/demos/list-state.md): 空态复用 Empty、加载态复用 Spin，两者互斥：加载中不显示空态，空列表不显示转圈。
+- [Collapse 折叠面板 · 手风琴、附加区与禁用（源码）](llms/demos/collapse-accordion.md): accordion 为真时同时只展开一个面板；extra 放计数或状态标记（不能是按钮，会与标题按钮嵌套）；禁用面板的标题按钮原生 disabled。
+- [Collapse 折叠面板 · 多开与默认展开（源码）](llms/demos/collapse-basic.md): 默认允许同时展开多个面板；标题是原生 button，aria-expanded 与 data-scui-expanded 双通道，面板头之间可用方向键移动。
+- [Collapse 折叠面板 · 受控展开（源码）](llms/demos/collapse-controlled.md): 传入 value 即受控：组件只发 onChange、不自己改状态，DOM 跟随调用方回灌的新值。
+- [Segmented 分段控制器 · 三档尺寸（源码）](llms/demos/segmented-basic.md): 语义是单选：根节点 role=radiogroup、每项一个原生 radio，方向键与 Home / End 由原语提供，选中态落 data-scui-current。
+- [Segmented 分段控制器 · 撑满与图标（源码）](llms/demos/segmented-block.md): block 让每段等分父容器宽度；选项可以带图标，图标对读屏隐藏，文本仍是唯一名称。
+- [Segmented 分段控制器 · 受控与禁用项（源码）](llms/demos/segmented-controlled.md): 传入 value 即受控；单项 disabled 后不可选、也不进键盘 roving，整组 disabled 时 aria-disabled 落在 radiogroup 上。
+- [Carousel 轮播 · 自动播放与隐藏控件（源码）](llms/demos/carousel-autoplay.md): autoplay 每 4 秒推进一页，鼠标悬停或焦点进入时暂停；系统开启「减少动态效果」时不自动播放。dots / arrows 可单独关闭。
+- [Carousel 轮播 · 三页轮播（源码）](llms/demos/carousel-basic.md): 左右箭头与圆点都是真按钮，容器还接受左右方向键；非当前页 aria-hidden + visibility: hidden，Tab 不会走进被藏起来的页。
+- [Carousel 轮播 · 不循环与受控（源码）](llms/demos/carousel-loop.md): loop 为假时首尾不再绕回，第一页禁用「上一张」、末页禁用「下一张」；传入 current 即受控。
+- [Splitter 分栏 · 左右分栏（源码）](llms/demos/splitter-basic.md): 分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。
+- [Splitter 分栏 · 最小最大与受控（源码）](llms/demos/splitter-constrained.md): min / max 同时约束拖拽与键盘：到头后继续按方向键不会越界；传入 value 即受控，组件只发 onChange。
+- [Splitter 分栏 · 上下分栏（源码）](llms/demos/splitter-vertical.md): direction 为 vertical 时改为上下分栏，分隔条的 aria-orientation 随之变成 horizontal，方向键也跟着换成上下。
+- [Image 图片 · 四种填充方式（源码）](llms/demos/image-basic.md): fit 直接写进 object-fit（它是参数不是状态，所以不新造 data-*）：cover 裁切铺满、contain 完整留白、fill 拉伸、none 原尺寸。
+- [Image 图片 · 加载失败回退（源码）](llms/demos/image-fallback.md): 加载失败后失败的 img 不进 DOM，改渲染 fallback：没有 fallback 时用 alt 文案，再没有就是一个虚线占位框。
+- [Image 图片 · 点击预览（源码）](llms/demos/image-preview.md): preview 为真时外层换成可聚焦按钮，点击后由共享浮层原语挂载预览层：ESC、遮罩点击、焦点归还都不重复实现。

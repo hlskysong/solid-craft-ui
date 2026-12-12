@@ -4,7 +4,7 @@
 
 ## 概要
 
-SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 50 个 exports 子路径、45 个组件页、170 个 Demo。
+SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 60 个 exports 子路径、55 个组件页、200 个 Demo。
 
 ## 关键约定
 
@@ -84,6 +84,16 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [Notification 通知](exports/notification.md) | `solid-craft/notification` | 单条通知支持语义、持续时间与操作区；队列与位置由全局反馈通道管理。 |
 | [Progress 进度](exports/progress.md) | `solid-craft/progress` | 线形、圆形与分段三档；语义状态单点输出，分段填充交给样式层计算。 |
 | [Result 结果](exports/result.md) | `solid-craft/result` | 成功、失败与异常结果的预设文案和图形由组件提供，业务侧可单点覆盖。 |
+| [Badge 徽标](exports/badge.md) | `solid-craft/badge` | 计数与圆点两档走 data-scui-variant，配色沿用 data-scui-color；超过上限显示「上限+」，计数为 0 时默认整块缺席，圆点恒带无障碍文案。 |
+| [Avatar 头像](exports/avatar.md) | `solid-craft/avatar` | 图片 / 文字 / 图标三态共用一层根节点，加载失败时失败的 img 直接离开 DOM 并逐级回退；尺寸走 data-scui-size，形状走 data-scui-variant。 |
+| [Timeline 时间轴](exports/timeline.md) | `solid-craft/timeline` | 原生 ul / li 语义，单列与左右交替两档；节点配色复用 data-scui-color，末项用 data-scui-last 收掉连接线，pending 追加一个空心节点。 |
+| [Statistic 数值统计](exports/statistic.md) | `solid-craft/statistic` | 标题 / 前缀 / 数字 / 后缀四块按内容缺席；千分位与精度走 big.js 十进制通道，0.145 保留两位得到 0.15，不受二进制浮点影响。 |
+| [List 列表](exports/list.md) | `solid-craft/list` | 数据驱动的基础列表：条目渲染走 Index，数据换引用不重建整行；空态复用 Empty、加载态复用 Spin，两者互斥。 |
+| [Collapse 折叠面板](exports/collapse.md) | `solid-craft/collapse` | 键盘与 ARIA 由 Kobalte Accordion 承担，多开与手风琴两档；展开态落 data-scui-expanded 恒输出两态，禁用项标题按钮原生 disabled。 |
+| [Segmented 分段控制器](exports/segmented.md) | `solid-craft/segmented` | 单选语义：根是 radiogroup、每项一个原生 radio，键盘由原语提供；选中态落 data-scui-current，与 :checked 双通道。 |
+| [Carousel 轮播](exports/carousel.md) | `solid-craft/carousel` | 位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。 |
+| [Splitter 分栏](exports/splitter.md) | `solid-craft/splitter` | 两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。 |
+| [Image 图片](exports/image.md) | `solid-craft/image` | object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。 |
 
 - [ConfigProvider 全局配置](exports/config-provider.md) · [样式](exports/styles-css.md) · [按组件样式通配](exports/styles.md) · [package.json](exports/package-json.md)
 

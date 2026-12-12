@@ -1,0 +1,68 @@
+{
+  "slug": "avatar",
+  "source": "packages/core/src/components/avatar/types.ts",
+  "interfaces": [
+    {
+      "name": "AvatarProps",
+      "inherits": "Omit<JSX.HTMLAttributes<HTMLSpanElement>, 'children'>",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "optional": true,
+          "description": "图片地址；为空或缺省时直接渲染回退内容。",
+          "default": null
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "optional": true,
+          "description": "图片替代文本。空串表示装饰性图片（默认）， 头像若承载身份信息应显式传入（例如员工姓名）。",
+          "default": null
+        },
+        {
+          "name": "fallback",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "图片加载失败 / `src` 缺省时显示的内容优先级： `fallback` → `children` → `icon` → `alt` 首字。",
+          "default": null
+        },
+        {
+          "name": "icon",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "图标形态的回退内容（常用 `Icon`）。",
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "AvatarSize",
+          "optional": true,
+          "description": "尺寸，恒输出为 `data-scui-size`。",
+          "default": "'medium'"
+        },
+        {
+          "name": "shape",
+          "type": "AvatarShape",
+          "optional": true,
+          "description": "形状，恒输出为 `data-scui-variant`。",
+          "default": "'circle'"
+        },
+        {
+          "name": "onError",
+          "type": "(event: Event) => void",
+          "optional": true,
+          "description": "图片加载失败时触发；组件内部同时切到回退内容（不可撤销，换 `src` 请换组件实例）。",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "optional": true,
+          "description": "文字头像内容（通常是姓名首字或缩写）。",
+          "default": null
+        }
+      ]
+    }
+  ]
+}
