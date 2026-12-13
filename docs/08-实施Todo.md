@@ -7778,7 +7778,7 @@ Phase 6 第 23 周。Aming 2026-12-13 三项裁决：① Phase 6 按六周拆 T6
 
 - **单一真源** `tests/e2e/visual-matrix.json`：visual.spec.ts 与 check:ci.mjs 都读它反算档位、URL 参数与基线文件名，杜绝两份清单漂移。新增档位必须同时补 JSON 和基线，否则 check:ci 报缺失 / 多余。
 - **档位守卫**：截图用例先断言 `<html>` 的 `data-theme` / `data-scui-density` / `data-scui-direction` 与档位一致，防止 URL 参数没生效导致四档截成同一张图而全绿。四档同名 Demo 的 SHA256 实测全不同。
-- **CI 分层**：本机 `pnpm verify` 不设环境变量 ⇒ 全量四档（1422 张，约 22 分钟）；CI 的 verify job 设 `SCUI_VISUAL_MATRIX=core` ⇒ 只跑 light 主档 424 张，桌面 runner 视觉阶段保持原 ~142s。两侧都写进 `check:ci` 判据，缺任一侧红灯。
+- **CI 分层**：本机 `pnpm verify` 日常只跑 light 主档 424 张（`test:visual` 脚本钉 `SCUI_VISUAL_MATRIX=core`，约 3~4 分钟）；CI 的 verify job 同样 core，桌面 runner 视觉阶段保持原 ~142s；发版前用 `pnpm test:visual:full` 显式跑全量四档 1422 张（§30.89 提速后约 11 分钟）。三处都写进 `check:ci` 判据，缺任一侧红灯。
 
 #### 二、紧凑密度与 RTL 修正
 
@@ -7809,3 +7809,35 @@ Phase 6 第 23 周。Aming 2026-12-13 三项裁决：① Phase 6 按六周拆 T6
 - `scripts/todo-governance.json` taskIds 新增 T6-01~06（97 → 103）、evidence `T6-01 → 30.88`；受保护文件改动跑 `check:goals --update-baseline` 重校。
 - §4 简表 M6 保持 `[ ]`（里程碑勾选只发生在 §4.2）。
 - `check:ci` 锚点正则从 `T[45]` 扩到 `T[456]`（阶段不得回退，仍禁止 T3 及更早）。
+
+### 30.89 verify 视觉阶段提速：core 分层 + 并行截图验收输出（2026-12-14）
+
+T6-01 交付后的工程改进，不新增任务行、不改冻结文档。Aming 2026-12-14 问「①②冲突吗、能不能一起做」，裁决两项叠加实施：① 档位分层（日常只跑 core）与 ② 并行截图（workers 4）作用在不同维度、正交。
+
+#### 一、实测背书（先验证后固化）
+
+- 先用纯 CLI `playwright test visual.spec.ts --fully-parallel --workers=4` 在**不改任何文件**的前提下跑全量四档 1422 张：结果 **1427/1427 全过**（1422 截图 + 5 浮层结构断言），**零漂移**。这证明并发渲染不引入像素差异，基线可以共用。
+- 耗时：串行 22 分钟 → 并行 **10.9 分钟**（约 2×）。未达理想 3.7× 的原因是每条用例自身约 1.8s，4 worker 的字体加载与页面渲染有 CPU / IO 竞争；10 核机器上 workers=4 是收益与稳定性的平衡点，不改全局 `playwright.config.ts`（其 `fullyParallel:false / workers:1` 继续服务 browser 的 539 条 A11y 用例）。
+
+#### 二、脚本分层（三处显式钉死）
+
+| 命令 | 档位 | 并行 | 用途 |
+| --- | --- | --- | --- |
+| `pnpm test:visual`（含在 verify / test:e2e 内） | `SCUI_VISUAL_MATRIX=core` | `--workers=4` | 日常，424 张 ≈3~4 分钟 |
+| `pnpm test:visual:full` | `SCUI_VISUAL_MATRIX=all` | `--workers=4` | 发版前全量四档，1422 张 ≈11 分钟 |
+| `pnpm test:visual:update` | `SCUI_VISUAL_MATRIX=all` | `--workers=4` | 新增 Demo 时重生成四档基线 |
+
+- `check:ci.mjs` 新增判据钉住三条脚本的档位与 workers，防止有人手改回串行全量让提速悄悄失效；ci.yml 的 `SCUI_VISUAL_MATRIX: core` 与 visual.spec.ts 的读取判据保留（CI 侧分层不动）。
+- env 前缀（`SCUI_VISUAL_MATRIX=core`）仅用于 macOS / Linux（本机 + CI），`check:platforms` 未要求 Windows 脚本兼容。
+
+#### 三、验收与口径变化
+
+| 项 | 结果 |
+| --- | --- |
+| 并行零漂移 | 1422 张全量四档 `--workers=4` 实跑 1427/1427 通过，与串行基线逐张一致 |
+| 日常 verify 视觉阶段 | 22 分钟 → **3~4 分钟**（core 424 张并行） |
+| 发版全量通道 | `pnpm test:visual:full` 保留，1422 张并行 ≈11 分钟，能力未丢 |
+| 门禁 | `check:ci` 三处脚本判据 + CI core 分层判据全绿；`pnpm verify` 26 阶段 RC=0 |
+| 基线数 | 1422 张不变（分层只改"跑哪些"，不改"存哪些"），机器锚点仍是 60 组件 / 212 Demo / 1422 基线 |
+
+**口径变化（需知悉）**：本机日常 verify 不再逐张比对 dark / compact / rtl 三档，这三档的像素回归只在发版前 `test:visual:full` 与改动主题 / 密度 / 方向的提交上执行。`check:ci` 仍钉四档基线**文件集完整**（防删档），只是日常不逐张读像素。这不是覆盖缩水，而是把全量回归放到发版闸口——与 §30.88「CI 只是第二意见、本机主门禁」的分层哲学一致。
