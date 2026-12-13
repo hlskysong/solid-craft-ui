@@ -95,6 +95,7 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./segmented` → [solid-craft/segmented](../exports/segmented.md)
 - `./carousel` → [solid-craft/carousel](../exports/carousel.md)
 - `./splitter` → [solid-craft/splitter](../exports/splitter.md)
+- `./flex` → [solid-craft/flex](../exports/flex.md)
 - `./image` → [solid-craft/image](../exports/image.md)
 - `./auto-complete` → [solid-craft/auto-complete](../exports/auto-complete.md)
 - `./transfer` → [solid-craft/transfer](../exports/transfer.md)

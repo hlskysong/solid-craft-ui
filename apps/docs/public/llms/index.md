@@ -4,7 +4,7 @@
 
 ## 概要
 
-SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 62 个 exports 子路径、57 个组件页、206 个 Demo。
+SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 63 个 exports 子路径、59 个组件页、212 个 Demo。
 
 ## 关键约定
 
@@ -54,7 +54,7 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [Select 选择器](exports/select.md) | `solid-craft/select` | 单选下拉，支持本地搜索、清除、空态与加载态；键盘与弹层定位由原语承担，SSR 只输出触发器静态骨架。 |
 | [Form 表单](exports/form.md) | `solid-craft/form` | 表单引擎与字段壳：受控值、六类校验规则、三种布局、错误滚动与 label 三件套，SSR 输出完整静态骨架。 |
 | [DatePicker 日期选择](exports/date-picker.md) | `solid-craft/date-picker` | 单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；支持时区偏移显示与按时区取今天，日期运算走 @internationalized/date，SSR 不取当前时间。 |
-| [RangePicker 日期范围](exports/range-picker.md) | `solid-craft/range-picker` | 双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。 |
+| [DatePicker.RangePicker 日期范围](exports/range-picker.md) | `solid-craft/range-picker` | 规范名 DatePicker.RangePicker（docs/04 §10 的子组件记法），实现走独立子路径 solid-craft/range-picker；双输入框日期区间支持悬停预览、反向归一化、键盘落点、showTime 与时区偏移。 |
 | [TimePicker 时间选择](exports/time-picker.md) | `solid-craft/time-picker` | 独立时间选择：时 / 分 / 秒列、12 / 24 小时制、min·max 与 disabledTime 禁用；值为 24 小时制 HH:mm，也可由 DatePicker showTime 复用同一面板。 |
 | [Table 表格](exports/table.md) | `solid-craft/table` | 数据表格：列配置、排序筛选、行选择、客户端 / 服务端分页与空 / 加载态；直接组合 Pagination / Empty / Spin，onChange 一次给出三参完整快照，SSR 输出完整静态骨架。 |
 | [Pagination 分页](exports/pagination.md) | `solid-craft/pagination` | 页码、每页条数、快速跳转三段式；总页数变化时当前页自动收敛不越界，受控与非受控同口径，窄屏换行不横向溢出。 |
@@ -93,11 +93,11 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [Segmented 分段控制器](exports/segmented.md) | `solid-craft/segmented` | 单选语义：根是 radiogroup、每项一个原生 radio，键盘由原语提供；选中态落 data-scui-current，与 :checked 双通道。 |
 | [Carousel 轮播](exports/carousel.md) | `solid-craft/carousel` | 位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。 |
 | [Splitter 分栏](exports/splitter.md) | `solid-craft/splitter` | 两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。 |
+| [Flex 弹性布局](exports/flex.md) | `solid-craft/flex` | 容器的主轴分布与交叉轴对齐各用独立属性表达：justify 管主轴、align 管交叉轴，间距复用 size 档位；wrap 与 inline 存在即真。 |
 | [Image 图片](exports/image.md) | `solid-craft/image` | object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。 |
 | [AutoComplete 联想输入](exports/auto-complete.md) | `solid-craft/auto-complete` | 输入框文本就是值：键入即筛本地候选项，允许自由文本不被清空，onSearch 防抖后可用于远程检索；键盘与 ARIA 走原语。 |
 | [Transfer 穿梭框](exports/transfer.md) | `solid-craft/transfer` | 两栏由「全量数据 + 已选集合」派生：勾选只是临时状态，按按钮才写值，输出顺序跟随数据源；支持面板搜索、全选半选与禁用项。 |
-
-- [ConfigProvider 全局配置](exports/config-provider.md) · [样式](exports/styles-css.md) · [按组件样式通配](exports/styles.md) · [package.json](exports/package-json.md)
+| [ConfigProvider 全局配置](exports/config-provider.md) | `solid-craft/config-provider` | locale / 主题 / 密度 / 书写方向 / z-index 基准 / Portal 容器的单一注入点；themeTarget 可把主题写到包裹元素或根节点，system 主题只在客户端跟随系统偏好。 |
 
 ## 指南与设计
 

@@ -3,6 +3,7 @@
  *
  * `slug` 必须与 packages/core/src/components/<slug>/demos/ 目录一一对应；
  * scripts/generate-docs.mjs 会双向校验，漏登记或残留目录都会让 `check:docs` 失败。
+ * 可选 `apiSource` 指向实现放在 components/ 之外的类型文件（当前仅 ConfigProvider）。
  */
 export const COMPONENTS = [
   {
@@ -137,10 +138,10 @@ export const COMPONENTS = [
   },
   {
     slug: 'range-picker',
-    title: 'RangePicker 日期范围',
+    title: 'DatePicker.RangePicker 日期范围',
     category: '表单',
     description:
-      '双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。',
+      '规范名 DatePicker.RangePicker（docs/04 §10 的子组件记法），实现走独立子路径 solid-craft/range-picker；双输入框日期区间支持悬停预览、反向归一化、键盘落点、showTime 与时区偏移。',
     exportPath: 'solid-craft/range-picker',
     hasApi: true,
   },
@@ -482,6 +483,15 @@ export const COMPONENTS = [
     hasApi: true,
   },
   {
+    slug: 'flex',
+    title: 'Flex 弹性布局',
+    category: '布局',
+    description:
+      '容器的主轴分布与交叉轴对齐各用独立属性表达：justify 管主轴、align 管交叉轴，间距复用 size 档位；wrap 与 inline 存在即真。',
+    exportPath: 'solid-craft/flex',
+    hasApi: true,
+  },
+  {
     slug: 'image',
     title: 'Image 图片',
     category: '数据',
@@ -508,14 +518,15 @@ export const COMPONENTS = [
     exportPath: 'solid-craft/transfer',
     hasApi: true,
   },
-];
-
-/** 非组件页面的补充 API 表（02 §12.3 的手工补充范围之外，仍由 oxc-parser 生成）。 */
-export const EXTRA_APIS = [
   {
     slug: 'config-provider',
     title: 'ConfigProvider 全局配置',
-    source: 'src/config-provider/types.ts',
+    category: '通用',
+    description:
+      'locale / 主题 / 密度 / 书写方向 / z-index 基准 / Portal 容器的单一注入点；themeTarget 可把主题写到包裹元素或根节点，system 主题只在客户端跟随系统偏好。',
     exportPath: 'solid-craft/config-provider',
+    // 实现按职责放在 src/config-provider/（供 Table 引擎等内部复用），不在 components/ 下再复制一份 types.ts。
+    apiSource: 'src/config-provider/types.ts',
+    hasApi: true,
   },
 ];

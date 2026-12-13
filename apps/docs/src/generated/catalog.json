@@ -56,9 +56,11 @@
     "segmented",
     "carousel",
     "splitter",
+    "flex",
     "image",
     "auto-complete",
-    "transfer"
+    "transfer",
+    "config-provider"
   ],
   "components": [
     {
@@ -565,9 +567,9 @@
     },
     {
       "slug": "range-picker",
-      "title": "RangePicker 日期范围",
+      "title": "DatePicker.RangePicker 日期范围",
       "category": "表单",
-      "description": "双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。",
+      "description": "规范名 DatePicker.RangePicker（docs/04 §10 的子组件记法），实现走独立子路径 solid-craft/range-picker；双输入框日期区间支持悬停预览、反向归一化、键盘落点、showTime 与时区偏移。",
       "exportPath": "solid-craft/range-picker",
       "hasApi": true,
       "demos": [
@@ -1794,6 +1796,34 @@
       ]
     },
     {
+      "slug": "flex",
+      "title": "Flex 弹性布局",
+      "category": "布局",
+      "description": "容器的主轴分布与交叉轴对齐各用独立属性表达：justify 管主轴、align 管交叉轴，间距复用 size 档位；wrap 与 inline 存在即真。",
+      "exportPath": "solid-craft/flex",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "align",
+          "path": "packages/core/src/components/flex/demos/align.tsx",
+          "title": "主轴与交叉轴",
+          "description": "justify 决定主轴分布，align 决定交叉轴对齐，两者互不复用属性。"
+        },
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/flex/demos/basic.tsx",
+          "title": "基础排列",
+          "description": "横纵两向与三档间距；默认 stretch 交叉轴对齐。"
+        },
+        {
+          "name": "wrap",
+          "path": "packages/core/src/components/flex/demos/wrap.tsx",
+          "title": "换行与行内",
+          "description": "wrap 只影响子项换行；inline 让容器按行内块参与外部排版。"
+        }
+      ]
+    },
+    {
       "slug": "image",
       "title": "Image 图片",
       "category": "数据",
@@ -1874,6 +1904,35 @@
           "path": "packages/core/src/components/transfer/demos/search.tsx",
           "title": "搜索与全选",
           "description": "面板内搜索只影响可见项：被搜索藏起来的勾选不参与本次移动；全选复选框带半选态。"
+        }
+      ]
+    },
+    {
+      "slug": "config-provider",
+      "title": "ConfigProvider 全局配置",
+      "category": "通用",
+      "description": "locale / 主题 / 密度 / 书写方向 / z-index 基准 / Portal 容器的单一注入点；themeTarget 可把主题写到包裹元素或根节点，system 主题只在客户端跟随系统偏好。",
+      "exportPath": "solid-craft/config-provider",
+      "apiSource": "src/config-provider/types.ts",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/config-provider/demos/basic.tsx",
+          "title": "基础用法",
+          "description": "包裹子树注入 locale 与 z-index 基准，子组件用 useConfig 读取。"
+        },
+        {
+          "name": "direction",
+          "path": "packages/core/src/components/config-provider/demos/direction.tsx",
+          "title": "书写方向与 Portal",
+          "description": "direction 输出 data-scui-direction，portalContainer 可把浮层挂到指定容器。"
+        },
+        {
+          "name": "theme",
+          "path": "packages/core/src/components/config-provider/demos/theme.tsx",
+          "title": "主题与密度",
+          "description": "theme / density 写到包裹元素的 data-theme 与 data-scui-density；system 仅在客户端跟随系统。"
         }
       ]
     }
@@ -1965,14 +2024,6 @@
         "direction",
         "density"
       ]
-    }
-  ],
-  "extraApis": [
-    {
-      "slug": "config-provider",
-      "title": "ConfigProvider 全局配置",
-      "source": "src/config-provider/types.ts",
-      "exportPath": "solid-craft/config-provider"
     }
   ]
 }

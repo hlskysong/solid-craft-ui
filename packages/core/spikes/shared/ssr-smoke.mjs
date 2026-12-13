@@ -1544,6 +1544,40 @@ const cases = [
       ['data-scui-role="transfer-move-right"', 3],
     ],
   },
+  {
+    // T5-14：Flex 静态骨架。四态恒输出，wrap / inline 存在即真。
+    id: 'T5-14-flex',
+    file: '/src/components/flex/__tests__/ssr-flex.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-orientation="vertical"',
+      'data-scui-justify="between"',
+      'data-scui-align="center"',
+      'data-scui-wrap="true"',
+      'data-scui-inline=""',
+    ],
+    counts: [
+      ['data-scui-orientation="horizontal"', 2],
+      ['data-scui-orientation="vertical"', 1],
+      ['class="scui-flex"', 3],
+    ],
+  },
+  {
+    // T5-14：ConfigProvider 静态骨架。local 模式三属性首帧齐全，不摸 document。
+    id: 'T5-14-config-provider',
+    file: '/src/components/config-provider/__tests__/ssr-config-provider.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-theme="dark"',
+      'data-scui-density="compact"',
+      'data-scui-direction="rtl"',
+      '--scui-z-index-base:1000',
+    ],
+    counts: [
+      ['data-theme=', 3],
+      ['data-scui-direction=', 3],
+    ],
+  },
 ];
 
 const errors = [];

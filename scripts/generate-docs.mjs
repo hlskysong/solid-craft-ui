@@ -9,7 +9,7 @@ import {
 import { dirname, join, relative, resolve } from 'node:path';
 import { parseSync } from 'oxc-parser';
 import { codeToHtml } from 'shiki';
-import { COMPONENTS, EXTRA_APIS } from '../apps/docs/src/content/catalog.mjs';
+import { COMPONENTS } from '../apps/docs/src/content/catalog.mjs';
 import { DESIGN_PAGES, GUIDE_PAGES } from '../apps/docs/src/content/pages.mjs';
 
 /**
@@ -170,25 +170,22 @@ const buildCatalog = () => {
     components,
     guidePages: GUIDE_PAGES,
     designPages: DESIGN_PAGES,
-    extraApis: EXTRA_APIS,
   };
 };
 
 const buildApis = (catalog) => {
   const result = {};
   for (const component of catalog.components.filter((item) => item.hasApi)) {
-    const abs = join(coreSrc, 'components', component.slug, 'types.ts');
-    if (!existsSync(abs)) throw new Error(`[generate-docs] ${component.slug}: 缺少 types.ts`);
+    // ConfigProvider 是唯一实现不在 components/ 下的条目：用 apiSource 指到 src/config-provider/types.ts，
+    // 不复制一份 types.ts 造成双真源；其余组件继续走默认的 components/<slug>/types.ts。
+    const rel = component.apiSource ?? `components/${component.slug}/types.ts`;
+    const abs = join(coreSrc, rel.replace(/^src\//, ''));
+    if (!existsSync(abs)) throw new Error(`[generate-docs] ${component.slug}: 缺少 ${rel}`);
     result[component.slug] = buildApi(
       component.slug,
       abs,
       relative(repoRoot, abs).replaceAll('\\', '/'),
     );
-  }
-  for (const extra of EXTRA_APIS) {
-    const abs = join(coreSrc, extra.source.replace(/^src\//, ''));
-    if (!existsSync(abs)) throw new Error(`[generate-docs] ${extra.slug}: 缺少 ${extra.source}`);
-    result[extra.slug] = buildApi(extra.slug, abs, relative(repoRoot, abs).replaceAll('\\', '/'));
   }
   return result;
 };

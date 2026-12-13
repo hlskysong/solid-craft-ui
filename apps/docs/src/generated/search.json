@@ -2339,49 +2339,49 @@
   },
   {
     "type": "component",
-    "title": "RangePicker 日期范围",
-    "description": "双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。",
+    "title": "DatePicker.RangePicker 日期范围",
+    "description": "规范名 DatePicker.RangePicker（docs/04 §10 的子组件记法），实现走独立子路径 solid-craft/range-picker；双输入框日期区间支持悬停预览、反向归一化、键盘落点、showTime 与时区偏移。",
     "keywords": "range-picker solid-craft/range-picker",
     "href": "/components/range-picker"
   },
   {
     "type": "demo",
-    "title": "RangePicker 日期范围 · 基础用法",
+    "title": "DatePicker.RangePicker 日期范围 · 基础用法",
     "description": "非受控与受控两种取值方式、显示格式、三档尺寸。选完起点后悬停任意日期即可预览区间，移出日历回到单点。",
     "keywords": "range-picker basic",
     "href": "/components/range-picker/basic"
   },
   {
     "type": "demo",
-    "title": "RangePicker 日期范围 · 组合边界",
+    "title": "DatePicker.RangePicker 日期范围 · 组合边界",
     "description": "同一天终点时间前于起点时对齐起点，跨日反向点击自动交换；半截值不对外发。",
     "keywords": "range-picker boundary",
     "href": "/components/range-picker/boundary"
   },
   {
     "type": "demo",
-    "title": "RangePicker 日期范围 · 可选范围",
+    "title": "DatePicker.RangePicker 日期范围 · 可选范围",
     "description": "min / max 闭区间、disabledDate 自定义禁用（两端共用同一约束）、同日选择，以及错误与禁用态。",
     "keywords": "range-picker constraints",
     "href": "/components/range-picker/constraints"
   },
   {
     "type": "demo",
-    "title": "RangePicker 日期范围 · 格式与尺寸",
+    "title": "DatePicker.RangePicker 日期范围 · 格式与尺寸",
     "description": "格式与分隔文案两端共用，三档尺寸与清除按钮。",
     "keywords": "range-picker format",
     "href": "/components/range-picker/format"
   },
   {
     "type": "demo",
-    "title": "RangePicker 日期范围 · 范围带时间",
+    "title": "DatePicker.RangePicker 日期范围 · 范围带时间",
     "description": "两端同时选时间，日期与时间段共用同一写值出口；值变为完整的本地时间串。",
     "keywords": "range-picker show-time",
     "href": "/components/range-picker/show-time"
   },
   {
     "type": "demo",
-    "title": "RangePicker 日期范围 · 范围与时区",
+    "title": "DatePicker.RangePicker 日期范围 · 范围与时区",
     "description": "时区只影响面板偏移显示，不改写两端对外值；切换时区后两端仍是同一本地时间。",
     "keywords": "range-picker zone",
     "href": "/components/range-picker/zone"
@@ -7652,6 +7652,90 @@
   },
   {
     "type": "component",
+    "title": "Flex 弹性布局",
+    "description": "容器的主轴分布与交叉轴对齐各用独立属性表达：justify 管主轴、align 管交叉轴，间距复用 size 档位；wrap 与 inline 存在即真。",
+    "keywords": "flex solid-craft/flex",
+    "href": "/components/flex"
+  },
+  {
+    "type": "demo",
+    "title": "Flex 弹性布局 · 主轴与交叉轴",
+    "description": "justify 决定主轴分布，align 决定交叉轴对齐，两者互不复用属性。",
+    "keywords": "flex align",
+    "href": "/components/flex/align"
+  },
+  {
+    "type": "demo",
+    "title": "Flex 弹性布局 · 基础排列",
+    "description": "横纵两向与三档间距；默认 stretch 交叉轴对齐。",
+    "keywords": "flex basic",
+    "href": "/components/flex/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Flex 弹性布局 · 换行与行内",
+    "description": "wrap 只影响子项换行；inline 让容器按行内块参与外部排版。",
+    "keywords": "flex wrap",
+    "href": "/components/flex/wrap"
+  },
+  {
+    "type": "api",
+    "title": "FlexProps.direction",
+    "description": "排列方向；与 `Divider` / `Space` 共用 `data-scui-orientation` 值域。",
+    "keywords": "flex 'horizontal' | 'vertical'",
+    "href": "/components/flex#api-direction"
+  },
+  {
+    "type": "api",
+    "title": "FlexProps.justify",
+    "description": "主轴分布。",
+    "keywords": "flex FlexJustify",
+    "href": "/components/flex#api-justify"
+  },
+  {
+    "type": "api",
+    "title": "FlexProps.align",
+    "description": "交叉轴对齐。",
+    "keywords": "flex FlexAlign",
+    "href": "/components/flex#api-align"
+  },
+  {
+    "type": "api",
+    "title": "FlexProps.wrap",
+    "description": "主轴分布之外的行 / 列换行开关。",
+    "keywords": "flex boolean",
+    "href": "/components/flex#api-wrap"
+  },
+  {
+    "type": "api",
+    "title": "FlexProps.gap",
+    "description": "子项间距档位。",
+    "keywords": "flex FlexGap",
+    "href": "/components/flex#api-gap"
+  },
+  {
+    "type": "api",
+    "title": "FlexProps.inline",
+    "description": "用 `inline-flex` 而不是 `flex` 参与外部排版；存在即真。",
+    "keywords": "flex boolean",
+    "href": "/components/flex#api-inline"
+  },
+  {
+    "type": "api",
+    "title": "FlexProps.class",
+    "description": "自定义类名。",
+    "keywords": "flex string",
+    "href": "/components/flex#api-class"
+  },
+  {
+    "type": "api",
+    "title": "FlexProps.children",
+    "description": "子项内容。",
+    "keywords": "flex JSX.Element",
+    "href": "/components/flex#api-children"
+  },
+  {
+    "type": "component",
     "title": "Image 图片",
     "description": "object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。",
     "keywords": "image solid-craft/image",
@@ -8069,6 +8153,139 @@
     "description": "附加类名。 @default undefined",
     "keywords": "transfer string",
     "href": "/components/transfer#api-class"
+  },
+  {
+    "type": "component",
+    "title": "ConfigProvider 全局配置",
+    "description": "locale / 主题 / 密度 / 书写方向 / z-index 基准 / Portal 容器的单一注入点；themeTarget 可把主题写到包裹元素或根节点，system 主题只在客户端跟随系统偏好。",
+    "keywords": "config-provider solid-craft/config-provider",
+    "href": "/components/config-provider"
+  },
+  {
+    "type": "demo",
+    "title": "ConfigProvider 全局配置 · 基础用法",
+    "description": "包裹子树注入 locale 与 z-index 基准，子组件用 useConfig 读取。",
+    "keywords": "config-provider basic",
+    "href": "/components/config-provider/basic"
+  },
+  {
+    "type": "demo",
+    "title": "ConfigProvider 全局配置 · 书写方向与 Portal",
+    "description": "direction 输出 data-scui-direction，portalContainer 可把浮层挂到指定容器。",
+    "keywords": "config-provider direction",
+    "href": "/components/config-provider/direction"
+  },
+  {
+    "type": "demo",
+    "title": "ConfigProvider 全局配置 · 主题与密度",
+    "description": "theme / density 写到包裹元素的 data-theme 与 data-scui-density；system 仅在客户端跟随系统。",
+    "keywords": "config-provider theme",
+    "href": "/components/config-provider/theme"
+  },
+  {
+    "type": "api",
+    "title": "ConfigProviderProps.locale",
+    "description": "语言标识。 支持传值或 getter（`MaybeAccessor`；`T` 不得为函数类型，见 `resolveValue` 契约）。",
+    "keywords": "config-provider MaybeAccessor<string>",
+    "href": "/components/config-provider#api-locale"
+  },
+  {
+    "type": "api",
+    "title": "ConfigProviderProps.theme",
+    "description": "主题；`system` 仅在客户端跟随系统偏好。 支持传值或 getter（`MaybeAccessor`；`T` 不得为函数类型，见 `resolveValue` 契约）。",
+    "keywords": "config-provider MaybeAccessor<ThemeName>",
+    "href": "/components/config-provider#api-theme"
+  },
+  {
+    "type": "api",
+    "title": "ConfigProviderProps.density",
+    "description": "界面密度。 支持传值或 getter（`MaybeAccessor`；`T` 不得为函数类型，见 `resolveValue` 契约）。",
+    "keywords": "config-provider MaybeAccessor<Density>",
+    "href": "/components/config-provider#api-density"
+  },
+  {
+    "type": "api",
+    "title": "ConfigProviderProps.direction",
+    "description": "文字与布局方向。 支持传值或 getter（`MaybeAccessor`；`T` 不得为函数类型，见 `resolveValue` 契约）。",
+    "keywords": "config-provider MaybeAccessor<Direction>",
+    "href": "/components/config-provider#api-direction"
+  },
+  {
+    "type": "api",
+    "title": "ConfigProviderProps.zIndexBase",
+    "description": "浮层 z-index 的基础值，组件通过 CSS 变量叠加偏移量。 支持传值或 getter（`MaybeAccessor`；`T` 不得为函数类型，见 `resolveValue` 契约）。",
+    "keywords": "config-provider MaybeAccessor<number>",
+    "href": "/components/config-provider#api-zIndexBase"
+  },
+  {
+    "type": "api",
+    "title": "ConfigProviderProps.portalContainer",
+    "description": "浮层挂载容器；未提供时懒加载为 `document.body`。 支持传值或 getter（`MaybeAccessor`；`T` 不得为函数类型，见 `resolveValue` 契约）。",
+    "keywords": "config-provider MaybeAccessor<HTMLElement | undefined>",
+    "href": "/components/config-provider#api-portalContainer"
+  },
+  {
+    "type": "api",
+    "title": "ConfigProviderProps.themeTarget",
+    "description": "主题作用目标；`local` 写到包裹元素，`global` 写到 `document.documentElement`。 支持传值或 getter（`MaybeAccessor`；`T` 不得为函数类型，见 `resolveValue` 契约）。",
+    "keywords": "config-provider MaybeAccessor<'global' | 'local'>",
+    "href": "/components/config-provider#api-themeTarget"
+  },
+  {
+    "type": "api",
+    "title": "ConfigProviderProps.class",
+    "description": "包裹元素的自定义类名。",
+    "keywords": "config-provider string",
+    "href": "/components/config-provider#api-class"
+  },
+  {
+    "type": "api",
+    "title": "ConfigProviderProps.children",
+    "description": "子树内容。",
+    "keywords": "config-provider JSX.Element",
+    "href": "/components/config-provider#api-children"
+  },
+  {
+    "type": "api",
+    "title": "UIConfig.locale",
+    "description": "当前语言标识。",
+    "keywords": "config-provider Accessor<string>",
+    "href": "/components/config-provider#api-locale"
+  },
+  {
+    "type": "api",
+    "title": "UIConfig.theme",
+    "description": "当前主题；`system` 已在客户端解析为 `light` / `dark`，服务端一律为 `light`。",
+    "keywords": "config-provider Accessor<ThemeName>",
+    "href": "/components/config-provider#api-theme"
+  },
+  {
+    "type": "api",
+    "title": "UIConfig.density",
+    "description": "当前界面密度。",
+    "keywords": "config-provider Accessor<Density>",
+    "href": "/components/config-provider#api-density"
+  },
+  {
+    "type": "api",
+    "title": "UIConfig.direction",
+    "description": "当前文字与布局方向。",
+    "keywords": "config-provider Accessor<Direction>",
+    "href": "/components/config-provider#api-direction"
+  },
+  {
+    "type": "api",
+    "title": "UIConfig.zIndexBase",
+    "description": "当前浮层 z-index 基础值。",
+    "keywords": "config-provider Accessor<number>",
+    "href": "/components/config-provider#api-zIndexBase"
+  },
+  {
+    "type": "api",
+    "title": "UIConfig.portalContainer",
+    "description": "当前浮层挂载容器；调用时才解析默认值。",
+    "keywords": "config-provider Accessor<HTMLElement | undefined>",
+    "href": "/components/config-provider#api-portalContainer"
   },
   {
     "type": "page",

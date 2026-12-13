@@ -172,9 +172,8 @@ const buildExportPage = (key) => {
   const specifier = exportSpecifier(key);
   const slug = exportSlug(key);
   const component = catalog.components.find((item) => item.slug === slug && item.hasApi);
-  const extra = catalog.extraApis.find((item) => item.slug === slug);
   const api = apis[slug];
-  const title = component?.title ?? extra?.title ?? '';
+  const title = component?.title ?? '';
   const heading =
     key === '.'
       ? `根入口 \`${specifier}\``
@@ -191,9 +190,7 @@ const buildExportPage = (key) => {
     '## 概要',
     '',
     component?.description ??
-      (extra
-        ? '全局配置上下文，注入主题 / 密度 / 方向 / 语言 / z-index，注入值一律为 getter。'
-        : `\`${specifier}\` 是 \`${corePkg.name}\` 的公开子路径，条件导出如下。`),
+      `\`${specifier}\` 是 \`${corePkg.name}\` 的公开子路径，条件导出如下。`,
     '',
     '## 条件导出',
     '',
@@ -300,11 +297,7 @@ const buildExportPage = (key) => {
     path: exportPage(key),
     title: `# ${heading}`,
     kind: 'exports',
-    summary:
-      component?.description ??
-      (extra
-        ? '全局配置上下文：主题 / 密度 / 方向 / 语言 / z-index 的注入与完整 Props。'
-        : `\`${specifier}\` 的条件导出、产物路径与引入方式。`),
+    summary: component?.description ?? `\`${specifier}\` 的条件导出、产物路径与引入方式。`,
     body: `${parts.join('\n')}\n`,
   };
 };
@@ -646,8 +639,6 @@ const buildIndex = (pages) => {
         (item) =>
           `| [${item.title}](exports/${item.slug}.md) | \`${item.exportPath}\` | ${cell(item.description)} |`,
       ),
-    '',
-    '- [ConfigProvider 全局配置](exports/config-provider.md) · [样式](exports/styles-css.md) · [按组件样式通配](exports/styles.md) · [package.json](exports/package-json.md)',
     '',
     '## 指南与设计',
     '',

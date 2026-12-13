@@ -1,6 +1,6 @@
 # solid-craft-ui · 完整文档（llms-full.txt）
 
-> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 280 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
+> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 287 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
 
 ---
 
@@ -12,7 +12,7 @@
 
 ## 概要
 
-SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 62 个 exports 子路径、57 个组件页、206 个 Demo。
+SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 63 个 exports 子路径、59 个组件页、212 个 Demo。
 
 ## 关键约定
 
@@ -62,7 +62,7 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [Select 选择器](llms/exports/select.md) | `solid-craft/select` | 单选下拉，支持本地搜索、清除、空态与加载态；键盘与弹层定位由原语承担，SSR 只输出触发器静态骨架。 |
 | [Form 表单](llms/exports/form.md) | `solid-craft/form` | 表单引擎与字段壳：受控值、六类校验规则、三种布局、错误滚动与 label 三件套，SSR 输出完整静态骨架。 |
 | [DatePicker 日期选择](llms/exports/date-picker.md) | `solid-craft/date-picker` | 单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；支持时区偏移显示与按时区取今天，日期运算走 @internationalized/date，SSR 不取当前时间。 |
-| [RangePicker 日期范围](llms/exports/range-picker.md) | `solid-craft/range-picker` | 双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。 |
+| [DatePicker.RangePicker 日期范围](llms/exports/range-picker.md) | `solid-craft/range-picker` | 规范名 DatePicker.RangePicker（docs/04 §10 的子组件记法），实现走独立子路径 solid-craft/range-picker；双输入框日期区间支持悬停预览、反向归一化、键盘落点、showTime 与时区偏移。 |
 | [TimePicker 时间选择](llms/exports/time-picker.md) | `solid-craft/time-picker` | 独立时间选择：时 / 分 / 秒列、12 / 24 小时制、min·max 与 disabledTime 禁用；值为 24 小时制 HH:mm，也可由 DatePicker showTime 复用同一面板。 |
 | [Table 表格](llms/exports/table.md) | `solid-craft/table` | 数据表格：列配置、排序筛选、行选择、客户端 / 服务端分页与空 / 加载态；直接组合 Pagination / Empty / Spin，onChange 一次给出三参完整快照，SSR 输出完整静态骨架。 |
 | [Pagination 分页](llms/exports/pagination.md) | `solid-craft/pagination` | 页码、每页条数、快速跳转三段式；总页数变化时当前页自动收敛不越界，受控与非受控同口径，窄屏换行不横向溢出。 |
@@ -101,11 +101,11 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [Segmented 分段控制器](llms/exports/segmented.md) | `solid-craft/segmented` | 单选语义：根是 radiogroup、每项一个原生 radio，键盘由原语提供；选中态落 data-scui-current，与 :checked 双通道。 |
 | [Carousel 轮播](llms/exports/carousel.md) | `solid-craft/carousel` | 位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。 |
 | [Splitter 分栏](llms/exports/splitter.md) | `solid-craft/splitter` | 两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。 |
+| [Flex 弹性布局](llms/exports/flex.md) | `solid-craft/flex` | 容器的主轴分布与交叉轴对齐各用独立属性表达：justify 管主轴、align 管交叉轴，间距复用 size 档位；wrap 与 inline 存在即真。 |
 | [Image 图片](llms/exports/image.md) | `solid-craft/image` | object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。 |
 | [AutoComplete 联想输入](llms/exports/auto-complete.md) | `solid-craft/auto-complete` | 输入框文本就是值：键入即筛本地候选项，允许自由文本不被清空，onSearch 防抖后可用于远程检索；键盘与 ARIA 走原语。 |
 | [Transfer 穿梭框](llms/exports/transfer.md) | `solid-craft/transfer` | 两栏由「全量数据 + 已选集合」派生：勾选只是临时状态，按按钮才写值，输出顺序跟随数据源；支持面板搜索、全选半选与禁用项。 |
-
-- [ConfigProvider 全局配置](llms/exports/config-provider.md) · [样式](llms/exports/styles-css.md) · [按组件样式通配](llms/exports/styles.md) · [package.json](llms/exports/package-json.md)
+| [ConfigProvider 全局配置](llms/exports/config-provider.md) | `solid-craft/config-provider` | locale / 主题 / 密度 / 书写方向 / z-index 基准 / Portal 容器的单一注入点；themeTarget 可把主题写到包裹元素或根节点，system 主题只在客户端跟随系统偏好。 |
 
 ## 指南与设计
 
@@ -189,7 +189,7 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/select` → Select 选择器：单选下拉，支持本地搜索、清除、空态与加载态；键盘与弹层定位由原语承担，SSR 只输出触发器静态骨架。
 - `solid-craft/form` → Form 表单：表单引擎与字段壳：受控值、六类校验规则、三种布局、错误滚动与 label 三件套，SSR 输出完整静态骨架。
 - `solid-craft/date-picker` → DatePicker 日期选择：单选日期：min / max / disabledDate、自定义格式、中文 locale 与键盘导航；支持时区偏移显示与按时区取今天，日期运算走 @internationalized/date，SSR 不取当前时间。
-- `solid-craft/range-picker` → RangePicker 日期范围：双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。
+- `solid-craft/range-picker` → DatePicker.RangePicker 日期范围：规范名 DatePicker.RangePicker（docs/04 §10 的子组件记法），实现走独立子路径 solid-craft/range-picker；双输入框日期区间支持悬停预览、反向归一化、键盘落点、showTime 与时区偏移。
 - `solid-craft/time-picker` → TimePicker 时间选择：独立时间选择：时 / 分 / 秒列、12 / 24 小时制、min·max 与 disabledTime 禁用；值为 24 小时制 HH:mm，也可由 DatePicker showTime 复用同一面板。
 - `solid-craft/table` → Table 表格：数据表格：列配置、排序筛选、行选择、客户端 / 服务端分页与空 / 加载态；直接组合 Pagination / Empty / Spin，onChange 一次给出三参完整快照，SSR 输出完整静态骨架。
 - `solid-craft/pagination` → Pagination 分页：页码、每页条数、快速跳转三段式；总页数变化时当前页自动收敛不越界，受控与非受控同口径，窄屏换行不横向溢出。
@@ -228,9 +228,11 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/segmented` → Segmented 分段控制器：单选语义：根是 radiogroup、每项一个原生 radio，键盘由原语提供；选中态落 data-scui-current，与 :checked 双通道。
 - `solid-craft/carousel` → Carousel 轮播：位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。
 - `solid-craft/splitter` → Splitter 分栏：两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。
+- `solid-craft/flex` → Flex 弹性布局：容器的主轴分布与交叉轴对齐各用独立属性表达：justify 管主轴、align 管交叉轴，间距复用 size 档位；wrap 与 inline 存在即真。
 - `solid-craft/image` → Image 图片：object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。
 - `solid-craft/auto-complete` → AutoComplete 联想输入：输入框文本就是值：键入即筛本地候选项，允许自由文本不被清空，onSearch 防抖后可用于远程检索；键盘与 ARIA 走原语。
 - `solid-craft/transfer` → Transfer 穿梭框：两栏由「全量数据 + 已选集合」派生：勾选只是临时状态，按按钮才写值，输出顺序跟随数据源；支持面板搜索、全选半选与禁用项。
+- `solid-craft/config-provider` → ConfigProvider 全局配置：locale / 主题 / 密度 / 书写方向 / z-index 基准 / Portal 容器的单一注入点；themeTarget 可把主题写到包裹元素或根节点，system 主题只在客户端跟随系统偏好。
 
 - `solid-craft/config-provider` → ConfigProvider 全局配置
 
@@ -3158,13 +3160,13 @@ export interface ButtonProps
 
 <!-- source: llms/exports/range-picker.md -->
 
-# RangePicker 日期范围（`solid-craft/range-picker`）
+# DatePicker.RangePicker 日期范围（`solid-craft/range-picker`）
 
 > 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
 
 ## 概要
 
-双输入框日期区间：选起点后悬停预览、反向点击自动归一化、键盘两段落点与焦点移交；支持 showTime 组合边界与时区偏移显示，同日 / 跨月 / 跨年边界与 min·max 约束共用一套日期内核。
+规范名 DatePicker.RangePicker（docs/04 §10 的子组件记法），实现走独立子路径 solid-craft/range-picker；双输入框日期区间支持悬停预览、反向归一化、键盘落点、showTime 与时区偏移。
 
 ## 条件导出
 
@@ -8504,7 +8506,7 @@ export interface ButtonProps
 
 ## 概要
 
-全局配置上下文，注入主题 / 密度 / 方向 / 语言 / z-index，注入值一律为 getter。
+locale / 主题 / 密度 / 书写方向 / z-index 基准 / Portal 容器的单一注入点；themeTarget 可把主题写到包裹元素或根节点，system 主题只在客户端跟随系统偏好。
 
 ## 条件导出
 
@@ -8640,6 +8642,42 @@ export interface UIConfig {
   portalContainer: Accessor<HTMLElement | undefined>;
 }
 ```
+
+## 相关 Demo（完整源码见链接页）
+
+- [基础用法](llms/demos/config-provider-basic.md)：包裹子树注入 locale 与 z-index 基准，子组件用 useConfig 读取。（源文件 `packages/core/src/components/config-provider/demos/basic.tsx`）
+- [书写方向与 Portal](llms/demos/config-provider-direction.md)：direction 输出 data-scui-direction，portalContainer 可把浮层挂到指定容器。（源文件 `packages/core/src/components/config-provider/demos/direction.tsx`）
+- [主题与密度](llms/demos/config-provider-theme.md)：theme / density 写到包裹元素的 data-theme 与 data-scui-density；system 仅在客户端跟随系统。（源文件 `packages/core/src/components/config-provider/demos/theme.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
 
 ---
 
@@ -8915,6 +8953,7 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./segmented` → [solid-craft/segmented](llms/exports/segmented.md)
 - `./carousel` → [solid-craft/carousel](llms/exports/carousel.md)
 - `./splitter` → [solid-craft/splitter](llms/exports/splitter.md)
+- `./flex` → [solid-craft/flex](llms/exports/flex.md)
 - `./image` → [solid-craft/image](llms/exports/image.md)
 - `./auto-complete` → [solid-craft/auto-complete](llms/exports/auto-complete.md)
 - `./transfer` → [solid-craft/transfer](llms/exports/transfer.md)
@@ -10836,6 +10875,147 @@ export interface SplitterProps extends Omit<
 - [左右分栏](llms/demos/splitter-basic.md)：分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。（源文件 `packages/core/src/components/splitter/demos/basic.tsx`）
 - [最小最大与受控](llms/demos/splitter-constrained.md)：min / max 同时约束拖拽与键盘：到头后继续按方向键不会越界；传入 value 即受控，组件只发 onChange。（源文件 `packages/core/src/components/splitter/demos/constrained.tsx`）
 - [上下分栏](llms/demos/splitter-vertical.md)：direction 为 vertical 时改为上下分栏，分隔条的 aria-orientation 随之变成 horizontal，方向键也跟着换成上下。（源文件 `packages/core/src/components/splitter/demos/vertical.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/flex.md -->
+
+# Flex 弹性布局（`solid-craft/flex`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+容器的主轴分布与交叉轴对齐各用独立属性表达：justify 管主轴、align 管交叉轴，间距复用 size 档位；wrap 与 inline 存在即真。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/flex/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/flex/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/flex/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/flex/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/flex';
+```
+
+## API
+
+### FlexProps
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | 排列方向；与 `Divider` / `Space` 共用 `data-scui-orientation` 值域。 | 否 |
+| `justify` | `FlexJustify` | `'start'` | 主轴分布。 | 否 |
+| `align` | `FlexAlign` | `'stretch'` | 交叉轴对齐。 | 否 |
+| `wrap` | `boolean` | `false` | 主轴分布之外的行 / 列换行开关。 | 否 |
+| `gap` | `FlexGap` | `'medium'` | 子项间距档位。 | 否 |
+| `inline` | `boolean` | `false` | 用 `inline-flex` 而不是 `flex` 参与外部排版；存在即真。 | 否 |
+| `class` | `string` | `undefined` | 自定义类名。 | 否 |
+| `children` | `JSX.Element` | `undefined` | 子项内容。 | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/flex/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+import type { JSX } from 'solid-js';
+
+/** 主轴分布；写入 DOM 属性 `data-scui-justify`。 */
+export type FlexJustify = 'start' | 'center' | 'end' | 'between' | 'around';
+
+/** 交叉轴对齐；写入 DOM 属性 `data-scui-align`。 */
+export type FlexAlign = 'stretch' | 'start' | 'center' | 'end' | 'baseline';
+
+/** 间距档位；复用既有 `data-scui-size` 与 spacing token。 */
+export type FlexGap = 'small' | 'medium' | 'large';
+
+export interface FlexProps {
+  /**
+   * 排列方向；与 `Divider` / `Space` 共用 `data-scui-orientation` 值域。
+   * @default 'horizontal'
+   */
+  direction?: 'horizontal' | 'vertical';
+  /**
+   * 主轴分布。
+   * @default 'start'
+   */
+  justify?: FlexJustify;
+  /**
+   * 交叉轴对齐。
+   * @default 'stretch'
+   */
+  align?: FlexAlign;
+  /**
+   * 主轴分布之外的行 / 列换行开关。
+   * @default false
+   */
+  wrap?: boolean;
+  /**
+   * 子项间距档位。
+   * @default 'medium'
+   */
+  gap?: FlexGap;
+  /**
+   * 用 `inline-flex` 而不是 `flex` 参与外部排版；存在即真。
+   * @default false
+   */
+  inline?: boolean;
+  /**
+   * 自定义类名。
+   * @default undefined
+   */
+  class?: string;
+  /**
+   * 子项内容。
+   * @default undefined
+   */
+  children?: JSX.Element;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [主轴与交叉轴](llms/demos/flex-align.md)：justify 决定主轴分布，align 决定交叉轴对齐，两者互不复用属性。（源文件 `packages/core/src/components/flex/demos/align.tsx`）
+- [基础排列](llms/demos/flex-basic.md)：横纵两向与三档间距；默认 stretch 交叉轴对齐。（源文件 `packages/core/src/components/flex/demos/basic.tsx`）
+- [换行与行内](llms/demos/flex-wrap.md)：wrap 只影响子项换行；inline 让容器按行内块参与外部排版。（源文件 `packages/core/src/components/flex/demos/wrap.tsx`）
 
 ## 相关规范
 
@@ -16433,7 +16613,7 @@ export default function ZoneTodayDemo() {
 
 <!-- source: llms/demos/range-picker-basic.md -->
 
-# RangePicker 日期范围 · 基础用法（源码）
+# DatePicker.RangePicker 日期范围 · 基础用法（源码）
 
 > 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/range-picker/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
 
@@ -16525,14 +16705,14 @@ export default function BasicDemo() {
 
 ## 相关页面
 
-- [RangePicker 日期范围 API](llms/exports/range-picker.md)
+- [DatePicker.RangePicker 日期范围 API](llms/exports/range-picker.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---
 
 <!-- source: llms/demos/range-picker-boundary.md -->
 
-# RangePicker 日期范围 · 组合边界（源码）
+# DatePicker.RangePicker 日期范围 · 组合边界（源码）
 
 > 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/range-picker/demos/boundary.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
 
@@ -16577,14 +16757,14 @@ export default function BoundaryDemo() {
 
 ## 相关页面
 
-- [RangePicker 日期范围 API](llms/exports/range-picker.md)
+- [DatePicker.RangePicker 日期范围 API](llms/exports/range-picker.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---
 
 <!-- source: llms/demos/range-picker-constraints.md -->
 
-# RangePicker 日期范围 · 可选范围（源码）
+# DatePicker.RangePicker 日期范围 · 可选范围（源码）
 
 > 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/range-picker/demos/constraints.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
 
@@ -16645,14 +16825,14 @@ export default function ConstraintsDemo() {
 
 ## 相关页面
 
-- [RangePicker 日期范围 API](llms/exports/range-picker.md)
+- [DatePicker.RangePicker 日期范围 API](llms/exports/range-picker.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---
 
 <!-- source: llms/demos/range-picker-format.md -->
 
-# RangePicker 日期范围 · 格式与尺寸（源码）
+# DatePicker.RangePicker 日期范围 · 格式与尺寸（源码）
 
 > 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/range-picker/demos/format.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
 
@@ -16709,14 +16889,14 @@ export default function Format() {
 
 ## 相关页面
 
-- [RangePicker 日期范围 API](llms/exports/range-picker.md)
+- [DatePicker.RangePicker 日期范围 API](llms/exports/range-picker.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---
 
 <!-- source: llms/demos/range-picker-show-time.md -->
 
-# RangePicker 日期范围 · 范围带时间（源码）
+# DatePicker.RangePicker 日期范围 · 范围带时间（源码）
 
 > 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/range-picker/demos/show-time.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
 
@@ -16762,14 +16942,14 @@ export default function ShowTimeDemo() {
 
 ## 相关页面
 
-- [RangePicker 日期范围 API](llms/exports/range-picker.md)
+- [DatePicker.RangePicker 日期范围 API](llms/exports/range-picker.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---
 
 <!-- source: llms/demos/range-picker-zone.md -->
 
-# RangePicker 日期范围 · 范围与时区（源码）
+# DatePicker.RangePicker 日期范围 · 范围与时区（源码）
 
 > 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/range-picker/demos/zone.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
 
@@ -16821,7 +17001,7 @@ export default function ZoneDemo() {
 
 ## 相关页面
 
-- [RangePicker 日期范围 API](llms/exports/range-picker.md)
+- [DatePicker.RangePicker 日期范围 API](llms/exports/range-picker.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---
@@ -25193,6 +25373,159 @@ export default function SplitterVerticalDemo() {
 
 ---
 
+<!-- source: llms/demos/flex-align.md -->
+
+# Flex 弹性布局 · 主轴与交叉轴（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/flex/demos/align.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+justify 决定主轴分布，align 决定交叉轴对齐，两者互不复用属性。
+
+## 完整源码
+
+```tsx
+import { Flex, Tag } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '主轴与交叉轴',
+  description: 'justify 决定主轴分布，align 决定交叉轴对齐，两者互不复用属性。',
+};
+
+export default function Align() {
+  return (
+    <>
+      <DemoSection title="主轴分布">
+        <Flex justify="between">
+          <Tag>左</Tag>
+          <Tag>中</Tag>
+          <Tag>右</Tag>
+        </Flex>
+        <Flex justify="around">
+          <Tag>环绕一</Tag>
+          <Tag>环绕二</Tag>
+        </Flex>
+      </DemoSection>
+      <DemoSection title="交叉轴对齐">
+        <Flex align="center" gap="small">
+          <Tag>居中甲</Tag>
+          <Tag>居中乙</Tag>
+        </Flex>
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Flex 弹性布局 API](llms/exports/flex.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/flex-basic.md -->
+
+# Flex 弹性布局 · 基础排列（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/flex/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+横纵两向与三档间距；默认 stretch 交叉轴对齐。
+
+## 完整源码
+
+```tsx
+import { Flex, Tag } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '基础排列',
+  description: '横纵两向与三档间距；默认 stretch 交叉轴对齐。',
+};
+
+export default function Basic() {
+  return (
+    <>
+      <DemoSection title="横向">
+        <Flex gap="small">
+          <Tag>甲</Tag>
+          <Tag>乙</Tag>
+          <Tag>丙</Tag>
+        </Flex>
+      </DemoSection>
+      <DemoSection title="纵向">
+        <Flex direction="vertical" gap="large" align="start">
+          <Tag color="primary">第一行</Tag>
+          <Tag color="success">第二行</Tag>
+        </Flex>
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Flex 弹性布局 API](llms/exports/flex.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/flex-wrap.md -->
+
+# Flex 弹性布局 · 换行与行内（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/flex/demos/wrap.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+wrap 只影响子项换行；inline 让容器按行内块参与外部排版。
+
+## 完整源码
+
+```tsx
+import { Flex, Tag } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '换行与行内',
+  description: 'wrap 只影响子项换行；inline 让容器按行内块参与外部排版。',
+};
+
+export default function Wrap() {
+  return (
+    <>
+      <DemoSection title="换行">
+        <Flex wrap gap="small">
+          {['一', '二', '三', '四', '五', '六'].map((label) => (
+            <Tag>{label}</Tag>
+          ))}
+        </Flex>
+      </DemoSection>
+      <DemoSection title="行内容器">
+        <span>段前</span>
+        <Flex inline justify="center" gap="small">
+          <Tag>行内甲</Tag>
+          <Tag>行内乙</Tag>
+        </Flex>
+        <span>段后</span>
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Flex 弹性布局 API](llms/exports/flex.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
 <!-- source: llms/demos/image-basic.md -->
 
 # Image 图片 · 四种填充方式（源码）
@@ -25698,6 +26031,152 @@ export default function TransferSearchDemo() {
 ## 相关页面
 
 - [Transfer 穿梭框 API](llms/exports/transfer.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/config-provider-basic.md -->
+
+# ConfigProvider 全局配置 · 基础用法（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/config-provider/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+包裹子树注入 locale 与 z-index 基准，子组件用 useConfig 读取。
+
+## 完整源码
+
+```tsx
+import { Button, ConfigProvider, Tag, useConfig } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '基础用法',
+  description: '包裹子树注入 locale 与 z-index 基准，子组件用 useConfig 读取。',
+};
+
+function ConfigReadout() {
+  const config = useConfig();
+  return (
+    <Tag>
+      {config.locale()} / zIndex {config.zIndexBase()}
+    </Tag>
+  );
+}
+
+export default function Basic() {
+  return (
+    <DemoSection title="注入与读取">
+      <ConfigProvider locale="zh-CN" zIndexBase={1000}>
+        <ConfigReadout />
+        <Button>子树按钮</Button>
+      </ConfigProvider>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [ConfigProvider 全局配置 API](llms/exports/config-provider.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/config-provider-direction.md -->
+
+# ConfigProvider 全局配置 · 书写方向与 Portal（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/config-provider/demos/direction.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+direction 输出 data-scui-direction，portalContainer 可把浮层挂到指定容器。
+
+## 完整源码
+
+```tsx
+import { ConfigProvider, Tag } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '书写方向与 Portal',
+  description: 'direction 输出 data-scui-direction，portalContainer 可把浮层挂到指定容器。',
+};
+
+export default function Direction() {
+  return (
+    <>
+      <DemoSection title="从左到右">
+        <ConfigProvider direction="ltr">
+          <Tag>ltr 内容</Tag>
+        </ConfigProvider>
+      </DemoSection>
+      <DemoSection title="从右到左">
+        <ConfigProvider direction="rtl" theme="dark">
+          <Tag>rtl 内容</Tag>
+        </ConfigProvider>
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [ConfigProvider 全局配置 API](llms/exports/config-provider.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/config-provider-theme.md -->
+
+# ConfigProvider 全局配置 · 主题与密度（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/config-provider/demos/theme.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+theme / density 写到包裹元素的 data-theme 与 data-scui-density；system 仅在客户端跟随系统。
+
+## 完整源码
+
+```tsx
+import { Button, Card, ConfigProvider } from 'solid-craft';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '主题与密度',
+  description:
+    'theme / density 写到包裹元素的 data-theme 与 data-scui-density；system 仅在客户端跟随系统。',
+};
+
+export default function Theme() {
+  return (
+    <>
+      <DemoSection title="暗色 + 紧凑">
+        <ConfigProvider theme="dark" density="compact">
+          <Card title="暗色卡片">
+            <Button>紧凑按钮</Button>
+          </Card>
+        </ConfigProvider>
+      </DemoSection>
+      <DemoSection title="亮色 + 默认密度">
+        <ConfigProvider theme="light" density="default">
+          <Card title="亮色卡片">
+            <Button>默认按钮</Button>
+          </Card>
+        </ConfigProvider>
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [ConfigProvider 全局配置 API](llms/exports/config-provider.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---

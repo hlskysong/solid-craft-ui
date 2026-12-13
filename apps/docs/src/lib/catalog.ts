@@ -22,6 +22,8 @@ export interface ComponentMeta {
   description: string;
   exportPath: string | null;
   hasApi: boolean;
+  /** 实现不在 components/<slug>/ 下时，指向真正的 Props 类型文件（当前仅 ConfigProvider）。 */
+  apiSource?: string;
   demos: DemoMeta[];
 }
 
@@ -32,20 +34,12 @@ export interface PageMeta {
   keywords: string[];
 }
 
-export interface ExtraApiMeta {
-  slug: string;
-  title: string;
-  source: string;
-  exportPath: string;
-}
-
 export interface Catalog {
   version: string;
   slugs: string[];
   components: ComponentMeta[];
   guidePages: PageMeta[];
   designPages: PageMeta[];
-  extraApis: ExtraApiMeta[];
 }
 
 export interface ApiProp {

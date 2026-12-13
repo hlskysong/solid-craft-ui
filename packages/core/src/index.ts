@@ -289,6 +289,8 @@ export { Carousel } from './components/carousel';
 export type { CarouselItem, CarouselProps } from './components/carousel';
 export { Splitter } from './components/splitter';
 export type { SplitterDirection, SplitterPanel, SplitterProps } from './components/splitter';
+export { Flex } from './components/flex';
+export type { FlexAlign, FlexGap, FlexJustify, FlexProps } from './components/flex';
 export { Image } from './components/image';
 export type { ImageFit, ImageProps } from './components/image';
 export { AutoComplete } from './components/auto-complete';

@@ -4,7 +4,7 @@
 
 ## 概要
 
-全局配置上下文，注入主题 / 密度 / 方向 / 语言 / z-index，注入值一律为 getter。
+locale / 主题 / 密度 / 书写方向 / z-index 基准 / Portal 容器的单一注入点；themeTarget 可把主题写到包裹元素或根节点，system 主题只在客户端跟随系统偏好。
 
 ## 条件导出
 
@@ -140,3 +140,39 @@ export interface UIConfig {
   portalContainer: Accessor<HTMLElement | undefined>;
 }
 ```
+
+## 相关 Demo（完整源码见链接页）
+
+- [基础用法](../demos/config-provider-basic.md)：包裹子树注入 locale 与 z-index 基准，子组件用 useConfig 读取。（源文件 `packages/core/src/components/config-provider/demos/basic.tsx`）
+- [书写方向与 Portal](../demos/config-provider-direction.md)：direction 输出 data-scui-direction，portalContainer 可把浮层挂到指定容器。（源文件 `packages/core/src/components/config-provider/demos/direction.tsx`）
+- [主题与密度](../demos/config-provider-theme.md)：theme / density 写到包裹元素的 data-theme 与 data-scui-density；system 仅在客户端跟随系统。（源文件 `packages/core/src/components/config-provider/demos/theme.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。

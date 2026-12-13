@@ -48,3 +48,21 @@
 
 > 评审结论已于 2026-11-11 落盘；据此把 `docs/08` 的 T0-03 主行勾 `[x]`、复审 C09 / C14、
 > 再依「全部 Spike」依赖闭合 T0-04 与 T1-13。三项勾选与复审记录见 `docs/08 §30.11`。
+
+## 10. v1.0 API 冻结评审签字（2026-12-13，T5-14）
+
+| 项 | 结论 |
+| --- | --- |
+| 评审人 | Aming |
+| 评审日期 | 2026-12-13 |
+| 通过 / 驳回 / 附条件通过 | **通过**：v1.0 对外 API 面冻结；本轮差集核对与三项裁决如下，签字后新增 / 改名 prop 需另行裁决 |
+| 裁决 ①（Flex） | `docs/04 §2.1` 的 P1 `Flex` 此前零实现，本轮**完整补齐**（S 复杂度：容器排版四态 + wrap / inline 两开关），新增 `./flex` 子路径与 `data-scui-justify` / `data-scui-inline` 两个属性 |
+| 裁决 ②（ConfigProvider） | 此前有实现 / 导出 / 单测 / API 表，但**无 Demo / 无目录条目**，不满足「v1.0 组件 100% 有 Demo + API + 设计说明」；本轮**完整补齐**（catalog 条目 + 3 Demo + SSR + 基线 + E2E）。实现仍留在 `src/config-provider/`，`generate-docs.mjs` 用 catalog 的 `apiSource` 指到其 `types.ts`，不复制双真源；原 `EXTRA_APIS` 手工补充通道随本轮退役 |
+| 裁决 ③（RangePicker） | 规范名取 **`DatePicker.RangePicker`**（`docs/04 §10` 的子组件记法）；不改名、不改运行时导出，实现继续走 `solid-craft/range-picker` 独立子路径，catalog 标题与描述同步标注规范名。冻结清单把两者视为同一 API 的两个视角，不算缺口也不算越界 |
+| v1.0 组件清单核对 | `docs/04 §2` P0 33 + P1 28 = **61 项**：56 项独立登记 catalog、3 项以能力形态并入宿主子路径（`InputNumber` / `Textarea` → `solid-craft/input`，`Message` → `solid-craft/app` 静态 API）、2 项本轮补齐（Flex / ConfigProvider）；反向差集仅 `DatePicker.RangePicker` 一项，已按裁决 ③ 收口 |
+| D-05 Q9–Q15 | 按 `docs/07 §3.1` 建议默认执行并关闭（该节原文「未回复即按建议默认执行，不阻塞启动」）：存量增量替换不强制迁移 / A11y WCAG 2.1 AA / 暗色 + 紧凑优先且品牌主题 v1.0 / 图表·富文本·PDF 集成第三方 / 不支持 Webpack 4 / 中英双语且 RTL 机制预留。逐项对应证据见 `docs/08 §30.87` 第四节 |
+| `@tanstack/solid-virtual` | 已于 2026-11-28 由 Aming 裁决引入（§30.71），`^3.13.55` 进 core dependencies，1 万行 60.12 fps / p95 18.2 ms 实测，35 KB 预算转正；本轮只做收口引用，不重复裁决 |
+| 冻结边界 | 冻结对象为**对外可观察面**：子路径清单（63 条 exports）、Props 类型与默认值、`data-scui-*` 契约、Demo / API 生成物。内部实现、原语、样式与测试可继续改，只要不改变上述可观察面 |
+| 不进 v1.0 | ProTable / ProForm / SearchForm / PageContainer、打印 / 权限包裹 / 主题编辑器、图表 / 富文本 / PDF、暗色·紧凑·RTL 全量视觉回归、流式 SSR / Portal 细则 / 微前端示例（Phase 6），Transfer 面板分页（需求驱动后再排） |
+
+> 签字落盘于 `packages/core/spikes/api-draft/REVIEW.md` 第 10 节；治理回写与机器锚点见 `docs/08 §30.87`。

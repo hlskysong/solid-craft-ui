@@ -1,0 +1,73 @@
+:where(.scui-flex) {
+  display: flex;
+  box-sizing: border-box;
+  min-inline-size: 0;
+
+  &[data-scui-inline] {
+    display: inline-flex;
+  }
+
+  &[data-scui-orientation='horizontal'] {
+    flex-direction: row;
+  }
+
+  &[data-scui-orientation='vertical'] {
+    flex-direction: column;
+  }
+
+  &[data-scui-justify='start'] {
+    justify-content: flex-start;
+  }
+
+  &[data-scui-justify='center'] {
+    justify-content: center;
+  }
+
+  &[data-scui-justify='end'] {
+    justify-content: flex-end;
+  }
+
+  &[data-scui-justify='between'] {
+    justify-content: space-between;
+  }
+
+  &[data-scui-justify='around'] {
+    justify-content: space-around;
+  }
+
+  &[data-scui-align='stretch'] {
+    align-items: stretch;
+  }
+
+  &[data-scui-align='start'] {
+    align-items: flex-start;
+  }
+
+  &[data-scui-align='center'] {
+    align-items: center;
+  }
+
+  &[data-scui-align='end'] {
+    align-items: flex-end;
+  }
+
+  &[data-scui-align='baseline'] {
+    align-items: baseline;
+  }
+
+  &[data-scui-wrap='true'] {
+    flex-wrap: wrap;
+  }
+
+  &[data-scui-size='small'] {
+    gap: var(--scui-space-2);
+  }
+
+  &[data-scui-size='medium'] {
+    gap: var(--scui-space-3);
+  }
+
+  &[data-scui-size='large'] {
+    gap: var(--scui-space-4);
+  }
+}

@@ -1,4 +1,4 @@
-# RangePicker 日期范围 · 可选范围（源码）
+# DatePicker.RangePicker 日期范围 · 可选范围（源码）
 
 > 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/range-picker/demos/constraints.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
 
@@ -59,5 +59,5 @@ export default function ConstraintsDemo() {
 
 ## 相关页面
 
-- [RangePicker 日期范围 API](../exports/range-picker.md)
+- [DatePicker.RangePicker 日期范围 API](../exports/range-picker.md)
 - [设计 Token](../design/tokens.md)

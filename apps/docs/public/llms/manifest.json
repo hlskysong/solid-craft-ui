@@ -3,7 +3,7 @@
   "package": "solid-craft",
   "index": "llms.txt",
   "full": "llms-full.txt",
-  "pageCount": 280,
+  "pageCount": 287,
   "packageDocs": [
     "llms.txt",
     "llms-full.txt",
@@ -92,7 +92,7 @@
     },
     {
       "path": "llms/exports/range-picker.md",
-      "title": "# RangePicker 日期范围（`solid-craft/range-picker`）",
+      "title": "# DatePicker.RangePicker 日期范围（`solid-craft/range-picker`）",
       "kind": "exports"
     },
     {
@@ -308,6 +308,11 @@
     {
       "path": "llms/exports/splitter.md",
       "title": "# Splitter 分栏（`solid-craft/splitter`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/flex.md",
+      "title": "# Flex 弹性布局（`solid-craft/flex`）",
       "kind": "exports"
     },
     {
@@ -667,32 +672,32 @@
     },
     {
       "path": "llms/demos/range-picker-basic.md",
-      "title": "# RangePicker 日期范围 · 基础用法（源码）",
+      "title": "# DatePicker.RangePicker 日期范围 · 基础用法（源码）",
       "kind": "demos"
     },
     {
       "path": "llms/demos/range-picker-boundary.md",
-      "title": "# RangePicker 日期范围 · 组合边界（源码）",
+      "title": "# DatePicker.RangePicker 日期范围 · 组合边界（源码）",
       "kind": "demos"
     },
     {
       "path": "llms/demos/range-picker-constraints.md",
-      "title": "# RangePicker 日期范围 · 可选范围（源码）",
+      "title": "# DatePicker.RangePicker 日期范围 · 可选范围（源码）",
       "kind": "demos"
     },
     {
       "path": "llms/demos/range-picker-format.md",
-      "title": "# RangePicker 日期范围 · 格式与尺寸（源码）",
+      "title": "# DatePicker.RangePicker 日期范围 · 格式与尺寸（源码）",
       "kind": "demos"
     },
     {
       "path": "llms/demos/range-picker-show-time.md",
-      "title": "# RangePicker 日期范围 · 范围带时间（源码）",
+      "title": "# DatePicker.RangePicker 日期范围 · 范围带时间（源码）",
       "kind": "demos"
     },
     {
       "path": "llms/demos/range-picker-zone.md",
-      "title": "# RangePicker 日期范围 · 范围与时区（源码）",
+      "title": "# DatePicker.RangePicker 日期范围 · 范围与时区（源码）",
       "kind": "demos"
     },
     {
@@ -1366,6 +1371,21 @@
       "kind": "demos"
     },
     {
+      "path": "llms/demos/flex-align.md",
+      "title": "# Flex 弹性布局 · 主轴与交叉轴（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/flex-basic.md",
+      "title": "# Flex 弹性布局 · 基础排列（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/flex-wrap.md",
+      "title": "# Flex 弹性布局 · 换行与行内（源码）",
+      "kind": "demos"
+    },
+    {
       "path": "llms/demos/image-basic.md",
       "title": "# Image 图片 · 四种填充方式（源码）",
       "kind": "demos"
@@ -1408,6 +1428,21 @@
     {
       "path": "llms/demos/transfer-search.md",
       "title": "# Transfer 穿梭框 · 搜索与全选（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/config-provider-basic.md",
+      "title": "# ConfigProvider 全局配置 · 基础用法（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/config-provider-direction.md",
+      "title": "# ConfigProvider 全局配置 · 书写方向与 Portal（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/config-provider-theme.md",
+      "title": "# ConfigProvider 全局配置 · 主题与密度（源码）",
       "kind": "demos"
     }
   ],
@@ -1471,6 +1506,7 @@
     "./segmented": "llms/exports/segmented.md",
     "./carousel": "llms/exports/carousel.md",
     "./splitter": "llms/exports/splitter.md",
+    "./flex": "llms/exports/flex.md",
     "./image": "llms/exports/image.md",
     "./auto-complete": "llms/exports/auto-complete.md",
     "./transfer": "llms/exports/transfer.md"
@@ -1536,6 +1572,7 @@
     "llms/exports/segmented.md",
     "llms/exports/carousel.md",
     "llms/exports/splitter.md",
+    "llms/exports/flex.md",
     "llms/exports/image.md",
     "llms/exports/auto-complete.md",
     "llms/exports/transfer.md",
@@ -1748,6 +1785,9 @@
     "llms/demos/splitter-basic.md",
     "llms/demos/splitter-constrained.md",
     "llms/demos/splitter-vertical.md",
+    "llms/demos/flex-align.md",
+    "llms/demos/flex-basic.md",
+    "llms/demos/flex-wrap.md",
     "llms/demos/image-basic.md",
     "llms/demos/image-fallback.md",
     "llms/demos/image-preview.md",
@@ -1756,7 +1796,10 @@
     "llms/demos/auto-complete-remote.md",
     "llms/demos/transfer-basic.md",
     "llms/demos/transfer-disabled.md",
-    "llms/demos/transfer-search.md"
+    "llms/demos/transfer-search.md",
+    "llms/demos/config-provider-basic.md",
+    "llms/demos/config-provider-direction.md",
+    "llms/demos/config-provider-theme.md"
   ],
   "requiredSections": [
     "SSR 与 Hydration",

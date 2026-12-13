@@ -7,12 +7,14 @@
 
 | 属性 | 取值 | 语义 | 适用组件 |
 | --- | --- | --- | --- |
-| `data-scui-size` | `small \| medium \| large` | 尺寸，默认 `medium`；禁止 `sm` / `md` | Select / DatePicker / TimePicker / Form / Table / Pagination / Modal / Drawer |
+| `data-scui-size` | `small \| medium \| large` | 尺寸 / 间距档位，默认 `medium`；禁止 `sm` / `md`；Flex 用它表达子项间距（T5-14） | Select / DatePicker / TimePicker / Form / Table / Pagination / Modal / Drawer / Space / Flex |
 | `data-scui-time-unit` | `meridiem \| hour \| minute \| second` | 时间面板的列类型（恒输出）；刻意不复用 `data-scui-column`（Descriptions 的「一行几列」语义），同名不同义违反 R1（T4-13） | TimePicker / DatePicker（showTime） |
 | `data-scui-index` | `0..n` | 选项在其列中的序号，供方向键定位（T4-13） | TimePicker |
 | `data-scui-hour12` / `data-scui-seconds` | `''`（存在即真） | 时间面板使用 12 小时制 / 带秒列（T4-13） | TimePicker / DatePicker（showTime） |
 | `data-scui-color` | `primary \| neutral \| success \| warning \| danger` | **控件的配色语义**，恒输出（Button 默认 `primary`、Tag 默认 `neutral`）；与 `demos/shared.tsx` 的 `COLORS` 同口径。AGENTS.md 硬约束 3 早就把「颜色」指派给 `-color`，Button 自 T1 起一直在输出，本行是 T3-10 补齐的**登记表缺漏**（此前只写在代码里）。刻意不复用 `data-scui-kind`（反馈语义类型，取值含 `info` / `loading`）或 `data-scui-variant`（Skeleton 骨架形状）——同名不同义违反 R1（T3-10） | Button / Tag |
 | `data-scui-block` | `''`（存在即真） | 整块撑满父容器（每段等分宽度）；只是布局开关，不表达状态（T5-12） | Segmented |
+| `data-scui-justify` | `start \| center \| end \| between \| around` | 主轴分布（T5-14），恒输出（默认 `start`）。刻意新增而不复用 `data-scui-align`（Table 的列水平对齐 / Space·Flex 的交叉轴对齐）或 `data-scui-layout`（Form 布局）：两根轴必须能分别由 CSS 驱动，同名不同义违反 R1 | Flex |
+| `data-scui-inline` | `''`（存在即真） | 容器以 `inline-flex` 参与外部排版（T5-14）；与 `-block`（Segmented 整块撑满）方向相反但同为布局开关，各自存在即真 | Flex |
 | `data-scui-disabled` | `''`（存在即真） | 禁用态，配合原生 `disabled` / `aria-disabled` | 全部 |
 | `data-scui-invalid` | `'true' \| 'false'` | 校验失败；SSR 也输出，避免 hydration 属性差 | Form |
 | `data-scui-open` | `''` | 弹层展开 | Select / DatePicker / TimePicker / AutoComplete |

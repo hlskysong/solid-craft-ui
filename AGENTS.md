@@ -2,7 +2,7 @@
 
 > 供 AI 编码代理（opencode / WorkBuddy）读取。**规范全文见 `docs/01~07`（v0.3）**，本文件只列执行时必须遵守的硬约束与落盘清单；冲突时以 `docs/01~07` 为准。
 > 本文件对应实施清单 `docs/08-实施Todo.md` 的 T0-01 / T0-02。
-> 目标基线 SHA256: bf006ab21fe8a0cf5666b0bea1c983557e8035adffc2b4969c944ef1c15113bf
+> 目标基线 SHA256: 893a6d47f95a129829a91bb34ed06563b6bcf964fb542bb9168315a7cba6cab9
 
 ## 1. 运行环境
 

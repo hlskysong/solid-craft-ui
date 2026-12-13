@@ -366,6 +366,12 @@
       "import": "./dist/esm/components/splitter/index.js",
       "default": "./dist/esm/components/splitter/index.js"
     },
+    "./flex": {
+      "types": "./dist/types/components/flex/index.d.ts",
+      "solid": "./dist/source/components/flex/index.jsx",
+      "import": "./dist/esm/components/flex/index.js",
+      "default": "./dist/esm/components/flex/index.js"
+    },
     "./image": {
       "types": "./dist/types/components/image/index.d.ts",
       "solid": "./dist/source/components/image/index.jsx",

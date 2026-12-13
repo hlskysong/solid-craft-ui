@@ -2755,3 +2755,68 @@ test.describe('表单补充（T5-13）', () => {
     }
   });
 });
+
+test.describe('M5 Exit 补齐（T5-14）', () => {
+  test('Flex：主轴分布与交叉轴对齐各走独立属性', async ({ page }) => {
+    await page.goto('/components/flex/align?standalone=1');
+    await expect(page.locator('.scui-flex[data-scui-justify="between"]').first()).toHaveCount(1);
+    await expect(page.locator('.scui-flex[data-scui-justify="around"]').first()).toHaveCount(1);
+    await expect(page.locator('.scui-flex[data-scui-align="center"]').first()).toHaveCount(1);
+  });
+
+  test('Flex：wrap 与 inline 存在即真，关闭时属性缺席', async ({ page }) => {
+    await page.goto('/components/flex/wrap?standalone=1');
+    await expect(page.locator('.scui-flex[data-scui-wrap="true"]')).toHaveCount(1);
+    await expect(page.locator('.scui-flex[data-scui-inline]')).toHaveCount(1);
+    await expect(
+      page.locator('.scui-flex[data-scui-orientation="horizontal"]').first(),
+    ).toHaveAttribute('data-scui-size', 'small');
+  });
+
+  test('ConfigProvider：主题 / 密度 / 方向在首帧落到 wrapper', async ({ page }) => {
+    await page.goto('/components/config-provider/theme?standalone=1');
+    await expect(page.locator('.scui-config-provider[data-theme="dark"]').first()).toHaveAttribute(
+      'data-scui-density',
+      'compact',
+    );
+    await page.goto('/components/config-provider/direction?standalone=1');
+    await expect(
+      page.locator('.scui-config-provider[data-scui-direction="rtl"]').first(),
+    ).toHaveAttribute('data-theme', 'dark');
+  });
+
+  test('ConfigProvider：useConfig 在子树可读到注入值', async ({ page }) => {
+    await page.goto('/components/config-provider/basic?standalone=1');
+    await expect(page.getByText('zh-CN / zIndex 1000')).toHaveCount(1);
+  });
+
+  test('axe 扫描：Flex 与 ConfigProvider 页面无 serious / critical 违规', async ({ page }) => {
+    for (const path of [
+      '/components/flex/basic?standalone=1',
+      '/components/flex/align?standalone=1',
+      '/components/flex/wrap?standalone=1',
+      '/components/config-provider/basic?standalone=1',
+      '/components/config-provider/theme?standalone=1',
+      '/components/config-provider/direction?standalone=1',
+    ]) {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+        .analyze();
+      const serious = results.violations.filter(
+        (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+      );
+      for (const violation of serious) {
+        for (const node of violation.nodes.slice(0, 4)) {
+          const reason = (node.failureSummary ?? '').replaceAll('\n', ' ').slice(0, 200);
+          console.log(`[axe] ${path} ${violation.id} ${JSON.stringify(node.target)} :: ${reason}`);
+        }
+      }
+      expect(
+        serious.map(
+          (violation) => `${violation.id}(${violation.impact})×${violation.nodes.length}`,
+        ),
+      ).toEqual([]);
+    }
+  });
+});
