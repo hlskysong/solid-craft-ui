@@ -1,6 +1,33 @@
 import { ConfigProvider } from 'solid-craft';
+import type { Density, Direction, ThemeName } from 'solid-craft';
 import { render } from 'solid-js/web';
 import { demoComponents, demoKey, findComponent, findDemo } from './lib/catalog';
+
+/**
+ * T6-01：四档矩阵由 URL 参数驱动（06 §5.3）。默认值保持 light/ltr/default，
+ * 使既有 M1~M5 的 424 张基线逐字不变；只有显式带参数时才切档。
+ * 取值白名单与 ConfigProvider 的 ThemeName / Density / Direction 同源，非法值回落默认。
+ */
+type MatrixParams = {
+  theme: ThemeName;
+  density: Density;
+  direction: Direction;
+  label: string;
+};
+
+const readMatrix = (params: URLSearchParams): MatrixParams => {
+  const theme = params.get('theme');
+  const density = params.get('density');
+  const direction = params.get('direction');
+  const resolved: MatrixParams = {
+    theme: theme === 'dark' || theme === 'light' || theme === 'system' ? theme : 'light',
+    density: density === 'compact' ? 'compact' : 'default',
+    direction: direction === 'rtl' ? 'rtl' : 'ltr',
+    label: 'light / ltr / default',
+  };
+  resolved.label = `${resolved.theme} / ${resolved.direction} / ${resolved.density}`;
+  return resolved;
+};
 
 /**
  * ?standalone=1 的无 chrome Demo 宿主：06 §5.2「Playwright 针对文档站 Demo 页面运行」
@@ -19,6 +46,11 @@ export function renderStandalone(root: HTMLElement) {
   // 表现为「背景 0 差异、浮层全变」（§30.49）。base.css 靠这个类把固定字体补到浮层上。
   document.documentElement.classList.add('demo-standalone');
 
+  // 四档矩阵：ConfigProvider 只写 data-scui-direction 契约属性，文档 dir 由宿主负责
+  // （与 Shell.tsx 同源）；截图宿主同样要把 dir 落到 <html> 才能让逻辑属性真实镜像。
+  const matrix = readMatrix(new URLSearchParams(window.location.search));
+  document.documentElement.dir = matrix.direction;
+
   const parts = window.location.pathname.split('/').filter(Boolean);
   const slug = parts.length === 3 && parts[0] === 'components' ? parts[1] : 'overview';
   const requestedName = parts.length === 3 ? parts[2] : 'basic';
@@ -35,7 +67,12 @@ export function renderStandalone(root: HTMLElement) {
 
   render(
     () => (
-      <ConfigProvider theme="light" density="default" direction="ltr" themeTarget="global">
+      <ConfigProvider
+        theme={matrix.theme}
+        density={matrix.density}
+        direction={matrix.direction}
+        themeTarget="global"
+      >
         <main
           class="demo-root"
           data-testid="demo-root"
@@ -43,7 +80,7 @@ export function renderStandalone(root: HTMLElement) {
           data-demo-name={demo.name}
         >
           <h1 class="demo-root__title">{component.title}</h1>
-          <p class="demo-root__meta">light / ltr / default · 固定字体 · 关闭动画</p>
+          <p class="demo-root__meta">{matrix.label} · 固定字体 · 关闭动画</p>
           <Body />
         </main>
       </ConfigProvider>

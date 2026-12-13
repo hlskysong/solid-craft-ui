@@ -1,0 +1,55 @@
+{
+  "$comment": "T6-01 四档视觉矩阵单一真源：visual.spec.ts 与 scripts/check-ci.mjs 都读本文件反算基线与 URL 参数，避免两边各写一份清单漂移（docs/06 §5.3）。",
+  "viewports": [1280, 768],
+  "coreMatrix": "light-ltr-default",
+  "matrices": [
+    {
+      "id": "light-ltr-default",
+      "query": "",
+      "filter": "all"
+    },
+    {
+      "id": "dark-ltr-default",
+      "query": "&theme=dark",
+      "filter": "all"
+    },
+    {
+      "id": "light-ltr-compact",
+      "query": "&density=compact",
+      "filter": "all"
+    },
+    {
+      "id": "light-rtl-default",
+      "query": "&direction=rtl",
+      "filter": "rtl-sensitive",
+      "maxDemosPerComponent": 3
+    }
+  ],
+  "rtlSensitiveSlugs": [
+    "alert",
+    "auto-complete",
+    "badge",
+    "button",
+    "carousel",
+    "cascader",
+    "date-picker",
+    "drawer",
+    "dropdown",
+    "input",
+    "layout",
+    "list",
+    "menu",
+    "modal",
+    "pagination",
+    "popconfirm",
+    "range-picker",
+    "segmented",
+    "select",
+    "steps",
+    "switch",
+    "table",
+    "timeline",
+    "transfer",
+    "tree-select"
+  ]
+}

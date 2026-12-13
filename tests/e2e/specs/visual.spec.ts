@@ -1,5 +1,55 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
-import { CATALOG_DEMO_TOTAL, DEMO_CASES, E2E_FILTERED, demoCaseId } from '../demo-list';
+import {
+  CATALOG_DEMO_TOTAL,
+  DEMO_CASES,
+  E2E_FILTERED,
+  type DemoCase,
+  demoCaseId,
+} from '../demo-list';
+
+/**
+ * T6-01：四档矩阵的单一真源（docs/06 §5.3）。scripts/check-ci.mjs 读同一份 JSON 反算
+ * 基线总数与文件名，两边不可能各写一份清单而漂移。CI 设 SCUI_VISUAL_MATRIX=core 时
+ * 只跑 light 主档（adhoc 第二意见、CI 时间零增加），本机 verify 不设 ⇒ 全量四档。
+ */
+interface MatrixSpec {
+  id: string;
+  query: string;
+  filter: 'all' | 'rtl-sensitive';
+  maxDemosPerComponent?: number;
+}
+interface VisualMatrixConfig {
+  viewports: number[];
+  coreMatrix: string;
+  matrices: MatrixSpec[];
+  rtlSensitiveSlugs: string[];
+}
+const matrixConfig: VisualMatrixConfig = JSON.parse(
+  readFileSync(resolve(process.cwd(), 'tests/e2e/visual-matrix.json'), 'utf8'),
+);
+
+const coreOnly = (process.env.SCUI_VISUAL_MATRIX ?? 'all').trim().toLowerCase() === 'core';
+const activeMatrices = coreOnly
+  ? matrixConfig.matrices.filter((item) => item.id === matrixConfig.coreMatrix)
+  : matrixConfig.matrices;
+
+const rtlSlugs = new Set(matrixConfig.rtlSensitiveSlugs);
+const casesFor = (matrix: MatrixSpec): readonly DemoCase[] => {
+  if (matrix.filter === 'all') return DEMO_CASES;
+  // RTL 只对布局敏感组件取证；每组件最多取前 N 个 Demo，避免 table（19 Demo）单组件
+  // 把矩阵撑爆——06 §5.3 原文也是「rtl（布局敏感组件）」而非全量。
+  const perComponent = new Map<string, number>();
+  return DEMO_CASES.filter((item) => {
+    if (!rtlSlugs.has(item.slug)) return false;
+    const used = perComponent.get(item.slug) ?? 0;
+    const cap = matrix.maxDemosPerComponent ?? Number.POSITIVE_INFINITY;
+    if (used >= cap) return false;
+    perComponent.set(item.slug, used + 1);
+    return true;
+  });
+};
 
 /**
  * 覆盖守卫（不截图，只查清单本身）：
@@ -25,7 +75,7 @@ test('清单覆盖守卫：DEMO_CASES 未被截断且 id 唯一', () => {
  * 基线文件名固定为 `light-ltr-default-<slug>-<demo>-<width>.png`，
  * `scripts/check-ci.mjs` 会按 catalog 反算这份名单，多一张 / 少一张都红灯。
  */
-const VIEWPORTS = [1280, 768] as const;
+const VIEWPORTS = matrixConfig.viewports;
 
 /**
  * 浮层打开态的受控容差（docs/08 §30.50，Aming 2026-11-16 裁决）。
@@ -55,35 +105,52 @@ const OVERLAY_MAX_DIFF_PIXEL_RATIO = 0.01;
 /** 首屏即打开的浮层 Demo：Portal 到 body，天然带一层浮层合成。 */
 const isOverlayOpenState = (id: string): boolean => id.endsWith('-open-state');
 
-for (const width of VIEWPORTS) {
-  test.describe(`视觉基线 light/ltr/default @${width}`, () => {
-    test.use({ viewport: { width, height: 800 } });
+for (const matrix of activeMatrices) {
+  const cases = casesFor(matrix);
+  for (const width of VIEWPORTS) {
+    test.describe(`视觉基线 ${matrix.id} @${width}`, () => {
+      test.use({ viewport: { width, height: 800 } });
 
-    for (const item of DEMO_CASES) {
-      const id = demoCaseId(item);
-      test(`${id} 截图基线`, async ({ page }) => {
-        await page.goto(item.path);
-        // §30.9 方案 B：固定 Web 字体（font-display:block）必须在截图前完成加载，
-        // 否则 Chrome 会回退到系统字体，runner 字体集再次参与像素比对。
-        await page.evaluate(() => document.fonts.ready.then(() => true));
-        const root = page.getByTestId('demo-root');
-        await expect(root).toBeVisible();
-        await expect(root).toHaveAttribute('data-demo', item.slug);
-        // 宿主在 Demo 名对不上时会回落到首 Demo；不断言这一项就会「截图成功、截错页面」。
-        await expect(root).toHaveAttribute('data-demo-name', item.demo);
-        await expect(page).toHaveScreenshot(`light-ltr-default-${id}-${width}.png`, {
-          fullPage: true,
-          // 只有浮层打开态拿到有界容差；其余用例保持全局 0.002 不放宽。
-          ...(isOverlayOpenState(id)
-            ? {
-                maxDiffPixels: OVERLAY_MAX_DIFF_PIXELS,
-                maxDiffPixelRatio: OVERLAY_MAX_DIFF_PIXEL_RATIO,
-              }
-            : {}),
+      for (const item of cases) {
+        const id = demoCaseId(item);
+        test(`${id} 截图基线`, async ({ page }) => {
+          await page.goto(`${item.path}${matrix.query}`);
+          // §30.9 方案 B：固定 Web 字体（font-display:block）必须在截图前完成加载，
+          // 否则 Chrome 会回退到系统字体，runner 字体集再次参与像素比对。
+          await page.evaluate(() => document.fonts.ready.then(() => true));
+          const root = page.getByTestId('demo-root');
+          await expect(root).toBeVisible();
+          await expect(root).toHaveAttribute('data-demo', item.slug);
+          // 宿主在 Demo 名对不上时会回落到首 Demo；不断言这一项就会「截图成功、截错页面」。
+          await expect(root).toHaveAttribute('data-demo-name', item.demo);
+          // 档位守卫：URL 参数必须落到 <html>，否则四档会截成同一张图而全绿（假判据）。
+          const html = page.locator('html');
+          await expect(html).toHaveAttribute(
+            'data-theme',
+            matrix.id.startsWith('dark') ? 'dark' : 'light',
+          );
+          await expect(html).toHaveAttribute(
+            'data-scui-density',
+            matrix.id.includes('compact') ? 'compact' : 'default',
+          );
+          await expect(html).toHaveAttribute(
+            'data-scui-direction',
+            matrix.id.includes('rtl') ? 'rtl' : 'ltr',
+          );
+          await expect(page).toHaveScreenshot(`${matrix.id}-${id}-${width}.png`, {
+            fullPage: true,
+            // 只有浮层打开态拿到有界容差；其余用例保持全局 0.002 不放宽。
+            ...(isOverlayOpenState(id)
+              ? {
+                  maxDiffPixels: OVERLAY_MAX_DIFF_PIXELS,
+                  maxDiffPixelRatio: OVERLAY_MAX_DIFF_PIXEL_RATIO,
+                }
+              : {}),
+          });
         });
-      });
-    }
-  });
+      }
+    });
+  }
 }
 
 /**

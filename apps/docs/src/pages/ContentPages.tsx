@@ -97,14 +97,16 @@ const DESIGN_SECTIONS: Record<string, { title: string; paragraphs: string[] }> =
     title: '暗色主题',
     paragraphs: [
       '暗色由 theme-dark.css 覆盖语义变量，ConfigProvider theme="dark" 写入 data-theme。',
-      '当前状态：Token 与构建期对比度校验已覆盖暗色，但端到端视觉回归 / SSR 全矩阵按 06 §5.3、04 §3.2 属于 v1.0，MVP 未验收。文档站切换器标注为预览。',
+      '四档视觉矩阵已在 T6-01 落地：dark / compact 各 212 Demo × 2 视口全量截图，rtl 覆盖 25 个布局敏感组件；本机 pnpm verify 跑全量四档，CI 只跑 light 主档。',
+      '品牌主题走独立配置文件：复制 solid-craft-tokens/css/theme-brand.example.css 为 theme-brand.css，改掉需要的 --scui-* 语义变量，在本包 tokens.css 之后引入即可，无需改 ConfigProvider 的任何 Props。',
     ],
   },
   density: {
     title: '密度与方向',
     paragraphs: [
       'ConfigProvider 的 density / direction 写入 data-scui-density 与 data-scui-direction，组件样式按属性选择器响应。',
-      'compact 与 rtl 的完整视觉矩阵属于 v1.0；MVP 只验收 default / ltr。',
+      'compact 由 theme-compact.css 覆盖间距 / 行高 / 按钮高度 token（仅尺寸变量，不引入新变量名）；rtl 依赖组件已有的逻辑属性（padding-inline / inset-inline 等），宿主需同步把 dir 落到 <html>。',
+      '紧凑与暗色正交：两档选择器各自命中，可同时开启（dark + compact）；四档矩阵中 rtl 只对布局敏感组件取证。',
     ],
   },
 };

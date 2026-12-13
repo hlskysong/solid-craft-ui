@@ -28,6 +28,7 @@ theme-dark.css 的覆盖方式与当前验收边界。
 | `--scui-color-focus-ring` | `{color.palette.blue.6}` | `control` | `color.bg.surface` | 焦点指示环（WCAG 1.4.11 ≥3:1；03 §11 要求 2px + 2px offset） |
 
 暗色主题由 `theme-dark.css` 覆盖同名变量；当前构建期按 03 §3.1 的 7 档规则校验，语义色漏标 `$contrastTier` 或不达标都会让 `pnpm build` 失败。
+紧凑密度由 `theme-compact.css` 覆盖间距 / 行高 / 按钮高度（仅尺寸变量，与暗色正交）；品牌主题复制 `theme-brand.example.css` 改值后在 `tokens.css` 之后引入即可，无需改 ConfigProvider 的 Props。
 
 ## 规范摘录
 

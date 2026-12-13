@@ -14,9 +14,9 @@
     "scripts/check-goals.mjs": "d34a86bcd4cce6713e6a5b6b6cbaaa88abc18f831ac3c8447527fa5cf57dc9e8",
     "scripts/check-naming.mjs": "ee600a6c6c033bb377e0ce197fb125e7e384c2afa9980a5a8e56090230990c16",
     "scripts/check-public-repo.mjs": "a3829db15ad75615a936196a555a1e9cf934a220070449f7cd1088d7894a614a",
-    "scripts/check-todo.mjs": "c6e3f81ba24903b415244ee0d5fe226f3399892a25e4091e7406742e23cafe9c",
+    "scripts/check-todo.mjs": "21967752b4ba945828e234d30567ad6e43a7742809d2ebc7dfec45c8d761a643",
     "scripts/naming-legacy.mjs": "f51a922a1e69577768dc5297b3c8d2e84468a1b74539a5e58cee1dd491a542d9",
     "scripts/scope.mjs": "49cb4a450039f3106632affc532890ddb715567a83ae661484104e691441bafc",
-    "scripts/todo-governance.json": "7d09226f2bb7ccfa39cbfe2321ff00d04b60e13469b2cdd6181b4197cc5da063"
+    "scripts/todo-governance.json": "c5a18df18fe82365a015f0172a5fe24d091e56506a67c93bc95e0342483a4499"
   }
 }

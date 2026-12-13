@@ -224,8 +224,10 @@ test.describe('T1-06 文档站：API 表 / 搜索 / 全局设置', () => {
     const firstCell = page.locator('[data-scui-role="table"] td').first();
     await expect(firstCell).toBeVisible();
     const padding = await firstCell.evaluate((el) => getComputedStyle(el).paddingBlockStart);
-    // compact 单元格上下内距 = --scui-space-2 = 8px；default 是 12px。
-    expect(padding).toBe('8px');
+    // T6-01：default 单元格上下内距 = space-3 = 12px；compact 走 space-2，
+    // 而 theme-compact.css 把 space-2 从 8px 收到 6px —— 拿到 6px 说明密度 token
+    // 真的落到了计算样式，而不是只写了 data-scui-density 属性。
+    expect(padding).toBe('6px');
   });
 });
 

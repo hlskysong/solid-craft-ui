@@ -1,0 +1,22 @@
+{
+  "space": {
+    "1": { "$type": "dimension", "$value": "3px", "$usage": "紧凑密度：间距缩至 75%" },
+    "2": { "$type": "dimension", "$value": "6px", "$usage": "紧凑密度：间距缩至 75%" },
+    "3": { "$type": "dimension", "$value": "9px", "$usage": "紧凑密度：间距缩至 75%" },
+    "4": { "$type": "dimension", "$value": "12px", "$usage": "紧凑密度：间距缩至 75%" },
+    "6": { "$type": "dimension", "$value": "18px", "$usage": "紧凑密度：间距缩至 75%" },
+    "8": { "$type": "dimension", "$value": "24px", "$usage": "紧凑密度：间距缩至 75%" }
+  },
+  "lineHeight": {
+    "md": { "$type": "dimension", "$value": "20px", "$usage": "紧凑密度：行高收 2px" },
+    "lg": { "$type": "dimension", "$value": "22px", "$usage": "紧凑密度：行高收 2px" },
+    "xl": { "$type": "dimension", "$value": "26px", "$usage": "紧凑密度：行高收 2px" }
+  },
+  "button": {
+    "height": {
+      "small": { "$type": "dimension", "$value": "22px", "$usage": "紧凑密度：按钮高度 -2px" },
+      "medium": { "$type": "dimension", "$value": "28px", "$usage": "紧凑密度：按钮高度 -4px" },
+      "large": { "$type": "dimension", "$value": "36px", "$usage": "紧凑密度：按钮高度 -4px" }
+    }
+  }
+}

@@ -52,6 +52,9 @@ const primitiveType = readJson(join(tokensRoot, 'primitive', 'type.json'));
 const component = readJson(join(tokensRoot, 'component', 'button.json'));
 const semanticLight = readJson(join(tokensRoot, 'semantic', 'light.json'));
 const semanticDark = readJson(join(tokensRoot, 'semantic', 'dark.json'));
+// T6-01：紧凑密度只覆盖尺寸类 token，不引入任何新变量名；品牌主题走独立覆盖文件，
+// 两者都不改 ConfigProvider 的 Props 面（冻结清单 REVIEW.md §10 对外可观察面不动）。
+const semanticCompact = readJson(join(tokensRoot, 'semantic', 'compact.json'));
 
 const paletteLight = buildPalette('light');
 const paletteDark = buildPalette('dark');
@@ -107,6 +110,18 @@ const sdDark = createDictionary('dark', [
   },
 ]);
 
+// 紧凑密度：只输出尺寸 token，选择器绑 data-scui-density='compact'（ConfigProvider 写入）。
+// 不套 data-theme，故可与暗色正交叠加（dark + compact 两档同时命中）。
+tokenSets.compact = merge(primitiveScale, primitiveType, component, semanticCompact);
+const sdCompact = createDictionary('compact', [
+  {
+    destination: 'theme-compact.css',
+    format: 'css/variables',
+    options: cssOptions("[data-scui-density='compact']"),
+    filter: (token) => flatten(semanticCompact).has(token.path.join('.')),
+  },
+]);
+
 /** SD 解析后的 token：值取 $value（引用已展开），分档元数据取 original（自定义字段全保留）。 */
 const normalize = (token) => {
   const meta = token.original ?? {};
@@ -159,12 +174,33 @@ mkdirSync(join(outDir, 'json'), { recursive: true });
 
 await sdLight.buildAllPlatforms();
 await sdDark.buildAllPlatforms();
+await sdCompact.buildAllPlatforms();
 
 const pick = (theme, paths) =>
   Object.fromEntries([...paths].map((path) => [path, dictionaries[theme].values.get(path)]));
 
 const lightTokens = pick('light', dictionaries.light.values.keys());
 const darkTokens = pick('dark', darkOverridePaths);
+
+// 品牌主题覆盖模板：列出全部语义变量（不含 palette），业务方复制改名后在本包 css 之后
+// 引入即可覆盖。走 ./css/* 通配导出，零新增 exports、零 ConfigProvider API 变更。
+// oxlint type-aware 要求 sort 带显式比较器（避免 locale 差异导致产物顺序漂移）。
+const byPath = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const brandLines = [
+  '/*',
+  ' * 品牌主题覆盖模板（T6-01）',
+  ' * 用法：复制本文件为 theme-brand.css，改掉需要的变量值，在本包的 tokens.css 之后引入。',
+  ' * 只列语义变量（不含 palette 色阶）；未改动的变量沿用 tokens.css 默认值。',
+  ' * 与 dark / compact 正交：本文件用 :root，暗色与密度各自的选择器优先级更高。',
+  ' */',
+  ':root {',
+];
+for (const path of [...semanticPaths].sort(byPath)) {
+  const name = `--scui-${path.replaceAll('.', '-')}`;
+  brandLines.push(`  ${name}: ${lightTokens[path]};`);
+}
+brandLines.push('}', '');
+writeFileSync(join(outDir, 'css', 'theme-brand.example.css'), brandLines.join('\n'));
 
 writeFileSync(
   join(outDir, 'ts', 'tokens.ts'),
@@ -191,5 +227,5 @@ writeFileSync(
 );
 
 console.log(
-  '[tokens] wrote dist/css/tokens.css, theme-dark.css, dist/ts/tokens.ts, dist/json/tokens.json',
+  '[tokens] wrote dist/css/tokens.css, theme-dark.css, theme-compact.css, theme-brand.example.css, dist/ts/tokens.ts, dist/json/tokens.json',
 );

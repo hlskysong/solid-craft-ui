@@ -86,9 +86,13 @@ jobs:
       - run: pnpm exec tsc --version
       # §30.83 / §30.84：CI 只剩一个门 —— push main（发版合并）/ tag / 手动一律全量，
       # dev 与其他开发分支不触发，夜间 schedule 已取消。条件显式写明，便于 check:ci 判据机器校验。
+      # T6-01（§30.88）：四档基线全量入库、本机 verify 全量跑；CI 只跑 light 主档，
+      # 桌面 runner 的视觉时间零增加（原 142s）。非主档由本机提交前 verify 守漂移。
       - name: Full gate (pnpm verify)
         if: github.event_name != 'push' || github.ref == 'refs/heads/main'
         run: pnpm verify
+        env:
+          SCUI_VISUAL_MATRIX: core
       # 视觉基线若仍出现跨环境差异，上传 actual / diff 截图供像素级定位，不必只靠日志猜。
       - name: Upload visual diff on failure
         if: failure()

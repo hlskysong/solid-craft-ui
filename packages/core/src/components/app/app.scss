@@ -21,6 +21,8 @@
   pointer-events: none;
 }
 
+/* T6-01：左右贴边走逻辑属性，RTL 下 start/end 自动互换；居中位置用物理 left + translateX
+   是对称的，不改（改成逻辑属性会让 translateX 方向与 inset 起点相反，反而错位）。 */
 :where(.scui-app-viewport)[data-scui-placement='top'] {
   top: 16px;
   left: 50%;
@@ -30,13 +32,13 @@
 
 :where(.scui-app-viewport)[data-scui-placement='top-left'] {
   top: 16px;
-  left: 16px;
+  inset-inline-start: 16px;
   align-items: flex-start;
 }
 
 :where(.scui-app-viewport)[data-scui-placement='top-right'] {
   top: 16px;
-  right: 16px;
+  inset-inline-end: 16px;
   align-items: flex-end;
 }
 
@@ -49,13 +51,13 @@
 
 :where(.scui-app-viewport)[data-scui-placement='bottom-left'] {
   bottom: 16px;
-  left: 16px;
+  inset-inline-start: 16px;
   align-items: flex-start;
 }
 
 :where(.scui-app-viewport)[data-scui-placement='bottom-right'] {
   bottom: 16px;
-  right: 16px;
+  inset-inline-end: 16px;
   align-items: flex-end;
 }
 

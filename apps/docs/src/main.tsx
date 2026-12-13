@@ -1,9 +1,11 @@
 import { render } from 'solid-js/web';
 import 'solid-craft/styles.css';
 // 暗色语义变量（仅 data-theme='dark' 时生效）：让站点 chrome 与 Demo 一起响应主题切换。
-// 直接引 workspace 内 tokens 产物，避免给 apps/docs 新增依赖（AGENTS 硬约束 5）。
-// standalone 截图宿主恒为 light，该文件对其零影响。
+// T6-01：紧凑密度变体同理（仅 data-scui-density='compact' 时生效）。两者都直接引
+// workspace 内 tokens 产物，避免给 apps/docs 新增依赖（AGENTS 硬约束 5）。
+// 截图宿主按 URL 参数切换三档，不再是「恒为 light」——四档矩阵由此而来（§30.88）。
 import '../../../packages/tokens/dist/css/theme-dark.css';
+import '../../../packages/tokens/dist/css/theme-compact.css';
 import { catalog } from './lib/catalog';
 import './styles/base.css';
 import './styles/docs.css';
