@@ -1,0 +1,166 @@
+@use 'mixins' as m;
+@use 'motion' as motion;
+
+/* AutoComplete（T5-13）
+   输入区与清除按钮在组件根节点内，可继承 root 上的 --scui-auto-complete-* 变量；
+   弹层由 Kobalte Portal 挂到 body（不在 root 子树里），故 content / option / status
+   只用全局 token。类名只有块与元素两级，状态一律 [data-scui-*] 且带 .scui- 作用域。 */
+
+:where(.scui-auto-complete) {
+  --scui-auto-complete-height: 36px;
+
+  position: relative;
+  display: inline-flex;
+  inline-size: 100%;
+  max-inline-size: 320px;
+  align-items: center;
+  color: var(--scui-color-text-primary);
+  font: inherit;
+
+  &[data-scui-size='small'] {
+    --scui-auto-complete-height: 28px;
+  }
+
+  &[data-scui-size='large'] {
+    --scui-auto-complete-height: 44px;
+  }
+
+  &[data-scui-invalid='true'] .scui-auto-complete__control {
+    border-color: var(--scui-color-danger);
+  }
+
+  &[data-scui-open] .scui-auto-complete__control {
+    border-color: var(--scui-color-primary);
+  }
+
+  &[data-scui-disabled] {
+    color: var(--scui-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  &[data-scui-loading] .scui-auto-complete__control {
+    cursor: progress;
+  }
+}
+
+:where(.scui-auto-complete__control-wrap) {
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+  align-items: center;
+}
+
+:where(.scui-auto-complete__control) {
+  display: flex;
+  inline-size: 100%;
+  align-items: center;
+  gap: var(--scui-space-1, 4px);
+  block-size: var(--scui-auto-complete-height, 36px);
+  padding-inline: var(--scui-space-3, 12px) var(--scui-space-1, 4px);
+  border: 1px solid var(--scui-color-border-strong);
+  border-radius: var(--scui-space-1, 4px);
+  background: var(--scui-color-bg-surface);
+
+  &:focus-within {
+    border-color: var(--scui-color-primary);
+  }
+}
+
+:where(.scui-auto-complete__input) {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+
+  /* 焦点环画在 control 上（focus-within），输入框自身不留第二层边框 —— §30.12 的三层边框教训。 */
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: var(--scui-color-text-secondary);
+  }
+}
+
+:where(.scui-auto-complete__trigger) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 20px;
+  block-size: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--scui-color-text-secondary);
+  cursor: pointer;
+
+  &:focus-visible {
+    @include m.scui-focus-ring;
+  }
+}
+
+:where(.scui-auto-complete__clear) {
+  position: absolute;
+  inset-inline-end: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 18px;
+  block-size: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--scui-color-bg-subtle);
+  color: var(--scui-color-text-secondary);
+  cursor: pointer;
+
+  &:focus-visible {
+    @include m.scui-focus-ring;
+  }
+}
+
+:where(.scui-auto-complete__content) {
+  box-sizing: border-box;
+
+  /* 与 Select 同一档：base+1100，压在 Modal（base+1001）之上。 */
+  z-index: calc(var(--scui-z-index-base, 0) + 1100);
+  min-inline-size: 200px;
+  max-block-size: 280px;
+  overflow-y: auto;
+  padding: var(--scui-space-1, 4px);
+  border: 1px solid var(--scui-color-border-default);
+  border-radius: var(--scui-space-1, 4px);
+  background: var(--scui-color-bg-surface);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 12%);
+  color: var(--scui-color-text-primary);
+  font: inherit;
+  animation: scui-pop-in var(--scui-motion-duration-fast) var(--scui-motion-ease);
+
+  @include motion.scui-motion-reduce;
+}
+
+:where(.scui-auto-complete__option) {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+/* aria-* 是 A11y 契约、不是 R1 的 data-* 状态属性；原语输出的裸 data-* 不写进样式。 */
+:where(.scui-auto-complete__option[aria-disabled='true']) {
+  color: var(--scui-color-text-disabled);
+  cursor: not-allowed;
+}
+
+:where(.scui-auto-complete__status) {
+  padding: 10px 8px;
+  color: var(--scui-color-text-secondary);
+  text-align: center;
+}

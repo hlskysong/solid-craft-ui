@@ -1,6 +1,6 @@
 # solid-craft-ui · 完整文档（llms-full.txt）
 
-> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 272 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
+> 由 `pnpm generate:llms` 生成。版本 0.1.0，共 280 页；页面顺序与 /llms.txt 的 Docs + Optional 一致，逐页源文件见 HTML 注释。
 
 ---
 
@@ -12,7 +12,7 @@
 
 ## 概要
 
-SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 60 个 exports 子路径、55 个组件页、200 个 Demo。
+SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`，兄弟包 `solid-craft-icons` / `solid-craft-tokens`，CSS 前缀 `scui-`）。当前版本 `0.1.0`，公开包 `solid-craft` 共 62 个 exports 子路径、57 个组件页、206 个 Demo。
 
 ## 关键约定
 
@@ -102,6 +102,8 @@ SolidJS 企业级中后台组件库 `solid-craft-ui`（主 npm 包 `solid-craft`
 | [Carousel 轮播](llms/exports/carousel.md) | `solid-craft/carousel` | 位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。 |
 | [Splitter 分栏](llms/exports/splitter.md) | `solid-craft/splitter` | 两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。 |
 | [Image 图片](llms/exports/image.md) | `solid-craft/image` | object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。 |
+| [AutoComplete 联想输入](llms/exports/auto-complete.md) | `solid-craft/auto-complete` | 输入框文本就是值：键入即筛本地候选项，允许自由文本不被清空，onSearch 防抖后可用于远程检索；键盘与 ARIA 走原语。 |
+| [Transfer 穿梭框](llms/exports/transfer.md) | `solid-craft/transfer` | 两栏由「全量数据 + 已选集合」派生：勾选只是临时状态，按按钮才写值，输出顺序跟随数据源；支持面板搜索、全选半选与禁用项。 |
 
 - [ConfigProvider 全局配置](llms/exports/config-provider.md) · [样式](llms/exports/styles-css.md) · [按组件样式通配](llms/exports/styles.md) · [package.json](llms/exports/package-json.md)
 
@@ -227,6 +229,8 @@ import { /* 导出符号 */ } from 'solid-craft';
 - `solid-craft/carousel` → Carousel 轮播：位移是纯 CSS 变量，组件层不按像素算位置；箭头与圆点都是真按钮，非当前页 aria-hidden + visibility 隐藏，避免 Tab 走进被藏起来的页。
 - `solid-craft/splitter` → Splitter 分栏：两栏分栏，分隔条是 role=separator 的可聚焦控件：方向键微调、PageUp / PageDown 大幅调整、Home / End 直达两端；比例用 big.js 十进制除法换算。
 - `solid-craft/image` → Image 图片：object-fit 走内联样式（它是参数不是状态），加载失败换成 fallback；点击预览复用共享浮层原语，不开预览时不制造可聚焦的按钮。
+- `solid-craft/auto-complete` → AutoComplete 联想输入：输入框文本就是值：键入即筛本地候选项，允许自由文本不被清空，onSearch 防抖后可用于远程检索；键盘与 ARIA 走原语。
+- `solid-craft/transfer` → Transfer 穿梭框：两栏由「全量数据 + 已选集合」派生：勾选只是临时状态，按按钮才写值，输出顺序跟随数据源；支持面板搜索、全选半选与禁用项。
 
 - `solid-craft/config-provider` → ConfigProvider 全局配置
 
@@ -8912,6 +8916,8 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./carousel` → [solid-craft/carousel](llms/exports/carousel.md)
 - `./splitter` → [solid-craft/splitter](llms/exports/splitter.md)
 - `./image` → [solid-craft/image](llms/exports/image.md)
+- `./auto-complete` → [solid-craft/auto-complete](llms/exports/auto-complete.md)
+- `./transfer` → [solid-craft/transfer](llms/exports/transfer.md)
 
 ---
 
@@ -10960,6 +10966,397 @@ export interface ImageProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'ch
 - [四种填充方式](llms/demos/image-basic.md)：fit 直接写进 object-fit（它是参数不是状态，所以不新造 data-*）：cover 裁切铺满、contain 完整留白、fill 拉伸、none 原尺寸。（源文件 `packages/core/src/components/image/demos/basic.tsx`）
 - [加载失败回退](llms/demos/image-fallback.md)：加载失败后失败的 img 不进 DOM，改渲染 fallback：没有 fallback 时用 alt 文案，再没有就是一个虚线占位框。（源文件 `packages/core/src/components/image/demos/fallback.tsx`）
 - [点击预览](llms/demos/image-preview.md)：preview 为真时外层换成可聚焦按钮，点击后由共享浮层原语挂载预览层：ESC、遮罩点击、焦点归还都不重复实现。（源文件 `packages/core/src/components/image/demos/preview.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/auto-complete.md -->
+
+# AutoComplete 联想输入（`solid-craft/auto-complete`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+输入框文本就是值：键入即筛本地候选项，允许自由文本不被清空，onSearch 防抖后可用于远程检索；键盘与 ARIA 走原语。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/auto-complete/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/auto-complete/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/auto-complete/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/auto-complete/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/auto-complete';
+```
+
+## API
+
+### AutoCompleteOption
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `value` | `string` | — | 建议的唯一标识；也是选中后写回文本的备选（`label` 缺省时用）。 | 是 |
+| `label` | `string` | — | 展示文案；缺省回落到 `value`。 @default undefined | 否 |
+| `disabled` | `boolean` | — | 该项不可选；键盘会跳过。 @default false | 否 |
+
+### AutoCompleteProps
+
+继承：`Omit<   JSX.HTMLAttributes<HTMLDivElement>,   'children' \| 'onChange' \| 'onSelect' >`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `options` | `MaybeAccessor<readonly AutoCompleteOption[]>` | — | 候选项；值 / getter 均可。 @default [] | 否 |
+| `value` | `MaybeAccessor<string>` | — | 受控文本；支持传值或 getter。 @default undefined（非受控） | 否 |
+| `defaultValue` | `string` | — | 非受控初始文本，只在挂载时读取一次。 @default '' | 否 |
+| `onChange` | `AutoCompleteChangeHandler` | — | 文本变更回调（每次键入）。 @default undefined | 否 |
+| `onSelect` | `AutoCompleteSelectHandler` | — | 选中某条建议。 @default undefined | 否 |
+| `onSearch` | `AutoCompleteSearchHandler` | — | 防抖后的检索回调；本地模式用于统计，远程模式用于取数。 @default undefined | 否 |
+| `debounce` | `number` | `300` | 防抖窗口（毫秒）；置 0 关闭防抖。只作用于 `onSearch`，不影响 `onChange`。 | 否 |
+| `filter` | `boolean` | `true` | 本地过滤开关。远程搜索时置 false，候选项完全以 `options` 为准。 | 否 |
+| `disabled` | `boolean` | — | 禁用态：不响应键入与展开。 @default false | 否 |
+| `placeholder` | `string` | — | 占位文案。 @default '' | 否 |
+| `loading` | `boolean` | `false` | 加载态：候选项区下方给出「搜索中」提示，且 `aria-busy` 为真。 | 否 |
+| `size` | `AutoCompleteSize` | — | 尺寸，恒输出 `data-scui-size`。 @default 'medium' | 否 |
+| `status` | `AutoCompleteStatus` | — | 校验态；`error` 时输出 `data-scui-invalid="true"`。 @default 'default' | 否 |
+| `allowClear` | `boolean` | — | 有文本时显示清除按钮。 @default false | 否 |
+| `emptyText` | `string` | — | 无匹配文案。 @default '无匹配结果' | 否 |
+| `loadingText` | `string` | — | 加载文案。 @default '搜索中' | 否 |
+| `clearLabel` | `string` | — | 清除按钮的无障碍名称。 @default '清除' | 否 |
+| `name` | `string` | — | 原生表单字段名，写在输入框上。 @default undefined | 否 |
+| `class` | `string` | — | 附加类名。 @default undefined | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/auto-complete/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `AutoComplete` 的公共类型（T5-13）。
+ *
+ * 与 `Select` 的分水岭：**输入框文本就是值**。`value` / `onChange` 走字符串，
+ * 选项只提供建议；`onSelect` 是「点了某条建议」的附加通知，不改变值的形态。
+ *
+ * `onSearch` 是防抖后的检索回调（默认 300ms）：本地过滤时它只用来做统计，
+ * 远程搜索时把它接到接口即可 —— 把 `filter` 置 false，让候选项完全由
+ * `options` 决定（组件不再二次过滤）。
+ */
+import type { JSX } from 'solid-js';
+
+import type { MaybeAccessor } from '../../utils/resolve-value';
+
+/** 尺寸口径与全局一致：只有 small / medium / large。 */
+export type AutoCompleteSize = 'small' | 'medium' | 'large';
+
+/** 校验态；与表单的 `FieldStatus` 同值域的子集。 */
+export type AutoCompleteStatus = 'default' | 'error';
+
+/** 联想候选项。`label` 缺省时用 `value` 显示。 */
+export interface AutoCompleteOption {
+  /** 建议的唯一标识；也是选中后写回文本的备选（`label` 缺省时用）。 */
+  value: string;
+  /** 展示文案；缺省回落到 `value`。 @default undefined */
+  label?: string;
+  /** 该项不可选；键盘会跳过。 @default false */
+  disabled?: boolean;
+}
+
+/** 文本变更回调（每次键入都触发，不防抖）。 */
+export type AutoCompleteChangeHandler = (text: string) => void;
+
+/** 选中某条建议的回调。 */
+export type AutoCompleteSelectHandler = (option: AutoCompleteOption) => void;
+
+/** 防抖后的检索回调。 */
+export type AutoCompleteSearchHandler = (keyword: string) => void;
+
+/**
+ * `<AutoComplete>` 入参。
+ *
+ * 受控优先级：`<Form.Item>` 字段 > `value` > `defaultValue` / 内部信号，
+ * 与其它控件同一套值桥。
+ */
+export interface AutoCompleteProps extends Omit<
+  JSX.HTMLAttributes<HTMLDivElement>,
+  'children' | 'onChange' | 'onSelect'
+> {
+  /** 候选项；值 / getter 均可。 @default [] */
+  options?: MaybeAccessor<readonly AutoCompleteOption[]>;
+  /** 受控文本；支持传值或 getter。 @default undefined（非受控） */
+  value?: MaybeAccessor<string>;
+  /** 非受控初始文本，只在挂载时读取一次。 @default '' */
+  defaultValue?: string;
+  /** 文本变更回调（每次键入）。 @default undefined */
+  onChange?: AutoCompleteChangeHandler;
+  /** 选中某条建议。 @default undefined */
+  onSelect?: AutoCompleteSelectHandler;
+  /** 防抖后的检索回调；本地模式用于统计，远程模式用于取数。 @default undefined */
+  onSearch?: AutoCompleteSearchHandler;
+  /**
+   * 防抖窗口（毫秒）；置 0 关闭防抖。只作用于 `onSearch`，不影响 `onChange`。
+   * @default 300
+   */
+  debounce?: number;
+  /**
+   * 本地过滤开关。远程搜索时置 false，候选项完全以 `options` 为准。
+   * @default true
+   */
+  filter?: boolean;
+  /** 禁用态：不响应键入与展开。 @default false */
+  disabled?: boolean;
+  /** 占位文案。 @default '' */
+  placeholder?: string;
+  /**
+   * 加载态：候选项区下方给出「搜索中」提示，且 `aria-busy` 为真。
+   * @default false
+   */
+  loading?: boolean;
+  /** 尺寸，恒输出 `data-scui-size`。 @default 'medium' */
+  size?: AutoCompleteSize;
+  /** 校验态；`error` 时输出 `data-scui-invalid="true"`。 @default 'default' */
+  status?: AutoCompleteStatus;
+  /** 有文本时显示清除按钮。 @default false */
+  allowClear?: boolean;
+  /** 无匹配文案。 @default '无匹配结果' */
+  emptyText?: string;
+  /** 加载文案。 @default '搜索中' */
+  loadingText?: string;
+  /** 清除按钮的无障碍名称。 @default '清除' */
+  clearLabel?: string;
+  /** 无障碍名称。 @default 占位文案或「联想输入」 */
+  'aria-label'?: string;
+  /** 原生表单字段名，写在输入框上。 @default undefined */
+  name?: string;
+  /** 附加类名。 @default undefined */
+  class?: string;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [基础用法](llms/demos/auto-complete-basic.md)：键入即筛本地候选项；↑ / ↓ 选择、Enter 确认、Esc 收起，未选中也保留已输入文本。（源文件 `packages/core/src/components/auto-complete/demos/basic.tsx`）
+- [自由文本与清除](llms/demos/auto-complete-free.md)：onSelect 回显被选中的候选项、allowClear 一键清空、error 态与禁用态落到同一套状态属性上。（源文件 `packages/core/src/components/auto-complete/demos/free.tsx`）
+- [远程检索与防抖](llms/demos/auto-complete-remote.md)：filter 置 false 后候选项完全由外部决定：onSearch 防抖 300ms 再「请求」一次，检索期间给出加载态。（源文件 `packages/core/src/components/auto-complete/demos/remote.tsx`）
+
+## 相关规范
+
+> 规范摘录：`docs/02-架构设计.md` → ### 6.1 命名与 Props
+
+
+```tsx
+export interface ButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+  variant?: 'solid' | 'outline' | 'dashed' | 'text' | 'link';
+  /** 语义色，默认 primary（v0.3 / Q16 已定） */
+  color?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
+  size?: 'small' | 'medium' | 'large';
+  block?: boolean;
+  loading?: boolean;
+  icon?: JSX.Element;
+  iconPosition?: 'start' | 'end';
+  shape?: 'default' | 'round' | 'circle';
+  htmlType?: 'button' | 'submit' | 'reset';
+}
+```
+
+约定：
+
+- 尺寸统一 `small | medium | large`（24 / 32 / 40 px），与 TDesign/AntD 习惯一致。
+- 变体统一 `variant` + `color`；表单状态统一 `status: 'error' | 'warning' | 'success'`。
+- 继承原生属性；`class` / `style` 合并而不是覆盖。
+- `ref` 支持 `HTMLElement` 或回调；不额外发明 `forwardRef`。
+- 布尔 prop 用肯定语义：`disabled`、`loading`、`block`、`clearable`、`searchable`。
+- 不使用 `isXxx` 前缀；不使用 `onXxxChange` 之外的自定义事件名。
+
+---
+
+<!-- source: llms/exports/transfer.md -->
+
+# Transfer 穿梭框（`solid-craft/transfer`）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/package.json#exports` + `generated/api/*.json`（源自组件 `types.ts` JSDoc）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 概要
+
+两栏由「全量数据 + 已选集合」派生：勾选只是临时状态，按按钮才写值，输出顺序跟随数据源；支持面板搜索、全选半选与禁用项。
+
+## 条件导出
+
+| 条件 | 产物路径 | 说明 |
+| --- | --- | --- |
+| `types` | `./dist/types/components/transfer/index.d.ts` | TypeScript 声明入口 |
+| `solid` | `./dist/source/components/transfer/index.jsx` | 保留 JSX 的源码产物，供消费方按 SSR / CSR 目标重新编译 |
+| `import` | `./dist/esm/components/transfer/index.js` | 编译后或静态产物 |
+| `default` | `./dist/esm/components/transfer/index.js` | 编译后或静态产物 |
+
+## 引入方式
+
+```ts
+import { /* 导出符号 */ } from 'solid-craft/transfer';
+```
+
+## API
+
+### TransferItem
+
+继承：无
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `key` | `string` | — | 唯一标识，也是 `value` 里存的元素。 | 是 |
+| `title` | `string` | — | 展示文案，同时作为复选框的可访问名称。 | 是 |
+| `description` | `string` | — | 附加说明，放在标题下方的次要文本。 @default undefined | 否 |
+| `disabled` | `boolean` | — | 该项不可勾选、不可穿梭。 @default false | 否 |
+
+### TransferProps
+
+继承：`Omit<   JSX.HTMLAttributes<HTMLFieldSetElement>,   'value' \| 'defaultValue' \| 'onChange' \| 'children' \| 'disabled' >`
+
+| 属性 | 类型 | 默认值 | 说明 | 必填 |
+| --- | --- | --- | --- | --- |
+| `data` | `readonly TransferItem[]` | — | 全量数据；左右两栏都由它派生。 @default [] | 否 |
+| `value` | `MaybeAccessor<readonly string[]>` | — | 受控的已选 key 数组。 @default undefined（非受控） | 否 |
+| `defaultValue` | `readonly string[]` | — | 非受控初始已选 key。 @default [] | 否 |
+| `onChange` | `TransferChangeHandler` | — | 值变更回调。 @default undefined | 否 |
+| `titles` | `readonly [string, string]` | — | 左右两栏标题。 @default ['待选', '已选'] | 否 |
+| `searchable` | `boolean` | — | 面板内提供搜索框。 @default false | 否 |
+| `showSelectAll` | `boolean` | — | 面板头部提供全选复选框。 @default true | 否 |
+| `disabled` | `boolean` | — | 整体禁用：原生 `fieldset[disabled]` 让所有子控件一并失效。 @default false | 否 |
+| `size` | `TransferSize` | — | 尺寸，恒输出 `data-scui-size`。 @default 'medium' | 否 |
+| `sourceEmptyText` | `string` | — | 左栏空态文案。 @default '暂无待选数据' | 否 |
+| `targetEmptyText` | `string` | — | 右栏空态文案。 @default '暂无已选数据' | 否 |
+| `searchPlaceholder` | `string` | — | 搜索框占位文案。 @default '搜索' | 否 |
+| `searchLabel` | `string` | — | 搜索框无障碍名称。 @default 搜索 + 面板标题 | 否 |
+| `class` | `string` | — | 附加类名。 @default undefined | 否 |
+
+
+## 类型定义源码（含 JSDoc 全文）
+
+源：`packages/core/src/components/transfer/types.ts`。此区块直接读取组件源码，因此 JSDoc / 默认值变更而未重新生成时会让 `pnpm check:llms` 失败。
+
+```ts
+/**
+ * `Transfer` 的公共类型（T5-13）。
+ *
+ * 值语义：`value` 只装**右侧（已选）**的 key 数组，左侧 = `data` 里不在 `value`
+ * 中的项。这样「全量数据」与「已选集合」各只有一个真源，不存在两份列表互相校准。
+ *
+ * 勾选（面板内的 checkbox）是**临时 UI 状态**，不进 `value`：
+ * 用户先勾若干项，再按「移到右侧 / 移到左侧」才是一次真正的值变更。
+ */
+import type { JSX } from 'solid-js';
+
+import type { MaybeAccessor } from '../../utils/resolve-value';
+
+/** 尺寸口径与全局一致：只有 small / medium / large。 */
+export type TransferSize = 'small' | 'medium' | 'large';
+
+/** 穿梭方向：`right` 表示「移到已选」，`left` 表示「移回待选」。 */
+export type TransferDirection = 'right' | 'left';
+
+/** 单条穿梭数据。 */
+export interface TransferItem {
+  /** 唯一标识，也是 `value` 里存的元素。 */
+  key: string;
+  /** 展示文案，同时作为复选框的可访问名称。 */
+  title: string;
+  /** 附加说明，放在标题下方的次要文本。 @default undefined */
+  description?: string;
+  /** 该项不可勾选、不可穿梭。 @default false */
+  disabled?: boolean;
+}
+
+/** 值变更回调：新值、本次移动的 key、方向。 */
+export type TransferChangeHandler = (
+  next: readonly string[],
+  moved: readonly string[],
+  direction: TransferDirection,
+) => void;
+
+/**
+ * `<Transfer>` 入参。
+ *
+ * 受控优先级：`<Form.Item>` 字段 > `value` > `defaultValue` / 内部信号。
+ */
+export interface TransferProps extends Omit<
+  JSX.HTMLAttributes<HTMLFieldSetElement>,
+  'value' | 'defaultValue' | 'onChange' | 'children' | 'disabled'
+> {
+  /** 全量数据；左右两栏都由它派生。 @default [] */
+  data?: readonly TransferItem[];
+  /** 受控的已选 key 数组。 @default undefined（非受控） */
+  value?: MaybeAccessor<readonly string[]>;
+  /** 非受控初始已选 key。 @default [] */
+  defaultValue?: readonly string[];
+  /** 值变更回调。 @default undefined */
+  onChange?: TransferChangeHandler;
+  /** 左右两栏标题。 @default ['待选', '已选'] */
+  titles?: readonly [string, string];
+  /** 面板内提供搜索框。 @default false */
+  searchable?: boolean;
+  /** 面板头部提供全选复选框。 @default true */
+  showSelectAll?: boolean;
+  /** 整体禁用：原生 `fieldset[disabled]` 让所有子控件一并失效。 @default false */
+  disabled?: boolean;
+  /** 尺寸，恒输出 `data-scui-size`。 @default 'medium' */
+  size?: TransferSize;
+  /** 左栏空态文案。 @default '暂无待选数据' */
+  sourceEmptyText?: string;
+  /** 右栏空态文案。 @default '暂无已选数据' */
+  targetEmptyText?: string;
+  /** 搜索框占位文案。 @default '搜索' */
+  searchPlaceholder?: string;
+  /** 搜索框无障碍名称。 @default 搜索 + 面板标题 */
+  searchLabel?: string;
+  /** 无障碍名称。 @default '穿梭框' */
+  'aria-label'?: string;
+  /** 附加类名。 @default undefined */
+  class?: string;
+}
+```
+
+## 相关 Demo（完整源码见链接页）
+
+- [基础用法](llms/demos/transfer-basic.md)：勾选待选项后按「移到右侧」；已选项可再移回左侧，输出按键顺序不影响结果顺序。（源文件 `packages/core/src/components/transfer/demos/basic.tsx`）
+- [禁用项与整组禁用](llms/demos/transfer-disabled.md)：单条禁用项勾不上、也进不了全选；整组禁用让 fieldset 原生失效，按钮一并不可点。（源文件 `packages/core/src/components/transfer/demos/disabled.tsx`）
+- [搜索与全选](llms/demos/transfer-search.md)：面板内搜索只影响可见项：被搜索藏起来的勾选不参与本次移动；全选复选框带半选态。（源文件 `packages/core/src/components/transfer/demos/search.tsx`）
 
 ## 相关规范
 
@@ -24944,6 +25341,363 @@ export default function ImagePreviewDemo() {
 ## 相关页面
 
 - [Image 图片 API](llms/exports/image.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/auto-complete-basic.md -->
+
+# AutoComplete 联想输入 · 基础用法（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/auto-complete/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+键入即筛本地候选项；↑ / ↓ 选择、Enter 确认、Esc 收起，未选中也保留已输入文本。
+
+## 完整源码
+
+```tsx
+import { AutoComplete } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '基础用法',
+  description: '键入即筛本地候选项；↑ / ↓ 选择、Enter 确认、Esc 收起，未选中也保留已输入文本。',
+};
+
+const CITIES = [
+  { value: 'sjz', label: '石家庄' },
+  { value: 'hd', label: '邯郸' },
+  { value: 'ts', label: '唐山' },
+  { value: 'bd', label: '保定' },
+  { value: 'cd', label: '承德' },
+];
+
+export default function AutoCompleteBasicDemo() {
+  const [text, setText] = createSignal('');
+  return (
+    <DemoSection title="基础用法">
+      <AutoComplete
+        options={CITIES}
+        value={text()}
+        onChange={setText}
+        placeholder="搜索城市"
+        aria-label="搜索城市"
+      />
+      <p data-testid="auto-complete-value">当前文本：{text() || '（空）'}</p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [AutoComplete 联想输入 API](llms/exports/auto-complete.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/auto-complete-free.md -->
+
+# AutoComplete 联想输入 · 自由文本与清除（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/auto-complete/demos/free.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+onSelect 回显被选中的候选项、allowClear 一键清空、error 态与禁用态落到同一套状态属性上。
+
+## 完整源码
+
+```tsx
+import { AutoComplete, type AutoCompleteOption } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '自由文本与清除',
+  description:
+    'onSelect 回显被选中的候选项、allowClear 一键清空、error 态与禁用态落到同一套状态属性上。',
+};
+
+const CITIES = [
+  { value: 'sjz', label: '石家庄' },
+  { value: 'hd', label: '邯郸' },
+  { value: 'ts', label: '唐山' },
+];
+
+export default function AutoCompleteFreeDemo() {
+  const [text, setText] = createSignal('');
+  const [picked, setPicked] = createSignal('（未选中建议）');
+
+  return (
+    <>
+      <DemoSection title="自由文本">
+        <AutoComplete
+          options={CITIES}
+          allowClear
+          value={text()}
+          onChange={setText}
+          onSelect={(option: AutoCompleteOption) => setPicked(option.label ?? option.value)}
+          placeholder="可输入任意城市"
+          aria-label="自由文本城市"
+        />
+        <p data-testid="auto-complete-picked">最近选中：{picked()}</p>
+      </DemoSection>
+
+      <DemoSection title="校验与禁用">
+        <AutoComplete
+          options={CITIES}
+          status="error"
+          placeholder="必填项"
+          aria-label="错误态城市"
+        />
+        <AutoComplete options={CITIES} disabled placeholder="不可编辑" aria-label="禁用城市" />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [AutoComplete 联想输入 API](llms/exports/auto-complete.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/auto-complete-remote.md -->
+
+# AutoComplete 联想输入 · 远程检索与防抖（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/auto-complete/demos/remote.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+filter 置 false 后候选项完全由外部决定：onSearch 防抖 300ms 再「请求」一次，检索期间给出加载态。
+
+## 完整源码
+
+```tsx
+import { AutoComplete, type AutoCompleteOption } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '远程检索与防抖',
+  description:
+    'filter 置 false 后候选项完全由外部决定：onSearch 防抖 300ms 再「请求」一次，检索期间给出加载态。',
+};
+
+const POOL: AutoCompleteOption[] = [
+  { value: 'sjz', label: '石家庄' },
+  { value: 'hd', label: '邯郸' },
+  { value: 'ts', label: '唐山' },
+  { value: 'bd', label: '保定' },
+  { value: 'cd', label: '承德' },
+  { value: 'zjk', label: '张家口' },
+];
+
+export default function AutoCompleteRemoteDemo() {
+  const [text, setText] = createSignal('');
+  const [hits, setHits] = createSignal<AutoCompleteOption[]>(POOL);
+  const [loading, setLoading] = createSignal(false);
+  const [queries, setQueries] = createSignal<string[]>([]);
+
+  // 模拟接口：只有这里出现异步。组件本身不发请求、不写 fetch。
+  const search = (keyword: string): void => {
+    setQueries((prev) => [...prev, keyword]);
+    setLoading(true);
+    setTimeout(() => {
+      setHits(
+        keyword === '' ? POOL : POOL.filter((item) => (item.label ?? item.value).includes(keyword)),
+      );
+      setLoading(false);
+    }, 400);
+  };
+
+  return (
+    <DemoSection title="远程检索">
+      <AutoComplete
+        options={hits()}
+        filter={false}
+        loading={loading()}
+        value={text()}
+        onChange={setText}
+        onSearch={search}
+        placeholder="输入关键词"
+        aria-label="远程检索城市"
+      />
+      <p data-testid="auto-complete-remote-queries">检索次数：{queries().length}</p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [AutoComplete 联想输入 API](llms/exports/auto-complete.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/transfer-basic.md -->
+
+# Transfer 穿梭框 · 基础用法（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/transfer/demos/basic.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+勾选待选项后按「移到右侧」；已选项可再移回左侧，输出按键顺序不影响结果顺序。
+
+## 完整源码
+
+```tsx
+import { Transfer } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '基础用法',
+  description: '勾选待选项后按「移到右侧」；已选项可再移回左侧，输出按键顺序不影响结果顺序。',
+};
+
+const DATA = [
+  { key: 'a', title: '甲' },
+  { key: 'b', title: '乙' },
+  { key: 'c', title: '丙' },
+  { key: 'd', title: '丁' },
+];
+
+export default function TransferBasicDemo() {
+  const [value, setValue] = createSignal<readonly string[]>(['c']);
+  return (
+    <DemoSection title="基础穿梭">
+      <Transfer data={DATA} value={value()} onChange={(next) => setValue(next)} />
+      <p data-testid="transfer-value">已选：{value().join(' / ') || '（空）'}</p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Transfer 穿梭框 API](llms/exports/transfer.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/transfer-disabled.md -->
+
+# Transfer 穿梭框 · 禁用项与整组禁用（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/transfer/demos/disabled.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+单条禁用项勾不上、也进不了全选；整组禁用让 fieldset 原生失效，按钮一并不可点。
+
+## 完整源码
+
+```tsx
+import { Transfer } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '禁用项与整组禁用',
+  description: '单条禁用项勾不上、也进不了全选；整组禁用让 fieldset 原生失效，按钮一并不可点。',
+};
+
+const DATA = [
+  { key: 'yq', title: '一期', description: '已完成' },
+  { key: 'eq', title: '二期', description: '已锁定', disabled: true },
+  { key: 'sq', title: '三期', description: '可调整' },
+  { key: 'sk', title: '四期', description: '可调整' },
+];
+
+export default function TransferDisabledDemo() {
+  const [value, setValue] = createSignal<readonly string[]>(['sq']);
+  return (
+    <>
+      <DemoSection title="禁用项">
+        <Transfer
+          data={DATA}
+          size="small"
+          titles={['可调整', '已归档']}
+          value={value()}
+          onChange={(next) => setValue(next)}
+        />
+      </DemoSection>
+
+      <DemoSection title="整组禁用">
+        <Transfer data={DATA} disabled defaultValue={['yq']} titles={['只读', '只读']} />
+      </DemoSection>
+    </>
+  );
+}
+```
+
+## 相关页面
+
+- [Transfer 穿梭框 API](llms/exports/transfer.md)
+- [设计 Token](llms/design/tokens.md)
+
+---
+
+<!-- source: llms/demos/transfer-search.md -->
+
+# Transfer 穿梭框 · 搜索与全选（源码）
+
+> 由 `pnpm generate:llms` 生成，请勿手工编辑。真源：`packages/core/src/components/transfer/demos/search.tsx`（与文档站渲染 / 展示 / 截图基线同源）；改源后需重新生成，否则 `pnpm check:llms` 失败。
+
+## 说明
+
+面板内搜索只影响可见项：被搜索藏起来的勾选不参与本次移动；全选复选框带半选态。
+
+## 完整源码
+
+```tsx
+import { Transfer } from 'solid-craft';
+import { createSignal } from 'solid-js';
+import { DemoSection } from '../../demos/shared';
+
+export const demo = {
+  title: '搜索与全选',
+  description: '面板内搜索只影响可见项：被搜索藏起来的勾选不参与本次移动；全选复选框带半选态。',
+};
+
+const DATA = [
+  { key: 'bj', title: '北京', description: '华北' },
+  { key: 'sh', title: '上海', description: '华东' },
+  { key: 'gz', title: '广州', description: '华南' },
+  { key: 'cd', title: '成都', description: '西南' },
+  { key: 'xa', title: '西安', description: '西北' },
+];
+
+export default function TransferSearchDemo() {
+  const [value, setValue] = createSignal<readonly string[]>([]);
+  return (
+    <DemoSection title="搜索与全选">
+      <Transfer
+        data={DATA}
+        searchable
+        titles={['候选城市', '已选城市']}
+        value={value()}
+        onChange={(next) => setValue(next)}
+      />
+      <p data-testid="transfer-search-value">已选 {value().length} 项</p>
+    </DemoSection>
+  );
+}
+```
+
+## 相关页面
+
+- [Transfer 穿梭框 API](llms/exports/transfer.md)
 - [设计 Token](llms/design/tokens.md)
 
 ---

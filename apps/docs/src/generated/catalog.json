@@ -56,7 +56,9 @@
     "segmented",
     "carousel",
     "splitter",
-    "image"
+    "image",
+    "auto-complete",
+    "transfer"
   ],
   "components": [
     {
@@ -1816,6 +1818,62 @@
           "path": "packages/core/src/components/image/demos/preview.tsx",
           "title": "点击预览",
           "description": "preview 为真时外层换成可聚焦按钮，点击后由共享浮层原语挂载预览层：ESC、遮罩点击、焦点归还都不重复实现。"
+        }
+      ]
+    },
+    {
+      "slug": "auto-complete",
+      "title": "AutoComplete 联想输入",
+      "category": "表单",
+      "description": "输入框文本就是值：键入即筛本地候选项，允许自由文本不被清空，onSearch 防抖后可用于远程检索；键盘与 ARIA 走原语。",
+      "exportPath": "solid-craft/auto-complete",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/auto-complete/demos/basic.tsx",
+          "title": "基础用法",
+          "description": "键入即筛本地候选项；↑ / ↓ 选择、Enter 确认、Esc 收起，未选中也保留已输入文本。"
+        },
+        {
+          "name": "free",
+          "path": "packages/core/src/components/auto-complete/demos/free.tsx",
+          "title": "自由文本与清除",
+          "description": "onSelect 回显被选中的候选项、allowClear 一键清空、error 态与禁用态落到同一套状态属性上。"
+        },
+        {
+          "name": "remote",
+          "path": "packages/core/src/components/auto-complete/demos/remote.tsx",
+          "title": "远程检索与防抖",
+          "description": "filter 置 false 后候选项完全由外部决定：onSearch 防抖 300ms 再「请求」一次，检索期间给出加载态。"
+        }
+      ]
+    },
+    {
+      "slug": "transfer",
+      "title": "Transfer 穿梭框",
+      "category": "表单",
+      "description": "两栏由「全量数据 + 已选集合」派生：勾选只是临时状态，按按钮才写值，输出顺序跟随数据源；支持面板搜索、全选半选与禁用项。",
+      "exportPath": "solid-craft/transfer",
+      "hasApi": true,
+      "demos": [
+        {
+          "name": "basic",
+          "path": "packages/core/src/components/transfer/demos/basic.tsx",
+          "title": "基础用法",
+          "description": "勾选待选项后按「移到右侧」；已选项可再移回左侧，输出按键顺序不影响结果顺序。"
+        },
+        {
+          "name": "disabled",
+          "path": "packages/core/src/components/transfer/demos/disabled.tsx",
+          "title": "禁用项与整组禁用",
+          "description": "单条禁用项勾不上、也进不了全选；整组禁用让 fieldset 原生失效，按钮一并不可点。"
+        },
+        {
+          "name": "search",
+          "path": "packages/core/src/components/transfer/demos/search.tsx",
+          "title": "搜索与全选",
+          "description": "面板内搜索只影响可见项：被搜索藏起来的勾选不参与本次移动；全选复选框带半选态。"
         }
       ]
     }

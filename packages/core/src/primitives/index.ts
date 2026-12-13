@@ -7,6 +7,7 @@
  */
 export { useClientReady } from './use-client-ready';
 export { PrimitivePopover, PrimitiveTooltip } from './anchored';
+export { PrimitiveCombobox } from './combobox';
 export { PrimitiveDialog } from './dialog';
 export { PrimitiveOverlay } from './overlay';
 export { PrimitiveSelect } from './select';
@@ -14,6 +15,7 @@ export type {
   PrimitiveAnchorPlacement,
   PrimitiveAnchoredAttributes,
   PrimitiveAnchoredProps,
+  PrimitiveComboboxProps,
   PrimitiveDialogProps,
   PrimitiveOption,
   PrimitiveOverlayAttributes,

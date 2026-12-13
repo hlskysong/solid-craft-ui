@@ -1508,6 +1508,42 @@ const cases = [
       ['data-scui-role="image-img"', 2],
     ],
   },
+  {
+    // T5-13：AutoComplete 静态骨架。弹层靠 useClientReady() 在 onMount 后才挂，
+    // 服务端只有输入区：输入框（role=combobox）+ 展开按钮，content 计数锁 0。
+    id: 'T5-13-auto-complete',
+    file: '/src/components/auto-complete/__tests__/ssr-auto-complete.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'role="combobox"',
+      'aria-autocomplete="list"',
+      'value="石家庄"',
+      'data-scui-invalid="true"',
+      'data-scui-disabled=""',
+    ],
+    counts: [
+      ['data-scui-role="auto-complete"', 3],
+      ['data-scui-primitive="combobox-input"', 3],
+      ['data-scui-primitive="combobox-content"', 0],
+    ],
+  },
+  {
+    // T5-13：Transfer 静态骨架。两栏全量输出，禁用项与禁用组都在首帧可见。
+    id: 'T5-13-transfer',
+    file: '/src/components/transfer/__tests__/ssr-transfer.tsx',
+    markers: [
+      'lang="zh-CN"',
+      'data-scui-role="transfer-source-item"',
+      'data-scui-disabled=""',
+      'aria-label="禁用穿梭框"',
+    ],
+    counts: [
+      ['data-scui-role="transfer"', 3],
+      ['data-scui-role="transfer-source-item"', 7],
+      ['data-scui-role="transfer-target-item"', 2],
+      ['data-scui-role="transfer-move-right"', 3],
+    ],
+  },
 ];
 
 const errors = [];

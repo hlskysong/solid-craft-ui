@@ -2660,3 +2660,98 @@ test.describe('展示十件套（T5-12）', () => {
     }
   });
 });
+
+test.describe('表单补充（T5-13）', () => {
+  test('AutoComplete：键入筛出候选，↓ + Enter 选中并回填文本', async ({ page }) => {
+    await page.goto('/components/auto-complete/basic?standalone=1');
+    const input = page.locator('[data-scui-primitive="combobox-input"]').first();
+    await input.click();
+    await input.pressSequentially('石', { delay: 10 });
+
+    const options = page.locator('[role="listbox"] [data-scui-option]');
+    await expect(options).toHaveCount(1);
+    await expect(options.first()).toContainText('石家庄');
+
+    await input.press('ArrowDown');
+    await input.press('Enter');
+    await expect(input).toHaveValue('石家庄');
+    await expect(page.locator('[data-testid="auto-complete-value"]')).toContainText('石家庄');
+  });
+
+  test('AutoComplete：远程模式下三次键入只发一次检索（300ms 防抖）', async ({ page }) => {
+    await page.goto('/components/auto-complete/remote?standalone=1');
+    const counter = page.locator('[data-testid="auto-complete-remote-queries"]');
+    await expect(counter).toContainText('0');
+
+    const input = page.locator('[data-scui-primitive="combobox-input"]').first();
+    await input.click();
+    await input.pressSequentially('石家', { delay: 30 });
+    // 防抖窗口内不该有任何一次派发
+    await expect(counter).toContainText('0');
+    // 窗口过去后合并成一次
+    await expect(counter).toContainText('1', { timeout: 3000 });
+  });
+
+  test('Transfer：勾选后穿梭按钮可用，移动后两栏与值同步', async ({ page }) => {
+    await page.goto('/components/transfer/basic?standalone=1');
+    const value = page.locator('[data-testid="transfer-value"]');
+    await expect(value).toContainText('c');
+
+    const moveRight = page.locator('[data-scui-role="transfer-move-right"]');
+    await expect(moveRight).toBeDisabled();
+
+    await page
+      .locator('[data-scui-role="transfer-source-item"] [data-scui-role="checkbox"]')
+      .first()
+      .click();
+    await expect(moveRight).toBeEnabled();
+    await moveRight.click();
+
+    await expect(page.locator('[data-scui-role="transfer-target-item"]')).toHaveCount(2);
+    await expect(value).toContainText('a');
+    await expect(moveRight).toBeDisabled();
+  });
+
+  test('Transfer：禁用项勾不上，整组 disabled 让按钮原生失效', async ({ page }) => {
+    await page.goto('/components/transfer/disabled?standalone=1');
+    const locked = page
+      .locator('[data-scui-role="transfer-source-item"] input[type="checkbox"]')
+      .nth(1);
+    await expect(locked).toBeDisabled();
+
+    const readonly = page.locator('[data-scui-role="transfer"]').nth(1);
+    // Playwright 的 toBeDisabled 不把 fieldset 自身算作可禁用表单控件，这里直接看属性；
+    // 组内控件的原生失效由下一行的按钮断言覆盖。
+    await expect(readonly).toHaveAttribute('disabled', '');
+    await expect(readonly).toHaveAttribute('data-scui-disabled', '');
+    await expect(readonly.locator('[data-scui-role="transfer-move-right"]')).toBeDisabled();
+  });
+
+  test('axe 扫描：表单补充组件无 serious / critical 违规', async ({ page }) => {
+    for (const path of [
+      '/components/auto-complete/basic?standalone=1',
+      '/components/auto-complete/free?standalone=1',
+      '/components/transfer/basic?standalone=1',
+      '/components/transfer/search?standalone=1',
+    ]) {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+        .analyze();
+      const serious = results.violations.filter(
+        (violation) => violation.impact === 'serious' || violation.impact === 'critical',
+      );
+      for (const violation of serious) {
+        for (const node of violation.nodes.slice(0, 4)) {
+          const reason = (node.failureSummary ?? '').replaceAll('\n', ' ').slice(0, 200);
+          console.log(`[axe] ${path} ${violation.id} ${JSON.stringify(node.target)} :: ${reason}`);
+        }
+      }
+      expect(
+        serious.map(
+          (violation) => `${violation.id}(${violation.impact})×${violation.nodes.length}`,
+        ),
+      ).toEqual([]);
+    }
+  });
+});

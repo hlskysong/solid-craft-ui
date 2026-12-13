@@ -1,0 +1,156 @@
+@use 'mixins' as m;
+
+/* Transfer（T5-13）
+   根是 <fieldset>（隐含 group 语义，Biome 的 useSemanticElements 要求），先清掉
+   浏览器给 fieldset 的边框 / 内边距 / 最小宽度，否则视觉基线会被 UA 样式带偏。
+   两栏等高、条目区各自滚动；类名只有块与元素两级，状态一律 [data-scui-*]。 */
+
+:where(.scui-transfer) {
+  --scui-transfer-height: 220px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--scui-space-3, 12px);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--scui-color-text-primary);
+  font: inherit;
+
+  &[data-scui-size='small'] {
+    --scui-transfer-height: 170px;
+  }
+
+  &[data-scui-size='large'] {
+    --scui-transfer-height: 280px;
+  }
+
+  &[data-scui-disabled] {
+    color: var(--scui-color-text-disabled);
+  }
+}
+
+:where(.scui-transfer__panel) {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  min-inline-size: 0;
+  block-size: var(--scui-transfer-height, 220px);
+  border: 1px solid var(--scui-color-border-default);
+  border-radius: var(--scui-space-1, 4px);
+  background: var(--scui-color-bg-surface);
+}
+
+:where(.scui-transfer__header) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--scui-space-2, 8px);
+  padding: var(--scui-space-2, 8px) var(--scui-space-3, 12px);
+  border-block-end: 1px solid var(--scui-color-border-default);
+  font-size: var(--scui-font-size-md, 14px);
+  font-weight: var(--scui-font-weight-medium, 500);
+}
+
+:where(.scui-transfer__title) {
+  font-weight: inherit;
+}
+
+:where(.scui-transfer__count) {
+  margin-inline-start: auto;
+  color: var(--scui-color-text-secondary);
+  font-weight: var(--scui-font-weight-regular, 400);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.scui-transfer__search) {
+  flex: none;
+  box-sizing: border-box;
+  margin: var(--scui-space-2, 8px) var(--scui-space-3, 12px) 0;
+  padding: 5px 8px;
+  border: 1px solid var(--scui-color-border-default);
+  border-radius: 3px;
+  background: var(--scui-color-bg-surface);
+  color: inherit;
+  font: inherit;
+
+  &:focus-visible {
+    @include m.scui-focus-ring;
+  }
+}
+
+:where(.scui-transfer__list) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-block-size: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--scui-space-1, 4px);
+  list-style: none;
+}
+
+:where(.scui-transfer__item) {
+  padding: 2px 4px;
+  border-radius: 3px;
+
+  &:hover {
+    background: var(--scui-color-bg-subtle);
+  }
+}
+
+:where(.scui-transfer__item-title) {
+  display: block;
+}
+
+:where(.scui-transfer__item-description) {
+  display: block;
+  color: var(--scui-color-text-secondary);
+  font-size: var(--scui-font-size-sm, 12px);
+}
+
+:where(.scui-transfer__empty) {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: var(--scui-space-3, 12px);
+  color: var(--scui-color-text-secondary);
+  font-size: var(--scui-font-size-sm, 12px);
+  text-align: center;
+}
+
+:where(.scui-transfer__actions) {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-self: center;
+  gap: var(--scui-space-2, 8px);
+}
+
+:where(.scui-transfer__action) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1px solid var(--scui-color-border-strong);
+  border-radius: var(--scui-space-1, 4px);
+  background: var(--scui-color-bg-surface);
+  color: var(--scui-color-text-primary);
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include m.scui-focus-ring;
+  }
+
+  &:disabled {
+    border-color: var(--scui-color-border-default);
+    color: var(--scui-color-text-disabled);
+    cursor: not-allowed;
+  }
+}

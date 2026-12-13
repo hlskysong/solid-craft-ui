@@ -96,3 +96,5 @@ import { /* 导出符号 */ } from 'solid-craft/package.json';
 - `./carousel` → [solid-craft/carousel](../exports/carousel.md)
 - `./splitter` → [solid-craft/splitter](../exports/splitter.md)
 - `./image` → [solid-craft/image](../exports/image.md)
+- `./auto-complete` → [solid-craft/auto-complete](../exports/auto-complete.md)
+- `./transfer` → [solid-craft/transfer](../exports/transfer.md)

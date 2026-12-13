@@ -291,6 +291,24 @@ export { Splitter } from './components/splitter';
 export type { SplitterDirection, SplitterPanel, SplitterProps } from './components/splitter';
 export { Image } from './components/image';
 export type { ImageFit, ImageProps } from './components/image';
+export { AutoComplete } from './components/auto-complete';
+export type {
+  AutoCompleteChangeHandler,
+  AutoCompleteOption,
+  AutoCompleteProps,
+  AutoCompleteSearchHandler,
+  AutoCompleteSelectHandler,
+  AutoCompleteSize,
+  AutoCompleteStatus,
+} from './components/auto-complete';
+export { Transfer } from './components/transfer';
+export type {
+  TransferChangeHandler,
+  TransferDirection,
+  TransferItem,
+  TransferProps,
+  TransferSize,
+} from './components/transfer';
 export { resolveValue } from './utils/resolve-value';
 export type { MaybeAccessor } from './utils/resolve-value';
 export { ConfigProvider, useConfig, ConfigProviderContext } from './config-provider';

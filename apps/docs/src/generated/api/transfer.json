@@ -1,0 +1,144 @@
+{
+  "slug": "transfer",
+  "source": "packages/core/src/components/transfer/types.ts",
+  "interfaces": [
+    {
+      "name": "TransferItem",
+      "inherits": null,
+      "props": [
+        {
+          "name": "key",
+          "type": "string",
+          "optional": false,
+          "description": "唯一标识，也是 `value` 里存的元素。",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": "展示文案，同时作为复选框的可访问名称。",
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": "附加说明，放在标题下方的次要文本。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "该项不可勾选、不可穿梭。 @default false",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "TransferProps",
+      "inherits": "Omit<\n  JSX.HTMLAttributes<HTMLFieldSetElement>,\n  'value' | 'defaultValue' | 'onChange' | 'children' | 'disabled'\n>",
+      "props": [
+        {
+          "name": "data",
+          "type": "readonly TransferItem[]",
+          "optional": true,
+          "description": "全量数据；左右两栏都由它派生。 @default []",
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "MaybeAccessor<readonly string[]>",
+          "optional": true,
+          "description": "受控的已选 key 数组。 @default undefined（非受控）",
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "非受控初始已选 key。 @default []",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "TransferChangeHandler",
+          "optional": true,
+          "description": "值变更回调。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "titles",
+          "type": "readonly [string, string]",
+          "optional": true,
+          "description": "左右两栏标题。 @default ['待选', '已选']",
+          "default": null
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "optional": true,
+          "description": "面板内提供搜索框。 @default false",
+          "default": null
+        },
+        {
+          "name": "showSelectAll",
+          "type": "boolean",
+          "optional": true,
+          "description": "面板头部提供全选复选框。 @default true",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "整体禁用：原生 `fieldset[disabled]` 让所有子控件一并失效。 @default false",
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "TransferSize",
+          "optional": true,
+          "description": "尺寸，恒输出 `data-scui-size`。 @default 'medium'",
+          "default": null
+        },
+        {
+          "name": "sourceEmptyText",
+          "type": "string",
+          "optional": true,
+          "description": "左栏空态文案。 @default '暂无待选数据'",
+          "default": null
+        },
+        {
+          "name": "targetEmptyText",
+          "type": "string",
+          "optional": true,
+          "description": "右栏空态文案。 @default '暂无已选数据'",
+          "default": null
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "optional": true,
+          "description": "搜索框占位文案。 @default '搜索'",
+          "default": null
+        },
+        {
+          "name": "searchLabel",
+          "type": "string",
+          "optional": true,
+          "description": "搜索框无障碍名称。 @default 搜索 + 面板标题",
+          "default": null
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "description": "附加类名。 @default undefined",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

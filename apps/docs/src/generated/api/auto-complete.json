@@ -1,0 +1,172 @@
+{
+  "slug": "auto-complete",
+  "source": "packages/core/src/components/auto-complete/types.ts",
+  "interfaces": [
+    {
+      "name": "AutoCompleteOption",
+      "inherits": null,
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": "建议的唯一标识；也是选中后写回文本的备选（`label` 缺省时用）。",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "展示文案；缺省回落到 `value`。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "该项不可选；键盘会跳过。 @default false",
+          "default": null
+        }
+      ]
+    },
+    {
+      "name": "AutoCompleteProps",
+      "inherits": "Omit<\n  JSX.HTMLAttributes<HTMLDivElement>,\n  'children' | 'onChange' | 'onSelect'\n>",
+      "props": [
+        {
+          "name": "options",
+          "type": "MaybeAccessor<readonly AutoCompleteOption[]>",
+          "optional": true,
+          "description": "候选项；值 / getter 均可。 @default []",
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "MaybeAccessor<string>",
+          "optional": true,
+          "description": "受控文本；支持传值或 getter。 @default undefined（非受控）",
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": "非受控初始文本，只在挂载时读取一次。 @default ''",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "AutoCompleteChangeHandler",
+          "optional": true,
+          "description": "文本变更回调（每次键入）。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "onSelect",
+          "type": "AutoCompleteSelectHandler",
+          "optional": true,
+          "description": "选中某条建议。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "onSearch",
+          "type": "AutoCompleteSearchHandler",
+          "optional": true,
+          "description": "防抖后的检索回调；本地模式用于统计，远程模式用于取数。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "debounce",
+          "type": "number",
+          "optional": true,
+          "description": "防抖窗口（毫秒）；置 0 关闭防抖。只作用于 `onSearch`，不影响 `onChange`。",
+          "default": "300"
+        },
+        {
+          "name": "filter",
+          "type": "boolean",
+          "optional": true,
+          "description": "本地过滤开关。远程搜索时置 false，候选项完全以 `options` 为准。",
+          "default": "true"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "禁用态：不响应键入与展开。 @default false",
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "占位文案。 @default ''",
+          "default": null
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": "加载态：候选项区下方给出「搜索中」提示，且 `aria-busy` 为真。",
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "AutoCompleteSize",
+          "optional": true,
+          "description": "尺寸，恒输出 `data-scui-size`。 @default 'medium'",
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "AutoCompleteStatus",
+          "optional": true,
+          "description": "校验态；`error` 时输出 `data-scui-invalid=\"true\"`。 @default 'default'",
+          "default": null
+        },
+        {
+          "name": "allowClear",
+          "type": "boolean",
+          "optional": true,
+          "description": "有文本时显示清除按钮。 @default false",
+          "default": null
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "optional": true,
+          "description": "无匹配文案。 @default '无匹配结果'",
+          "default": null
+        },
+        {
+          "name": "loadingText",
+          "type": "string",
+          "optional": true,
+          "description": "加载文案。 @default '搜索中'",
+          "default": null
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "optional": true,
+          "description": "清除按钮的无障碍名称。 @default '清除'",
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "原生表单字段名，写在输入框上。 @default undefined",
+          "default": null
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "description": "附加类名。 @default undefined",
+          "default": null
+        }
+      ]
+    }
+  ]
+}

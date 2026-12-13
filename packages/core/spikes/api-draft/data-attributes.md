@@ -15,8 +15,8 @@
 | `data-scui-block` | `''`（存在即真） | 整块撑满父容器（每段等分宽度）；只是布局开关，不表达状态（T5-12） | Segmented |
 | `data-scui-disabled` | `''`（存在即真） | 禁用态，配合原生 `disabled` / `aria-disabled` | 全部 |
 | `data-scui-invalid` | `'true' \| 'false'` | 校验失败；SSR 也输出，避免 hydration 属性差 | Form |
-| `data-scui-open` | `''` | 弹层展开 | Select / DatePicker / TimePicker |
-| `data-scui-loading` | `''`（存在即真） | 加载态：弹层只显示加载提示、触发器置 `aria-busy="true"`；与 `data-scui-open` 同属「存在即真」口径。Table 复用同一口径，落在滚动容器上；Card 同样复用（T3-10），落在卡片根节点上，正文换成组合进来的 `Skeleton`，不自建第二套骨架 | Select / Table / Card |
+| `data-scui-open` | `''` | 弹层展开 | Select / DatePicker / TimePicker / AutoComplete |
+| `data-scui-loading` | `''`（存在即真） | 加载态：弹层只显示加载提示、触发器置 `aria-busy="true"`；与 `data-scui-open` 同属「存在即真」口径。Table 复用同一口径，落在滚动容器上；Card 同样复用（T3-10），落在卡片根节点上，正文换成组合进来的 `Skeleton`，不自建第二套骨架；AutoComplete 复用（T5-13）时弹层里的提示换成 `auto-complete-loading`，输入区置 `aria-busy` | Select / Table / Card / AutoComplete |
 | `data-scui-auto-size` | `''`（存在即真） | 自动高度生效中（关闭拖拽手柄，高度由 JS 写内联值） | Input（Textarea） |
 | `data-scui-count` | `''`（存在即真） | 字数统计显示中（页脚留位） | Input（Textarea） |
 | `data-scui-role` | 见下表 | 结构定位（测试/样式锚点），**不表达状态** | 全部 |
@@ -141,6 +141,14 @@
 | `notification` / `notification-close` | Notification | 结构锚点（T5-11）：语义复用 `data-scui-kind`（与 Alert / App 同义），关闭按钮恒带无障碍文案；`duration` 只决定定时器，不产生属性变体 |
 | `progress` / `progress-track` / `progress-fill` / `progress-circle` / `progress-circle-track` / `progress-circle-fill` / `progress-steps` / `progress-step` / `progress-info` | Progress | 结构锚点（T5-11）：`progress` 是 `role="progressbar"` 且三值齐全，变体复用 `data-scui-variant`、语义复用 `data-scui-status`；分段索引与百分比走 CSS 变量，不新造 `data-*` |
 | `result` / `result-icon` / `result-title` / `result-subtitle` / `result-content` / `result-extra` | Result | 结构锚点（T5-11）：七态预设由 `data-scui-status` 单点驱动，传入子节点只覆盖对应区块，不并列渲染两套文案 |
+| `auto-complete` / `auto-complete-clear` | AutoComplete | 结构锚点（T5-13）：根承载 `data-scui-size` / `data-scui-invalid` / `data-scui-disabled` / `data-scui-loading` / `data-scui-open`；清除按钮只在有文本且未禁用时输出。输入框与展开按钮走原语锚点（`combobox-input` / `combobox-trigger`），不重复挂 `data-scui-role` |
+| `auto-complete-empty` / `auto-complete-loading` | AutoComplete | 弹层内的提示锚点（T5-13）：两者互斥，`loading` 为真时只出 `loading`；与 Select 的 `select-empty` / `select-loading` 同口径，都挂在 Portal 内、**SSR 零输出** |
+| `transfer` / `transfer-source` / `transfer-target` / `transfer-actions` | Transfer | 结构锚点（T5-13）：根是 `<fieldset>`（隐式 group 语义），两栏是普通 `div`；`transfer-actions` 包住两个穿梭按钮，整组 `disabled` 时由原生 `fieldset[disabled]` 一并失效 |
+| `transfer-source-header` / `transfer-target-header` / `transfer-source-count` / `transfer-target-count` | Transfer | 面板头部（T5-13）：头部内是全选复选框（`showSelectAll={false}` 时换成纯标题 `span`），计数文本形如 `已勾/总数`，只反馈勾选进度、不进值 |
+| `transfer-source-search` / `transfer-target-search` | Transfer | 面板内搜索框（T5-13）：原生 `<input type="search">`，只过滤可见项，不改 `value` |
+| `transfer-source-list` / `transfer-target-list` / `transfer-source-item` / `transfer-target-item` | Transfer | 条目区（T5-13）：`<ul>` + `<li>`，条目内复用 `Checkbox`；某侧无可见项时列表整块换成 `-empty`，两者互斥 |
+| `transfer-source-empty` / `transfer-target-empty` | Transfer | 空态（T5-13）：不复用 `Empty`（面板高度固定、`Empty` 的插图会把条目区撑开），只给一行次要文本 |
+| `transfer-move-right` / `transfer-move-left` | Transfer | 穿梭按钮（T5-13）：原生 `<button>`，无勾选项时原生 `disabled`；方向语义写在文案里，不新造属性 |
 
 > **`data-scui-checked` 为何不复用 `data-scui-selected`**（T2-05）：前者表达控件自身状态、
 > 有三态且恒输出（SSR 也要出 `'false'`）；后者表达「列表项被选中」、存在即真。

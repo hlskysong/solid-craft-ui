@@ -490,6 +490,24 @@ export const COMPONENTS = [
     exportPath: 'solid-craft/image',
     hasApi: true,
   },
+  {
+    slug: 'auto-complete',
+    title: 'AutoComplete 联想输入',
+    category: '表单',
+    description:
+      '输入框文本就是值：键入即筛本地候选项，允许自由文本不被清空，onSearch 防抖后可用于远程检索；键盘与 ARIA 走原语。',
+    exportPath: 'solid-craft/auto-complete',
+    hasApi: true,
+  },
+  {
+    slug: 'transfer',
+    title: 'Transfer 穿梭框',
+    category: '表单',
+    description:
+      '两栏由「全量数据 + 已选集合」派生：勾选只是临时状态，按按钮才写值，输出顺序跟随数据源；支持面板搜索、全选半选与禁用项。',
+    exportPath: 'solid-craft/transfer',
+    hasApi: true,
+  },
 ];
 
 /** 非组件页面的补充 API 表（02 §12.3 的手工补充范围之外，仍由 oxc-parser 生成）。 */

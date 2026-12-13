@@ -264,3 +264,91 @@ export interface PrimitivePopoverProps extends PrimitiveAnchoredProps {
   /** 描述属性包（视觉归上层）。 */
   descriptionAttributes?: PrimitiveAnchoredAttributes;
 }
+
+/**
+ * 联想输入原语的输入框属性包。
+ *
+ * 只收「表单字段接管」必须的几个 A11y 键，**不收事件与任意 HTML 属性**：
+ * Kobalte 的 Input 是多态组件，透传整个 `InputHTMLAttributes` 会让
+ * `currentTarget` 的泛型在不同元素上打架（实测报 `FocusEvent` 不兼容）。
+ */
+export interface PrimitiveComboboxInputAttributes {
+  /** 关联 `<label for>` 的 id。 @default undefined */
+  id?: string;
+  /** 输入框自身的可访问名称。 @default undefined */
+  'aria-label'?: string;
+  /** 外部标签。 @default undefined */
+  'aria-labelledby'?: string;
+  /** 描述文本。 @default undefined */
+  'aria-describedby'?: string;
+  /** 校验态，与 `data-scui-invalid` 双通道。 @default undefined */
+  'aria-invalid'?: 'true' | 'false';
+  /** 必填态。 @default undefined */
+  'aria-required'?: 'true' | 'false';
+  /**
+   * 首帧文本。
+   *
+   * Kobalte 0.13 的 `inputValue` 是非受控信号（初值恒为 `''`），而 `createEffect`
+   * 在 SSR 阶段**不执行** —— 不把文本作为属性写进输入框，服务端渲染出来的就是
+   * 一个空框，客户端挂载后才补上，中间有一次可见的空白闪动。
+   */
+  value?: string;
+}
+
+/**
+ * 联想输入原语（T5-13）。
+ *
+ * 与 `PrimitiveSelect` 的分工：Select 是「从固定集合里挑一个，值必须是选项」，
+ * 联想输入是「输入框里的文本本身就是值，选项只是建议」。因此这里**不接受
+ * 选项值作为 `value`**，只接受文本，并把「选中某项」降级成一条建议事件。
+ *
+ * 键盘（↑ / ↓ / Enter / Esc / Home / End）、`role="combobox"` +
+ * `aria-autocomplete="list"` + `aria-activedescendant` 全部由 Kobalte 输出，
+ * 原语层不接管。为了适配「自由文本」这一本质差异，只保留三处接缝：
+ *  1. `noResetInputOnBlur`：失焦时不把输入框回滚成选中项文案（否则用户打的字会白打）；
+ *  2. `allowsEmptyCollection`：候选项被筛空时不自动收起，空态提示才有容器可挂；
+ *  3. 输入框文本 → 原语内部 `inputValue` 的单向同步桥（见 `combobox.tsx`），
+ *     因为 Kobalte 0.13 的 `inputValue` 没有受控入口。
+ */
+export interface PrimitiveComboboxProps {
+  /** 候选项；值 / getter 均可。 */
+  options: MaybeAccessor<readonly PrimitiveOption[]>;
+  /** 输入框文本；值 / getter 均可。 @default '' */
+  text?: MaybeAccessor<string | undefined>;
+  /** 用户键入文本回调（**只**在真实键入时触发，程序化回填不触发）。 @default undefined */
+  onTextChange?: (text: string) => void;
+  /** 用户选中某项建议回调；文本回填由上层决定。 @default undefined */
+  onSelect?: (option: PrimitiveOption) => void;
+  /** 占位文案；值 / getter 均可。 @default '' */
+  placeholder?: MaybeAccessor<string | undefined>;
+  /** 禁用态；值 / getter 均可。 @default false */
+  disabled?: MaybeAccessor<boolean>;
+  /**
+   * 本地过滤开关：true 时原语按 `contains` 过滤候选项；false 时原样渲染，
+   * 供消费方做远程搜索（自己把 `options` 换成已过滤结果）。
+   * @default true
+   */
+  filter?: MaybeAccessor<boolean>;
+  /** 无障碍标签，缺省回落到占位文案。 @default undefined */
+  'aria-label'?: string;
+  /** 原生表单字段名，写在输入框上（不另挂隐藏 select）。 @default undefined */
+  name?: string;
+  /** 根节点类名钩子。 @default undefined */
+  class?: string;
+  /** 输入区容器类名钩子。 @default undefined */
+  controlClass?: string;
+  /** 输入框类名钩子。 @default undefined */
+  inputClass?: string;
+  /** 展开按钮类名钩子。 @default undefined */
+  triggerClass?: string;
+  /** 弹层容器类名钩子。 @default undefined */
+  contentClass?: string;
+  /** 选项类名钩子。 @default undefined */
+  optionClass?: string;
+  /** 弹层内、列表之后的插槽（上层放空态 / 加载提示）。 @default undefined */
+  contentFooter?: JSX.Element;
+  /** 展开状态变化回调，供上层同步 `data-scui-open`。 @default undefined */
+  onOpenChange?: (open: boolean) => void;
+  /** 透传到输入框的 A11y 属性（见 `PrimitiveComboboxInputAttributes`）。 @default undefined */
+  inputAttributes?: PrimitiveComboboxInputAttributes;
+}

@@ -7735,6 +7735,342 @@
     "href": "/components/image#api-onError"
   },
   {
+    "type": "component",
+    "title": "AutoComplete 联想输入",
+    "description": "输入框文本就是值：键入即筛本地候选项，允许自由文本不被清空，onSearch 防抖后可用于远程检索；键盘与 ARIA 走原语。",
+    "keywords": "auto-complete solid-craft/auto-complete",
+    "href": "/components/auto-complete"
+  },
+  {
+    "type": "demo",
+    "title": "AutoComplete 联想输入 · 基础用法",
+    "description": "键入即筛本地候选项；↑ / ↓ 选择、Enter 确认、Esc 收起，未选中也保留已输入文本。",
+    "keywords": "auto-complete basic",
+    "href": "/components/auto-complete/basic"
+  },
+  {
+    "type": "demo",
+    "title": "AutoComplete 联想输入 · 自由文本与清除",
+    "description": "onSelect 回显被选中的候选项、allowClear 一键清空、error 态与禁用态落到同一套状态属性上。",
+    "keywords": "auto-complete free",
+    "href": "/components/auto-complete/free"
+  },
+  {
+    "type": "demo",
+    "title": "AutoComplete 联想输入 · 远程检索与防抖",
+    "description": "filter 置 false 后候选项完全由外部决定：onSearch 防抖 300ms 再「请求」一次，检索期间给出加载态。",
+    "keywords": "auto-complete remote",
+    "href": "/components/auto-complete/remote"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteOption.value",
+    "description": "建议的唯一标识；也是选中后写回文本的备选（`label` 缺省时用）。",
+    "keywords": "auto-complete string",
+    "href": "/components/auto-complete#api-value"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteOption.label",
+    "description": "展示文案；缺省回落到 `value`。 @default undefined",
+    "keywords": "auto-complete string",
+    "href": "/components/auto-complete#api-label"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteOption.disabled",
+    "description": "该项不可选；键盘会跳过。 @default false",
+    "keywords": "auto-complete boolean",
+    "href": "/components/auto-complete#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.options",
+    "description": "候选项；值 / getter 均可。 @default []",
+    "keywords": "auto-complete MaybeAccessor<readonly AutoCompleteOption[]>",
+    "href": "/components/auto-complete#api-options"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.value",
+    "description": "受控文本；支持传值或 getter。 @default undefined（非受控）",
+    "keywords": "auto-complete MaybeAccessor<string>",
+    "href": "/components/auto-complete#api-value"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.defaultValue",
+    "description": "非受控初始文本，只在挂载时读取一次。 @default ''",
+    "keywords": "auto-complete string",
+    "href": "/components/auto-complete#api-defaultValue"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.onChange",
+    "description": "文本变更回调（每次键入）。 @default undefined",
+    "keywords": "auto-complete AutoCompleteChangeHandler",
+    "href": "/components/auto-complete#api-onChange"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.onSelect",
+    "description": "选中某条建议。 @default undefined",
+    "keywords": "auto-complete AutoCompleteSelectHandler",
+    "href": "/components/auto-complete#api-onSelect"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.onSearch",
+    "description": "防抖后的检索回调；本地模式用于统计，远程模式用于取数。 @default undefined",
+    "keywords": "auto-complete AutoCompleteSearchHandler",
+    "href": "/components/auto-complete#api-onSearch"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.debounce",
+    "description": "防抖窗口（毫秒）；置 0 关闭防抖。只作用于 `onSearch`，不影响 `onChange`。",
+    "keywords": "auto-complete number",
+    "href": "/components/auto-complete#api-debounce"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.filter",
+    "description": "本地过滤开关。远程搜索时置 false，候选项完全以 `options` 为准。",
+    "keywords": "auto-complete boolean",
+    "href": "/components/auto-complete#api-filter"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.disabled",
+    "description": "禁用态：不响应键入与展开。 @default false",
+    "keywords": "auto-complete boolean",
+    "href": "/components/auto-complete#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.placeholder",
+    "description": "占位文案。 @default ''",
+    "keywords": "auto-complete string",
+    "href": "/components/auto-complete#api-placeholder"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.loading",
+    "description": "加载态：候选项区下方给出「搜索中」提示，且 `aria-busy` 为真。",
+    "keywords": "auto-complete boolean",
+    "href": "/components/auto-complete#api-loading"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.size",
+    "description": "尺寸，恒输出 `data-scui-size`。 @default 'medium'",
+    "keywords": "auto-complete AutoCompleteSize",
+    "href": "/components/auto-complete#api-size"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.status",
+    "description": "校验态；`error` 时输出 `data-scui-invalid=\"true\"`。 @default 'default'",
+    "keywords": "auto-complete AutoCompleteStatus",
+    "href": "/components/auto-complete#api-status"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.allowClear",
+    "description": "有文本时显示清除按钮。 @default false",
+    "keywords": "auto-complete boolean",
+    "href": "/components/auto-complete#api-allowClear"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.emptyText",
+    "description": "无匹配文案。 @default '无匹配结果'",
+    "keywords": "auto-complete string",
+    "href": "/components/auto-complete#api-emptyText"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.loadingText",
+    "description": "加载文案。 @default '搜索中'",
+    "keywords": "auto-complete string",
+    "href": "/components/auto-complete#api-loadingText"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.clearLabel",
+    "description": "清除按钮的无障碍名称。 @default '清除'",
+    "keywords": "auto-complete string",
+    "href": "/components/auto-complete#api-clearLabel"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.name",
+    "description": "原生表单字段名，写在输入框上。 @default undefined",
+    "keywords": "auto-complete string",
+    "href": "/components/auto-complete#api-name"
+  },
+  {
+    "type": "api",
+    "title": "AutoCompleteProps.class",
+    "description": "附加类名。 @default undefined",
+    "keywords": "auto-complete string",
+    "href": "/components/auto-complete#api-class"
+  },
+  {
+    "type": "component",
+    "title": "Transfer 穿梭框",
+    "description": "两栏由「全量数据 + 已选集合」派生：勾选只是临时状态，按按钮才写值，输出顺序跟随数据源；支持面板搜索、全选半选与禁用项。",
+    "keywords": "transfer solid-craft/transfer",
+    "href": "/components/transfer"
+  },
+  {
+    "type": "demo",
+    "title": "Transfer 穿梭框 · 基础用法",
+    "description": "勾选待选项后按「移到右侧」；已选项可再移回左侧，输出按键顺序不影响结果顺序。",
+    "keywords": "transfer basic",
+    "href": "/components/transfer/basic"
+  },
+  {
+    "type": "demo",
+    "title": "Transfer 穿梭框 · 禁用项与整组禁用",
+    "description": "单条禁用项勾不上、也进不了全选；整组禁用让 fieldset 原生失效，按钮一并不可点。",
+    "keywords": "transfer disabled",
+    "href": "/components/transfer/disabled"
+  },
+  {
+    "type": "demo",
+    "title": "Transfer 穿梭框 · 搜索与全选",
+    "description": "面板内搜索只影响可见项：被搜索藏起来的勾选不参与本次移动；全选复选框带半选态。",
+    "keywords": "transfer search",
+    "href": "/components/transfer/search"
+  },
+  {
+    "type": "api",
+    "title": "TransferItem.key",
+    "description": "唯一标识，也是 `value` 里存的元素。",
+    "keywords": "transfer string",
+    "href": "/components/transfer#api-key"
+  },
+  {
+    "type": "api",
+    "title": "TransferItem.title",
+    "description": "展示文案，同时作为复选框的可访问名称。",
+    "keywords": "transfer string",
+    "href": "/components/transfer#api-title"
+  },
+  {
+    "type": "api",
+    "title": "TransferItem.description",
+    "description": "附加说明，放在标题下方的次要文本。 @default undefined",
+    "keywords": "transfer string",
+    "href": "/components/transfer#api-description"
+  },
+  {
+    "type": "api",
+    "title": "TransferItem.disabled",
+    "description": "该项不可勾选、不可穿梭。 @default false",
+    "keywords": "transfer boolean",
+    "href": "/components/transfer#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.data",
+    "description": "全量数据；左右两栏都由它派生。 @default []",
+    "keywords": "transfer readonly TransferItem[]",
+    "href": "/components/transfer#api-data"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.value",
+    "description": "受控的已选 key 数组。 @default undefined（非受控）",
+    "keywords": "transfer MaybeAccessor<readonly string[]>",
+    "href": "/components/transfer#api-value"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.defaultValue",
+    "description": "非受控初始已选 key。 @default []",
+    "keywords": "transfer readonly string[]",
+    "href": "/components/transfer#api-defaultValue"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.onChange",
+    "description": "值变更回调。 @default undefined",
+    "keywords": "transfer TransferChangeHandler",
+    "href": "/components/transfer#api-onChange"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.titles",
+    "description": "左右两栏标题。 @default ['待选', '已选']",
+    "keywords": "transfer readonly [string, string]",
+    "href": "/components/transfer#api-titles"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.searchable",
+    "description": "面板内提供搜索框。 @default false",
+    "keywords": "transfer boolean",
+    "href": "/components/transfer#api-searchable"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.showSelectAll",
+    "description": "面板头部提供全选复选框。 @default true",
+    "keywords": "transfer boolean",
+    "href": "/components/transfer#api-showSelectAll"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.disabled",
+    "description": "整体禁用：原生 `fieldset[disabled]` 让所有子控件一并失效。 @default false",
+    "keywords": "transfer boolean",
+    "href": "/components/transfer#api-disabled"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.size",
+    "description": "尺寸，恒输出 `data-scui-size`。 @default 'medium'",
+    "keywords": "transfer TransferSize",
+    "href": "/components/transfer#api-size"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.sourceEmptyText",
+    "description": "左栏空态文案。 @default '暂无待选数据'",
+    "keywords": "transfer string",
+    "href": "/components/transfer#api-sourceEmptyText"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.targetEmptyText",
+    "description": "右栏空态文案。 @default '暂无已选数据'",
+    "keywords": "transfer string",
+    "href": "/components/transfer#api-targetEmptyText"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.searchPlaceholder",
+    "description": "搜索框占位文案。 @default '搜索'",
+    "keywords": "transfer string",
+    "href": "/components/transfer#api-searchPlaceholder"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.searchLabel",
+    "description": "搜索框无障碍名称。 @default 搜索 + 面板标题",
+    "keywords": "transfer string",
+    "href": "/components/transfer#api-searchLabel"
+  },
+  {
+    "type": "api",
+    "title": "TransferProps.class",
+    "description": "附加类名。 @default undefined",
+    "keywords": "transfer string",
+    "href": "/components/transfer#api-class"
+  },
+  {
     "type": "page",
     "title": "更新记录",
     "description": "Changesets 版本记录",

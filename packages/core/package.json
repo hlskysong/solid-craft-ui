@@ -371,6 +371,18 @@
       "solid": "./dist/source/components/image/index.jsx",
       "import": "./dist/esm/components/image/index.js",
       "default": "./dist/esm/components/image/index.js"
+    },
+    "./auto-complete": {
+      "types": "./dist/types/components/auto-complete/index.d.ts",
+      "solid": "./dist/source/components/auto-complete/index.jsx",
+      "import": "./dist/esm/components/auto-complete/index.js",
+      "default": "./dist/esm/components/auto-complete/index.js"
+    },
+    "./transfer": {
+      "types": "./dist/types/components/transfer/index.d.ts",
+      "solid": "./dist/source/components/transfer/index.jsx",
+      "import": "./dist/esm/components/transfer/index.js",
+      "default": "./dist/esm/components/transfer/index.js"
     }
   },
   "scripts": {

@@ -3,7 +3,7 @@
   "package": "solid-craft",
   "index": "llms.txt",
   "full": "llms-full.txt",
-  "pageCount": 272,
+  "pageCount": 280,
   "packageDocs": [
     "llms.txt",
     "llms-full.txt",
@@ -313,6 +313,16 @@
     {
       "path": "llms/exports/image.md",
       "title": "# Image 图片（`solid-craft/image`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/auto-complete.md",
+      "title": "# AutoComplete 联想输入（`solid-craft/auto-complete`）",
+      "kind": "exports"
+    },
+    {
+      "path": "llms/exports/transfer.md",
+      "title": "# Transfer 穿梭框（`solid-craft/transfer`）",
       "kind": "exports"
     },
     {
@@ -1369,6 +1379,36 @@
       "path": "llms/demos/image-preview.md",
       "title": "# Image 图片 · 点击预览（源码）",
       "kind": "demos"
+    },
+    {
+      "path": "llms/demos/auto-complete-basic.md",
+      "title": "# AutoComplete 联想输入 · 基础用法（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/auto-complete-free.md",
+      "title": "# AutoComplete 联想输入 · 自由文本与清除（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/auto-complete-remote.md",
+      "title": "# AutoComplete 联想输入 · 远程检索与防抖（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/transfer-basic.md",
+      "title": "# Transfer 穿梭框 · 基础用法（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/transfer-disabled.md",
+      "title": "# Transfer 穿梭框 · 禁用项与整组禁用（源码）",
+      "kind": "demos"
+    },
+    {
+      "path": "llms/demos/transfer-search.md",
+      "title": "# Transfer 穿梭框 · 搜索与全选（源码）",
+      "kind": "demos"
     }
   ],
   "exports": {
@@ -1431,7 +1471,9 @@
     "./segmented": "llms/exports/segmented.md",
     "./carousel": "llms/exports/carousel.md",
     "./splitter": "llms/exports/splitter.md",
-    "./image": "llms/exports/image.md"
+    "./image": "llms/exports/image.md",
+    "./auto-complete": "llms/exports/auto-complete.md",
+    "./transfer": "llms/exports/transfer.md"
   },
   "links": [
     "llms/index.md",
@@ -1495,6 +1537,8 @@
     "llms/exports/carousel.md",
     "llms/exports/splitter.md",
     "llms/exports/image.md",
+    "llms/exports/auto-complete.md",
+    "llms/exports/transfer.md",
     "llms/design/tokens.md",
     "llms/design/color.md",
     "llms/design/layout.md",
@@ -1706,7 +1750,13 @@
     "llms/demos/splitter-vertical.md",
     "llms/demos/image-basic.md",
     "llms/demos/image-fallback.md",
-    "llms/demos/image-preview.md"
+    "llms/demos/image-preview.md",
+    "llms/demos/auto-complete-basic.md",
+    "llms/demos/auto-complete-free.md",
+    "llms/demos/auto-complete-remote.md",
+    "llms/demos/transfer-basic.md",
+    "llms/demos/transfer-disabled.md",
+    "llms/demos/transfer-search.md"
   ],
   "requiredSections": [
     "SSR 与 Hydration",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12",
+  "generatedAt": "2026-12-13",
   "note": "由 pnpm check:goals --update-baseline 生成；受保护文件的任何改动都会让 pnpm verify 失败，改动须人工确认并重跑该命令。",
   "files": {
     "AGENTS.md": "a5957249a71f66f780561a3b8c255a82e902c7e2782923c8798be4c9d05515d0",
@@ -17,6 +17,6 @@
     "scripts/check-todo.mjs": "c6e3f81ba24903b415244ee0d5fe226f3399892a25e4091e7406742e23cafe9c",
     "scripts/naming-legacy.mjs": "f51a922a1e69577768dc5297b3c8d2e84468a1b74539a5e58cee1dd491a542d9",
     "scripts/scope.mjs": "49cb4a450039f3106632affc532890ddb715567a83ae661484104e691441bafc",
-    "scripts/todo-governance.json": "9d9ea3a72441b1bd3207a2e44f2b363fdd8a421679c6b70be3d8c433354ad285"
+    "scripts/todo-governance.json": "15d9421f01e04a2bf9e3253094e531e9c2f8550572ede824005336f714d344a6"
   }
 }
