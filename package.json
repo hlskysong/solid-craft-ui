@@ -21,7 +21,7 @@
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "test:browser": "playwright test tests/e2e/specs/browser.spec.ts",
+    "test:browser": "playwright test tests/e2e/specs/browser.spec.ts tests/e2e/specs/p0-keyboard.spec.ts",
     "test:visual": "SCUI_VISUAL_MATRIX=core playwright test tests/e2e/specs/visual.spec.ts --fully-parallel --workers=4",
     "test:docs": "playwright test tests/e2e/specs/docs.spec.ts",
     "test:llms": "playwright test tests/e2e/specs/llms.spec.ts",

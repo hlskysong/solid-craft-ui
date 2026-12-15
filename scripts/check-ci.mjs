@@ -2477,6 +2477,10 @@ if (catalogComponents.length === 0) {
       fail(`${spec} 未按 DEMO_CASES 循环：新增 Demo 不会自动进入截图 / axe 扫描`);
     }
   }
+  // T6-02：P0 键盘矩阵必须随 test:browser 进入日常 verify，否则只是「跑过一次」。
+  if (!String(rootPkg.scripts['test:browser'] ?? '').includes('p0-keyboard.spec.ts')) {
+    fail('test:browser 未包含 p0-keyboard.spec.ts：T6-02 键盘矩阵不在日常 verify 中');
+  }
   const visualSpecCode = read(join(repoRoot, 'tests', 'e2e', 'specs', 'visual.spec.ts'));
   if (!visualSpecCode.includes("toHaveAttribute('data-demo-name'")) {
     fail(
