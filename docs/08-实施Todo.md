@@ -7868,3 +7868,22 @@ Aming 2026-12-15 选 A：先把 axe + 键盘自动化做完，再交真人听读
 - 本轮不改任何组件源码、Props、`data-scui-*` 契约与视觉基线；新增两条测试文件（`p0-keyboard.ts` / `p0-keyboard.spec.ts`）与一份人工清单，`package.json` 把矩阵并入 `test:browser`，`check-ci` 钉住该并入关系防止静默摘除。
 - T6-02 验收里的「真人验证作为人工前置由 Aming 签字」尚未完成，主行保持 `[ ]`；`scripts/todo-governance.json` 不新增 T6-02 evidence，避免机器部分冒充里程碑闭合。
 - 真人听读结论若发现播报问题，回到组件层修复后需重跑 `pnpm test:browser` 与新增矩阵，再重新签字。
+
+### 30.91 Button 纯图标按钮居中修复验收输出（2026-12-22）
+
+Aming 在 `/components/button`「尺寸与形状」指出 `shape="circle"` 的白色圆点偏心（非形状错误，形状实测 32×32 / `border-radius: 16px` 是正圆）。
+
+#### 一、根因与修复
+
+| 项 | 内容 |
+| --- | --- |
+| 实测 | 图标中心 `731.97px` vs 按钮中心 `735.97px`，左偏正好 `4px` = `gap: 8px / 2` |
+| 根因 | `Button.tsx` 无条件渲染 `<span class="scui-button__content">{local.children}</span>`；纯图标按钮没有文本时该节点仍为空 flex 子项，`gap` 继续生效，把整组内容推向左侧 |
+| 修复 | content 容器包进 `<Show when={local.children != null}>`，无文本时不渲染空节点；所有纯图标按钮（不限 `shape`）一并恢复几何居中 |
+| 边界 | 零 Props / `data-scui-*` 契约变更；`DotIcon` 与 Demo 布局保持不变 |
+
+#### 二、回归证据
+
+- 单测：`Button.test.tsx` 新增「纯图标按钮不渲染空 content 容器」，4/4 通过。
+- E2E：`browser.spec.ts` 新增「Button 纯图标按钮：图标几何居中，空 content 不产生 gap 偏移」，断言 `contentCount === 0`、32×32、`border-radius: 16px`、图标中心偏差 `< 0.5px`，全绿。
+- 视觉：core 档 429/429 零漂移（无需重截基线）；完整 `pnpm verify` 26 阶段 RC=0（9m54s）。

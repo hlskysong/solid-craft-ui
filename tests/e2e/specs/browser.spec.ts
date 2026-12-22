@@ -104,6 +104,27 @@ test.describe('浏览器链：交互 / 键盘 / 焦点 / CSS', () => {
     await expect(count).toHaveText('1');
   });
 
+  test('Button 纯图标按钮：图标几何居中，空 content 不产生 gap 偏移', async ({ page }) => {
+    await page.goto(demoPath('button'));
+    const circle = page.getByRole('button', { name: '圆形按钮' });
+    const geometry = await circle.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const icon = element.querySelector('.scui-button__icon')!.getBoundingClientRect();
+      return {
+        contentCount: element.querySelectorAll('.scui-button__content').length,
+        offset: icon.x + icon.width / 2 - (box.x + box.width / 2),
+        width: box.width,
+        height: box.height,
+        radius: getComputedStyle(element).borderRadius,
+      };
+    });
+    expect(geometry.contentCount).toBe(0);
+    expect(geometry.width).toBe(32);
+    expect(geometry.height).toBe(32);
+    expect(geometry.radius).toBe('16px');
+    expect(Math.abs(geometry.offset)).toBeLessThan(0.5);
+  });
+
   test('Button 键盘路径：Tab 进入 + 焦点环 + Enter / Space 触发', async ({ page }) => {
     await page.goto(demoPath('button'));
     // T2-13：先等宿主挂载再按 Tab。Demo 模块从 39 涨到 53 个后首帧变慢，

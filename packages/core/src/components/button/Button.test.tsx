@@ -25,6 +25,16 @@ describe('Button', () => {
     expect(button).toHaveAttribute('data-scui-variant', 'outline');
   });
 
+  it('does not render an empty content span for icon-only buttons', () => {
+    render(() => (
+      <Button shape="circle" aria-label="圆形按钮" icon={<span data-testid="icon" />} />
+    ));
+
+    const button = screen.getByRole('button', { name: '圆形按钮' });
+    expect(button.querySelectorAll('.scui-button__content')).toHaveLength(0);
+    expect(button.querySelectorAll('.scui-button__icon')).toHaveLength(1);
+  });
+
   it('is disabled and busy while loading, and does not fire onClick', () => {
     const onClick = vi.fn();
 

@@ -54,7 +54,11 @@ export function Button(props: ButtonProps) {
       <Show when={local.icon && local.iconPosition !== 'end'}>
         <span class={`${CSS_PREFIX}button__icon`}>{local.icon}</span>
       </Show>
-      <span class={`${CSS_PREFIX}button__content`}>{local.children}</span>
+      {/* 无文本时不渲染空 content 容器：否则 flex gap 仍作用于空节点，
+          让纯图标按钮的图标向左偏移 gap / 2 */}
+      <Show when={local.children != null}>
+        <span class={`${CSS_PREFIX}button__content`}>{local.children}</span>
+      </Show>
       <Show when={local.icon && local.iconPosition === 'end'}>
         <span class={`${CSS_PREFIX}button__icon`}>{local.icon}</span>
       </Show>
