@@ -142,6 +142,11 @@
   cursor: pointer;
 }
 
+/* 本地搜索 / 加载态靠原生 hidden 收起条目（collection 恒定），需显式盖过上面的 display: flex。 */
+:where(.scui-select__option)[hidden] {
+  display: none;
+}
+
 /* aria-* 是 A11y 契约，不是 R1 约束的 data-* 状态属性；原语输出的裸 data-* 一律不写进样式。 */
 :where(.scui-select__option[aria-disabled='true']) {
   color: var(--scui-color-text-disabled);

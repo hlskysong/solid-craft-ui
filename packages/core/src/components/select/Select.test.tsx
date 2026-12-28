@@ -145,6 +145,25 @@ describe('Select：搜索 / 空态 / 加载', () => {
     );
   });
 
+  it('搜索后键盘只选中匹配项，无匹配时不误选', async () => {
+    const onChange = vi.fn();
+    render(() => <Select options={options} searchable onChange={onChange} aria-label="城市" />);
+    await openSelect();
+
+    const search = element<HTMLInputElement>('[data-scui-role="select-search"]');
+    fireEvent.input(search, { target: { value: '邯' } });
+    await waitFor(() => expect(optionNodes()).toHaveLength(1));
+
+    fireEvent.keyDown(search, { key: 'ArrowDown' });
+    fireEvent.keyDown(search, { key: 'Enter' });
+    await waitFor(() => expect(onChange).toHaveBeenCalledWith('hd'));
+
+    fireEvent.input(search, { target: { value: '不存在' } });
+    fireEvent.keyDown(search, { key: 'ArrowDown' });
+    fireEvent.keyDown(search, { key: 'Enter' });
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
   it('关闭后重开会清空搜索词，不把上一次过滤带进下一次', async () => {
     render(() => <Select options={options} searchable aria-label="城市" />);
     await openSelect();

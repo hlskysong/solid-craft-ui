@@ -154,7 +154,8 @@ export interface PrimitiveSelectProps {
    */
   triggerAttributes?: JSX.HTMLAttributes<HTMLButtonElement>;
   /**
-   * 本地搜索词；只影响 `itemComponent` 的条目渲染，**不改传给 Kobalte 的 options 数组**。
+   * 本地搜索词；只影响 `itemComponent` 的条目显隐与搜索框内的键盘导航，
+   * **不改传给 Kobalte 的 options 数组**。
    * Kobalte 0.13 在 collection 被替换时会重建状态并主动关闭弹层，因此过滤不能靠换数组实现。
    * @default ''
    */

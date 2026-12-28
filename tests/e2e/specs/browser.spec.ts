@@ -2811,6 +2811,42 @@ test.describe('M5 Exit 补齐（T5-14）', () => {
     await expect(page.getByText('zh-CN / zIndex 1000')).toHaveCount(1);
   });
 
+  test('Select：本地搜索按 label 收起不匹配条目（CSS 层 hidden 生效）', async ({ page }) => {
+    await page.goto('/components/select/search?standalone=1');
+    const select = page.locator('[data-scui-role="select"]').first();
+    await select.locator('button').click();
+    const search = page.locator('[data-scui-role="select-search"]').first();
+    await search.fill('邯');
+    await expect(page.locator('.scui-select__option:visible')).toHaveCount(1);
+    await expect(page.locator('.scui-select__option:visible')).toHaveText('邯郸');
+
+    await search.fill('不存在');
+    await expect(page.locator('.scui-select__option:visible')).toHaveCount(0);
+    await expect(page.locator('[data-scui-role="select-empty"]').first()).toHaveText(
+      '没有匹配的城市',
+    );
+
+    await search.fill('唐');
+    await search.press('ArrowDown');
+    await search.press('Enter');
+    await expect(select.locator('[data-scui-primitive="select-trigger"]')).toContainText('唐山');
+  });
+
+  test('Select：清除按钮落在触发器内部', async ({ page }) => {
+    await page.goto('/components/select/search?standalone=1');
+    const select = page.locator('[data-scui-role="select"]').nth(1);
+    const trigger = select.locator('[data-scui-primitive="select-trigger"]');
+    const clear = select.locator('[data-scui-role="select-clear"]');
+    const tb = await trigger.boundingBox();
+    const cb = await clear.boundingBox();
+    expect(tb).toBeTruthy();
+    expect(cb).toBeTruthy();
+    expect(cb!.x).toBeGreaterThanOrEqual(tb!.x);
+    expect(cb!.x + cb!.width).toBeLessThanOrEqual(tb!.x + tb!.width);
+    expect(cb!.y).toBeGreaterThanOrEqual(tb!.y);
+    expect(cb!.y + cb!.height).toBeLessThanOrEqual(tb!.y + tb!.height);
+  });
+
   test('axe 扫描：Flex 与 ConfigProvider 页面无 serious / critical 违规', async ({ page }) => {
     for (const path of [
       '/components/flex/basic?standalone=1',
